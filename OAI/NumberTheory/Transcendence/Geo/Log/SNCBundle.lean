@@ -1,0 +1,57 @@
+module
+
+public import OAI.NumberTheory.Transcendence.Geo.Log.Family
+public import OAI.NumberTheory.Transcendence.Deep.Frob.Scheme
+public import Mathlib.Algebra.Exact.Basic
+public import Mathlib.AlgebraicGeometry.AffineSpace
+public import Mathlib.AlgebraicGeometry.Morphisms.Flat
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.RingTheory.LocalRing.Module
+public import OAI.NumberTheory.Transcendence.Geo.Smooth.RingTangent
+public import OAI.NumberTheory.Transcendence.Geo.Smooth.TangentDefs
+import Mathlib.Algebra.Module.FinitePresentation
+import Mathlib.RingTheory.RingHom.Flat
+import Mathlib.Topology.Compactness.Compact
+import OAI.NumberTheory.Transcendence.Geo.QC.BaseChange
+
+/-!
+# The log bundle for an SNC divisor
+
+If the target prelog is trivial and there is a free chart in
+coordinates on the source, the logarithmic differentials have
+a basis made of dlog of those coordinates, supplemented by ordinary
+dx on complementary coordinates.
+-/
+
+public section
+noncomputable section
+
+open CategoryTheory AlgebraicGeometry Topology Filter
+
+namespace OAI.NumberTheory.Transcendence
+
+open Module LogSch
+
+namespace LogFam
+
+variable {T : LogSch} (A : LogFam T)
+variable {ι κ : Type} [_root_.Finite ι] [_root_.Finite κ]
+variable {x : A.X}
+variable (ht : T.TrivialAt (A.π.hom x))
+variable {z : ι → A.total.M x} {y : κ → A.X.Os x}
+variable (hz : (A.log.stalk x).IsFreeChart z)
+variable (c : A.π.hom.Chart x (Sum.elim (A.total.α x ∘ z) y))
+
+def freeBasis : Basis (ι ⊕ κ) (A.X.Os x) (A.diff.stalk x).Omega :=
+  (A.π.isCoord_free ht hz c).basis (hz.isCancel (A.total.isLog x))
+
+lemma freeBasis_apply (j) :
+    A.freeBasis ht hz c j =
+      Sum.elim ((A.diff.stalk x).dlog ∘ z) ((A.diff.stalk x).dx ∘ y) j := by
+  refine ((A.π.isCoord_free ht hz c).basis_apply (hz.isCancel (A.total.isLog x)) j).trans ?_
+  cases j <;> rfl
+
+end LogFam
+
+end OAI.NumberTheory.Transcendence
