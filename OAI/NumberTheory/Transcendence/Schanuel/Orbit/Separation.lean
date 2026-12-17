@@ -62,13 +62,10 @@ private theorem round_vec {n R : ℕ} (hn : 0 < n) (hR : 0 < R) (e : I → ℤ) 
     ((ZMod.intCast_eq_intCast_iff ..).mp (congrFun hf i))
   refine ⟨a' - a, by omega, by omega, b, fun i => ?_⟩
   have eq : (e i * (a'.val - (a.val : ℤ)) - b i * n) * R = u a' i % n - u a i % n := by
-    rw [Int.emod_def, Int.emod_def]
-    linear_combination n * hb i
+    linear_combination n * hb i - Int.emod_def (u a' i) n + Int.emod_def (u a i) n
   have nn : (0 : ℤ) < n := by positivity
-  have := Int.emod_nonneg (u a i) nn.ne'
-  have := Int.emod_nonneg (u a' i) nn.ne'
-  have := Int.emod_lt_of_pos (u a i) nn
-  have := Int.emod_lt_of_pos (u a' i) nn
+  have := And.intro (And.intro (Int.emod_nonneg (u a i) nn.ne') (Int.emod_nonneg (u a' i) nn.ne'))
+    (And.intro (Int.emod_lt_of_pos (u a i) nn) (Int.emod_lt_of_pos (u a' i) nn))
   zify
   rw [Nat.cast_sub ha.le, ← abs_of_nonneg (Int.natCast_nonneg R), ← abs_mul, eq, abs_lt]
   omega

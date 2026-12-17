@@ -122,15 +122,12 @@ public lemma attainable_initial [FiniteRead] (fit : Fits Q D s) (hr : r.Good) :
     fun i u hu x x' h => by rw [(rel_diagonal Q _ _ _ u x x').1 h hu], output_width Q s.m,
     fun i e => (output_width Q _ i e).mono fit.initial, fun _ _ _ _ _ _ => by simp, ?_⟩⟩
   rw [final_diagonal, price_diagonal, price_diagonal, price_read, span_mass, Cell.hull_insert,
-    sup_comm (Cell.seg _)]
+    sup_comm (Cell.seg _), charge, Finset.univ_eq_empty, Finset.sum_empty, sub_zero, quota]
   have h1 := hr.width
   have h2 := hr.integral.trans (sub_le_sub_right (Profile.mass_mono (sup_le_sup_left
     (Profile.span_mono (Finset.subset_insert finalSite r.anchors)) r.F)) _)
-  have h3 := mul_nonneg (credit_nonneg s.m_le_N) (penalty_nonneg Q D)
-  have hL := log_q_pos Q
   simp only [ReadFrame.cell, span_mass] at h1 h2
-  simp only [charge, Finset.univ_eq_empty, Finset.sum_empty, sub_zero, quota]
   linear_combination (n : ℝ) * extra s.m * log Q.q * h1 + (n : ℝ) * s.m * log Q.q * h2 +
-    (n : ℝ) * h3
+    (n : ℝ) * mul_nonneg (credit_nonneg s.m_le_N) (penalty_nonneg Q D)
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.DigitSum

@@ -64,18 +64,14 @@ public theorem recurrence_rat (h : Moments A) (D : ℕ) (hD : 100 * D ≤ Fintyp
     refine ⟨fun s ↦ if s.card = 0 then 1 else 0, ⟨fun s => ?_, by simp⟩, ite_eq_left rfl⟩
     split_ifs with hs <;> simp [hs, isHomogeneous_zero, isHomogeneous_one]
   | succ d ih =>
-    have hd : 100 * d ≤ Fintype.card I := by omega
-    obtain ⟨w, hw, hw0⟩ := ih hd
-    obtain ⟨v, hvh, hv⟩ := nextLayer h hd hw
+    obtain ⟨w, hw, hw0⟩ := ih (by omega)
+    obtain ⟨v, hvh, hv⟩ := nextLayer h (by omega) hw
     let r (s : Finset I) := if s.card = d + 1 then v s else w s
-    refine ⟨r, ⟨fun s => ?_, ?_⟩, by simp [r, hw0]⟩
+    refine ⟨r, ⟨fun s => ?_, fun j s hs => ?_⟩, by simp [r, hw0]⟩
     · by_cases hs : s.card = d + 1 <;> simp [r, hs, hvh, hw.homog]
-    · intro j s hs
-      rw [show r s = w s from ite_eq_right (by omega)]
-      rcases Nat.lt_succ_iff_lt_or_eq.mp hs with hs | hs
-      · rw [← hw.equation j s hs]
-        exact down_congr A j s fun _ ht ↦ ite_eq_right (by omega)
-      · rw [← hv j s hs]
-        exact down_congr A j s fun _ ht ↦ ite_eq_left (by omega)
+    rw [show r s = w s from ite_eq_right (by omega)]
+    rcases Nat.lt_succ_iff_lt_or_eq.mp hs with hs | hs
+    · exact (down_congr A j s fun _ ht ↦ ite_eq_right (by omega)).trans (hw.equation j s hs)
+    · exact (down_congr A j s fun _ ht ↦ ite_eq_left (by omega)).trans (hv j s hs)
 
 end OAI.NumberTheory.ABC.Polar.Cube

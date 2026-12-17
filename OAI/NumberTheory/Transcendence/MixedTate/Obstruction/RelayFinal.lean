@@ -221,17 +221,14 @@ theorem middle (hp : Fintype.card I = 2 ^ p) (t : ℕ) :
         show Span (idGate I Unit) 0 (radius p 0) from fun u b => ?_⟩⟩
       refine (((tp_wire (u b) (u (!b)) I).tmul
         (tp_wire (u false) (u true) Unit)).mono ?_).congr fun x => by simp [idGate, wire]
-      have bitsI : bits I = p := by norm_num [bits_eq, hp, Real.logb_pow]
-      have zg : signed b 0 = 0 := by cases b <;> simp [signed]
-      rw [across, bitsI, zg, radius, pow_zero, div_one, ← Gap]
-      linarith only [show 0 ≤ Gap u from dist_nonneg]
+      cases b <;> norm_num [across, bits_eq, hp, Real.logb_pow, radius, signed, Gap,
+        dist_comm (u true)] <;> linarith [dist_nonneg (x := u false) (y := u true)]
   | succ t ih =>
       obtain ⟨d, c, h⟩ := ih
       obtain ⟨B, _, _, bin, avail⟩ := exists_split I p hp
       let S (j) := (avail (c j) (by linarith only [(h j).1, width p t])).some
       refine ⟨d.step bin S, fun q => c q.1 - signed q.2 (radius p t / 2), fun ⟨j, e⟩ => ?_⟩
-      have hr : radius p (t + 1) = radius p t / 2 := by
-        rw [radius, radius, pow_succ, div_mul_eq_div_div]
+      have hr : radius p (t + 1) = radius p t / 2 := by simp [radius, pow_succ, div_div]
       refine ⟨?_, hr ▸ bisect (h j).2 (S j) e⟩
       have absE : |signed e (radius p t / 2)| = radius p t / 2 := by
         cases e <;> simp [signed, abs_of_nonneg (div_nonneg (width p t) zero_le_two)]
@@ -273,27 +270,20 @@ public theorem assemblyStep : Principle := by
   let t := Nat.clog 2 (U ^ 30)
   have short : (t : ℝ) ≤ U * 30 := mod_cast (Nat.clog_le_iff_le_pow (by decide)).mpr
     ((Nat.pow_le_pow_left Nat.lt_two_pow_self.le 30).trans_eq (pow_mul 2 U 30).symm)
-  have small : radius (U ^ 30) t ≤ 1 :=
-    (div_le_one (by positivity)).mpr (mod_cast Nat.le_pow_clog (by decide) _)
   have rooms : 2 + 2 * ((t : ℝ) + 1) ≤ (U : ℝ) ^ 2 := by nlinarith only [short, hu]
-  obtain ⟨d, hd⟩ := last hI t
-  refine ⟨{ C := d.C, binary := d.binary, Branch := d.J, T := d.T, sum := d.sum
-            size := d.size.trans_le (by linarith only [rooms, (Nat.cast_succ (R := ℝ) t).le])
-            energy := fun j ↦ (d.energy j).trans (mul_le_mul_of_nonneg_right ?_ (by positivity))
-            price := ?_ }⟩
+  refine (last hI t).elim fun d hd ↦ ⟨⟨d.C, d.binary, d.J,
+    d.size.trans_le (by linarith only [rooms, (Nat.cast_succ (R := ℝ) t).le]), d.T, d.sum,
+    fun j ↦ (d.energy j).trans (mul_le_mul_of_nonneg_right ?_ (by positivity)),
+    fun j u y hy diam ↦ (hd j u y hy).elim fun w e ↦ ⟨fun b => Gap u * bits d.C + w b, ?_, e.2⟩⟩⟩
   · rw [hI, Nat.cast_pow, Nat.cast_ofNat, ← pow_mul, ← Real.rpow_natCast]
-    apply Real.rpow_le_rpow_of_exponent_le (by norm_num)
+    refine Real.rpow_le_rpow_of_exponent_le (by norm_num) ?_
     push_cast
-    apply (mul_le_mul_of_nonneg_left rooms (by positivity)).trans
-    rw [← pow_add]
-    exact pow_le_pow_right₀ (by linarith only [hu]) (by decide)
-  · intro j u y hy diam
-    obtain ⟨w, e, h⟩ := hd j u y hy
-    refine ⟨fun b => Gap u * bits d.C + w b, ?_, h⟩
-    change Gap u ≤ 10 at diam
-    rw [← Gap]
-    nlinarith only [e, hu, diam,
-      mul_le_mul_of_nonneg_left small (show 0 ≤ Gap u from dist_nonneg)]
+    linarith [mul_le_mul_of_nonneg_left rooms (by positivity : (0 : ℝ) ≤ U ^ 30),
+      pow_le_pow_right₀ (by linarith : (1 : ℝ) ≤ U) (by norm_num : 32 ≤ 100)]
+  · rw [← Gap] at diam ⊢
+    nlinarith only [e.1, hu, diam, mul_le_mul_of_nonneg_left (show radius (U ^ 30) t ≤ 1 from
+      (div_le_one (by positivity)).mpr (mod_cast Nat.le_pow_clog (by decide) _))
+      (show 0 ≤ Gap u from dist_nonneg)]
 
 end
 end OAI.NumberTheory.Transcendence.MixedTate.Obstruction.Relay

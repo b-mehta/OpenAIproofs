@@ -34,8 +34,7 @@ lemma generic_fitting {p b : BoundedObject M Unit} (hp : p.Maxwell) (hb : b.Maxw
         ∃ i j, ∀ a, 0 < a →
           (shaft M Unit ((M.K.pow β lo).shade a)).Fitting p b i j := by
   let read (z : UltraGerm M.U ℂ) := score.D ((shaft M Unit z).push b) p
-  have realized {z : UltraGerm M.U ℂ} (h : M.K.log.Sub z) :
-      algebraMap ℝ _ (read z).toReal = read z :=
+  have realized {z} (h : M.K.log.Sub z) : algebraMap ℝ _ (read z).toReal = read z :=
     realized_D ((score.D_mono (hb _ h) p).trans hc)
   obtain ⟨E,hE,const⟩ := LogScale.generic_shade (K := M.K)
     (fun z => (read z).toReal) fun x y hx hy => by
@@ -45,9 +44,8 @@ lemma generic_fitting {p b : BoundedObject M Unit} (hp : p.Maxwell) (hb : b.Maxw
   let R := M.K.pow β lo
   have hs : IntermediateScale M.K R := IntermediateScale.pow M.K lo hi
   have sub {a} (ha : 0 < a) := LogScale.shade_sub hs ha
-  let f (a : ℝ) := shaft M Unit (R.shade a)
-  let i (a : ℝ) := p ⊔ (f a).push b
-  let j (a : ℝ) := b ⊓ (f a).pull p
+  let i (a : ℝ) := p ⊔ (shaft M Unit (R.shade a)).push b
+  let j (a : ℝ) := b ⊓ (shaft M Unit (R.shade a)).pull p
   have constant {a} (ha : 0 < a) : read (R.shade a) = read (R.shade 1) := by
     rw [← realized (sub ha), ← realized (sub one_pos), const β hβ lo hi _ ha]
   have cmp {a d} (ha : 0 < a) (ad : a ≤ d) : i d = i a ∧ j d = j a := by
@@ -62,8 +60,7 @@ lemma generic_fitting {p b : BoundedObject M Unit} (hp : p.Maxwell) (hb : b.Maxw
       from ht' ▸ hp.anti_factor (sub ha) ht)) eq.ge).symm
   have cmp' {a} (ha : 0 < a) : i a = i 1 ∧ j a = j 1 :=
     (le_total 1 a).elim (cmp one_pos) fun h => ⟨(cmp ha h).1.symm, (cmp ha h).2.symm⟩
-  refine ⟨i 1, j 1, fun a ha =>
-    ⟨hle, hp _ (sub ha), hb _ (sub ha), (cmp' ha).1, (cmp' ha).2, ?_⟩⟩
+  refine ⟨i 1, j 1, fun a ha => ⟨hle, hp _ (sub ha), hb _ (sub ha), (cmp' ha).1, (cmp' ha).2, ?_⟩⟩
   rw [← RankAdjunction.comp_push, ← shaft_mul (sub ha) (sub ha), ← LogScale.shade_add]
   exact (cmp' (add_pos ha ha)).1
 

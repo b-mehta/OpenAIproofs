@@ -29,9 +29,8 @@ theorem exists_sum_of_isBigO_pow {f : ℂ → E} {n : ℕ} (h : Differentiable �
     have b := h.continuous.isBounded_range_iff_isBigO.mpr (by simpa [Pi.one_def] using hb)
     exact ⟨fun _ => f 0, fun z => by simpa using h.apply_eq_apply_of_bounded b z 0⟩
   | succ n ih =>
-    have d : Differentiable ℂ (dslope f 0) := by
-      rw [← differentiableOn_univ, Complex.differentiableOn_dslope univ_mem]
-      exact h.differentiableOn
+    have d : Differentiable ℂ (dslope f 0) :=
+      differentiableOn_univ.1 ((Complex.differentiableOn_dslope univ_mem).2 h.differentiableOn)
     have b : dslope f 0 =O[cobounded ℂ] (· ^ n) := by
       obtain ⟨C, hC⟩ := hb.bound
       refine isBigO_iff.mpr ⟨C + ‖f 0‖, ?_⟩
@@ -40,10 +39,8 @@ theorem exists_sum_of_isBigO_pow {f : ℂ → E} {n : ℕ} (h : Differentiable �
       rw [← mul_le_mul_iff_right₀ (zero_lt_one.trans_le h1), ← norm_smul]
       rw [show z • dslope f 0 z = f z - f 0 by simpa using sub_smul_dslope f 0 z, mul_left_comm,
         ← norm_mul, ← pow_succ', add_mul]
-      apply (norm_sub_le ..).trans
-      refine add_le_add hz (le_mul_of_one_le_right (norm_nonneg _) ?_)
-      rw [norm_pow]
-      exact one_le_pow₀ h1
+      exact (norm_sub_le ..).trans (add_le_add hz
+        (le_mul_of_one_le_right (norm_nonneg _) ((one_le_pow₀ h1).trans_eq (norm_pow z _).symm)))
     obtain ⟨c, hc⟩ := ih d b
     refine ⟨(Nat.casesOn · (f 0) c), fun z => ?_⟩
     rw [Finset.sum_range_succ']

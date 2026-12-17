@@ -224,13 +224,11 @@ lemma from_frames {U V : Set X} (ou : IsOpen U) (ov : IsOpen V) (cover : ∀ x, 
       covers := fun x => (cover x).elim (fun m => ⟨false, m⟩) (fun m => ⟨true, m⟩)
       label := fun _ => G, val := fun b x _ => Equiv.mulLeft (h b x)
       compat := fun i j r s x m n e => by
-        by_cases eq : i = j
-        · subst eq
-          exact (Equiv.mulLeft _).injective e ▸ .of_forall fun _ _ _ => rfl
+        obtain rfl | ne := eq_or_ne i j
+        · exact (Equiv.mulLeft _).injective e ▸ .of_forall fun _ _ _ => rfl
         have hx : x ∈ U ∩ V := by cases i <;> cases j <;> grind
         filter_upwards [hw x hx] with y hy _ _
-        have g (b) : h b y = h b x := by cases b <;> simp [h, hy]
-        simpa only [g] using e }
+        cases i <;> cases j <;> simpa [h, hy] using e }
   have loc (i) {x y} (p : Path x y) (hp : range p ⊆ a.patch i) (r) :
       a.action.act (.mk p) (h i x * r) = h i y * r :=
     a.act_val i p hp r
@@ -243,8 +241,7 @@ lemma from_frames {U V : Set X} (ou : IsOpen U) (ov : IsOpen V) (cover : ∀ x, 
       rw [← mul_inv_cancel_left (h i y) r, loc i p hp, mul_assoc (h i y), loc i p hp, mul_assoc]
   let t : Trace X G := ⟨fun p => a.action.act p 1,
     fun p q => by rw [PathAction.act_trans, right, one_mul]⟩
-  have flat (i) : t.Flat (a.patch i) (h i) := fun x y p hp => by
-    simpa [t, right] using loc i p hp 1
+  have flat (i) : t.Flat (a.patch i) (h i) := fun x y p hp => by simpa [t, right] using loc i p hp 1
   exact ⟨t, flat false, flat true⟩
 
 end Trace
@@ -442,25 +439,20 @@ lemma tree_basis (tree : Tree D.l D.r T) (lab : ↥(Tᶜ) ≃ α) :
         x ∈ D.band.part e → y ∈ D.band.part e' →
         b.equiv (.mk p) = (canonical lab e')⁻¹ * canonical lab e) := by
   obtain ⟨t, tu, tv, f, h⟩ := D.trace_of_label (canonical lab)
-  have surj := h.surj tree (fun e m => by simp [canonical, m]) <| by
-    rw [eq_top_iff, ← FreeGroup.closure_range_of]
-    exact Subgroup.closure_mono <| Set.range_subset_iff.2 <|
+  have surj := h.surj tree (fun e m => by simp [canonical, m]) <| top_unique <|
+    (FreeGroup.closure_range_of α).ge.trans <| Subgroup.closure_mono <| Set.range_subset_iff.2 <|
       lab.forall_congr_right.1 fun ⟨e, m⟩ => ⟨e, dite_eq_left m⟩
   have inj (x y : X) : Injective (t.val (x := x) (y := y)) := by
     have : PathConnectedSpace X := ⟨⟨x⟩, fun a b => ⟨(surj a b 1).choose.out⟩⟩
     obtain ⟨t', hi⟩ := Trace.exists_faithful x
     obtain ⟨s', f', h', k⟩ := D.normalized_frames tree t'
     obtain ⟨g, hg⟩ := h.factor h' (FreeGroup.lift fun a => s' (lab.symm a).val) fun e => by
-      by_cases m : e ∈ T <;> simp [canonical, m]
-      exact (k e m).symm
-    intro p q e
-    apply hi
-    exact mul_right_cancel (b := g x) (by rw [hg, hg, e])
+      by_cases m : e ∈ T <;> simp [canonical, m, k]
+    exact fun p q e => hi x y (mul_right_cancel (b := g x) (by rw [hg, hg, e]))
   refine ⟨⟨Equiv.ofBijective t.val ⟨inj _ _, surj _ _⟩, fun p q => t.mul p q⟩,
     fun p hp => (mul_one _).symm.trans (tu p hp), fun p hp hx hy => ?_⟩
-  have v := tv p hp
-  rw [D.rightFrame_apply _ hx, D.rightFrame_apply _ hy] at v
-  exact (mul_inv_eq_iff_eq_mul.mp v)
+  rw [← mul_inv_eq_iff_eq_mul, ← D.rightFrame_apply _ hx, ← D.rightFrame_apply _ hy]
+  exact tv p hp
 
 variable (D)
 

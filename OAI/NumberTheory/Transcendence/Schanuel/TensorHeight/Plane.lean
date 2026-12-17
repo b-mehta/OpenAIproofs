@@ -49,26 +49,21 @@ theorem height_of_fence (K : Subfield ℂ) [NumberField K]
       p.ρ L (K.subtype ∘ v) = H.ρ (Raw.of L v).obj)
     (fence : FiniteObstruction K Plane H) : ThermalPrice.Height K p := by
   intro X tX ne L v hn hv a b δ hd ha fail
-  have ice : ThermalPrice.ice p L (K.subtype ∘ v) = H (Raw.of L v).obj * Real.log 2 := by
-    rw [ThermalPrice.ice, match_price, H.ρ_of (mt Raw.obj_zero.mp hn),
-      Real.log_rpow (by norm_num)]
+
   have hp : 0 < Real.log 2 := Real.log_pos (by norm_num)
   let u (t : LocalIndex K) : ℝ := t.elim b a / Real.log 2
   have hu : tax u < 0 := (tax_neg_iff _).mpr (by
     simpa only [u, Option.elim, ← add_div, ← Finset.sum_div] using div_neg_of_neg_of_pos ha hp)
-  apply fence L v hn hv u hu (δ / Real.log 2) (div_pos hd hp)
-  filter_upwards [fail] with n h
-  have cheap (e : (Fin n → X) → K)
-      (he : p.ρ (L.pow n) (K.subtype ∘ (tpow v n - e)) ≤
-        Real.exp (n * (ThermalPrice.ice p L (K.subtype ∘ v) - δ))) :
-      AtMost H (Raw.of (L.pow n) (tpow v n - e)).obj
-        (n * (H (Raw.of L v).obj - δ / Real.log 2)) := fun nz => by
-    rw [match_price, H.ρ_of nz, ice, Real.rpow_def_of_pos (by norm_num),
-      mul_comm (Real.log 2), Real.exp_le_exp] at he
+  refine fence L v hn hv u hu (δ / Real.log 2) (div_pos hd hp) (fail.mono fun n h => ?_)
+  have cheap (e : (Fin n → X) → K) (he : p.ρ (L.pow n) (K.subtype ∘ (tpow v n - e)) ≤
+      Real.exp (n * (ThermalPrice.ice p L (K.subtype ∘ v) - δ))) : AtMost H (Raw.of (L.pow n)
+      (tpow v n - e)).obj (n * (H (Raw.of L v).obj - δ / Real.log 2)) := fun nz => by
+    rw [match_price, H.ρ_of nz, ThermalPrice.ice, match_price, H.ρ_of (mt Raw.obj_zero.mp hn),
+      Real.log_rpow two_pos, Real.rpow_def_of_pos two_pos, mul_comm (Real.log 2),
+      Real.exp_le_exp] at he
     exact le_of_mul_le_mul_right (by rwa [mul_assoc (n:ℝ), sub_mul, div_mul_cancel₀ δ hp.ne']) hp
   have conv (t) : 2 ^ (n * u t) = Real.exp (n * t.elim b a) := by
-    rw [Real.rpow_def_of_pos (by norm_num), mul_left_comm, mul_comm (Real.log 2),
-      div_mul_cancel₀ _ hp.ne']
+    rw [Real.rpow_def_of_pos two_pos, mul_left_comm, mul_div_cancel₀ _ hp.ne']
   rintro (_ | σ)
   · obtain ⟨e, he, k, d, odd, sz, hi⟩ := h.2
     exact ⟨e, fun i => ⟨-k, (Real.rpow_le_rpow_left_iff (by norm_num : (1:ℝ) < 2)).mp

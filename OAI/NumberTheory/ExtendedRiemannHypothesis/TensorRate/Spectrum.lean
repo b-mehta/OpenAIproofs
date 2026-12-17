@@ -82,22 +82,18 @@ theorem point_iff [Finite S] [Nonempty S] [CommSemiring (TensorClass K S)] (ops 
     IsPoint f ↔ ∃ g : TensorClass K S →+* ℝ≥0,
       (∀ x, f x = g (tensorClass x)) ∧
       ∀ x y : Obj K S, x.Res y → g (tensorClass y) ≤ g (tensorClass x) := by
-  constructor
-  · intro hf
-    let g0 : TensorClass K S → ℝ≥0 := Quotient.lift (fun x => ⟨f x, hf.nonneg x⟩)
-      fun x y h => Subtype.ext ((hf.res h.2).antisymm (hf.res h.1))
-    refine ⟨{ toFun := g0, map_one' := (ops.one ▸ Subtype.ext hf.one)
-              map_zero' := (ops.zero ▸ Subtype.ext hf.zero)
-              map_mul' a b := Quotient.inductionOn₂ a b fun x y =>
-                (ops.mul x y ▸ Subtype.ext (hf.mul x y))
-              map_add' a b := ?_ }, fun _ => rfl, fun _ _ e => hf.res e⟩
-    obtain ⟨X, _, L, t, hr, ht⟩ := (readingRules K S).exists_rep (cond · a b)
-    change g0 (cond true a b + cond false a b) = g0 (cond true a b) + g0 (cond false a b)
-    rw [← ht, ← ht, ← (ops.direct L t hr).trans (Fintype.sum_bool _)]
-    exact Subtype.ext ((hf.direct L t hr).trans (Fintype.sum_bool _))
-  · rintro ⟨g, hg, hres⟩
-    refine ⟨fun x => (hg x).symm ▸ (g _).2, by simp [hg, ops.zero], by simp [hg, ops.one],
-      fun h => by simpa [hg] using hres _ _ h, fun x y => by simp [hg, ops.mul],
-      fun L t h => by simp [hg, ops.direct L t h]⟩
+  refine ⟨fun hf => ?_, fun ⟨g, hg, hres⟩ => by
+    constructor <;> simp +contextual [hg, ops.zero, ops.one, ops.mul, ops.direct, hres]⟩
+  refine ⟨{ toFun := Quotient.lift (fun x => (⟨f x, hf.nonneg x⟩ : ℝ≥0))
+              fun x y h => Subtype.ext ((hf.res h.2).antisymm (hf.res h.1))
+            map_one' := ops.one ▸ Subtype.ext hf.one
+            map_zero' := ops.zero ▸ Subtype.ext hf.zero
+            map_mul' a b := Quotient.inductionOn₂ a b fun x y =>
+              ops.mul x y ▸ Subtype.ext (hf.mul x y)
+            map_add' a b := ?_ }, fun _ => rfl, fun _ _ e => hf.res e⟩
+  obtain ⟨X, _, L, t, hr, ht⟩ := (readingRules K S).exists_rep (cond · a b)
+  obtain ⟨rfl, rfl⟩ : _ = a ∧ _ = b := ⟨ht true, ht false⟩
+  rw [← (ops.direct L t hr).trans (Fintype.sum_bool _)]
+  exact Subtype.ext ((hf.direct L t hr).trans (Fintype.sum_bool _))
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate

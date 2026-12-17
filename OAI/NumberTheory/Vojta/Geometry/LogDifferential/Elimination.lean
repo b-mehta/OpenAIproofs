@@ -244,20 +244,17 @@ private lemma center_step (S : Submodule O M) (p : E[X]) (x : K)
     simpa [Finset.mem_insert, mem_aroots, hp'] using hyZ
   have hxy : x - y ≠ 0 := sub_ne_zero.2 fun e => hy.elim (fun h0 => hx (e.trans h0)) (e ▸ hd)
   refine hl.mem_step S x y ?_ (h y hy y (mem_adjoin_simple_self E y)) ?_
-  · have h0 := hmin 0 (Finset.mem_insert_self _ _)
-    rw [sub_zero] at h0
-    simpa using (O.valuation.map_sub x (x - y)).trans (max_le le_rfl h0)
-  refine hl.implicit_step S hv (taylor y (p.map (algebraMap E K))) (x - y) hxy ?_ ?_ ?_ ?_
+  · simpa using (O.valuation.map_sub x (x - y)).trans
+      (max_le le_rfl (by simpa using hmin 0 (Finset.mem_insert_self _ _)))
+  refine hl.implicit_step S hv (taylor y (p.map (algebraMap E K))) (x - y) hxy ?_ ?_
+    (fun z hz => ?_) fun i => h y hy _ ?_
   · simpa [taylor_eval, eval_map_algebraMap] using hp
   · simpa [← taylor_derivative, taylor_eval, eval_map_algebraMap, derivative_map] using hd
-  · intro z hz
-    simpa [sub_sub, add_comm] using hmin (z + y) (Finset.mem_insert_of_mem (by
+  · simpa [sub_sub, add_comm] using hmin (z + y) (Finset.mem_insert_of_mem (by
       simpa [mem_aroots, hp', ← taylor_derivative, taylor_eval, eval_map_algebraMap,
         derivative_map] using hz))
-  · intro i
-    refine h y hy _ ?_
-    rw [taylor_coeff, hasseDeriv_map, eval_map_algebraMap, ← AdjoinSimple.coe_aeval_gen_apply]
-    exact SetLike.coe_mem _
+  rw [taylor_coeff, hasseDeriv_map, eval_map_algebraMap, ← AdjoinSimple.coe_aeval_gen_apply]
+  exact SetLike.coe_mem _
 
 variable [CharZero K]
 

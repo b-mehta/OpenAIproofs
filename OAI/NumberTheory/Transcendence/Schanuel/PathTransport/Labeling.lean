@@ -203,19 +203,12 @@ theorem sound [ProGalois] : (packet S).Sound where
       congrArg (fun m => act L (fun j => if j = i then m else 1)) (mat_move S hw x))
   twist L i d g := congrArg (Meromorphic.Point.mk _) <| funext fun x => by
     simp only [packet, Marker.mark, pairPerm_eq, ← map_mul]
-    congr 1
-    funext j
-    by_cases h : j = i
-    · simpa [h, Pi.mul_apply] using mat_twist S d g x
-    · simp [h, Pi.mul_apply]
+    congr 1 with j
+    by_cases h : j = i <;> simp [h, Pi.mul_apply, mat_twist S d g x]
   gal L i σ s s' h x x' hx := by
     simp only [galPair_eq, packet, ← map_mul]
-    congr 1
-    funext j
-    by_cases hji : j = i
-    · subst j
-      simpa [resets] using mat_gal S (h (i,false)) (h (i,true)) hx
-    · simp [hji, resets]
+    congr 1 with j
+    by_cases hji : j = i <;> simp [hji, resets, mat_gal S (h (i,false)) (h (i,true)) hx]
 
 end CoverLabeling
 

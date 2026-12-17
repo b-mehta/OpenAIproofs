@@ -305,17 +305,13 @@ The cutoff can be chosen using the largest occupied mode of the left state alone
 theorem pascal_gram_minor {N : ℕ} {I J : Finset ℕ} (hI : I ⊆ range N) :
     stateMinor (fun i j ↦ ((i + j).choose i : ℤ)) I J =
       ∑ S ∈ (range N).powerset, pascalMinor I S * pascalMinor J S := by
-  classical
   by_cases hJ : J.card = I.card
-  · let A : Matrix (Fin I.card) (Fin N) ℤ :=
-      Matrix.of fun i k ↦ ((I.orderEmbOfFin rfl i).choose k : ℤ)
-    let B : Matrix (Fin I.card) (Fin N) ℤ :=
-      Matrix.of fun j k ↦ ((J.orderEmbOfFin hJ j).choose k : ℤ)
+  · let A : Matrix (Fin I.card) (Fin N) ℤ := .of fun i k ↦ ((I.orderEmbOfFin rfl i).choose k : ℤ)
+    let B : Matrix (Fin I.card) (Fin N) ℤ := .of fun j k ↦ ((J.orderEmbOfFin hJ j).choose k : ℤ)
     have hgram : stateMinor (fun i j ↦ ((i + j).choose i : ℤ)) I J = (A * B.transpose).det := by
       rw [stateMinor_of_card _ rfl hJ]
-      congr 1 with i j
-      exact ((Fin.sum_univ_eq_sum_range _ _).trans <| pascal_gram_entry (j := J.orderEmbOfFin hJ j)
-        (mem_range.mp (hI (I.orderEmbOfFin_mem rfl i)))).symm
+      exact congrArg Matrix.det (Matrix.ext fun i j => ((Fin.sum_univ_eq_sum_range _ _).trans <|
+        pascal_gram_entry (mem_range.mp (hI (I.orderEmbOfFin_mem rfl i)))).symm)
     rw [hgram, principal]
     let F := fun S ↦ pascalMinor I S * pascalMinor J S
     calc
@@ -325,12 +321,10 @@ theorem pascal_gram_minor {N : ℕ} {I J : Finset ℕ} (hI : I ⊆ range N) :
         let col := fun i : Fin I.card ↦ S.orderEmbOfFin hc i
         have hA : (A.submatrix id col).det = pascalMinor I (S.map Fin.valEmbedding) := by
           rw [pascalMinor, stateMinor_of_card _ rfl ((card_map _).trans hc)]
-          congr 1 with i j
-          simp only [Matrix.submatrix_apply, Matrix.of_apply, id_eq, A, col, orderEmb_map_val]
+          exact congrArg Matrix.det (Matrix.ext fun i j => by simp [A, col, orderEmb_map_val])
         have hB : (B.submatrix id col).det = pascalMinor J (S.map Fin.valEmbedding) := by
           rw [pascalMinor, stateMinor_of_card _ hJ ((card_map _).trans hc)]
-          congr 1 with i j
-          simp only [Matrix.submatrix_apply, Matrix.of_apply, id_eq, B, col, orderEmb_map_val]
+          exact congrArg Matrix.det (Matrix.ext fun i j => by simp [B, col, orderEmb_map_val])
         rw [← Matrix.det_submatrix_equiv_self (S.orderIsoOfFin hc).toEquiv]
         change ((B.transpose * A).submatrix col col).det = _
         rw [← Matrix.submatrix_mul_equiv B.transpose A col (Equiv.refl _) col, Matrix.det_mul,
@@ -454,15 +448,12 @@ private theorem gram_pairing (H : ℕ) :
     (Matrix.of (fun i j : Label H ↦ pairing i.val j.val)) =
       (Matrix.diagonal (fun i : Label H ↦ pairingSign i.val)) *
         (pascalMatrix H * (pascalMatrix H).transpose) := by
-  classical
   ext i j
   rw [Matrix.diagonal_mul]
-  simp only [Matrix.of_apply, pairing, Matrix.mul_apply,
-    Matrix.transpose_apply, pascalMatrix]
-  congr 1
+  simp only [Matrix.of_apply, pairing, Matrix.mul_apply, Matrix.transpose_apply, pascalMatrix]
   have hset {S : Finset ℕ} (hS : S ∈ (states (H : ℤ)).erase ∅) : S ⊆ range H := fun k hk =>
     mem_range.mpr ((mode_lt_weight hk).trans_le (label_weight_le ⟨S,hS⟩))
-  rw [pascal_gram_minor (hset i.property)]
+  rw [pascal_gram_minor (hset i.property), mul_right_inj' (by simp [pairingSign])]
   rw [Finset.sum_coe_sort _ (fun S ↦ pascalMinor i.val S * pascalMinor j.val S)]
   refine (sum_subset (fun S hS ↦ mem_powerset.mpr (hset hS)) fun S _ hS => ?_).symm
   refine mul_eq_zero_of_left (by_contra fun hn => hS (mem_erase.mpr ⟨fun h0 => ?_, ?_⟩)) _
@@ -615,23 +606,17 @@ theorem coefficientIdentity_of_truncated (h : TruncatedIdentity) :
     ((∑ k ∈ U, P a k) - (-1)^(i.val.card*j.val.card) * ∑ k ∈ V, Q a k)
   rw [if_congr Subtype.ext_iff rfl rfl, hN]
   dsimp only
-  trans ∑ a : Fin (H+1), term (states (E+H+2*s)) (states (E+H-2*s)) a.val
-  swap
-  · exact sum_congr rfl fun a _ => by rw [sum_coe_sort _ (P a), sum_coe_sort _ (Q a)]
+  refine .trans (b := ∑ a : Fin (H+1), term (states (E+H+2*s)) (states (E+H-2*s)) a.val) ?_
+    (sum_congr rfl fun a _ => by rw [sum_coe_sort _ (P a), sum_coe_sort _ (Q a)])
   rw [Fin.sum_univ_eq_sum_range]
-  apply Finset.sum_subset_zero_on_sdiff (range_mono (Nat.succ_le_succ hL))
-  · intro a ha
-    have hla : L < a := by simpa only [mem_range, not_lt, Nat.succ_le_iff] using (mem_sdiff.mp ha).2
+  refine Finset.sum_subset_zero_on_sdiff (range_mono (Nat.succ_le_succ hL)) (fun a ha => ?_)
+    fun a ha => ?_
+  · have hla : L < a := by simpa only [mem_range, not_lt, Nat.succ_le_iff] using (mem_sdiff.mp ha).2
     simp [term, multiplier, Nat.choose_eq_zero_of_lt hla]
-  · intro a ha
-    have haL := mem_range_succ_iff.mp ha
+  · have haL := mem_range_succ_iff.mp ha
     refine congrArg _ (congrArg₂ _ ?_ (congrArg _ ?_))
-    · refine (sum_subset (states_subset (B := E+H+2*s) (by omega)) fun k _ hk => ?_).symm
-      refine mul_eq_zero_of_right _ (by_contra fun hmk => ?_)
-      have hw := weight_eq_of_blockMode_ne_zero hmk
-      rw [mem_states] at hk
-      omega
-    · refine (sum_subset (states_subset (B := E+H-2*s) (by omega)) fun k _ hk => ?_).symm
+    all_goals
+      refine (sum_subset (states_subset (by omega)) fun k _ hk => ?_).symm
       refine mul_eq_zero_of_right _ (by_contra fun hmk => ?_)
       have hw := weight_eq_of_blockMode_ne_zero hmk
       rw [mem_states] at hk

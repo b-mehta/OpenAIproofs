@@ -299,15 +299,12 @@ theorem exists_detects (hs : s.Finite) (hc : Clears K s) :
   obtain ⟨u,hu,h⟩ := finite_detect hζ hs
   let t := s ∪ u
   have ht : (places K t).Finite := places_finite (hs.union hu)
-  refine ⟨t, hs.union hu, Set.subset_union_left, ?_⟩
-  rintro a ⟨x,hx⟩
+  refine ⟨t, hs.union hu, Set.subset_union_left, fun a ⟨x, hx⟩ => ?_⟩
   -- Use a packed nth root. Modulo old level it is diagonal.
   let z := packs (places K t) ht x
   obtain ⟨y,hy,b,hb⟩ := hc.factor z
   have htail : diag a / z^n ∈ tail (places K t) := by
-    unfold z
-    rw [← map_pow, hx]
-    exact div_packs_block_mem_tail ht ((diag_mem_restricted t _).mpr a.property)
+    simpa [z, ← map_pow, hx] using div_packs_block_mem_tail ht ((diag_mem_restricted t _).mpr a.2)
   have hd : a.val / b^n ∈ SUnits K s := by
     have := (restricted K s).mul_mem (tail_le_level _ _ htail) ((restricted K s).pow_mem hy n)
     rw [hb, mul_pow, mul_comm, ← mul_div_assoc] at this

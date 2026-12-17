@@ -28,13 +28,10 @@ private theorem interpolate {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E
   · unfold q vecMul dotProduct p
     fun_prop
   · have eq : q z ⬝ᵥ star (q z) = p z ⬝ᵥ star (p z) := by
-      unfold q
-      rw [star_vecMul, ← dotProduct_mulVec, mulVec_mulVec,
-        dft_mul_conjTranspose, one_mulVec]
+      rw [star_vecMul, ← dotProduct_mulVec, mulVec_mulVec, dft_mul_conjTranspose, one_mulVec]
     have eq' : ∑ j, ‖q z j‖^2 = ∑ j, ‖p z j‖^2 := Complex.ofReal_injective <| by
       simpa [dotProduct,Complex.mul_conj,Complex.normSq_eq_norm_sq] using eq
-    have h : ∑ j, ‖q z j‖^2 ≤ 1 := by
-      rw [eq']
+    have h : ∑ j, ‖q z j‖^2 ≤ 1 := eq'.trans_le <| by
       refine (Finset.sum_le_card_nsmul _ _ (1/(n:ℝ)) fun j _ => ?_).trans (by simp [mul_inv_le_one])
       simp only [p, norm_div, norm_pow, Complex.norm_real,
         Real.norm_eq_abs, div_pow, sq_abs, Real.sq_sqrt (Nat.cast_nonneg _)]
@@ -45,8 +42,7 @@ private theorem interpolate {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E
     simpa [norm_smul] using mul_le_mul_of_nonneg_left (b j) (sq_nonneg ‖q z j‖)
   · have e k : q (sample j) k = if j = k then 1 else 0 := by
       simpa only [q, p, Matrix.mul_apply, dft_conjTranspose_apply, Matrix.one_apply, vecMul,
-        dotProduct]
-        using congrArg (fun M => M j k) (dft_conjTranspose_mul n)
+        dotProduct] using congrArg (fun M => M j k) (dft_conjTranspose_mul n)
     exact ⟨sample j, by simp [e, apply_ite (· ^ 2)]⟩
 
 private theorem dense {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]

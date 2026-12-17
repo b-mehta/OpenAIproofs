@@ -110,21 +110,16 @@ theorem majorant (p : ∀ i, M i → J) (S : J → Set Circle)
   choose g hg hg' using fun j => bump (hS j) (hb j)
   let a (i) : C(Circle, ℝ) := ∑ k, (M.dim i)⁻¹ • g (p i k)
   obtain ⟨f, hf, h⟩ := ((finite_range g).isCompact_convexHull ℝ).ultrafilter_le_nhds
-    (w.U.map a) (le_principal_iff.2 <| Ultrafilter.mem_map.2 <| univ_mem' fun i => by
-      have hd := M.dim_pos i
-      exact (convex_convexHull ..).sum_mem (fun _ _ => by positivity) (by simp [Frame.dim])
-        (fun _ _ => subset_convexHull _ _ (mem_range_self _)))
+    (w.U.map a) (le_principal_iff.2 <| Ultrafilter.mem_map.2 <| univ_mem' fun i =>
+      (convex_convexHull ..).sum_mem (fun _ _ => inv_nonneg.2 (M.dim_pos i).le)
+        (by simp [Frame.dim, (M.dim_pos i).ne']) (fun _ _ => subset_convexHull _ _ ⟨_, rfl⟩))
   refine ⟨f, fun z => ?_, convexHull_min (range_subset_iff.2 hg') (cheap_convex _) hf⟩
-  have ht : Tendsto a w.U (𝓝 f) := h
   refine le_of_tendsto_of_tendsto' (tendsto (badRows p S z))
-    ((continuous_eval_const z).tendsto _ |>.comp ht) fun i => ?_
+    ((continuous_eval_const z).tendsto _ |>.comp h) fun i => ?_
   rw [← frac_expect]
-  calc
-    _ ≤ 𝔼 k, g (p i k) z := Finset.expect_le_expect fun k _ => by
-      simp only [mem_badRows]
-      exact hg (p i k) z
-    _ = _ := by
-      simp [a, Finset.expect, NNRat.smul_def, ContinuousMap.sum_apply, Frame.dim, Finset.mul_sum]
+  refine (Finset.expect_le_expect (g := fun k => g (p i k) z) fun k _ => by
+    simpa only [mem_badRows] using hg (p i k) z).trans_eq ?_
+  simp [a, Finset.expect, NNRat.smul_def, ContinuousMap.sum_apply, Frame.dim, Finset.mul_sum]
 
 theorem integral_sqrt_le (f : C(Circle, ℝ)) (hf : ∀ z, 0 ≤ f z)
     {b : ℝ} (hb : 0 < b) (h : (∫ z, f z ∂circleMeasure) ≤ b) :

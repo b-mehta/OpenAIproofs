@@ -23,27 +23,21 @@ noncomputable def gaussianAbsProfile (a : ℝ) : ℝ :=
 private theorem gaussianAbsProfile_hasDerivAt (a : ℝ) :
     HasDerivAt gaussianAbsProfile (1 - 2 * (gaussianReal 0 1).real (Iic (-a))) a := by
   let μ := gaussianReal 0 1
-  let s := Iic (-a)
-  let q := s.indicator (fun _ => (2 : ℝ))
+  let q := (Iic (-a)).indicator fun _ => (2 : ℝ)
   have hq : Integrable q μ := (integrable_const (2 : ℝ)).indicator measurableSet_Iic
-  have hqint : ∫ x, (1 - q x) ∂μ = 1 - 2 * μ.real s := by
-    rw [integral_sub (integrable_const _) hq, integral_indicator measurableSet_Iic]
-    simp [mul_comm, s]
+  have hqint : ∫ x, (1 - q x) ∂μ = 1 - 2 * μ.real (Iic (-a)) := by
+    simp [integral_sub (integrable_const _) hq, q, integral_indicator measurableSet_Iic, mul_comm]
   rw [← hqint]
-  apply (hasDerivAt_integral_of_dominated_loc_of_lip (μ := μ) (F := fun t x : ℝ => |x + t|)
-    (F' := fun x => 1 - q x) (bound := fun _ => (1 : ℝ)) (s := univ)
-    univ_mem ?_ ?_ ?_ ?_ (integrable_const 1) ?_).2
-  · exact Eventually.of_forall fun t => by fun_prop
-  · exact (IsGaussian.integrable_id.add (integrable_const a)).abs
-  · exact (integrable_const (1 : ℝ) |>.sub hq).aestronglyMeasurable
-  · exact ae_of_all _ fun x => LipschitzOnWith.of_dist_le_mul fun t _ u _ => by
-      simpa [Real.dist_eq] using abs_abs_sub_abs_le_abs_sub (x + t) (x + u)
-  · let : NullSingletonClass μ := nullSingletonClass_gaussianReal one_ne_zero
-    filter_upwards [μ.ae_ne (-a)] with x hx
-    refine ((hasDerivAt_abs (by grind)).comp a ((hasDerivAt_id a).const_add x)).congr_deriv ?_
-    rcases lt_or_gt_of_ne hx with hl | hl
-    · norm_num [q, s, hl.le, sign_neg (by linarith : x + a < 0)]
-    · simp [q, s, not_le.2 hl, sign_pos (by linarith : 0 < x + a)]
+  refine (hasDerivAt_integral_of_dominated_loc_of_lip (F := fun t x : ℝ => |x + t|) univ_mem
+    (.of_forall fun t => by fun_prop) (IsGaussian.integrable_id.add (integrable_const a)).abs
+    ((integrable_const (1 : ℝ)).sub hq).aestronglyMeasurable (ae_of_all _ fun x =>
+      LipschitzOnWith.of_dist_le_mul fun t _ u _ => by
+        simpa [Real.dist_eq] using abs_abs_sub_abs_le_abs_sub (x + t) (x + u))
+    (integrable_const 1) ?_).2
+  filter_upwards [@Measure.ae_ne _ _ μ (nullSingletonClass_gaussianReal one_ne_zero) (-a)] with x hx
+  refine ((hasDerivAt_abs (by grind)).comp a ((hasDerivAt_id a).const_add x)).congr_deriv ?_
+  simp [q, indicator_apply, sign_apply, apply_ite ((↑) : SignType → ℝ)]
+  grind
 
 private theorem stdGaussian_cdf_hasDerivAt (a : ℝ) :
     HasDerivAt (fun t => (gaussianReal 0 1).real (Iic t)) (gaussianPDFReal 0 1 a) a := by
@@ -179,25 +173,18 @@ theorem even_moments_zero_of_abs_projections {E X : Type*}
     (hunit : ∀ x, ‖u x‖ = 1) (hann : ∀ g : E, ∫ x, w x * |⟪u x, g⟫| ∂μ = 0)
     (z : E) (j : ℕ) : ∫ x, w x * ⟪u x, z⟫ ^ (2 * j) ∂μ = 0 := by
   refine even_moments_zero_of_gaussianAbsProfile hw (hu.inner continuous_const) (fun t => ?_) j
-  let γ := stdGaussian E
   let F (x : X) (g : E) := w x * |⟪u x, g + t • z⟫|
-  have hdist (x : X) : γ.map (innerSL ℝ (u x)) = gaussianReal 0 1 := by
-    simp only [IsGaussian.map_eq_gaussianReal, γ, integral_strongDual_stdGaussian,
+  have hdist (x : X) : (stdGaussian E).map (innerSL ℝ (u x)) = gaussianReal 0 1 := by
+    simp only [IsGaussian.map_eq_gaussianReal, integral_strongDual_stdGaussian,
       variance_dual_stdGaussian, innerSL_apply_norm, hunit, one_pow, Real.toNNReal_one]
-  have hinner (x : X) : w x * gaussianAbsProfile (t * ⟪u x, z⟫) = ∫ g, F x g ∂γ := by
-    unfold F gaussianAbsProfile
-    rw [← hdist x, integral_map (by fun_prop) (by fun_prop), integral_const_mul]
+  have hinner (x : X) : w x * gaussianAbsProfile (t * ⟪u x, z⟫) = ∫ g, F x g ∂stdGaussian E := by
+    rw [gaussianAbsProfile, ← hdist x, integral_map (by fun_prop) (by fun_prop), integral_const_mul]
     simp [inner_add_right, real_inner_smul_right, innerSL_apply_apply ℝ]
-  simp_rw [hinner]
-  have hFi : Integrable (Function.uncurry F) (μ.prod γ) := by
-    refine (hw.abs.mul_prod ((IsGaussian.integrable_id (μ := γ)).norm.add
-      (integrable_const ‖t • z‖))).mono' ?_ ?_
-    · exact hw.aestronglyMeasurable.comp_fst.mul
-        (by fun_prop : Continuous fun p : X × E => |⟪u p.1, p.2 + t • z⟫|).aestronglyMeasurable
-    · refine ae_of_all _ fun p => ?_
-      simpa [F, Function.uncurry, abs_mul] using mul_le_mul_of_nonneg_left ((abs_real_inner_le_norm
-        (u p.1) _).trans (by simpa [hunit] using norm_add_le p.2 (t • z))) (abs_nonneg (w p.1))
-  simp [integral_integral_swap hFi, F, hann]
+  simp [hinner, integral_integral_swap (f := F)
+    ((hw.abs.mul_prod (IsGaussian.integrable_id.add (integrable_const (t • z))).norm).mono'
+      (hw.1.comp_fst.mul (by fun_prop)) (ae_of_all _ fun p => by
+        simpa [F, Function.uncurry, abs_mul, hunit] using
+          mul_le_mul_of_nonneg_left (abs_real_inner_le_norm (u p.1) _) (abs_nonneg _))), F, hann]
 
 end
 

@@ -343,14 +343,11 @@ private lemma schedule {a : ℝ} (apos : 0 < a) (ha : 1 / a ≤ R) (j : ℕ) :
         mul_le_mul_of_nonneg_left (by linarith) (by positivity)
       _ = Y * (overhead s L ^ 3 / strip s L) := by ring
       _ ≤ Y * exp L := mul_le_mul_of_nonneg_left H.charge_budget yp.le
-  · rw [← Finset.mul_sum]
-    have hσ : (∑ i ∈ Finset.range j, σ i) ≤ overhead s L * strip s L := by
-      unfold σ
+  · have hσ : (∑ i ∈ Finset.range j, σ i) ≤ overhead s L * strip s L := by
       rw [Finset.sum_add_distrib, ← Finset.mul_sum]
       linarith [H.sum_strip j, mul_le_mul_of_nonneg_right wo dp.le]
-    refine le_trans ?_ H.leak_budget
-    rw [pow_succ _ 2, mul_assoc]
-    exact mul_le_mul_of_nonneg_left hσ (sq_nonneg _)
+    rw [← Finset.mul_sum]
+    nlinarith [H.leak_budget, mul_le_mul_of_nonneg_left hσ (sq_nonneg (overhead s L))]
 
 end Large
 

@@ -109,11 +109,8 @@ theorem corona {f : ℂ → ℝ}
       fun z _ => by simp [sub_eq_add_neg, mul_comm, add_assoc, add_comm])
     (fun z => by simp [wall, wrap_exp, re_lift, per _ _ (wrap_exp z)])
     (fun z hz => by nlinarith [near z hz.ge, ge z hz.le, abs_nonneg (Re z)])
-    (fun z hz hC' => by
-      have := hC (log (exp z))
-      rw [per _ _ (wrap_exp z)] at this
-      rw [div_le_iff₀ hb] at hC'
-      nlinarith [lift_le z, ge z hz])
+    (fun z hz hC' => by nlinarith [lift_le z, ge z hz, (div_le_iff₀ hb).mp hC',
+      (per _ _ (wrap_exp z) ▸ hC (log (exp z)))])
   intro z hz
   by_cases hzt : z ∈ tube R
   · have h1 := key z hzt

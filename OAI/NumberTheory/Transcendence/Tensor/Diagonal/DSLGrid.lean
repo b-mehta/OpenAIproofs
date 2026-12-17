@@ -128,18 +128,15 @@ theorem disk (hb : b ≤ m+1) :
   intro u hu
   let A (i) (p) := area (List.ofFn fun j => u ((i,j),p))
   have off (i j) {p : Port} (hp : p ≠ 0) :
-      ((i,j),p) ∉ List.ofFn (fun k => (start (n:=n) hb k,0)) := by
-    simp [Ne.symm hp]
+      ((i,j),p) ∉ List.ofFn (fun k => (start (n:=n) hb k,0)) := by simp [Ne.symm hp]
   have hrow (i) : ∑ j, vertexArea u (i,j) = A i 0 - A i 2 := by
     have right := hu.zero ((i,Fin.last m),1) (off _ _ (by decide)) (by simp)
     obtain ⟨hs,ha⟩ := row_sweep
-      (fun j => u ((i,j),0)) (fun j => u ((i,j),1))
-      (fun j => u ((i,j),2)) (fun j => u ((i,j),3))
+      (fun j => u ((i,j),0)) (fun j => u ((i,j),1)) (fun j => u ((i,j),2)) (fun j => u ((i,j),3))
       (fun j => by simpa [Fin.sum_univ_four] using hu.sum (i,j))
       (fun j => by simpa using hu.neg ((i,j.castSucc),1) (off _ _ (by decide))) right
     rw [hu.zero ((i,0),3) (off _ _ (by decide)) (by simp), add_zero, List.sum_append] at hs
-    rw [area_append_closed _ _ hs, area_reverse] at ha
-    rwa [sub_eq_add_neg]
+    rwa [area_append_closed _ _ hs, area_reverse, ← sub_eq_add_neg] at ha
   have hstep (i : Fin n) : A i.succ 0 = A i.castSucc 2 := by
     unfold A
     rw [← area_map_neg (List.ofFn fun j => u ((i.castSucc,j),2)), List.map_ofFn]
@@ -148,12 +145,10 @@ theorem disk (hb : b ≤ m+1) :
   have hlast : A (Fin.last n) 2 = 0 := (area_prefix _ (Nat.zero_le _) fun j _ =>
     hu.zero _ (off _ _ (by decide)) (by simp)).trans (by simp)
   simp_rw [totalArea_eq, Fintype.sum_prod_type, List.map_ofFn, hrow]
-  rw [Finset.sum_sub_distrib, Fin.sum_univ_succ,
-    Fin.sum_univ_castSucc (fun i => A i 2), hlast, add_zero]
+  rw [Finset.sum_sub_distrib, Fin.sum_univ_succ, Fin.sum_univ_castSucc, hlast, add_zero]
   simp_rw [hstep, add_sub_cancel_right]
-  refine area_prefix _ hb fun j hj => hu.zero _ (fun he => ?_) (by simp)
-  obtain ⟨k,he⟩ := List.mem_ofFn.mp he
-  exact Nat.not_lt_of_ge (hj.trans_eq (congrArg (fun x => (x.1.2 : ℕ)) he).symm) k.isLt
+  exact area_prefix _ hb fun j hj => hu.zero _ (fun he => (List.mem_ofFn.mp he).elim fun k he =>
+    Nat.not_lt_of_ge (hj.trans_eq (congrArg (fun x => (x.1.2 : ℕ)) he).symm) k.isLt) (by simp)
 
 end
 

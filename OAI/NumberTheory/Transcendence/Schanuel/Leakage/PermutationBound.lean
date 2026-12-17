@@ -66,13 +66,10 @@ theorem perm_coefficients (G : Type) [Fintype G] :
   choose pair hp using (fun s : S => show s.val ∈ range pattern from hS ▸ s.property)
   let slice (s : S) := A.submatrix (fun i => (i,(pair s).1)) (fun j => (j,(pair s).2))
   refine ⟨fun g => ∑ s, M S g s • slice s, fun g => (norm_sum_le ..).trans ?_, ?_⟩
-  · simp_rw [norm_smul]
-    refine (Finset.sum_le_sum fun s _ => mul_le_mul_of_nonneg_left (l2_opNorm_submatrix_le
-      (fun _ _ e => congrArg Prod.fst e) (fun _ _ e => congrArg Prod.fst e) A)
-      (norm_nonneg _)).trans ?_
-    rw [← Finset.sum_mul]
-    exact mul_le_mul_of_nonneg_right ((hC (mem_range_self (S, g))).trans (le_max_right ..))
-      (norm_nonneg _)
+  · grw [← le_max_right 1 C, ← hC (mem_range_self (S, g)), Finset.sum_mul]
+    simp_rw [norm_smul]
+    gcongr
+    exact l2_opNorm_submatrix_le (Prod.mk_left_injective _) (Prod.mk_left_injective _) A
   ext ⟨i, a⟩ ⟨j, b⟩
   obtain ⟨v, hv⟩ := (Submodule.mem_span_range_iff_exists_fun ℂ).mp (h i j)
   have ent (a b : Z) (g : G) : (p g).pmat ℂ a b = incidence S (label a b) g := by

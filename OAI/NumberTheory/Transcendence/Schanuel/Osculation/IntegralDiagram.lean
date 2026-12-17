@@ -118,10 +118,7 @@ private theorem exists_integralDiagram {S : Type} [Fintype S]
     by_cases hu : u = (fun _ => true) <;> simp [hu, PathTest.input, cubeInput, -zsmul_eq_mul, h]
   · intro w accept
     obtain ⟨T,hT⟩ := match_rows v w <| rel ▸ Submodule.span_le.2 fun r hr => by
-      have h := accept (.inr ⟨r,hr⟩)
-      simp only [Sum.elim_inr,PathTest.accept,of_apply] at h
-      rw [Finset.sum_eq_single (fun _ => true) (fun u _ ne => by simp [ne]) (by simp)] at h
-      simpa [cubeRow, Fintype.linearCombination_apply] using h
+      simpa [cubeRow, Fintype.linearCombination_apply, PathTest.accept] using accept (.inr ⟨r,hr⟩)
     rw [← hT,base]
     refine force T fun s => ?_
     rw [PathTest.pass, (funext fun u => hT (s, u) : T ∘ (screen s).input = _)]

@@ -71,12 +71,10 @@ theorem exists_density {ι : Type*} [Countable ι] [Nonempty ι] (x : ι → A)
   let c (k : ℕ) : R := 2 ^ k * max (L.mean |x (e k)|) δ
   have hc k : 0 < c k := by positivity
   have ha k v : 0 ≤ L.eval v ((c k)⁻¹ • |x (e k)|) := by
-    rw [map_smul, smul_eq_mul]
-    exact mul_nonneg (inv_pos.2 (hc k)).le (L.eval_nonneg (abs_nonneg _) v)
+    simpa using mul_nonneg (inv_pos.2 (hc k)).le (L.eval_nonneg (abs_nonneg _) v)
   obtain ⟨d, hd⟩ := L.satCost (fun k => (c k)⁻¹ • |x (e k)|) 2 fun n =>
     ⟨∑ k ∈ Finset.range n, (c k)⁻¹ • |x (e k)|, fun i hi => ⟨L.le.2 fun v => by
-      rw [map_sum]
-      exact Finset.single_le_sum (fun k _ => ha k v) (Finset.mem_range.2 hi), by
+      simpa using Finset.single_le_sum (fun k _ => ha k v) (Finset.mem_range.2 hi), by
       rw [map_sum]
       refine (Finset.sum_le_sum fun k _ => ?_).trans
         (b := ∑ k ∈ Finset.range n, (1 / 2 : R) ^ k) ?_
@@ -92,8 +90,7 @@ theorem exists_density {ι : Type*} [Countable ι] [Nonempty ι] (x : ι → A)
   have h2 : Limited ((2 : R) ^ k) := (Limited.ofNat 2).pow k
   obtain ⟨N, hN⟩ := h2.mul ((hx (e k)).max ht.limited)
   refine ⟨⟨N, L.le.2 fun v => ?_⟩, fun hm v hv => (h2.mul_little (hm.max ht)).of_abs_le ?_⟩
-  · rw [map_nsmul, nsmul_eq_mul]
-    exact (key k v).trans (mul_le_mul_of_nonneg_right ((le_abs_self _).trans hN)
+  · simpa using (key k v).trans (mul_le_mul_of_nonneg_right ((le_abs_self _).trans hN)
       (L.eval_nonneg hd0 v))
   rw [abs_div, abs_of_pos hv, abs_of_pos (hc k), div_le_iff₀ hv]
   exact (L.abs_le_iff.1 le_rfl v).trans (key k v)

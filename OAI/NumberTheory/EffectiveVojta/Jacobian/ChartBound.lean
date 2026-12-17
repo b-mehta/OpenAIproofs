@@ -63,37 +63,22 @@ private theorem estimate (no : NoSeed) (hc : 1 ≤ c) (hH : threshold ≤ H)
     {chart : Place ℚ → A} (hs : ∀ v, chart (.inf v) = C.star) :
     C.score u.x u.y chart ≤ H / n := by
   by_contra! fail
-  have th : exp^[60] (K + c) ≤ threshold := by
-    rw [hm]
-    exact room h.n0 (zero_le_one.trans hc) le_rfl
-  have deg : exp^[3] K ≤ exp^[100] n := by
-    rw [hm]
-    simpa only [add_zero] using room h.n0 (c := 0) le_rfl (by decide : 3 ≤ 60)
-  have pos : 0 < exp^[60] (K + c) := Real.exp_pos _
+  have th : exp^[60] (K + c) ≤ threshold := hm ▸ room h.n0 (zero_le_one.trans hc) le_rfl
+  have deg : exp^[3] K ≤ exp^[100] n := hm ▸ by simpa using room h.n0 le_rfl (by decide : 3 ≤ 60)
   have b := threshold_one h.n0 hc
-  refine no K c κ H (by scl only [h.n0, h.long]) hc
-    (one_div_nonneg.mpr (zero_le_one.trans b))
-    (one_div_le_one_div_of_le pos th) (th.trans hH) ?_
-  have full : C.Bounds n H :=
-    h.mono (div_le_self (zero_le_one.trans (b.trans hH)) b)
-  have thin : C.Bounds n (κ * H) := by rwa [mul_comm, ← div_eq_mul_one_div]
-  have hz : C.Z ≠ 0 := fun eq => t.valid.1 (by rw [Frame.z, eq, map_zero])
-  have hj a : clearedJacobian C.Z (C.N a) ≠ 0 :=
-    fun eq => t.jac_ne a (by rw [Frame.jac, eq, map_zero])
-  refine ⟨{
-    s := C.m + 1, σ := Index I A, τ := I, label := C.Labeled, z₀ := C.label u
-    good := ⟨u, t.valid, rfl⟩, small i := (t.size i).abs_le, b := .b, hb := t.b_ne, d := .d
-    hd := t.d_ne, project := Index.x, e := C.z u.x, e_ne := t.valid.1, e_le := t.sz.abs_le
-    avoid p hp dp := avoid p hp (dp.trans deg), lift := Frame.lift thin t.valid
-    hs := by scl only [h.n0, h.long]
-    hs' := by scl only [h.n0, h.long]
-    cardσ := by rw [Index.card]; scl only [h.n0, h.long, h.ci, h.ca]
-    cardτ := by scl only [h.n0, h.long, h.ci]
+  have full : C.Bounds n H := h.mono (div_le_self (zero_le_one.trans (b.trans hH)) b)
+  refine no K c κ H (by scl only [h.n0, h.long]) hc (by positivity)
+    (one_div_le_one_div_of_le (Real.exp_pos _) th) (th.trans hH) ⟨{
+    s := C.m + 1, σ := Index I A, τ := I, label := C.Labeled, z₀ := C.label u, hb := t.b_ne
+    good := ⟨u, t.valid, rfl⟩, lift := Frame.lift (by rwa [mul_comm, ← div_eq_mul_one_div]) t.valid
+    b := .b, d := .d, hd := t.d_ne, project := Index.x, e := C.z u.x, e_ne := t.valid.1
+    e_le := t.sz.abs_le, hs := by scl only [h.n0, h.long], hs' := by scl only [h.n0, h.long]
+    avoid p hp dp := avoid p hp (dp.trans deg), cardτ := by scl only [h.n0, h.long, h.ci]
+    small i := (t.size i).abs_le, cardσ := by rw [Index.card]; scl only [h.n0, h.long, h.ci, h.ca]
     jets := Frame.seed_jets (by scl only [h.n0]) h.den.deg (fun a i => (h.num a i).deg)
-      (Frame.degreeBounds_of_gain full t _ hs fail) ?_ }⟩
-  rw [h.scale]
-  exact exists_chart_polynomial h.n0 h.ci h.ca h.den.deg (fun a i => (h.num a i).deg)
-    hz hj (by rw [hm]; exact Nat.le_ceil _)
+      (Frame.degreeBounds_of_gain full t _ hs fail) (h.scale ▸ exists_chart_polynomial h.n0 h.ci
+      h.ca h.den.deg (fun a i => (h.num a i).deg) (fun eq => t.valid.1 (by simp [Frame.z, eq]))
+      (fun a eq => t.jac_ne a (by simp [Frame.jac, eq])) (hm ▸ Nat.le_ceil _)) }⟩
 
 end
 

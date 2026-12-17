@@ -38,25 +38,19 @@ lemma reflects_linear (s : Move P Q) {H I : Ideal P.A}
   by_cases hs : s.C = ⊤
   · rw [s.strict_passive hs] at ne hi
     exact s.order_le_passive hs h.neat ne hi
-  have nh := proper_of_le le hs
-  intro x hx
+  refine fun x hx => by_contra fun sharp => ?_
   have hx' := hi (Ideal.mem_map_of_mem s.φ hx)
-  by_contra sharp
-  have hvan : Clean (van x) 1 := by
-    simpa using (clean_bot.section_iff bot_ne_top).mpr fun hyp => sharp (fil_mono bot_le le_rfl hyp)
-  have hxC : x ∈ fil s.C P.m 2 := by
-    by_contra dn
-    exact ((s.clean_strict h le).section_iff ne).mp (by simpa only [map_van] using
-      (s.transverse hc le h hvan ((h.section_iff nh).mpr sharp) ((hc.section_iff hs).mpr dn)).1) hx'
-  have := s.isLocal hs
-  obtain ⟨y,hy,z,hz,rfl⟩ := Submodule.mem_sup.mp hxC
-  have hz' : s.φ z ∈ fil (s.strict H) Q.m 2 := pow_le_fil (Ideal.pow_right_mono
-    (IsLocalRing.map_maximalIdeal_le _) 2 (Ideal.map_pow s.φ _ 2 ▸ Ideal.mem_map_of_mem s.φ hz))
+  have hH (a) := (h.section_iff (a := a) (proper_of_le le hs)).mpr
+  obtain ⟨y, hy, z, hz, rfl⟩ := Submodule.mem_sup.mp (show x ∈ fil s.C P.m 2 from by_contra
+    fun dn => ((s.clean_strict h le).section_iff ne).mp (by simpa [map_van] using (s.transverse
+      hc le h (by simpa using (clean_bot.section_iff bot_ne_top).mpr (sharp <| fil_mono bot_le
+      le_rfl ·)) (hH _ sharp) ((hc.section_iff hs).mpr dn)).1) hx')
   apply (s.grade_E hs h.neat le ne).not_le
-  rw [E, ← ((h.section_iff nh).mpr fun e => sharp (Ideal.add_mem _ e (pow_le_fil hz))).eq_of_le
-    hc (sup_le le (van_le.mpr hy)) hs, Ideal.map_sup, map_van]
-  exact sup_le (s.map_le_strict.trans le_fil)
-    (van_le.mpr ((Ideal.add_mem_iff_left _ hz').mp (by rwa [map_add] at hx')))
+  rw [E, ← (hH _ fun e => sharp (Ideal.add_mem _ e (pow_le_fil hz))).eq_of_le hc
+    (sup_le le (van_le.mpr hy)) hs, Ideal.map_sup, map_van]
+  exact sup_le (s.map_le_strict.trans le_fil) (van_le.mpr ((Ideal.add_mem_iff_left _ (pow_le_fil
+    (Ideal.pow_right_mono (@IsLocalRing.map_maximalIdeal_le _ _ _ _ _ _ _ (s.isLocal hs)) 2
+    (Ideal.map_pow s.φ _ 2 ▸ Ideal.mem_map_of_mem s.φ hz)))).mp (by rwa [map_add] at hx')))
 
 end Move
 

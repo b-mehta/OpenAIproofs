@@ -166,17 +166,14 @@ private lemma analytic_bend {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E
   have u0 : u 0 = 0 := by simpa using ub 0 h0
   have uD : MapsTo u 𝔻 𝔻 := fun t ht => mem_closedBall_zero_iff.mpr
     ((ub t ht).trans (pow_le_one₀ (norm_nonneg _) (mem_closedBall_zero_iff.mp ht)))
-  have he : ∀ z ∈ 𝔻, z ≠ 0 →
-      AnalyticAt ℂ (fun t => (t ^ k)⁻¹ • (g (t, u t) - g (t, 0))) z := fun z hz hn =>
-    ((analyticAt_id.pow k).inv (pow_ne_zero k hn)).smul
+  have he z (hz : z ∈ 𝔻) (hn : z ≠ 0) := ((analyticAt_id.pow k).inv (pow_ne_zero k hn)).smul
       (((hg _ ⟨hz, uD hz⟩).comp (analyticAt_id.prod (hu _ hz))).sub
         ((hg _ ⟨hz, h0⟩).comp (analyticAt_id.prod analyticAt_const)))
   refine fun z hz => (ne_or_eq z 0).elim (he z hz) ?_
   rintro rfl
   apply Complex.analyticAt_of_differentiable_on_punctured_nhds_of_continuousAt
-  · filter_upwards [mem_nhdsWithin_of_mem_nhds (closedBall_mem_nhds 0 one_pos),
-      self_mem_nhdsWithin] with z hz hn
-    exact (he z hz hn).differentiableAt
+  · exact eventually_nhdsWithin_iff.2 (eventually_of_mem (closedBall_mem_nhds 0 one_pos)
+      fun z hz hn => (he z hz hn).differentiableAt)
   rw [ContinuousAt, u0, sub_self, smul_zero, tendsto_zero_iff_norm_tendsto_zero]
   obtain ⟨K, s, hs, hK⟩ := (hg (0,0) ⟨h0,h0⟩).contDiffAt.exists_lipschitzOnWith
   refine squeeze_zero' (g := fun t : ℂ => K * ‖t‖) (.of_forall fun _ => norm_nonneg _) ?_
@@ -215,9 +212,8 @@ private theorem lens_bend (hf : Calm f)
   let u : ℂ → ℂ := fun t => t ^ (d+1) * discSwap r t
   have ub (i) (t : ℂ) (ht : t ∈ 𝔻) : ‖u t‖ ≤ ‖t‖ ^ (ord i + 1) := by
     simp only [u, norm_mul, norm_pow]
-    exact (mul_le_of_le_one_right (by positivity)
-      (mem_closedBall_zero_iff.mp (discSwap.maps_closedBall hr' ht))).trans (pow_le_pow_of_le_one
-        (norm_nonneg _) (mem_closedBall_zero_iff.mp ht) (Nat.add_le_add_right (lo i) _))
+    grw [mem_closedBall_zero_iff.mp (discSwap.maps_closedBall hr' ht), mul_one]
+    exact pow_le_pow_of_le_one (norm_nonneg _) (mem_closedBall_zero_iff.mp ht) (by grind [lo i])
   let g : ℂ × ℂ → ModeMat Z d := fun p =>
     (U ⊗ₖ (1 : Matrix Z Z ℂ)) * rows (fun j => f (p.1 * sandwich (z j) p.2))
   have g0 (t : ℂ) : g (t, 0) = (U ⊗ₖ (1 : Matrix Z Z ℂ)) * rows (fun j => f (t * z j)) := by
@@ -239,13 +235,11 @@ private theorem lens_bend (hf : Calm f)
     rw [show B t = sift f z U ord t + _ from rfl, s, ← mul_add, add_sub_cancel]
   refine ⟨B, Lens.of_powers hf ba hu ord fun t ht => ?_, ?_⟩
   · have hut : ‖u t‖ = 1 := by
-      simp [u, ht,
-        mem_sphere_zero_iff_norm.mp (discSwap.maps_sphere hr' (mem_sphere_zero_iff_norm.mpr ht))]
+      simpa [u, ht] using discSwap.maps_sphere hr' (mem_sphere_zero_iff_norm.mpr ht)
     exact ⟨fun j => t * sandwich (z j) (u t), fun j => by simp [ht, sandwich_norm (hz j) hut],
       be t (norm_ne_zero_iff.mp (ht.symm ▸ one_ne_zero))⟩
   · rw [be r hr0, show u r = 0 by simp [u], ← g0]
-    ext a b
-    simp only [D, out_entry, mul_inv_cancel_left₀ (pow_ne_zero _ hr0)]
+    exact Matrix.ext fun a b => by simp [D, out_entry, mul_inv_cancel_left₀ (pow_ne_zero _ hr0)]
 
 /-- Recenter at any interior point. -/
 lemma Lens.recenter {B : ℂ → ModeMat Z d} (h : Lens f B)

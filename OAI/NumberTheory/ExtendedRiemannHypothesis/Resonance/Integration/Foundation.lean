@@ -215,12 +215,8 @@ lemma exists_tuned (sa : ScaleParams) (hq : 10 ^ 6 ≤ Q.q) (x : ℝ) :
   let p : Params Q.q :=
     { k := if d.low then s.m else Q.q
       B := d.R, q_ge := Q.q_one_lt, q_bound := hR
-      k_ge := by
-        split
-        exacts [s.m_ge, Q.q_one_lt]
-      k_pow := by
-        split
-        exacts [⟨_, s.m_pow⟩, ⟨1, (pow_one _).symm⟩]
+      k_ge := by split <;> first | exact s.m_ge | exact Q.q_one_lt
+      k_pow := by split <;> first | exact ⟨_, s.m_pow⟩ | exact ⟨1, (pow_one _).symm⟩
       k_le := by
         split_ifs with h
         · exact (d.R_low h).symm ▸ le_self_pow₀ (by exact_mod_cast s.m_pos) (by decide)

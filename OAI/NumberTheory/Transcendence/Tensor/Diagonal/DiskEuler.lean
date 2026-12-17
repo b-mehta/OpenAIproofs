@@ -309,17 +309,14 @@ theorem integrate (h : n.g.Disk n.boundary) (x : Dart V → ℚ)
         fun d hd => by simp [hx.neg d hd, y.2 d hd]⟩
       rw [n.totalFormula x _ (fun d => c0 d.1 d.2) (funext fun d => hc0 d.1 d.2) hf,
         n.outerFormula x _ w hw hf] at e
-      simp only [discrepancy, LinearMap.coe_mk, AddHom.coe_mk]
-      exact sub_eq_zero.2 e
+      simpa only [discrepancy, LinearMap.coe_mk, AddHom.coe_mk] using sub_eq_zero.2 e
   let K := r - (c0 (n.t 0).1 (n.t 0).2 - s (n.t 0).1 / 2)
   have hc (d : Dart V) (hd : d ∉ n.boundary) :
       c0 (n.g.flip d).1 ((n.g.flip d).2 + 1) - s (n.g.flip d).1 / 2 = c0 d.1 d.2 - s d.1 / 2 := by
-    have := hc0 (n.g.flip d).1 (n.g.flip d).2
-    linear_combination this - hs' d / 2 + hx.neg d hd / 2
-  refine ⟨⟨fun d => c0 d.1 d.2 - s d.1 / 2 + K, fun d hd => ?_⟩, funext fun d => ?_, ?_,
-    fun i => ?_⟩
+    linear_combination hc0 (n.g.flip d).1 (n.g.flip d).2 - hs' d / 2 + hx.neg d hd / 2
+  refine ⟨⟨fun d => c0 d.1 d.2 - s d.1 / 2 + K, fun d hd => ?_⟩, ?_, ?_, fun i => ?_⟩
   · simp [face_apply, rot_apply, hc d hd]
-  · simp [deriv, rot_apply, hc0]
+  · simp [deriv, rot_apply, hc0, funext_iff]
   · simp [K]
   · simp only [face_apply, n.fixed, rot_apply]
     linear_combination hc0 (n.t i).1 (n.t i).2 + hs i / 2 - hs (i + 1) / 2 - hw i

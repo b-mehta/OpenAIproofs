@@ -442,28 +442,21 @@ lemma eta_diag (τ : ℍ) : eta τ = ω^2 * (-1/12 + 2 * R (ex τ) (ex τ)) := b
   let f z := (stdPair τ).weierstrassPExcept 0 z + eta τ -
     ω^2 * (R (ex τ) (ex (z+τ)) + R (ex τ) (ex (τ-z)))
   have hc : ContinuousAt f 0 := by
-    have hR : ContinuousAt (R (ex τ)) (ex τ) := by
-      simpa using (R_joint (ex_lt τ) (P_diagne τ)).slice.continuousAt
     refine (((stdPair τ).analyticAt_weierstrassPExcept 0).continuousAt.add continuousAt_const).sub
-      (continuousAt_const.mul (.add ?_ ?_))
-    all_goals exact hR.comp_of_eq ((ex_ana _).continuousAt.comp (by fun_prop)) (by simp)
+      (continuousAt_const.mul (.add ?_ ?_)) <;> exact (R_joint (ex_lt τ) (P_diagne τ)).slice
+        |>.continuousAt.comp_of_eq ((ex_ana _).continuousAt.comp (by fun_prop)) (by simp)
   have hf z (h : z ∉ lat τ) : f z = ω^2 * r (ex z) - 1/z^2 := by
-    have e := X_formula h
-    rw [expand_X, R_rec (ex_lt τ) (P_nonzero h), ← ex_add] at e
-    linear_combination e
+    linear_combination X_formula h - expand_X _ z + ω^2 * R_rec (ex_lt τ) (P_nonzero h) -
+      ω^2 * congrArg (R (ex τ)) (ex_add z τ)
   -- Compute by duplication.
-  have hd : ContinuousAt (fun z => r (-ex z)) 0 := by
-    have := (ex_ana 0).continuousAt
-    unfold r
-    fun_prop (disch := norm_num)
   have e : (fun z => f z + ω^2*r (-ex z)) =ᶠ[𝓝[≠] 0] fun z => 4*f (2*z) := by
-    filter_upwards [punct_off (stdPair τ) 0, eventually_nhdsWithin_of_eventually_nhds
-      (((ex_ana 0).continuousAt.const_add 1).eventually_ne (y := 0) (by norm_num)),
-      (punct_inj (f := (2*·)) (x := 0) (by fun_prop) (mul_right_injective₀ two_ne_zero)).eventually
-        (punct_off (stdPair τ) _)] with z h hne h2
+    filter_upwards [punct_off (stdPair τ) 0, nhdsWithin_le_nhds (((ex_ana 0).continuousAt.const_add
+      1).eventually_ne (y := 0) (by norm_num)), (punct_inj (f := (2*·)) (x := 0) (by fun_prop)
+      (mul_right_injective₀ two_ne_zero)).eventually (punct_off _ _)] with z h hne h2
     rw [hf z h, hf _ h2, two_mul z, ex_add, ← sq, ← two_mul z, mul_pow]
     linear_combination ω^2 * r_double (ne_next (ex_lt τ) (P_nonzero h)).1 hne
-  have v := (fill_apply (hc.add (hd.const_mul (ω^2)))).symm.trans
+  have v := (fill_apply (hc.add (((ex_ana 0).continuousAt.neg.div (by fun_prop)
+    (by norm_num [ex])).const_mul (ω^2)))).symm.trans
     (fill_of_eq ((ContinuousAt.comp (g := f) (f := (2*·)) (by simpa) (by fun_prop)).const_mul 4) e)
   norm_num [f, r] at v
   linear_combination -v/3

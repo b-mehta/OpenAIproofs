@@ -41,13 +41,8 @@ private lemma bond_sparse [NumberField K] (r : Raw K S)
     ∑ x, ‖σ (r.val x)‖ ^ 2 = ∑ x ∈ s, ‖σ (r.val x)‖ ^ 2 :=
       (Finset.sum_subset (Finset.subset_univ s) fun x _ hx => by simp_all [s]).symm
     _ ≤ ∑ _x ∈ s, (1 : ℝ) := Finset.sum_le_sum fun x _ => by rcases ind x with h | h <;> simp [h]
-    _ ≤ (2:ℝ) ^ (n:ℝ) := by
-      rw [Finset.sum_const, nsmul_eq_mul, mul_one, Real.rpow_natCast]
-      exact_mod_cast sp
-    _ ≤ _ := by
-      rw [sq]
-      exact le_mul_of_one_le_right (by positivity)
-        (Real.one_le_rpow (by norm_num) (Nat.cast_nonneg _))
+    _ ≤ (2:ℝ) ^ (n:ℝ) := by simpa [Real.rpow_natCast, s] using (Nat.cast_le (α := ℝ)).2 sp
+    _ ≤ _ := le_self_pow₀ (Real.one_le_rpow (by norm_num) (Nat.cast_nonneg _)) two_ne_zero
 
 private def grid (d : Device K S B) (z : Obj K S) : Obj K (B ⊕ d.X) :=
   d.scaffold.obj * ∏ i, d.place i z
@@ -119,27 +114,23 @@ private lemma upper (h : Good w s z L d)
       q d.scaffold.obj +
         ∑ i, (scale * (H.pull s z - 20) + 2 * err i) ≤
           d.J * ((p.pull f).pay Y - (p.pull f).pay C) := by
-  have jp : (0:ℝ) ≤ d.J := Nat.cast_nonneg _
   rcases off with ⟨t, ht, mem, _, yield⟩ | ⟨_, yield⟩
   · obtain ⟨q', ext, sp, e, _, he, low⟩ := h.upper f (p.scale t ht.le) mem
     refine ⟨q'.scale t⁻¹ (by positivity), t⁻¹ * (d.N:ℝ)⁻¹,
       (fun i => t⁻¹ * (d.N:ℝ)⁻¹ * e i), ?_, by positivity, fun i x hx => ?_, ?_⟩
-    · change (q'.pull Sum.inl).scale t⁻¹ (by positivity) = p
-      ext
-      simp [ext, inv_mul_cancel_left₀ ht.ne']
+    · ext x
+      simpa [inv_mul_cancel_left₀ ht.ne'] using congrArg (fun q => t⁻¹ * q x) ext
     · exact (mul_le_mul_of_nonneg_left ((le_inv_mul_iff₀ (by exact_mod_cast d.Npos)).mpr
         (low i x hx)) (inv_nonneg.mpr ht.le)).trans_eq (by ring)
     change t⁻¹ * q'.pull (Sum.map f id) d.scaffold.obj + _ ≤ _
-    apply (mul_le_mul_iff_right₀ ht).mp
-    rw [mul_add, mul_inv_cancel_left₀ ht.ne']
+    rw [← mul_le_mul_iff_right₀ ht, mul_add, mul_inv_cancel_left₀ ht.ne']
     refine (add_le_add sp (rates d.card d.Npos ht he _)).trans ?_
-    rw [← mul_add, mul_left_comm t]
-    exact mul_le_mul_of_nonneg_left (by linarith only [yield]) jp
+    nlinarith only [yield, Nat.cast_nonneg (α := ℝ) d.J]
   · obtain ⟨q', ext, sp, low⟩ := h.rough f p
     refine ⟨q', 0, fun _ => 0, ext, le_rfl, fun i x _ => by rw [low, zero_mul, add_zero], ?_⟩
     rw [Price.width_pull, Function.comp_id] at yield
     simp only [zero_mul, mul_zero, add_zero, Finset.sum_const_zero]
-    exact sp.trans (by linarith [mul_le_mul_of_nonneg_left yield jp])
+    exact sp.trans (by linarith [mul_le_mul_of_nonneg_left yield (Nat.cast_nonneg (α := ℝ) d.J)])
 
 end Square
 

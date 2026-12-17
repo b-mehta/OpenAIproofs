@@ -49,9 +49,7 @@ private theorem descend [Fintype ι] (D : Derivation ℚ F F)
   by_contra! ⟨c₀, hc₀, hm₀⟩
   rw [dotProduct_comm] at hm₀
   have dc (c) (hc : c ∈ dotPerp S) : D ∘ c ∈ dotPerp S := mem_dotPerp.mpr fun w hw => by
-    have := diff_dot D c w
-    rw [mem_dotPerp.mp hc w hw, mem_dotPerp.mp hc _ (hS w hw), map_zero] at this
-    linear_combination -this
+    simpa [mem_dotPerp.mp hc w hw, mem_dotPerp.mp hc _ (hS w hw)] using (diff_dot D c w).symm
   obtain ⟨c, ⟨hc, hcm⟩, hmin⟩ :=
     (measure fun c : ι → F => (Finset.univ.filter (c · ≠ 0)).card).wf.has_min
     {c | c ∈ dotPerp S ∧ c ⬝ᵥ m = 1} ⟨(c₀ ⬝ᵥ m)⁻¹ • c₀, Submodule.smul_mem _ _ hc₀, by simp [hm₀]⟩
@@ -64,8 +62,7 @@ private theorem descend [Fintype ι] (D : Derivation ℚ F F)
   · have := diff_dot D c m
     simp [hm, hcm] at this
     simp [sub_dotProduct, hcm, ← this]
-  · simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-    exact mt fun e => by simp [e]
+  · simpa using mt fun e => by simp [e]
   · simp [hck, div_mul_cancel₀ _ hk]
 
 private theorem closed (y z : ι → F) (D E : Derivation ℚ F F) :

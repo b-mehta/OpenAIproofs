@@ -166,11 +166,8 @@ lemma ActiveFiltration.exists_regularSplit (l : ActiveFiltration M β' η) (h' :
   have anti : Antitone p := fun _ _ h => l.anti h
   have maxwell (j) : (p j).Maxwell := maxwell_iff.mpr (l.maxwell _)
   have degree (n : ℕ) : score.length (p 0) - score.length (p n) = n := by
-    induction n with
-    | zero => rw [sub_self, Nat.cast_zero]
-    | succ n ih =>
-      rw [Nat.cast_succ, ← ih, ← sub_add_sub_cancel (score.length (p 0)) (score.length (p n))]
-      exact congrArg _ (l.cost n)
+    rw [← Finset.sum_range_sub' (fun i => score.length (p i))]
+    exact (Finset.sum_congr rfl fun i _ => l.cost i).trans (by simp)
   have le := anti (Nat.zero_le N)
   obtain ⟨bad,hbad,hgen⟩ := generic_fitting (maxwell N) (maxwell 0) le
     (c := N) (by rw [score.gap le, degree, map_natCast])
@@ -182,8 +179,7 @@ lemma ActiveFiltration.exists_regularSplit (l : ActiveFiltration M β' η) (h' :
     transv n := BoundedObject.ext (l.transverse n), fitting ha := hfit _ ha }
   refine ⟨s,l.zero,l.resolved N,fun b => l.disc b,fun n hn => ⟨?_,s.inc_le hn⟩⟩
   obtain ⟨t,ht,ht'⟩ := LogScale.pow_shade_factor (K := M.K) lo h' lt 1 one_pos
-  rw [← algebraMap_le_algebraMap (β := RealGerm M.U)]
-  refine le_trans ?_ (s.inc_lower hn ht)
+  refine (algebraMap_le_algebraMap (β := RealGerm M.U)).1 (le_trans ?_ (s.inc_lower hn ht))
   rw [← ht', ← D_val]
   exact l.active (lo.trans lt) n
 

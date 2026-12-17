@@ -191,17 +191,13 @@ public theorem augment (h : Setup A D κ H c B K) (S : SeedData A D κ H c) :
     s := S.s, hs := S.hs, hs' := S.hs'.trans h.AB, ι := Vars S, card := h.card_vars S
     label := label S t.L, z₀ := t.z, good := t.good, small := t.small, base := t.base
     d := .inl S.d, L := t.L, T := t.T, hT := t.hT, hT' := t.hT', value := t.value
-    e := S.e, e_ne := S.e_ne, e_le := S.e_le.trans (by
-      have := h.Hpos
-      gcongr
-      exact h.AB)
+    e := S.e, e_ne := S.e_ne
+    e_le := S.e_le.trans (Real.exp_monotone (mul_le_mul_of_nonneg_right h.AB h.Hpos.le))
     lift := lift S h t
     jets := fun F hF => ?_ }⟩
-  have := (S.jets (F.image fun z => z ∘ seed S)
+  exact ((S.jets (F.image fun z => z ∘ seed S)
     (by simpa using fun z hz => (hF z hz).1)).and_eventually
-    ((tendsto_natCast_atTop_atTop.eventually_gt_atTop (cut A)).and (eventually_cast_ne t.det))
-  refine this.mono ?_
-  rintro p ⟨⟨hp, f, hf⟩, hc, hd⟩
-  exact ⟨hp, discrepancy S h t F f hf hc hd hF⟩
+    ((tendsto_natCast_atTop_atTop.eventually_gt_atTop (cut A)).and (eventually_cast_ne t.det))).mono
+    fun p ⟨⟨hp, f, hf⟩, hc, hd⟩ => ⟨hp, discrepancy S h t F f hf hc hd hF⟩
 
 end OAI.NumberTheory.EffectiveVojta.Jacobian.Gluing

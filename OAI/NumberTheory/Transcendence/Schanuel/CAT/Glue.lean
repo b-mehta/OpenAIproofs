@@ -45,17 +45,13 @@ theorem continuous_choice {B Z : Type*}
     obtain ⟨k,hk,ck,sk⟩ := exists_mem_nhds_isClosed_subset ((ho z).mem_nhds hz)
     obtain ⟨u,hu,hu',bd⟩ := exists_continuous_zero_one_of_isClosed
       (ho z).isClosed_compl ck (Set.disjoint_left.mpr (fun _ ha hb => ha (sk hb)))
-    let t (b : B) : I := ⟨u b,bd b⟩
     refine ⟨k, by simpa using hk, fun f => ⟨⟨_, continuous_chord f.continuous
       (continuous_const (y := z)) (u.continuous.subtype_mk bd)⟩, fun c hc => ?_⟩⟩
-    change chord (f c) z (t c) ∈ U c
     rcases hc with h | h
-    · rw [show t c = 1 from Subtype.ext (hu' h),chord_one]
-      exact sk h
+    · simpa [show (⟨u c, bd c⟩ : I) = 1 from Subtype.ext (hu' h), chord_one] using sk h
     · by_cases hz : z ∈ U c
       · exact hg c h hz _
-      · rw [show t c = 0 from Subtype.ext (hu hz),chord_zero]
-        exact h
+      · simpa [show (⟨u c, bd c⟩ : I) = 0 from Subtype.ext (hu hz), chord_zero] using h
 
 variable {X Y Z : Type*}
   [MetricSpace X] [MetricSpace Y] [MetricSpace Z]

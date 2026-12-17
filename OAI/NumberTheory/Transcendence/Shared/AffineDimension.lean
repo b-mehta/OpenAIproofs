@@ -142,18 +142,14 @@ theorem PrimeSpectrum.height_add_coheight_eq_of_jacobson
   let z : PrimeSpectrum (A ⧸ J) := ⟨m.map q, Ideal.isPrime_map_quotientMk_of_isPrime hJm⟩
   have hd : m.height ≤ Order.height z + Order.height p := by
     rw [← z.height_eq_orderHeight, ← p.height_eq_orderHeight, ← hs]
-    simpa using Ideal.height_le_height_add_encard_of_subset (p := m)
-      (s : Set A) (Ideal.span_le.mp hJm)
+    simpa using Ideal.height_le_height_add_encard_of_subset (s : Set A) (Ideal.span_le.mp hJm)
   refine hd.trans (add_le_add_left ?_ _)
   rw [← WithBot.coe_le_coe, Order.height_eq_krullDim_Iic, Order.coheight_eq_krullDim_Ici]
   let φ (w : Set.Iic z) : Set.Ici p := ⟨comap q w, iso _ (comap q w).isPrime
     (Ideal.mk_ker.symm.trans_le (Ideal.comap_mono bot_le))
     ((Ideal.comap_mono w.property).trans (Ideal.comap_map_mk hJm).le)⟩
   refine Order.krullDim_le_of_strictMono φ fun w w' hw => ?_
-  change Ideal.comap q _ < Ideal.comap q _
-  simp only [lt_iff_le_not_ge, Ideal.comap_le_comap_iff_of_surjective q
-    Ideal.Quotient.mk_surjective]
-  exact lt_iff_le_not_ge.mp hw
+  exact (Ideal.relIsoOfSurjective q Ideal.Quotient.mk_surjective).strictMono hw
 
 theorem Algebra.FiniteType.height_add_coheight_eq
     (k : Type*) [Field k] {A : Type*} [CommRing A] [IsDomain A]

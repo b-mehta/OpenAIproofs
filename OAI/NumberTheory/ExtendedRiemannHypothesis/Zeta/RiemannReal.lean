@@ -33,30 +33,22 @@ private theorem regularity (hs : 0 < s.re) :
     IntegrableOn (integrand s) (Ioi 1) ∧ DifferentiableAt ℂ remainder s := by
   let f : ℝ → ℂ := (Ioi 1).indicator fun t => ((t - ⌊t⌋₊ : ℝ) : ℂ)
   have hb (t : ℝ) : ‖f t‖ ≤ 1 := by
-    by_cases ht : t ∈ Ioi 1
-    · rw [show f t = _ from indicator_of_mem ht _, Complex.norm_real, Real.norm_eq_abs, abs_le]
-      constructor <;> linarith [Nat.floor_le (zero_le_one.trans ht.out.le), Nat.lt_floor_add_one t]
-    · simp [f, ht]
+    by_cases ht : t ∈ Ioi 1 <;> simp [f, ht, -Complex.ofReal_sub, abs_le]
+    constructor <;> linarith [Nat.floor_le (zero_le_one.trans ht.out.le), Nat.lt_floor_add_one t]
   have hc : LocallyIntegrableOn f (Ioi 0) := (locallyIntegrableOn_const (1 : ℝ)).mono
     (Measurable.indicator (by fun_prop) measurableSet_Ioi).aestronglyMeasurable
     (.of_forall fun t => by simpa using hb t)
-  have top : f =O[atTop] fun x => x ^ (-(0 : ℝ)) :=
-    .of_bound 1 (.of_forall fun t => by simpa using hb t)
-  have bot : f =O[𝓝[>] 0] fun x => x ^ (-(-s.re - 1)) := .of_bound 0
-    ((eventually_nhdsWithin_of_eventually_nhds (eventually_lt_nhds zero_lt_one)).mono
-      fun x hx => by simp [f, hx.not_gt])
+  have top : f =O[atTop] fun x => x ^ (-(0 : ℝ)) := .of_bound 1 (.of_forall fun t => by simp [hb])
+  have bot : f =O[𝓝[>] 0] fun x => x ^ (-(-s.re - 1)) :=
+    .of_bound 0 (eventually_of_mem (Ioo_mem_nhdsGT one_pos) fun x hx => by simp [f, hx.2.not_gt])
   have key (z : ℂ) : remainder z = mellin f (-z) := by
-    rw [mellin, remainder, show Ioi (1 : ℝ) = Ioi 0 ∩ Ioi 1 by simp,
-      ← setIntegral_indicator measurableSet_Ioi]
-    refine setIntegral_congr_fun measurableSet_Ioi fun t _ => ?_
-    by_cases ht : t ∈ Ioi 1 <;> simp [f, integrand, ht]
-  refine ⟨?_, ?_⟩
-  · refine ((mellinConvergent_of_isBigO_rpow (s := -s) hc top (by simpa using hs) bot
-      (by simp)).mono_set (Ioi_subset_Ioi zero_le_one)).congr_fun (fun t ht => ?_) measurableSet_Ioi
-    simp [f, integrand, indicator_of_mem ht]
-  · rw [show remainder = fun z => mellin f (-z) from funext key]
-    exact (mellin_differentiableAt_of_isBigO_rpow hc top (by simpa using hs) bot (by simp)).comp s
-      differentiableAt_id.neg
+    simp_rw [mellin, f, ← indicator_smul, setIntegral_indicator measurableSet_Ioi]
+    simp [remainder, integrand]
+  exact ⟨((mellinConvergent_of_isBigO_rpow (s := -s) hc top (by simpa using hs) bot
+    (by simp)).mono_set (Ioi_subset_Ioi zero_le_one)).congr_fun
+    (fun t ht => by simp [f, integrand, indicator_of_mem ht]) measurableSet_Ioi,
+    (funext key : remainder = _) ▸ (mellin_differentiableAt_of_isBigO_rpow hc top
+    (by simpa using hs) bot (by simp)).comp s differentiableAt_id.neg⟩
 
 private theorem formula_right (hs : 1 < s.re) :
     riemannZeta₁ s = s * (1 + (1 - s) * remainder s) := by

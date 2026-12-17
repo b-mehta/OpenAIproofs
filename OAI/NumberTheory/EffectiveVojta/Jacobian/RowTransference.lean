@@ -69,15 +69,11 @@ private lemma dual_zero (ht : t ≠ 0) (hA : ∀ i, |(a i : ℝ)| ≤ A) (hE : 0
       _ < 1 := by
         convert (div_lt_one ht').2 hsize using 1
         simp [div_mul_eq_mul_div, mul_div_assoc, mul_assoc]
-  have hbt : (fun i => (b i : ℝ)) = (t : ℝ) • y :=
-    funext fun i => by simp [← hb i, mul_comm]
   have hb0 := avoid b (fun i => by
     rw [← hb i, abs_mul]
-    exact (le_div_iff₀ ht').1 (hy i)) <| Int.cast_eq_zero.1 <| by
-      have : ((b ⬝ᵥ a : ℤ) : ℝ) = (fun i => (b i : ℝ)) ⬝ᵥ (fun i => (a i : ℝ)) := by
-        simp [dotProduct]
-      rw [this, hbt, smul_dotProduct, hn, hn0]
-      simp
+    exact (le_div_iff₀ ht').1 (hy i)) <| (Int.cast_eq_zero (α := ℝ)).1 <| by
+      simpa [dotProduct, ← hb, mul_right_comm _ (t : ℝ), ← Finset.sum_mul, hn0, Int.cast_sum] using
+        congrArg (· * (t : ℝ)) hn
   ext i
   simpa [ht, hb0] using hb i
 

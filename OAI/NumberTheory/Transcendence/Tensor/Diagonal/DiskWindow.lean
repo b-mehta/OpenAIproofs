@@ -137,11 +137,8 @@ private theorem flow_iff (r : Fin b → Σ i, (W i).V)
       d.2 = 0 ∧ terminals W d.1 ≠ none := by
     rintro ⟨v, p⟩
     simp only [List.mem_ofFn, Prod.ext_iff]
-    refine ⟨?_, fun ⟨hp, hv⟩ => ?_⟩
-    · rintro ⟨t, rfl, rfl⟩
-      simp [hr]
-    · obtain ⟨t, ht⟩ := Option.ne_none_iff_exists'.mp hv
-      exact ⟨t, (each t).unique (hr t) ht, hp.symm⟩
+    refine ⟨fun ⟨t, h1, h2⟩ => by simp [← h1, ← h2, hr], fun ⟨hp, hv⟩ => ?_⟩
+    exact (Option.ne_none_iff_exists'.mp hv).imp fun t ht => ⟨(each t).unique (hr t) ht, hp.symm⟩
   have hs : ∀ s, embedStub W s ∉ List.ofFn (fun t => (r t, 0)) := by
     rintro ⟨i, s⟩ h
     obtain ⟨h0, hn⟩ := (hb _).mp h

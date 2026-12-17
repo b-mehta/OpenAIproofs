@@ -86,15 +86,11 @@ theorem wronskian_kill [IsDomain S] (D Q : Derivation R S S) (p : ℕ)
     simp only [dotProduct, v, Function.iterate_mul, hD, ← Function.iterate_add_apply] at hann
     rw [Finset.sum_eq_single i (fun j _ ne => ?_) (by simp), Nat.sub_add_cancel (by omega)] at hann
     · exact (mul_eq_zero.mp hann).resolve_left hd
-    rcases lt_or_gt_of_ne ne with lt | lt
-    · rw [ih j lt, mul_zero]
-    · rw [hkill _ (by omega), zero_mul]
+    exact mul_eq_zero.mpr ((lt_or_gt_of_ne ne).symm.imp (fun _ => hkill _ (by omega)) (ih j))
   · rw [OAI.LinearAlgebra.Determinant.jacobi]
     change ∑ j, (M.adjugate *ᵥ fun i => Q (M i j)) j = 0
     have step (i j) : Q (M i j) = D^[i.val] (Q^[j.val + 1] f) := by
-      rw [Function.iterate_succ_apply']
-      exact (hD ▸ (Function.Commute.refl _).iterate_iterate p i.val :
-        Function.Commute Q (D^[i.val])) _
+      simp [Function.iterate_succ_apply', M, v, ← hD, ← Function.iterate_add_apply, add_comm]
     refine Finset.sum_eq_zero fun j _ => ?_
     rw [← cramer_eq_adjugate_mulVec, cramer_apply]
     by_cases h : j.val < d

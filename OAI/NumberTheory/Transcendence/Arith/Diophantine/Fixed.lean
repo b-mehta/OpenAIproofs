@@ -157,16 +157,13 @@ lemma Bi.paths [Finite ι] {s : ℕ} {y : Fin s → K}
       (hb.mono le_rfl le_rfl (le_mul_of_one_le_left (by positivity) hd') le_rfl)
   | succ s ih =>
     have hd' : (Nat.card ι : ℝ) + s + 2 ≤ d := by linarith [Nat.cast_succ (R := ℝ) s]
-    have d1 : 1 ≤ d := by
-      linarith [Nat.cast_nonneg (α := ℝ) (Nat.card ι), Nat.cast_nonneg (α := ℝ) s]
+    have d1 : 1 ≤ d := by linarith [show (0 : ℝ) ≤ Nat.card ι + s by positivity]
     have d6 : d ≤ d^6 := le_self_pow₀ d1 (by decide)
     have e6 : e ≤ e^6 := le_self_pow₀ he (by decide)
     have h6 : h ≤ d^6 * h := le_mul_of_one_le_left (by positivity) (d1.trans d6)
-    have paths' : Paths x (fun i : Fin s ↦ y i.castSucc) (d^6) (e^6) (d^6 * h) := fun i =>
-      (hy i.castSucc).imp fun A ⟨hA, ha⟩ => ⟨hA.mono d6 e6 h6, ha⟩
-    rw [pow_succ'] at hb
-    have hb' := ih paths' (hd'.trans d6) (he.trans e6) (hh.trans h6)
-      (hb.shift (by exact Nat.one_le_pow _ _ (by decide)) d1 he hh)
+    have hb' := ih (y := fun i ↦ y i.castSucc) (fun i => (hy i.castSucc).imp fun A ⟨hA, ha⟩ =>
+      ⟨hA.mono d6 e6 h6, ha⟩) (hd'.trans d6) (he.trans e6) (hh.trans h6)
+      ((pow_succ' 12 s ▸ hb).shift (by exact Nat.one_le_pow _ _ (by decide)) d1 he hh)
     obtain ⟨A, hA, ha⟩ := hy (Fin.last s)
     rw [pow_succ', mul_assoc]
     exact regroup (Bi.snoc (by simpa [Nat.card_sum, Nat.card_fin] using hd') he hh

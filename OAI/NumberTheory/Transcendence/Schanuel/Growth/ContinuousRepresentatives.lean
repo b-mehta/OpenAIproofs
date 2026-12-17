@@ -34,18 +34,17 @@ theorem mix_select
   classical
   choose g hg he using h
   choose r hr hs using (fun z => Metric.eventually_nhds_iff.mp (he z))
-  cases isEmpty_or_nonempty K
-  · exact ⟨isEmptyElim, continuous_of_discreteTopology, isEmptyElim⟩
+
   have aux (s : Finset K) :
       ∃ f : K → W, Continuous f ∧ ∀ w ∈ s, ∀ y ∈ ball w (r w / 2), S y (f y) := by
     induction s using Finset.induction_on with
-    | empty => exact ⟨_, hg (Classical.arbitrary K), by simp⟩
+    | empty => exact (isEmpty_or_nonempty K).elim (fun _ => ⟨isEmptyElim,
+        continuous_of_discreteTopology, by simp⟩) fun _ => ⟨_, hg (Classical.arbitrary K), by simp⟩
     | @insert z s _ ih =>
       obtain ⟨f, hf, hs'⟩ := ih
       let t (y : K) := Set.projIcc 0 1 zero_le_one ((r z - dist y z) / (r z / 2))
       refine ⟨fun y => mix (f y) (g z y) (t y),
-        mix_cont.comp (hf.prodMk ((hg z).prodMk (by fun_prop))), ?_⟩
-      intro w hw y hy
+        mix_cont.comp (hf.prodMk ((hg z).prodMk (by fun_prop))), fun w hw y hy => ?_⟩
       rcases Finset.mem_insert.mp hw with rfl | hw
       · have : t y = 1 := Set.projIcc_of_right_le zero_le_one
           ((le_div_iff₀ (half_pos (hr w))).mpr (by linarith [mem_ball.1 hy]))
@@ -57,8 +56,7 @@ theorem mix_select
       simpa [this, mix_zero] using hs' w hw y hy
   obtain ⟨s, hc⟩ := isCompact_univ.elim_finite_subcover (fun z => ball z (r z / 2))
     (fun _ => isOpen_ball) fun z _ => Set.mem_iUnion.mpr ⟨z, mem_ball_self (half_pos (hr z))⟩
-  obtain ⟨f, hf, hs'⟩ := aux s
-  exact ⟨f, hf, fun z =>
+  exact (aux s).imp fun f ⟨hf, hs'⟩ => ⟨hf, fun z =>
     (Set.mem_iUnion₂.mp (hc (Set.mem_univ z))).elim fun w ⟨hw, hz⟩ => hs' w hw z hz⟩
 
 variable {ι : Type*}

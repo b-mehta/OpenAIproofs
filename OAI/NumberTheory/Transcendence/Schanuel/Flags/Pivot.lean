@@ -50,16 +50,11 @@ lemma clear
   choose a ha using hd
   let T : Matrix n n R :=
     of fun i k => if i = j then (if h : k ≠ j ∧ k ∉ s then a k h.2 else 0) else 0
-  have sq : T * T = 0 := Matrix.ext fun _ _ => Finset.sum_eq_zero fun l _ => by
-    by_cases h : l = j <;> simp [T, h]
-  let U := (IsNilpotent.isUnit_one_sub ⟨2, (pow_two T).trans sq⟩).unit
-  have act (i : m) (k : n) : (B * U.val) i k = B i k - B i j * T j k := by
-    simp [U, mul_sub, Finset.sum_sub_distrib, Matrix.one_apply, Matrix.mul_apply, T]
+  let U := (IsNilpotent.isUnit_one_sub ⟨2, (pow_two T).trans <| Matrix.ext fun _ _ =>
+    Finset.sum_eq_zero fun l _ => by by_cases h : l = j <;> simp [T, h]⟩).unit
   refine ⟨U, fun k hk i => ?_, fun i => ?_, fun k hk hkj => ?_, fun i hi k => ?_⟩
-  · simp [act, T, hk]
-  · simp [act, T]
-  · simp [act, T, hk, hkj, ← ha k hk]
-  · simp [U, T, Matrix.one_apply, ne_of_mem_of_not_mem hi hj]
+  all_goals simp_all [T, U, Matrix.one_apply, ← ha, (ne_of_mem_of_not_mem · hj), mul_sub,
+    Finset.sum_sub_distrib, Matrix.mul_apply]
 
 variable {s : Finset n} {B : Matrix m n R}
 
@@ -108,24 +103,16 @@ lemma addPivot [IsDomain R]
     ∃ e' L' c', Done d key (insert j s) B e' L' c' := by
   classical
   let P : Matrix m m R := c • (1 : Matrix m m R) - B * L
-  refine ⟨Function.update e j (d p), (B p j • L).updateRow j (P p),
-    B p j * c, mul_ne_zero pivot ok.ne, ?_, ?_, ?_, ?_⟩
-  · intro i k hk h
-    rcases Finset.mem_insert.mp hk with rfl | hk
-    · exact low i (by simpa using h)
-    · exact ok.forward hk (by rwa [Function.update_of_ne (ne_of_mem_of_not_mem hk hj)] at h)
-  · intro k i h
-    by_cases hk : k = j
+  refine ⟨Function.update e j (d p), (B p j • L).updateRow j (P p), B p j * c,
+    mul_ne_zero pivot ok.ne, fun hk h => ?_, fun {k i} h => ?_, fun hk => ?_, ?_⟩
+  · rcases Finset.mem_insert.mp hk with rfl | hk <;> grind [ok.forward, Function.update_apply]
+  · by_cases hk : k = j
     · subst k
-      have hp : (B * L) p i = 0 := Finset.sum_eq_zero fun k _ =>
-        if hk : k ∈ s then (lt_or_ge (key (d p)) (key (e k))).elim
-          (fun h' => by simp [ok.forward hk h'])
-          (fun h' => by simp [ok.backward (h'.trans_lt (by simpa using h))])
-        else by simp [ok.pending hk]
+      have hp : (B * L) p i = 0 := Finset.sum_eq_zero fun k _ => by
+        by_cases hk : k ∈ s <;> grind [Done]
       simp [P, hp, one_apply_ne (fun e : p = i => by simp [e] at h)]
     simp_all [ok.backward]
-  · intro k i hk
-    simp_all [ok.pending]
+  · simp_all [ok.pending]
   · rw [updateRow_mul, Matrix.smul_mul, ok.split]
     ext k l
     by_cases hk : k = j
@@ -135,9 +122,7 @@ lemma addPivot [IsDomain R]
       simp only [P, Matrix.sub_mul, Matrix.smul_mul, Matrix.one_mul, Matrix.mul_assoc, ok.split]
       by_cases hl : l ∈ s
       · simp [hl, mul_comm, (ne_of_mem_of_not_mem hl hj).symm]
-      obtain rfl | hjl := eq_or_ne j l
-      · simp [hl, mul_comm]
-      simp [hl, hjl, cleared l hl hjl.symm]
+      obtain rfl | hjl := eq_or_ne j l <;> simp [hl, mul_comm, cleared _ hl, eq_comm, *]
     simp [hk, diagonal_apply]
 
 variable [IsDomain R]
@@ -172,8 +157,7 @@ lemma mono (total : ∀ x y : R, x ∣ y ∨ y ∣ x)
           ShiftGE (key ∘ e) (key ∘ d) 0 L ∧
           L * (B * U.val) = c • (1 : Matrix n n R) := by
   classical
-  let P (s : Finset n) : Prop := ∃ U : GL n R, ∃ e L c,
-    Done d key s (B * U.val) e L c
+  let P (s : Finset n) : Prop := ∃ U : GL n R, ∃ e L c, Done d key s (B * U.val) e L c
   obtain ⟨s, hs, hmax⟩ := Finset.exists_max_image (Finset.univ.filter P) Finset.card
     ⟨∅, by simpa [P] using ⟨1, 0, 0, 1, one_ne_zero, by simp, fun _ => rfl, fun _ => rfl, by simp⟩⟩
   obtain ⟨_, U, e, L, c, ok⟩ := Finset.mem_filter.mp hs
@@ -181,13 +165,11 @@ lemma mono (total : ∀ x y : R, x ∣ y ∨ y ∣ x)
     obtain ⟨Q, hQ⟩ := mono
     obtain ⟨k, hk, V, e', L', c', ok'⟩ := step total ok ⟨(U⁻¹).val * Q, by
       rw [Matrix.mul_assoc, ← Matrix.mul_assoc Q, hQ, Matrix.one_mul, Units.inv_mul]⟩ ⟨j, hj⟩
-    rw [Matrix.mul_assoc] at ok'
-    simpa [Finset.card_insert_of_notMem hk] using
-      hmax _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _, U * V, e', L', c', ok'⟩)
-  refine ⟨U, e, fun i j h => ok.forward (all j) (sub_neg.mp h), c, ok.ne, L,
-    fun i j h => ok.backward (sub_neg.mp h), ?_⟩
-  ext i j
-  simp [ok.split, diagonal_apply, all, Matrix.one_apply]
+    simpa [Finset.card_insert_of_notMem hk] using hmax (insert k s) (Finset.mem_filter.mpr
+      ⟨Finset.mem_univ _, U * V, e', L', c', by rwa [Units.val_mul, ← Matrix.mul_assoc]⟩)
+  exact ⟨U, e, fun i j h => ok.forward (all j) (sub_neg.mp h), c, ok.ne, L,
+    fun i j h => ok.backward (sub_neg.mp h),
+    Matrix.ext fun i j => by simp [ok.split, diagonal_apply, all, Matrix.one_apply]⟩
 
 end Pivot
 

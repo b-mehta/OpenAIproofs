@@ -210,34 +210,24 @@ lemma BoundedRowReduction.step (h : BoundedRowReduction u d b M m A) {T E : Matr
 
 lemma BoundedRowReduction.forward (hM : M.det ≠ 0) (hb : 1 ≤ b) :
     ForwardGauss (BoundedRowReduction u d b M) where
-  regular := by
-    rintro m A ⟨_, B, ls, _, _, _, he, _⟩
-    exact right_ne_zero_of_mul (by rwa [← det_mul, he])
-  add := by
-    intro m A i j x h hij hx
+  regular := fun ⟨_, B, ls, _, _, _, he, _⟩ => right_ne_zero_of_mul (by rwa [← det_mul, he])
+  add {m A i j x} h hij hx := by
     have hc : BoundedFraction u (3 ^ m * d) x := hx.elim (· ▸ .one) (· ▸ (h.1 i j).neg)
     refine h.step (E := transvection i j (-x)) ?_ (fun B hB r s ↦ ?_) ?_
     · rw [transvection_mul_transvection_same _ _ hij, neg_add_cancel, transvection_zero]
-    · obtain rfl | hr := eq_or_ne r i
-      · simpa using ((hB r s).add (hc.mul (hB j s))).mono (by omega)
-      · simpa [transvection_mul_apply_of_ne _ _ _ _ hr] using (hB r s).mono (by omega)
+    · simp [transvection, add_mul, single_mul_eq_updateRow_zero, updateRow_apply]
+      exact ((hB r s).add (iteInduction (fun _ ↦ hc.mul (hB j s)) fun _ ↦ .zero)).mono (by omega)
     · exact ((hc.neg.hasBoundedGenerators hb).relax le_rfl (by decide)).imp fun _ hg =>
         .inr ⟨i, j, -x, hij, rfl, hg⟩
-  scale := by
-    intro m A i h hx
+  scale {m A i} h hx := by
     have hc' := (h.1 i i).inv hx
     refine h.step (E := diagOne i (A i i)) ?_ (fun B hB r s ↦ ?_) ?_
-    · rw [diagOne, diagOne, diagonal_mul_diagonal, ← diagonal_one]
-      congr 1 with j
-      split_ifs <;> simp [hx]
+    · simp [diagOne, ← diagonal_one, apply_ite₂, hx]
     · rw [diagOne, diagonal_mul]
-      split_ifs
-      · exact (hc'.mul (hB r s)).mono (by omega)
-      · simpa using (hB r s).mono (by omega)
-    · refine (((h.1 i i).hasBoundedGenerators hb).and (hc'.hasBoundedGenerators hb)).imp
-        fun G hg ↦ .inl ⟨fun j ↦ if j = i then Units.mk0 _ hx else 1, ?_, fun j ↦ ?_⟩
-      · simp [diagOne, apply_ite (Units.val (α := K))]
-      · by_cases hj : j = i <;> simp [hj, hg, one_mem_cost (zero_le_one.trans hb)]
+      exact .mono (.mul (iteInduction (fun _ ↦ hc') fun _ ↦ .one) (hB r s)) (by omega)
+    · refine (((h.1 i i).hasBoundedGenerators hb).and (hc'.hasBoundedGenerators hb)).imp fun G hg ↦
+        .inl ⟨(if · = i then Units.mk0 _ hx else 1), by simp [diagOne, apply_ite], fun j ↦ ?_⟩
+      by_cases hj : j = i <;> simp [hj, hg, one_mem_cost (zero_le_one.trans hb)]
 
 end
 

@@ -141,9 +141,7 @@ private theorem links {S A : Mat α}
     (h : ShiftHomog (fun j => ((g j).val : ℤ)) (fun j => ((g j).val : ℤ)) 1 A)
     (e : ∀ i j, g j < g i → S i j = A i j) :
     Linked g (S ⊗ₖ stem d) A := by
-  have hA i j (hij : (g i : ℕ) ≠ g j + 1) : A i j = 0 := h <| by
-    beta_reduce
-    omega
+  have hA i j (hij : (g i : ℕ) ≠ g j + 1) : A i j = 0 := h (by grind)
   refine ⟨(S ⊗ₖ stem d).submatrix (↑) (↑), ⟨?_, ?_⟩⟩
   · ext r ⟨⟨j, b⟩, hb⟩
     by_cases hr : g r.1 ≤ r.2
@@ -151,20 +149,13 @@ private theorem links {S A : Mat α}
       simp [joined, Matrix.mul_apply, Matrix.one_apply, Subtype.val_injective.eq_iff]
     · have : ∀ p : Web g, r ≠ ↑p := fun p e => hr (e ▸ p.2)
       simp [joined, Matrix.mul_apply, Matrix.one_apply, this, stem_apply]
-      intro hrb
-      have : (g j : ℕ) ≤ b ∧ (r.2 : ℕ) < g r.1 := ⟨hb, not_le.1 hr⟩
-      rw [e _ _ (by omega), hA _ _ (by omega)]
+      grind [Fin.lt_def]
   · ext i ⟨⟨j, b⟩, hb⟩
     simp only [viewed, Matrix.mul_apply, Matrix.submatrix_apply, id_eq, Matrix.one_apply]
     rw [Fintype.sum_eq_single j (fun x hx => by simp [spot, hx]),
       Fintype.sum_eq_single (spot g i) (fun x hx => by simp [Ne.symm hx])]
-    have hb' : (g j : ℕ) ≤ b := hb
     simp [spot, stem_apply, Fin.ext_iff]
-    split_ifs with h1 h2 h2
-    · rw [e _ _ (by omega)]
-    · exact hA _ _ (by omega)
-    · rw [e _ _ (by omega), hA _ _ (by omega)]
-    · rfl
+    split_ifs <;> grind [Fin.lt_def]
 
 @[expose]
 def shiftOne (g : α → Fin d) (A : Mat α) : Prop :=

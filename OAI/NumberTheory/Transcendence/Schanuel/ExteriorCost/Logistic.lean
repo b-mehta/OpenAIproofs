@@ -382,16 +382,13 @@ lemma tendsto_increment (a : ℝ) {m : Space → ℝ} (hm : Integrable m law) :
   · exact .of_forall fun h => ae_of_all _ fun w =>
       (Real.norm_eq_abs _).trans_le ((abs_max_sub_max_le_max ..).trans (by simp))
   · filter_upwards [ae_X_ne a] with w hw
-    apply tendsto_nhds_of_eventually_eq
-    rcases hw.lt_or_gt with hw|hw
-    · rw [indicator_of_notMem (show w ∉ _ from hw.not_gt)]
-      have ht : Tendsto (fun h => h*(a-X w)) atTop atTop := tendsto_id.atTop_mul_const (by linarith)
-      filter_upwards [ht.eventually_ge_atTop (m w), ht.eventually_ge_atTop 0] with h hi hj
-      rw [max_eq_left (by linarith), max_eq_left (by linarith), sub_self]
-    · rw [indicator_of_mem (show w ∈ _ from hw)]
-      have ht : Tendsto (fun h => h*(X w-a)) atTop atTop := tendsto_id.atTop_mul_const (by linarith)
-      filter_upwards [ht.eventually_ge_atTop (-m w), ht.eventually_ge_atTop 0] with h hi hj
-      rw [max_eq_right (by linarith), max_eq_right (by linarith), add_sub_cancel_left]
+    have ht := tendsto_id.atTop_mul_const (abs_pos.2 (sub_ne_zero.2 hw))
+    refine tendsto_nhds_of_eventually_eq ((ht.eventually_ge_atTop |m w|).mono fun h hi => ?_)
+    rcases hw.lt_or_gt with hw | hw
+    · simp [abs_of_neg (sub_neg.2 hw), hw.not_gt, max_def, mul_sub] at hi ⊢
+      split_ifs <;> linarith [abs_le.1 (le_refl |m w|)]
+    · simp [abs_of_pos (sub_pos.2 hw), hw, max_def, mul_sub] at hi ⊢
+      split_ifs <;> linarith [abs_le.1 (le_refl |m w|)]
 
 lemma increment_const (a b : ℝ) :
     increment a (fun _ => b) = tail a * b := by

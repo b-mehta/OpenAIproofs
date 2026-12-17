@@ -60,43 +60,33 @@ private lemma coarse (P : ColdPrice K) (menu : HeightPrice.Menu P)
     (hcost : ∀ ℓ, P.val L (up ∘ V ℓ) ≤ ↑cost) :
     P.val L (up ∘ U) ≤ ↑(cost + (Flat.width sites + 1) * 300) := by
   have hA : 16 ≤ A := by linarith only [hspace, Real.log_natCast_nonneg (Nat.card X)]
-  have hn : ps.Nonempty := Finset.card_pos.mp (Nat.cast_pos (α := ℝ) |>.mp
-    (by linarith only [hA, hcount]))
+  have hn : ps.Nonempty := Finset.card_pos.mp (by exact_mod_cast (by linarith : (0 : ℝ) < ps.card))
 
   -- Menu allowance for the error at v: log|M|_v, less A at infinity.
   let M : ℕ := ∏ ℓ ∈ ps, ℓ
   rw [← div_one ((Flat.width sites + 1) * 300)]
-  refine menu (h := A) hsites hL zero_lt_one le_rfl (by simpa using hA)
-    (by linarith only [hspace])
+  refine menu (h := A) hsites hL zero_lt_one le_rfl (by simpa using hA) (by linarith only [hspace])
     ((Gauge.light_log (M : K)).add (Gauge.light_arch (-A))) ?_ ?_ ?_
   · rw [Gauge.mean_add (Gauge.light_log _) (Gauge.light_arch _),
       Gauge.product_formula, Gauge.mean_arch]
     linarith only [hA]
-  · exact fun v x => (habv v x).trans (Real.exp_le_exp.mpr
-      (Gauge.arch_mono v (by linarith only [hA])))
-  · intro v
-    cases v with
-    | inf w =>
-      -- Use U itself as error. log M ≥ 5 A gives room.
-      refine ⟨0, by simp, fun x => ?_⟩
-      rw [sub_zero]
-      refine (habv _ x).trans (Real.exp_le_exp.mpr ?_)
-      have hw : Gauge.IsArch (Place.inf w) := by simp
-      rw [Gauge.arch_eq hw, Gauge.arch_eq hw]
-      change 4 * A ≤ log (w ↑M) + -A
-      rw [w.map_natCast]
-      have h : (ps.card : ℝ) * (1 / 2) ≤ log M := log_primes hprimes
-      linarith only [hcount, h]
-    | fin w =>
-      -- The error has entries divisible by ℓ, hence abs. value at most |ℓ|_w = |M|_w.
-      obtain ⟨ℓ, e⟩ := abv_primes hn hprimes w
-      refine ⟨_, hcost ℓ, fun x => ?_⟩
-      rw [Gauge.arch_eq_zero (by simp), add_zero]
-      refine le_trans ?_ (Real.le_exp_log _)
-      obtain ⟨z, hz⟩ := hcongr ℓ x
-      change w.abv (up (U x) - up (V ℓ x)) ≤ w.abv ↑M
-      rw [← map_sub, hz, map_mul, map_natCast, map_mul]
-      exact (mul_le_of_le_one_right (w.abv.nonneg _) (w.abv_le_one z)).trans_eq e.symm
+  · exact fun v x => (habv v x).trans (Real.exp_monotone (Gauge.arch_mono v (by linarith)))
+  rintro (w | w)
+  -- Use U itself as error. log M ≥ 5 A gives room.
+  · refine ⟨0, by simp, fun x => (sub_zero (up ∘ U)).symm ▸ (habv _ x).trans (Real.exp_monotone ?_)⟩
+    rw [Gauge.arch_eq (by simp), Gauge.arch_eq (by simp)]
+    change 4 * A ≤ log (w ↑M) + -A
+    rw [w.map_natCast]
+    linarith only [hcount, log_primes hprimes]
+  -- The error has entries divisible by ℓ, hence abs. value at most |ℓ|_w = |M|_w.
+  obtain ⟨ℓ, e⟩ := abv_primes hn hprimes w
+  refine ⟨_, hcost ℓ, fun x => ?_⟩
+  rw [Gauge.arch_eq_zero (by simp), add_zero]
+  refine le_trans ?_ (Real.le_exp_log _)
+  obtain ⟨z, hz⟩ := hcongr ℓ x
+  change w.abv (up (U x) - up (V ℓ x)) ≤ w.abv ↑M
+  rw [← map_sub, hz, map_mul, map_natCast, map_mul]
+  exact (mul_le_of_le_one_right (w.abv.nonneg _) (w.abv_le_one z)).trans_eq e.symm
 
 /-! ## Amplification -/
 
@@ -146,24 +136,21 @@ public theorem transfer (P : ColdPrice K) (menu : HeightPrice.Menu P)
   have hfee : (Flat.width sites + 1) * 300 < n * c := (div_lt_iff₀ hc).mp (by
     simpa [n] using Nat.lt_floor_add_one ((Flat.width sites + 1) * 300 / c))
   have hmany : 10 * (n * A) ≤ ps.card := by
-    have h : (⌊(Flat.width sites + 1) * 300 / c⌋₊ : ℝ) ≤ (Flat.width sites + 1) * 300 / c :=
-      Nat.floor_le (div_nonneg (by linarith [P.width_nonneg sites hsites]) hc.le)
     have hA : 0 ≤ A := by linarith only [hspace, Real.log_natCast_nonneg (Nat.card X)]
     push_cast [n]
-    nlinarith [hcount, h, hA]
+    nlinarith [hcount, hA, Nat.floor_le (a := (Flat.width sites + 1) * 300 / c)
+      (div_nonneg (by linarith [P.width_nonneg sites hsites]) hc.le)]
   have hsize : 16 + 8 * log (Nat.card (Fin n → X)) ≤ n * A := by
     rw [Nat.card_fun, Nat.card_fin, Nat.cast_pow, Real.log_pow]
     linear_combination (n : ℝ) * hspace + 16 * (by exact_mod_cast Nat.succ_pos _ : (1 : ℝ) ≤ n)
 
   by_contra! h
-  have low (ℓ : ps) :
-      P.val (L.pow n) (up ∘ tpow (V ℓ) n) ≤ ↑(n * (P.real L (up ∘ U) - c)) := by
-    rw [map_tpow, P.val_tpow, ← nsmul_eq_mul, WithBot.coe_nsmul]
-    exact nsmul_le_nsmul_right ((P.val_le_real ..).trans
-      (WithBot.coe_le_coe.mpr (le_sub_iff_add_le.mpr (h ℓ).le))) _
   have high := coarse P menu (U := tpow U n) (fun ℓ => tpow (V ℓ) n) (n * A)
     (n * (P.real L (up ∘ U) - c)) hprimes hmany hsites ((L.supp_pow n).trans hL) hsize
-    (fun v => abv_tpow v (habv v)) (fun ℓ => dvd_tpow (hcongr ℓ)) low
+    (fun v => abv_tpow v (habv v)) (fun ℓ => dvd_tpow (hcongr ℓ)) fun ℓ => by
+      rw [map_tpow, P.val_tpow, ← nsmul_eq_mul, WithBot.coe_nsmul]
+      exact nsmul_le_nsmul_right ((P.val_le_real ..).trans
+        (WithBot.coe_le_coe.mpr (le_sub_iff_add_le.mpr (h ℓ).le))) _
   rw [map_tpow, P.val_tpow, P.val_eq_real _ hne, ← WithBot.coe_nsmul,
     WithBot.coe_le_coe, nsmul_eq_mul] at high
   linarith only [high, hfee]

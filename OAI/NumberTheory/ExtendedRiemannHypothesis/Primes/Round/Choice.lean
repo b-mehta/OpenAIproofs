@@ -109,20 +109,17 @@ public theorem choose_options [Fintype ι] (T : Finset τ) {K : Finset κ} (hK :
     obtain ⟨k, hk, hk'⟩ := K.exists_max_image total hK
     have h := average_le K (hp i) (hprob i)
       (sum_nonneg fun t ht ↦ mul_nonneg (hw t) (hs i k hk t ht).1) hk'
-    refine ⟨k, hk, ?_⟩
     have e : ∑ t ∈ T, w t * loss i k t = θ * (∑ j ∈ K, p i j * total j - total k) := by
       simp only [loss, base, total, mul_sub, mul_sum, sum_sub_distrib]
       rw [sum_comm]
       ac_rfl
-    rw [e]
-    exact mul_nonpos_of_nonneg_of_nonpos hθ.le (sub_nonpos.mpr h)
+    exact ⟨k, hk, e ▸ mul_nonpos_of_nonneg_of_nonpos hθ.le (sub_nonpos.mpr h)⟩
   obtain ⟨a, ha, H⟩ := potential T hK loss hsmall hx resp univ
   refine ⟨a, ha, fun t ht ↦ ?_⟩
   have h := (single_le_sum (fun t _ ↦ (exp_pos _).le) ht).trans
     (H.trans (mul_le_mul_of_nonneg_right hunion (exp_pos _).le))
   rw [card_univ, ← exp_add, sub_add_cancel, exp_le_exp] at h
   simp only [loss, ← mul_sum, sum_sub_distrib] at h
-  have := le_of_mul_le_mul_left h hθ
-  linarith
+  linarith [le_of_mul_le_mul_left h hθ]
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Round

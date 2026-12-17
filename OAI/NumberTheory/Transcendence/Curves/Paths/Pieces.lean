@@ -240,12 +240,9 @@ lemma shrinks_convex {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
   have d (x : s) : 0 < max ε (dist x a) := he.trans_le (le_max_left ..)
   let k (p : I × s) := 1 - p.1 * (1 - ε / max ε (dist p.2 a))
   have kp (p : I × s) : 0 < k p ∧ k p ≤ 1 := by
-    have := (div_le_one (d p.2)).mpr (le_max_left ..)
-    have := div_pos he (d p.2)
-    constructor <;> nlinarith [p.1.2.1, p.1.2.2]
-  have kc : Continuous k := continuous_const.sub (continuous_subtype_val.comp continuous_fst |>.mul
-    (continuous_const.sub (continuous_const.div (continuous_const.max
-      ((continuous_subtype_val.comp continuous_snd).dist continuous_const)) fun p ↦ (d p.2).ne')))
+    constructor <;> nlinarith [p.1.2.1, p.1.2.2, (div_le_one (d p.2)).mpr (le_max_left ..),
+      div_pos he (d p.2)]
+  have kc : Continuous k := by fun_prop (disch := exact fun p ↦ (d p.2).ne')
   let h : C(I × s, s) := ⟨fun p ↦ ⟨AffineMap.lineMap a.1 p.2.1 (k p),
     hs.lineMap_mem a.2 p.2.2 ⟨(kp p).1.le, (kp p).2⟩⟩, by fun_prop⟩
   have dist_eq t y : dist (h (t, y)) a = k (t, y) * dist y a := by

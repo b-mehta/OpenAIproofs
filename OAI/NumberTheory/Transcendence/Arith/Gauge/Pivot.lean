@@ -148,8 +148,7 @@ theorem exists_retraction [Finite J] [DecidableEq J] (α : AbsoluteValue K ℝ)
   choose σ hσ using ha
   have hinj : σ.Injective := fun i k h => by
     have := (hσ i (a k)).symm.trans (h ▸ hσ k (a k))
-    simp [Finsupp.single_apply] at this
-    exact this.symm
+    simpa [Finsupp.single_apply, eq_comm] using this
   refine ⟨a.equivFun.symm.toLinearMap ∘ₗ LinearMap.funLeft K K σ, fun x => by simp [hσ], ?_⟩
   simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
     Basis.equivFun_symm_apply, LinearMap.funLeft_apply]
@@ -157,12 +156,10 @@ theorem exists_retraction [Finite J] [DecidableEq J] (α : AbsoluteValue K ℝ)
   by_cases hj : ∃ k, σ k = j
   · obtain ⟨k, rfl⟩ := hj
     rw [Fintype.sum_eq_single k fun l hl => by simp [hinj.ne hl]]
-    by_cases hi : i = σ k
-    · subst hi
-      simp [hσ]
+    obtain rfl | hi := eq_or_ne i (σ k)
+    · simp [hσ]
     · simp [hi, hle]
-  · simp only [not_exists] at hj
-    simp [hj, Pi.single_apply, apply_ite α, ite_le_one]
+  · simp [not_exists.mp hj, Pi.single_apply, apply_ite α, ite_le_one]
 
 /-! ## Determinant bound for free entries -/
 

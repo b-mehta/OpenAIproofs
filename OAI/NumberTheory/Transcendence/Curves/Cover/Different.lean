@@ -502,23 +502,18 @@ theorem irregularity_le (S : Finset k) (hS : ∀ y, y ∈ S ↔ L.d.eval y = 0)
   let h : A.W n →ₗ[k] A.W m := LinearMap.codRestrict (A.W m)
     (LinearMap.mulLeft k (algebraMap k[X] A q) ∘ₗ (A.δ : A →ₗ[k] A) ∘ₗ (A.W n).subtype)
     fun b => by simpa [Algebra.smul_def] using (key b).mpr b.2
-  have hker : LinearMap.ker g ≤ LinearMap.range h := by
-    intro x hx
+  have hker : LinearMap.ker g ≤ LinearMap.range h := fun x hx => by
     obtain ⟨b, hb⟩ := hf _ hx
     have hx' : q • A.δ b = x := by simp [Algebra.smul_def, hb, ← mul_assoc]
-    exact ⟨⟨b, (key b).mp (hx' ▸ x.2)⟩,
-      Subtype.ext (by simp [h, ← hx', Algebra.smul_def])⟩
+    exact ⟨⟨b, (key b).mp (hx' ▸ x.2)⟩, Subtype.ext (by simp [h, ← hx', Algebra.smul_def])⟩
   have := A.finite_W m
   have := A.finite_W n
-  have := g.finrank_range_add_finrank_ker
-  have := h.finrank_range_add_finrank_ker
-  have := Submodule.finrank_mono hker
-  have := Submodule.finrank_le (LinearMap.range g)
   have := Submodule.one_le_finrank_iff.mpr ((Submodule.ne_bot_iff (LinearMap.ker h)).mpr
     ⟨⟨1, A.W_mono (by positivity) A.one_mem_W⟩, by simp [h], by simp⟩)
   have := A.finrank_W_sub (m := m) (n := n) (by omega) (by omega)
   rw [(by simp [m, q, add_sub_assoc] : m - n = S.card - 1)] at this
   zify at *
-  linarith
+  linarith [g.finrank_range_add_finrank_ker, h.finrank_range_add_finrank_ker,
+    Submodule.finrank_mono hker, Submodule.finrank_le (LinearMap.range g)]
 
 end OAI.NumberTheory.Transcendence.Curves.Cover

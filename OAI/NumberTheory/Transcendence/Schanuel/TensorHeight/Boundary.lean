@@ -165,8 +165,7 @@ theorem coupons [Laws] (p : Price K S) {a b : S} (one : p.d a b = 1)
     {U : Set (Price K S)} (mem : U ∈ 𝓝 p)
     {γ : ℝ} (hg : 0 ≤ γ) (R : ℝ) :
     ∃ D C Y : Menu K S, p.pay Y < p.pay D ∧ ∀ q, BoundaryBound U γ R D C Y q := by
-  have pos : 0 < p.width id :=
-    (lt_of_lt_of_eq zero_lt_one one.symm).trans_le (Laws.d_width p id a b)
+  have pos : 0 < p.width id := (zero_lt_one.trans_eq one.symm).trans_le (Laws.d_width p id a b)
   obtain ⟨d, c, y, gap, hd, hy⟩ := seed_coupon p hg one
   let near := U ∩ {q | q.pay d < q.pay c + (γ - 1) ∧ q.pay c + (γ - 10) < q.pay y}
   have pc := Price.pay_continuous (K := K) (S := S)
@@ -179,18 +178,11 @@ theorem coupons [Laws] (p : Price K S) {a b : S} (one : p.d a b = 1)
   obtain ⟨x, z, eq, mono, big⟩ := penalty p ruler (by rwa [ruler_pay])
     ((compact_slice (p.width id)).diff opn)
     (fun _ h => by rw [ruler_pay, ruler_pay]; exact h.1) (fun h => h.2 pin) cont
-  refine ⟨d*x*x, c*x*z, y*z*z, ?_, BoundaryBound.all pos (fun q norm => ?_)⟩
-  · simp only [p.pay_mul, eq]
-    linarith only [gap]
-  · by_cases h : q ∈ N
-    · obtain ⟨mem, low, high⟩ := sub h
-      have e : q.scale 1 zero_le_one = q := by ext; simp
-      refine .inl ⟨1, zero_lt_one, by rwa [e], ?_, ?_⟩
-      all_goals simp only [q.pay_mul, one_mul]
-      all_goals linarith only [low, high, mono q]
-    · obtain ⟨low, high⟩ := max_le_iff.mp (big q ⟨norm,h⟩)
-      right
-      simp only [q.pay_mul]
-      exact ⟨by linarith only [low], by linarith only [high]⟩
+  refine ⟨d*x*x, c*x*z, y*z*z, ?_, BoundaryBound.all pos fun q norm => (em (q ∈ N)).elim
+    (fun h => (sub h).elim fun mem ⟨low, high⟩ =>
+      .inl ⟨1, zero_lt_one, by rwa [(Price.ext fun _ => by simp : q.scale 1 _ = q)], ?_, ?_⟩)
+    fun h => .inr ((max_le_iff.mp (big q ⟨norm,h⟩)).imp (fun low => ?_) fun high => ?_)⟩
+  all_goals simp only [Price.pay_mul, one_mul, eq]
+  all_goals first | linarith [mono q] | linarith
 
 end OAI.NumberTheory.Transcendence.Schanuel.TensorHeight

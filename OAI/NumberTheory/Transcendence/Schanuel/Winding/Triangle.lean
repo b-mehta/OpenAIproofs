@@ -81,10 +81,9 @@ private lemma rest_alias (f : ℂ → ℂ) (z : ℂ) (i j : Fin n) :
     (if j.val ≤ i.val then tail (i.val - j.val) f 0 * z ^ (i.val - j.val) else 0) +
       z ^ (n + i.val - j.val) * restMat f z n (n + i.val - j.val) i j := by
   let : NeZero n := ⟨i.pos.ne'⟩
-  rw [rest_split _ _ n (n + i.val - j.val)]
-  simp only [Matrix.add_apply, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul,
-    dft_mul_diag_pow_mul_conjTranspose, of_apply, add_left_inj]
-  have unique (q : ℕ) (hq : q ∈ Finset.range (n + i.val - j.val))
+  simp only [rest_split _ _ n (n + i.val - j.val), Matrix.add_apply, Matrix.sum_apply,
+    Matrix.smul_apply, smul_eq_mul, dft_mul_diag_pow_mul_conjTranspose, of_apply, add_left_inj]
+  have uniq (q : ℕ) (hq : q ∈ Finset.range (n + i.val - j.val))
       (h : i - (Fin.ofNat n q) = j) : i.val = j.val + q := by
     rw [Finset.mem_range] at hq
     rw [sub_eq_iff_eq_add, Fin.ext_iff, Fin.val_add, Fin.val_ofNat, Nat.add_mod_mod] at h
@@ -92,16 +91,13 @@ private lemma rest_alias (f : ℂ → ℂ) (z : ℂ) (i j : Fin n) :
     · rwa [Nat.mod_eq_of_lt h'] at h
     rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)] at h
     omega
-  split
-  next h =>
-    rw [Finset.sum_eq_single_of_mem (i.val - j.val) (Finset.mem_range.mpr (by omega))
-      fun q hq hne => by rw [ite_eq_right fun e => absurd (unique q hq e) (by omega), mul_zero]]
-    rw [ite_eq_left, mul_one]
+  split_ifs with h
+  · rw [Finset.sum_eq_single_of_mem ((i:ℕ) - j) (Finset.mem_range.2 (by omega)) fun q hq _ =>
+      by rw [ite_eq_right fun e => absurd (uniq q hq e) (by omega), mul_zero], ite_eq_left, mul_one]
     rw [sub_eq_iff_eq_add, Fin.ext_iff, Fin.val_add, Fin.val_ofNat,
       Nat.add_mod_mod, Nat.add_sub_of_le h, Nat.mod_eq_of_lt i.isLt]
-  next h =>
-    exact Finset.sum_eq_zero fun q hq => by
-      rw [ite_eq_right fun e => absurd (unique q hq e) (by omega), mul_zero]
+  · exact Finset.sum_eq_zero fun q hq => by
+      rw [ite_eq_right fun e => absurd (uniq q hq e) (by omega), mul_zero]
 
 private lemma rest_hol {f : ℂ → ℂ} (hf : DiffContOnCl ℂ f (ball 0 1)) (i j : Fin n) (k : ℕ) :
     DiffContOnCl ℂ (fun z => restMat f z n k i j) (ball 0 1) := by

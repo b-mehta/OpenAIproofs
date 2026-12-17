@@ -164,28 +164,25 @@ theorem exists_latticeLoop (ell : Elliptic) :
     (by linarith [phaseRadius_le_one hk]) (fun i => c * p i) hε
   refine ⟨⟨((perturbation P).scale (1 / c : ℝ)).mono ?_,
     P.loop (fun n => hit fun i => lat UpperHalfPlane.I (n i) / c) miss, P.q, P.nonneg,
-    P.continuous_q, P.small, fun z s hc hh hm => P.loop_mem hc (fun hq => hh _ ?_ ?_) hm⟩⟩
+    P.continuous_q, P.small, fun z s hc hh hm => P.loop_mem hc (fun hq => hh _ (fun i j hne => ?_)
+      fun i => ?_) hm⟩⟩
   · rw [phaseRadius, log_div (by positivity) (by norm_num), log_exp, abs_of_nonpos
       (by nlinarith [log_nonneg (by norm_num : (1 : ℝ) ≤ 8)]), Complex.norm_real, norm_div,
       norm_one, Real.norm_of_nonneg (by positivity), c_def, div_pow, mul_pow, sq_sqrt (by linarith),
       UpperHalfPlane.I_im]
     field_simp
     nlinarith [log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 8)]
-  · intro i j hne
-    have := lat_sep hI (m := P.n z i) (n := P.n z j) fun h => hne (by rw [h])
+  · have := lat_sep hI (m := P.n z i) (n := P.n z j) fun h => hne (by rw [h])
     rw [Complex.dist_eq, ← sub_div, norm_div, ← Complex.dist_eq, Complex.norm_real,
       Real.norm_of_nonneg (by positivity)]
     gcongr
-  · intro i
-    have : (c : ℂ) ≠ 0 := by exact_mod_cast (by linarith : c ≠ 0)
+  · have : (c : ℂ) ≠ 0 := by exact_mod_cast (by linarith : c ≠ 0)
     have e (L : ℂ) : p i + ↑(1 / c) * (P.d z i - c * p i) - L / c = (P.d z i - L) / c := by
       push_cast
-      field_simp
-      ring
+      field
     change dist (p i + ↑(1 / c) * (P.d z i - c * p i)) _ ≤ _
-    have := P.near z hq i
-    rw [Complex.dist_eq] at this ⊢
-    rw [e, norm_div, Complex.norm_real, Real.norm_of_nonneg (by positivity),
+    have := Complex.dist_eq _ _ ▸ P.near z hq i
+    rw [Complex.dist_eq, e, norm_div, Complex.norm_real, Real.norm_of_nonneg (by positivity),
       div_le_div_iff₀ (by positivity) (by linarith)]
     nlinarith
 

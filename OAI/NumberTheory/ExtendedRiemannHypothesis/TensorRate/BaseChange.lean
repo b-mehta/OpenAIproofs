@@ -196,14 +196,11 @@ lemma width_homeo {w : ℝ} (hw : 0 < w) :
       ∀ φ x, (e φ).val x = φ.atWidth w x := by
   let f (φ : Point K S) : {p : Rates K S // p.width id = w} :=
     ⟨⟨φ.atWidth w, φ.atWidth_rates hw.le⟩, φ.bit_width w⟩
-  have val (φ : Point K S) {x} (hx : x ≠ 0) : φ x = 2 ^ (φ.atWidth w x / w) := by
-    rw [Point.atWidth, mul_div_cancel_left₀ _ hw.ne']
-    exact (Real.rpow_logb two_pos (by norm_num) (φ.pos hx)).symm
   have inj : f.Injective := fun φ ψ h => Subtype.ext <| funext fun x => by
     by_cases hx : x = 0
     · rw [hx, φ.2.zero, ψ.2.zero]
-    · rw [val φ hx, val ψ hx]
-      exact congrArg (fun p : {p : Rates K S // _} => 2 ^ (p.1.1 x / w)) h
+    · exact Real.logb_injOn_pos one_lt_two (φ.pos hx) (ψ.pos hx)
+        (mul_left_cancel₀ hw.ne' (congrArg (·.1.1 x) h))
   have surj : f.Surjective := fun p => by
     rcases (finite_rates _).mpr p.1.2 with g | ⟨φ, a, -, g⟩
     · exact absurd (p.2.symm.trans (g _)) hw.ne'

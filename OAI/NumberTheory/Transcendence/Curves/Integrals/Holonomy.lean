@@ -209,17 +209,10 @@ theorem parts_inner (γ : πpath x y) (u l) :
   induction u generalizing y with
   | nil | cons a u ih =>
     simp only [List.nil_append, List.cons_append]
-    revert y
-    apply PathFn.unique_all
-    · simp
-    · intro y γ
-      refine ⟨_, iteratedIntegral_deriv_cons ..,
-        ((iteratedIntegral_deriv_cons ..).sub (iteratedIntegral_deriv_cons ..)).congr ?_⟩
-      intro p t e _
-      first
-      | rw [ih, mul_sub]
-      | rw [OneForm.mul_eval, e, parts_head]
-        ring
+    refine PathFn.unique_all (by simp) (fun y γ => ⟨_, iteratedIntegral_deriv_cons ..,
+      ((iteratedIntegral_deriv_cons ..).sub (iteratedIntegral_deriv_cons ..)).congr
+        fun p t e _ => ?_⟩) γ
+    grind [OneForm.mul_eval, parts_head]
 
 end
 end OAI.NumberTheory.Transcendence.Curves

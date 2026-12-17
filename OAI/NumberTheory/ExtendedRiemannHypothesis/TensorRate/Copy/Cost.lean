@@ -59,28 +59,20 @@ lemma many [Infinite K] [Finite X] [Fintype A] [Fintype B] [Nonempty A]
   by_cases hy : lot M y = 0
   · simpa [hy] using add_nonneg (p.nonneg _) (mul_nonneg (sub_nonneg.mpr <| p.width_mono
       (Set.range_comp_subset_range Sum.inl (Sum.elim a b))) (bits_nonneg _))
-  choose r hr er using fun i => extract L (a i) (fun x k => t x ≠ 0 ∧ j x = k) <| by
-    rintro x z _ _ ⟨hx,rfl⟩ ⟨hz,rfl⟩
-    exact read i x z hx hz
-  refine homogenize (p.width (Sum.elim a b)*bits J) fun ε hε ↦ ?_
-  obtain ⟨c,hc⟩ := masks K a b hε
-  refine ⟨p.width (Sum.elim a b)*c, fun n => ?_⟩
-  obtain ⟨P,chk,hP⟩ := hc (Fin n → J)
-  have get : (((lot L t)^n) *
-      lot (sites a b _) (fun z => if P z then (1:K) else 0)).Res
-      ((lot M y)^n * (Raw.label K a (Fin n → J)).obj) := by
-    change Obj.Res _ (_ * lot (Layout.shared a _) (shared A (Fin n → J) K))
+  choose r hr er using fun i => extract L (a i) (fun x k => t x ≠ 0 ∧ j x = k)
+    fun x z _ _ ⟨hx, h1⟩ ⟨hz, h2⟩ h => h1.symm.trans ((read i x z hx hz h).trans h2)
+  refine homogenize (p.width (Sum.elim a b)*bits J) fun ε hε ↦ (masks K a b hε).elim fun c hc ↦
+    ⟨p.width (Sum.elim a b)*c, fun n => (hc (Fin n → J)).elim fun P ⟨chk, hP⟩ ↦ ?_⟩
+  have get : ((lot L t)^n * lot (sites a b _) (fun z => if P z then (1:K) else 0)).Res
+      ((lot M y)^n * lot (Layout.shared a _) (shared A (Fin n → J) K)) := by
     rw [← lot_power, ← lot_power, ← lot_prod, ← lot_prod]
-    apply res_pull (f := fun z => ((fun d => (z.1 d).1),
-      (fun i d => r i (z.1 d).1), (fun k d => (z.1 d).2 k), z.2))
-    · exact fun s x x' h ↦ ⟨fun d ↦ (h.1 d).1, fun i e ↦ funext fun d ↦ hr i _ _ (e ▸ (h.1 d).1),
-        fun k e ↦ funext fun d ↦ (h.1 d).2 k e, h.2⟩
-    · rintro ⟨z,u⟩
-      by_cases nz : ∀ d, t (z d).1 ≠ 0
-      · simp [tmul_apply, tpow_apply, er _ _ _ ⟨nz _,rfl⟩, chk, shared, y, Finset.prod_ite_zero,
-          funext_iff, forall_comm (α := B) (β := Fin n), ← ite_and, and_comm]
-      · obtain ⟨d,hd⟩ := not_forall_not.mp nz
-        simp [tmul_apply, tpow_apply, Finset.prod_eq_zero (Finset.mem_univ d), y, hd]
+    refine res_pull (f := fun z => ((fun d => (z.1 d).1), (fun i d => r i (z.1 d).1),
+      (fun k d => (z.1 d).2 k), z.2)) (fun s x x' h ↦ ⟨fun d ↦ (h.1 d).1, fun i e ↦ funext fun d ↦
+        hr i _ _ (e ▸ (h.1 d).1), fun k e ↦ funext fun d ↦ (h.1 d).2 k e, h.2⟩) fun ⟨z,u⟩ ↦ ?_
+    rcases em (∃ d, t (z d).1 = 0) with ⟨d,hd⟩ | nz
+    · simp [tmul_apply, Finset.prod_eq_zero (Finset.mem_univ d), y, hd]
+    · simp [tmul_apply, er _ _ _ ⟨not_exists.mp nz _,rfl⟩, chk, shared, y,
+        Finset.prod_ite_zero, funext_iff, forall_comm (α := B) (β := Fin n), ← ite_and, and_comm]
   have pay := ((Fits.mul ((fits_self p (lot L t)).pow n) (hP p)).res get).cancel
     (Raw.label_ne _ _ _) (pow_ne_zero _ hy)
   rw [p.pow, p.label, bits_fun, Nat.card_fin] at pay

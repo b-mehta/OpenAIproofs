@@ -49,41 +49,26 @@ private theorem norm_le_parts (f : C(X, ℝ)) : ‖f‖ ≤ ‖f ⊔ 0‖ + ‖(
 is the difference of two positive linear maps. -/
 theorem exists_positiveLinearMap_sub (L : C(X, ℝ) →L[ℝ] ℝ) :
     ∃ P N : C(X, ℝ) →ₚ[ℝ] ℝ, ∀ f, L f = P f - N f := by
-  let D := LinearMap.ker (LinearMap.fst ℝ C(X, ℝ) C(X, ℝ) - LinearMap.snd ℝ C(X, ℝ) C(X, ℝ))
-  let F : (C(X, ℝ) × C(X, ℝ)) →ₗ.[ℝ] ℝ :=
-    ⟨D, L.toLinearMap.comp ((LinearMap.fst ℝ _ _).comp D.subtype)⟩
+  let F : C(X, ℝ) × C(X, ℝ) →ₗ.[ℝ] ℝ := ⟨LinearMap.ker (LinearMap.fst ℝ _ _ - LinearMap.snd ℝ _ _),
+    L.toLinearMap.comp ((LinearMap.fst ℝ _ _).comp (Submodule.subtype _))⟩
   let B (p : C(X, ℝ) × C(X, ℝ)) := ‖L‖ * (‖p.1 ⊔ 0‖ + ‖(-p.2) ⊔ 0‖)
   obtain ⟨G, hdiag, hG⟩ := exists_extension_of_le_sublinear F B
-    (fun c hc p => by
-      change ‖L‖ * (‖(c • p.1) ⊔ 0‖ + ‖(-(c • p.2)) ⊔ 0‖) = c * B p
-      rw [← smul_neg, norm_sup_zero_smul c hc.le, norm_sup_zero_smul c hc.le]
-      ring)
+    (fun c hc p => by simp [B, ← smul_neg, norm_sup_zero_smul c hc.le, mul_left_comm, ← mul_add])
     (fun p q => by
-      change ‖L‖ * (‖(p.1 + q.1) ⊔ 0‖ + ‖(-(p.2 + q.2)) ⊔ 0‖) ≤ B p + B q
-      rw [neg_add, ← mul_add]
-      apply mul_le_mul_of_nonneg_left _ L.opNorm_nonneg
-      linarith [norm_sup_zero_add_le p.1 q.1, norm_sup_zero_add_le (-p.2) (-q.2)])
-    (fun p => by
-      change L p.val.1 ≤ ‖L‖ * (‖p.val.1 ⊔ 0‖ + ‖(-p.val.2) ⊔ 0‖)
-      rw [← (sub_eq_zero.mp p.property : p.val.1 = p.val.2)]
+      simp only [B, Prod.fst_add, Prod.snd_add, neg_add]
+      nlinarith [norm_sup_zero_add_le p.1 q.1, norm_sup_zero_add_le (-p.2) (-q.2), L.opNorm_nonneg])
+    (fun ⟨(f, g), hfg⟩ => by
+      obtain rfl : f = g := sub_eq_zero.mp hfg
       exact (le_abs_self _).trans <| (L.le_opNorm _).trans <|
         mul_le_mul_of_nonneg_left (norm_le_parts _) L.opNorm_nonneg)
-  have hf' (f : C(X, ℝ)) (hf : 0 ≤ f) : (-f) ⊔ 0 = 0 :=
-    sup_eq_right.mpr fun x ↦ neg_nonpos.mpr (hf x)
-  let P := G.comp (LinearMap.inl ℝ C(X, ℝ) C(X, ℝ))
-  let N := -G.comp (LinearMap.inr ℝ C(X, ℝ) C(X, ℝ))
-  have hP (f : C(X, ℝ)) (hf : 0 ≤ f) : 0 ≤ P f := by
-    simpa [B, hf' f hf, P] using (G.map_neg (f, 0)).symm.trans_le (hG _)
-  have hN (f : C(X, ℝ)) (hf : 0 ≤ f) : 0 ≤ N f := by simpa [B, hf' f hf, N] using hG (0, f)
-  refine ⟨{ P with monotone' := fun a b h ↦ ?_ }, { N with monotone' := fun a b h ↦ ?_ },
-    fun f => ?_⟩
-  · simpa using hP (b - a) (fun x ↦ sub_nonneg.mpr (h x))
-  · simpa using hN (b - a) (fun x ↦ sub_nonneg.mpr (h x))
-  have h := (hdiag ⟨(f, f), sub_self f⟩).symm
-  change L f = G (f, 0) - -G (0, f)
-  change L f = G (f, f) at h
-  rw [h, sub_neg_eq_add, ← map_add]
-  simp
+  have : IsOrderedAddMonoid C(X, ℝ) := ⟨fun _ _ h _ x ↦ by simpa using h x,
+    fun _ _ h _ x ↦ by simpa using h x⟩
+  refine ⟨.mk₀ (G.comp (LinearMap.inl ℝ _ _)) fun f hf ↦ ?_,
+    .mk₀ (-G.comp (LinearMap.inr ℝ _ _)) fun f hf ↦ ?_, fun f ↦ ?_⟩
+  · simpa [B, neg_nonpos.mpr hf] using (G.map_neg (f, 0)).symm.trans_le (hG _)
+  · simpa [B, neg_nonpos.mpr hf] using hG (0, f)
+  · change L f = G (f, 0) - -G (0, f)
+    exact (hdiag ⟨(f, f), sub_self f⟩).symm.trans (by simp [← map_add])
 
 end SpectralBooks
 end LinearAlgebra

@@ -266,16 +266,11 @@ private theorem approximate_cover (ho : IsOpen U) (hx : x ∈ U)
     ∃ V f, Cover U x V f ∧ ball 0 s ⊆ V := by
   obtain ⟨r, hr, hrU⟩ := Metric.isOpen_iff.1 ho x hx
   set S := {t | ∃ V f, Cover U x V f ∧ ‖deriv f 0‖ = t}
-  have hlow : ∀ t ∈ S, r ≤ t := by
-    rintro _ ⟨V, f, h, rfl⟩
-    exact h.lower_deriv h.zero hr (h.base ▸ hrU)
-  obtain ⟨V0, f0, h0⟩ := initial_cover ho hx hR hbound
-  have hne : S.Nonempty := ⟨_, V0, f0, h0, rfl⟩
+  have hlow : ∀ t ∈ S, r ≤ t := fun _ ⟨V, f, h, e⟩ => e ▸ h.lower_deriv h.zero hr (by rwa [h.base])
+  have hne : S.Nonempty := (initial_cover ho hx hR hbound).elim fun _ ⟨_, h0⟩ => ⟨_, _, _, h0, rfl⟩
   set κ := 2 * √s / (1 + s)
   have h1 : √s < 1 := (Real.sqrt_lt' one_pos).2 (by simpa using hs')
-  have hκ : κ < 1 := by
-    rw [div_lt_one (by positivity)]
-    linarith [Real.sq_sqrt hs.le, pow_pos (sub_pos.2 h1) 2]
+  have hκ : κ < 1 := (div_lt_one (by positivity)).2 (by nlinarith [Real.sq_sqrt hs.le])
   obtain ⟨_, ⟨V, f, h, rfl⟩, hlt⟩ := exists_lt_of_csInf_lt hne ((lt_div_iff₀ (by positivity)).2
     (mul_lt_of_lt_one_right (hr.trans_le (le_csInf hne hlow)) hκ) : sInf S < sInf S / κ)
   refine ⟨V, f, h, fun w hw => by_contra fun hwV => ?_⟩
@@ -285,12 +280,9 @@ private theorem approximate_cover (ho : IsOpen U) (hx : x ∈ U)
   rw [deriv_comp _ (h.diffAt (by simpa [ψ_zero] using h.zero)) ((ψ_diff hbD).differentiableAt
     (open_D.mem_nhds zero_D)), norm_mul, ψ_zero, ψ_deriv hbD] at this
   have ht : ‖b‖ < √s := (Real.lt_sqrt (norm_nonneg _)).2 (by simpa [norm_pow] using hw)
-  have hq : 2 * ‖b‖ / (1 + ‖b‖ ^ 2) ≤ κ := by
-    rw [div_le_div_iff₀ (by positivity) (by positivity)]
-    nlinarith [Real.sq_sqrt hs.le, mul_nonneg (sub_nonneg.2 ht.le)
-      (sub_nonneg.2 ((mul_le_of_le_one_right (norm_nonneg _) h1.le).trans (ht.trans h1).le))]
-  linarith [mul_le_mul_of_nonneg_left hq (norm_nonneg (deriv f 0)),
-    (lt_div_iff₀ (by positivity)).1 hlt]
+  have hq : 2 * ‖b‖ / (1 + ‖b‖ ^ 2) ≤ κ := (div_le_div_iff₀ (by positivity) (by positivity)).2 <| by
+    nlinarith [Real.sq_sqrt hs.le, mul_pos (sub_pos.2 ht) (sub_pos.2 h1), norm_nonneg b]
+  nlinarith [hq, (lt_div_iff₀ (by positivity)).1 hlt, norm_nonneg (deriv f 0)]
 
 /-! ## Taking limits -/
 

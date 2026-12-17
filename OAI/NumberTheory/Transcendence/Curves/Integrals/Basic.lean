@@ -286,13 +286,9 @@ theorem iteratedIntegral_add (γ : πpath x y) (u : List (OneForm C)) (ω η : O
   induction u generalizing y with
   | nil | cons α u ih =>
     simp only [List.nil_append, List.cons_append]
-    revert y
-    apply PathFn.unique_all
-    · simp
-    · intro y γ
-      exact ⟨_, iteratedIntegral_deriv_cons ..,
-        ((iteratedIntegral_deriv_cons ..).add (iteratedIntegral_deriv_cons ..)).congr
-          (fun _ _ _ _ => by simp [*, add_mul, mul_add])⟩
+    refine PathFn.unique_all (by simp) (fun y γ => ⟨_, iteratedIntegral_deriv_cons ..,
+      ((iteratedIntegral_deriv_cons ..).add (iteratedIntegral_deriv_cons ..)).congr
+        (fun _ _ _ _ => by simp [*, add_mul, mul_add])⟩) γ
 
 theorem iteratedIntegral_smul (γ : πpath x y) (u : List (OneForm C)) (c : ℂ) (ω : OneForm C)
     (v : List (OneForm C)) :
@@ -301,13 +297,9 @@ theorem iteratedIntegral_smul (γ : πpath x y) (u : List (OneForm C)) (c : ℂ)
   induction u generalizing y with
   | nil | cons α u ih =>
     simp only [List.nil_append, List.cons_append]
-    revert y
-    apply PathFn.unique_all
-    · simp
-    · intro y γ
-      exact ⟨_, iteratedIntegral_deriv_cons ..,
-        ((iteratedIntegral_deriv_cons ..).const_mul c).congr
-          (fun _ _ _ _ => by simp [*, mul_assoc, mul_left_comm])⟩
+    refine PathFn.unique_all (by simp) (fun y γ => ⟨_, iteratedIntegral_deriv_cons ..,
+      ((iteratedIntegral_deriv_cons ..).const_mul c).congr
+        (fun _ _ _ _ => by simp [*, mul_assoc, mul_left_comm])⟩) γ
 
 /-- Linear in one slot, surrounded by fixed lists. -/
 def iteratedSlot (γ : πpath x y) (u v : List (OneForm C)) : OneForm C →ₗ[ℂ] ℂ where

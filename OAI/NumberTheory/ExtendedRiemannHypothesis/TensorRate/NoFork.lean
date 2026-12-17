@@ -154,25 +154,19 @@ lemma walk {h : ℝ} (hh : 0 < h) (n i j : ℕ) (hn : i+j ≤ n)
     p.d z w ^ 2 ≤ ((i:ℝ)*h - j*h)^2 + ((i:ℝ)+j) * h^2 := by
   induction n using Nat.strong_induction_on generalizing i j S x y z w with
   | ind n ih =>
-    cases i
-    · simp only [Nat.cast_zero,zero_mul,zero_sub,neg_sq,zero_add] at hz ⊢
-      refine le_add_of_le_of_nonneg (pow_le_pow_left₀ (p.d_nonneg ..) ?_ _) (by positivity)
-      linarith only [PlacementMetric.triangle p z y w, hz.2, hw.2, p.d_symm y w]
-    cases j
-    · simp only [Nat.cast_zero,zero_mul,sub_zero,add_zero] at hw ⊢
-      refine le_add_of_le_of_nonneg (pow_le_pow_left₀ (p.d_nonneg ..) ?_ _) (by positivity)
-      linarith only [PlacementMetric.triangle p z y w, hz.2, hw.2, p.d_symm y w]
+    cases i <;> cases j
+    case zero.zero | zero.succ | succ.zero =>
+      simp only [Nat.cast_zero, zero_mul] at hz hw ⊢
+      nlinarith [PlacementMetric.triangle p z y w, hz.2, hw.2, p.d_symm y w, p.d_nonneg z w]
     rename_i i j
-    obtain ⟨p',rfl,ez,hz'⟩ := advance p (a := i*h) (by positivity) hh
-      (by rwa [Nat.cast_succ,add_mul,one_mul] at hz)
-    obtain ⟨q,rfl,ew,hw'⟩ := advance p' (a := j*h) (by positivity) hh
-      (by rwa [arm_pull,Nat.cast_succ,add_mul,one_mul] at hw)
-    simp only [Price.d_pull, arm_pull] at ez hw hz hz' ⊢
+    obtain ⟨r, rfl, ez, u⟩ := advance p (a := i*h) (by positivity) hh (by simpa [add_mul] using hz)
+    obtain ⟨q, rfl, ew, hw'⟩ := advance r (a := j*h) (by positivity) hh
+      (by simpa [arm_pull, add_mul] using hw)
+    simp only [Price.d_pull, arm_pull, Nat.cast_succ] at ez hw hz u ⊢
     have s := shift q (x := some (some x)) (y := some (some y)) hh (ez := ez) (ew := ew)
-      (by linear_combination hz'.2 + hz.1 - h * Nat.cast_succ (R := ℝ) i)
-      (by linear_combination hw'.2 + hw.1 - h * Nat.cast_succ (R := ℝ) j)
-    have a := ih (n-1) (by omega) i (j+1) (by omega) q hz' hw
-    have b := ih (n-1) (by omega) (i+1) j (by omega) q hz hw'
+      (by linear_combination u.2 + hz.1) (by linear_combination hw'.2 + hw.1)
+    have a := ih (n-1) (by omega) i (j+1) (by omega) q u (by exact_mod_cast hw)
+    have b := ih (n-1) (by omega) (i+1) j (by omega) q (by exact_mod_cast hz) hw'
     push_cast at a b ⊢
     nlinarith [pow_le_pow_left₀ (mul_nonneg zero_le_two (q.d_nonneg ..)) s 2,
       sq_nonneg (q.d (some none) (some (some w)) - q.d (some (some z)) none)]

@@ -115,19 +115,16 @@ private lemma bound_aux (n : ℕ) (hx : Controlled D.d x)
     have hc := hx.sub hy.ctrl
     have e := D.add hc hy.ctrl
     rw [sub_add_cancel, D.indicator hy, add_zero] at e
-    rw [e]
-    apply ih hc
+    refine e ▸ ih hc ?_ ?_
     · refine D.le D.ctrl.neg hc fun v => ?_
       rw [map_sub, hy.eval]
       split_ifs with h
-      · rw [map_neg, le_sub_iff_add_le, neg_add_cancel]
-        exact le_of_lt h
+      · simpa [le_sub_iff_add_le] using h.le
       · exact (L.eval_mono _ hl).trans_eq (sub_zero _).symm
     · refine D.le hc (D.ctrl.nsmul n) fun v => ?_
       rw [map_sub, hy.eval]
       split_ifs with h
-      · rw [sub_le_iff_le_add, ← map_add, ← succ_nsmul]
-        exact L.eval_mono _ hu
+      · simpa [sub_le_iff_le_add, add_one_mul] using L.eval_mono _ hu
       · exact (sub_zero _).trans_le ((not_lt.1 h).trans (L.eval_nonneg (nsmul_nonneg D.nonneg _) _))
 
 private lemma bound (hx : Controlled D.d x) : D.err x ≤ st (L.mean D.d) := by

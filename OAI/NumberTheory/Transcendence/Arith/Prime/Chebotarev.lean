@@ -78,13 +78,12 @@ public theorem UpperNorm.assemblyStep [Thesis.LTheory.{0}] : UpperNorm := by
   intro K L _ _ _ _ _ _ hopen
   let i := algebraMap K L
   let U := Idele.diag.range ⊔ (Idele.normMap i).range
-  have hd : Idele.diag.range ≤ U := le_sup_left
   have hu : IsOpen (U : Set (Idele K)) := Subgroup.isOpen_mono le_sup_right hopen
-  have := Idele.finiteIndex hu hd
+  have := Idele.finiteIndex hu le_sup_left
 
   -- Density of the primes where all characters take value 1.
   let A := Hecke.ann U
-  have hcard : Nat.card A = U.index := Hecke.card_ann hu hd
+  have hcard : Nat.card A = U.index := Hecke.card_ann hu le_sup_left
   have : Finite A := Nat.finite_of_card_ne_zero (hcard ▸ Subgroup.FiniteIndex.index_ne_zero)
   suffices (1 : ℂ).re ≤ Module.finrank K L * ((Nat.card A : ℂ)⁻¹).re by
     rw [hcard, ← Complex.ofReal_natCast, ← Complex.ofReal_inv, Complex.ofReal_re, Complex.one_re,
@@ -92,10 +91,7 @@ public theorem UpperNorm.assemblyStep [Thesis.LTheory.{0}] : UpperNorm := by
     exact_mod_cast this
   -- These include the contractions of all primes of absolute local degree one.
   refine le_pullback (orthogonality A.subtype A.subtype_injective 1)
-    ((hasMean_one (K := L)).degreeOne (by simp))
-    (by
-      intro
-      split <;> simp) fun w => ?_
+    ((hasMean_one (K := L)).degreeOne (by simp)) (fun _ => by split <;> simp) fun w => ?_
   rcases ne_or_eq w.deg 1 with hw | hw
   · simp [hw, apply_ite Complex.re, ite_nonneg]
 

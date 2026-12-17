@@ -72,12 +72,10 @@ lemma traceSum_hat {s : Set (Adele K)}
       map_zero_eq_one' := by simp
       map_add_eq_mul' := fun x y => by rw [mul_add, AddChar.map_add_eq_mul] }
   let P (y : Adele K) := ∑' x : K, tensor f (D x + y)
-  have hp : P 0 = traceSum f := by simp [P, D, traceSum]
-  rw [← hp]
+  rw [show traceSum f = P 0 by simp [P, D, traceSum]]
   have := Adele.compact_quotient K
-  have hχ (i : K) : ∀ x : Adele.principal K, χ i x = 1 := by
-    rintro ⟨_, a, rfl⟩
-    exact (congrArg Adele.psi (map_mul D i a).symm).trans (Adele.psi_diag _)
+  have hχ (i : K) : ∀ x : Adele.principal K, χ i x = 1 := fun ⟨_, a, rfl⟩ =>
+    (congrArg Adele.psi (map_mul D i a).symm).trans (Adele.psi_diag _)
   refine quotient_series hs hvol χ (fun _ => Adele.continuous_psi.comp
     (continuous_const.mul continuous_id)) (fun x => by simp [χ, D])
     (fun i j x => by simp [χ, D, add_mul, AddChar.map_add_eq_mul]) (fun _ _ => Adele.norm_psi _)
@@ -91,12 +89,10 @@ lemma traceSum_hat {s : Set (Adele K)}
   have he : g = (fun y => tensor f y * Adele.psi (-(D i * y))) := funext fun y => by simp [g, χ, D]
   have hi : Integrable g (Adele.dx K) := he.symm ▸ (global_fourier hf (D i)).1
   have eq : (fun y => P y * χ (-i) y) =
-      fun y => ∑' x : K, g (Adele.principalEquiv K x +ᵥ y) := by
-    funext y
-    rw [← tsum_mul_right]
-    refine tsum_congr fun x => ?_
-    change _ = tensor f (D x + y) * χ (-i) ((Adele.principalEquiv K x).val + y)
-    rw [AddChar.map_add_eq_mul, hχ, one_mul]
+      fun y => ∑' x : K, g (Adele.principalEquiv K x +ᵥ y) := funext fun y =>
+    tsum_mul_right.symm.trans (tsum_congr fun x => by
+      change _ = tensor f (D x + y) * χ (-i) ((Adele.principalEquiv K x).val + y)
+      rw [AddChar.map_add_eq_mul, hχ, one_mul])
   rw [eq, (unfold_periodize_add hs (Adele.principalEquiv K) hi).2.1, he]
   exact (global_fourier hf _).2
 

@@ -66,13 +66,9 @@ theorem rounding (f : RealWorld.Cost ℚ) (hf : ∀ v, 0 ≤ f v) (N : ℤ) (hN 
   have hmn : (m v : ℝ) / N * step v ≤ f (.fin v) / N := (div_mul_eq_mul_div ..).trans_le
     (div_le_div_of_nonneg_right (hm' v) (by positivity))
   refine ⟨hg' (.fin v), ?_, fun y hy => ?_⟩
-  · refine (mul_le_mul_of_nonneg_right (Int.ceil_lt_add_one _).le (step_pos v).le).trans ?_
-    rw [add_mul, one_mul, add_comm]
-    gcongr
-  have hy' : |ord v y| ≤ m v := by
-    apply Int.le_floor.mpr
-    rw [le_div_iff₀ (step_pos v), Int.cast_abs]
-    rwa [logv_fin, abs_neg, abs_mul, abs_of_pos (step_pos v)] at hy
+  · nlinarith [Int.ceil_lt_add_one ((m v : ℝ) / N), step_pos v]
+  have hy' : |ord v y| ≤ m v := Int.le_floor.mpr <| (le_div_iff₀ (step_pos v)).mpr <| by
+    simpa [logv_fin, abs_mul, abs_of_pos (step_pos v)] using hy
   obtain ⟨n, hn⟩ := Menu.Truncate.shift hN hy'
   refine ⟨n, n.property.1, n.property.2, ?_⟩
   change |logv _ y + n.val * -(k v * step v)| ≤ _

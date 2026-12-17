@@ -85,17 +85,14 @@ private lemma of_regular (A : Type) [CommGroup A]
   obtain ⟨ha,hb⟩ := regular Gal(L/K) A hg
   rw [← field_h0, ← transfer _ _ hg (H90_prod _ _ ha (H90_Z g)) (field_H90 K L hg) f,
     h0_prod, hb, one_mul, h0_Z, ← Nat.card_eq_fintype_card, IsGalois.card_aut_eq_finrank]
-  · refine (injective_iff_map_eq_one f).mpr ?_
-    rintro ⟨x,n⟩ (e : j x * u ^ n.toAdd = 1)
+  · refine (injective_iff_map_eq_one f).mpr fun ⟨x, n⟩ e ↦ ?_
     have hz : n = 1 := Multiplicative.toAdd.injective ((zpow_right_strictMono₀ hu).injective
-      (by simpa [norm_mul, hn] using congrArg (fun y : Lˣ ↦ ‖(y : L)‖) e))
-    exact Prod.ext (hi (by simpa [hz] using e)) hz
-  · refine field_index_ne_zero _ (f.range.isOpen_of_mem_nhds (g := 1) ?_) u
-      ⟨(1, Multiplicative.ofAdd 1), by simp [f]⟩ hu
-    exact mem_of_superset ho fun _ ⟨x, hx⟩ ↦ ⟨(x,1), by simp [f, ← hx]⟩
+      (by simpa [f, norm_mul, hn] using congrArg (fun y : Lˣ ↦ ‖(y : L)‖) e))
+    exact Prod.ext (hi (by simpa [f, hz] using e)) hz
+  · exact field_index_ne_zero _ (f.range.isOpen_of_mem_nhds (g := 1) (mem_of_superset ho
+      fun _ ⟨x, hx⟩ ↦ ⟨(x, 1), by simp [f, ← hx]⟩)) u ⟨(1, Multiplicative.ofAdd 1), by simp [f]⟩ hu
   · rintro g ⟨x,n⟩
-    change field K L g (j x * u ^ n.toAdd) = _
-    rw [map_mul, map_zpow, show field K L g u = u from Units.ext (g.commutes t), he]
+    simp [f, map_zpow, show field K L g u = u from Units.ext (g.commutes t), he]
     rfl
 
 lemma nonarch_index [CompleteSpace K]
@@ -121,19 +118,16 @@ lemma nonarch_index [CompleteSpace K]
     ((pi_norm_lt_iff hδ).mpr fun g ↦ (x g).toAdd.property)))
   let j := MonoidHom.mk' (fun x ↦ f (e (val x))) fun x y ↦
     (congrArg f (map_add e (val x) (val y))).trans (hf _ _ (hv x) (hv y))
-  refine of_regular K L _ j ?_ ?_ (fun x ↦ hn _ (hv x)) ?_
+  refine of_regular K L _ j ?_ ?_ (fun x ↦ hn _ (hv x)) fun g x ↦ ?_
   · exact fun x y hxy ↦ funext fun g ↦ Multiplicative.toAdd.injective (Subtype.ext (congrFun
       (e.injective (hi (mem_ball_zero_iff.mpr (hv x)) (mem_ball_zero_iff.mpr (hv y)) hxy)) g))
   · obtain ⟨t,ht,hsub⟩ := Metric.mem_nhds_iff.mp
       (e.symm.continuous.continuousAt (x := 0) (by simpa using Metric.ball_mem_nhds _ hδ))
-    refine mem_of_superset (ho t ht) ?_
-    rintro _ ⟨y,hy,rfl⟩
+    refine mem_of_superset (ho t ht) (Set.image_subset_iff.mpr fun y hy ↦ ?_)
     have hy' := (pi_norm_lt_iff hδ).mp (mem_ball_zero_iff.mp (hsub hy))
     exact ⟨fun g ↦ Multiplicative.ofAdd ⟨_,hy' g⟩, congrArg f (e.apply_symm_apply y)⟩
-  · intro g x
-    have m (a) : g (b a) = b (g*a) := by
-      rw [IsGalois.normalBasis_apply a, IsGalois.normalBasis_apply (g*a)]
-      rfl
+  · have m (a) : g (b a) = b (g*a) := by
+      simp [b, IsGalois.normalBasis_apply a, IsGalois.normalBasis_apply (g * a)]
     have w : g (e (val x)) = e (val (perm _ _ _ g x)) := by
       change g (b.equivFun.symm _) = b.equivFun.symm _
       rw [b.equivFun_symm_apply, b.equivFun_symm_apply, map_sum]

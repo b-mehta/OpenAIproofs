@@ -176,28 +176,25 @@ public lemma short_label {u : LabelData I A} (hx : ∀ i, Short (M ^ 2 * r) (u.x
     (hy : ∀ a i, Short (M ^ 12 * r) (u.y a i))
     (ht : ∀ a, Short (M ^ 12 * r) (u.t a)) :
     Short (M ^ 20 * r) (C.z u.x) ∧ ∀ i, Short (M ^ 20 * r) (C.label u i) := by
-  have hm : 1 ≤ M := (by linarith only [h.n0] : 1 ≤ n).trans h.n_le
-  have grow {i j : ℕ} (ij : i ≤ j) : M ^ i * r ≤ M ^ j * r :=
-    mul_le_mul_of_nonneg_right (pow_le_pow_right₀ hm ij) (zero_le_one.trans h.one)
+  have grow {i j : ℕ} (ij : i ≤ j) : M ^ i * r ≤ M ^ j * r := mul_le_mul_of_nonneg_right
+    (pow_le_pow_right₀ ((by linarith [h.n0] : 1 ≤ n).trans h.n_le) ij) (zero_le_one.trans h.one)
   have hz := h.short_z hx
   have hj := h.short_j hx
   have twist : Short (M ^ 19 * r) (C.twist u.x) := (hz.pow _).mono
     (by scl unfold [denominatorExponent] only [h.scale, h.n0, h.n_le, h.ci, h.one])
-  have retractionFactor : Short (M ^ 19 * r) (C.retractionFactor u) :=
-    ((hz.pow _).mul (hw.pow _)).mono
-      (by scl unfold [homogenizingExponent] only [h.scale, h.n0, h.n_le, h.ci, h.one])
+  have rf : Short (M ^ 19 * r) (C.retractionFactor u) := ((hz.pow _).mul (hw.pow _)).mono
+    (by scl unfold [homogenizingExponent] only [h.scale, h.n0, h.n_le, h.ci, h.one])
   have lin : Short (M ^ 19 * r) (C.linear u) := (Short.sum (fun a => (ht a).mul (hj a))).mono
     (by scl only [h.n0, h.n_le, h.ca, h.one])
   have jac := (hj C.star).mono (grow (j := 19) (by decide))
   have add₃ : M ^ 19 * r + M ^ 19 * r + M ^ 19 * r ≤ M ^ 20 * r := by
     scl only [h.n0, h.n_le, h.one]
-  have add₂ : M ^ 19 * r + M ^ 19 * r ≤ M ^ 20 * r := by
-    scl only [h.n0, h.n_le, h.one]
+  have add₂ : M ^ 19 * r + M ^ 19 * r ≤ M ^ 20 * r := by scl only [h.n0, h.n_le, h.one]
   refine ⟨hz.mono (grow (by decide)), fun i => ?_⟩
   cases i
   exacts [(hx _).mono (grow (by decide)), hw.mono (grow (by decide)),
     (hy _ _).mono (grow (by decide)), (ht _).mono (grow (by decide)),
-    (lin.mul twist).mono add₂, ((lin.mul retractionFactor).mul jac).mono add₃,
+    (lin.mul twist).mono add₂, ((lin.mul rf).mul jac).mono add₃,
     (jac.mul twist).mono add₂]
 
 end Bounds

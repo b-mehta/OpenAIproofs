@@ -189,21 +189,18 @@ theorem joinCables_limited [∀ p, Finite (V p)] : (s.joinCables hp).Limited (s.
     have other : port ∉ Set.range (s.cableStub hp p) :=
       (s.not_mem_cableStub_iff ..).mpr fun _ t' h =>
         Option.some.inj (((hp p).terminal_root t).symm.trans h) ▸ ht
-    rw [s.joinCables_flip_other hp p port other]
-    simp [port]
+    simp [port, s.joinCables_flip_other hp p port other]
   have panelArea p : totalArea (row p) = ∑ i, cableArea p i := by
     rw [(hp p).disk, List.map_ofFn]
     · exact blocks (atTerm p) (pre p) (fun i => tested (p,i))
     refine ⟨fun v => hu.sum ⟨p,v⟩, fun port hm => ?_⟩
     have other : port ∉ Set.range (s.cableStub hp p) := fun ⟨ij, h⟩ =>
       hm (h ▸ List.mem_ofFn.mpr ⟨s.cableTerm a ij.1 ij.2,rfl⟩)
-    dsimp only [row,Function.comp_apply]
-    rw [← s.joinCables_flip_other hp p port other]
+    simp only [row, Function.comp_apply, ← s.joinCables_flip_other hp p port other]
     exact hu.neg _ (by simp)
   rw [totalArea_sigma]
   change ∑ p, totalArea (row p) = 0
-  simp only [panelArea]
-  rw [Finset.sum_comm]
+  rw [Finset.sum_congr rfl fun p _ => panelArea p, Finset.sum_comm]
   refine Finset.sum_eq_zero fun i _ => neg_eq_self.mp ?_
   let perm := Function.Involutive.toPerm (s.neighbor · i) fun p => s.neighbor_neighbor p i
   rw [← Finset.sum_neg_distrib]

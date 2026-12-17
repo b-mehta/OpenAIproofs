@@ -93,13 +93,10 @@ private lemma span_all [Fintype ι]
       ⟨fun j => seqGerm U (r (col C.J j)), funext fun i => ?_⟩
     rw [Finset.sum_apply, disc_apply, Function.comp_apply, Function.comp_apply,
       hf _ (.inl ⟨i,rfl⟩), hf _ (.inr ⟨i,rfl⟩)]
-    change ∑ j, Germ.coeRingHom U.toFilter
-      (r (col C.J j) * C.dir i j) = seqGerm U (r i)
-    rw [← map_sum]
-    exact Germ.coe_eq.mpr (.of_forall fun n => (Finset.sum_apply ..).trans (on_plane _ D i).symm)
+    exact (map_sum (Germ.coeRingHom U.toFilter) (fun j => r (col C.J j) * C.dir i j) _).symm.trans
+      (Germ.coe_eq.mpr (.of_forall fun n => (Finset.sum_apply ..).trans (on_plane _ D i).symm))
   · refine ⟨i₀, fun h => ?_⟩
-    rw [hf _ (.inl ⟨_,rfl⟩)] at h
-    obtain ⟨n, hn⟩ := (Germ.coe_eq.mp h).exists
+    obtain ⟨n, hn⟩ := (Germ.coe_eq.mp (hf _ (.inl ⟨_, rfl⟩) ▸ h)).exists
     exact hD (by rwa [← (C.day n).moves])
 
 private lemma k_grows : Tendsto (fun n => (C.day n).k) U atTop :=

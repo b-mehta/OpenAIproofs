@@ -45,33 +45,18 @@ theorem criterion (a : I → J → ℝ) (ha : ∀ i j, a i j ^ 2 = 1)
     obtain ⟨x, hx⟩ : ∃ x : I → ℝ, ∀ i, ∑ j ∈ s, a i j * v j = x i := ⟨_, fun _ => rfl⟩
     simp only [Finset.sum_insert hr, hx] at ih ⊢
     have nr {j} (hj : j ∈ s) : r ≠ j := fun h ↦ hr (h.symm ▸ hj)
-    have step (b : I → ℝ) (hb : ∀ j ∈ s, ∑ i, b i * a i j = 0) : ∑ i, b i * x i = 0 := by
-      simp only [← hx, Finset.mul_sum]
-      rw [Finset.sum_comm]
-      exact Finset.sum_eq_zero fun j hj ↦ by
-        simp_rw [← mul_assoc, ← Finset.sum_mul, hb j hj, zero_mul]
-    have sum_zero : ∑ i, a i r * x i = 0 := step _ fun j hj ↦ (Finset.sum_congr rfl fun i _ ↦ by
-      rw [mul_assoc (a i r * _), ← pow_two, ha, mul_one]).trans (hz r j j j (nr hj) (nr hj) (nr hj))
+    have step (b : I → ℝ) : ∑ i, b i * x i = ∑ j ∈ s, (∑ i, b i * a i j) * v j := by
+      simp [← hx, Finset.mul_sum, ← mul_assoc, ← Finset.sum_mul, Finset.sum_comm]
+    have sum_zero : ∑ i, a i r * x i = 0 := (step _).trans <| Finset.sum_eq_zero fun j hj ↦ by
+      simpa [mul_assoc, ← sq, ha] using congrArg (· * v j) (hz r j j j (nr hj) (nr hj) (nr hj))
     have cube_zero : ∑ i, a i r * x i ^ 3 = 0 := by
-      simp only [pow_succ, pow_zero, one_mul, ← mul_assoc]
-      refine step _ (fun j hj ↦ ?_)
-      simp_rw [mul_right_comm _ (x _) (a _ j)]
-      refine step _ (fun k hk ↦ ?_)
-      simp_rw [mul_right_comm _ (x _) (a _ k)]
-      exact step _ (fun l hl ↦ hz r j k l (nr hj) (nr hk) (nr hl))
+      simp +contextual [pow_succ, ← mul_assoc, step, mul_right_comm _ (x _), hz, nr]
     refine ⟨?_, ?_⟩
-    · have id (i : I) : (a i r * v r + x i) ^ 2 =
-          v r ^ 2 + 2 * v r * (a i r * x i) + x i ^ 2 := by
-        linear_combination (v r ^ 2) * ha i r
-      simp only [id, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const,
-        Finset.card_univ, nsmul_eq_mul, sum_zero, ih.1]
-      ring
-    · have id (i : I) : (a i r * v r + x i) ^ 4 = v r ^ 4 + 4 * v r ^ 3 * (a i r * x i) +
-          6 * v r ^ 2 * x i ^ 2 + 4 * v r * (a i r * x i ^ 3) + x i ^ 4 := by
-        linear_combination ((a i r ^ 2 + 1) * v r ^ 4 + 4 * a i r * v r ^ 3 * x i +
-          6 * v r ^ 2 * x i ^ 2) * ha i r
-      simp only [id, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const,
-        Finset.card_univ, nsmul_eq_mul, sum_zero, cube_zero, ih.1]
+    · have id i : (a i r * v r + x i) ^ 2 = v r ^ 2 + 2 * v r * (a i r * x i) + x i ^ 2 := by grind
+      simp [id, Finset.sum_add_distrib, ← Finset.mul_sum, sum_zero, ih.1, mul_add]
+    · have id i : (a i r * v r + x i) ^ 4 = v r ^ 4 + 4 * v r ^ 3 * (a i r * x i) +
+          6 * v r ^ 2 * x i ^ 2 + 4 * v r * (a i r * x i ^ 3) + x i ^ 4 := by grind
+      simp [id, Finset.sum_add_distrib, ← Finset.mul_sum, sum_zero, cube_zero, ih.1]
       linear_combination ih.2 + (by positivity : 0 ≤ 2 * (card I : ℝ) * v r ^ 4)
 
 end Criterion
@@ -112,26 +97,17 @@ lemma bch [Fintype F] {J : Type*} [Fintype J] (x : J ↪ F) :
   classical
   obtain ⟨χ, hχ⟩ := exists_char (F := F)
   let A (i : F × F) (j : J) := χ (i.1 * x j + i.2 * x j ^ 3)
-  have hsq (i : F × F) (j : J) : A i j ^ 2 = 1 := by
-    simp [A, pow_two, ← AddChar.map_add_eq_mul, CharTwo.add_self_eq_zero]
-  refine ⟨A, fun i j ↦ ?_, ?_⟩
-  · rcases sq_eq_one_iff.mp (hsq i j) with h | h <;> simp [h]
+  have hsq i j : A i j ^ 2 = 1 := by simp [A, ← AddChar.map_nsmul_eq_pow, CharTwo.two_eq_zero]
   have hcrit := criterion (fun i j ↦ (A i j : ℝ)) (fun i j ↦ by exact_mod_cast hsq i j)
-  suffices hz : ∀ r j k l, r ≠ j → r ≠ k → r ≠ l →
-      ∑ i, (A i r : ℝ) * A i j * A i k * A i l = 0 from
-    ⟨fun v ↦ (hcrit hz v Finset.univ).1, fun v ↦ (hcrit hz v Finset.univ).2⟩
-  intro r j k l hj hk hl
+  refine (fun hz ↦ ⟨A, fun i j ↦ (abs_pow_eq_one _ two_ne_zero).mp (by simp [hsq]),
+    fun v ↦ (hcrit hz v _).1, fun v ↦ (hcrit hz v _).2⟩) fun r j k l hj hk hl ↦ ?_
   norm_cast
-  let a := x r + x j + x k + x l
-  let b := x r ^ 3 + x j ^ 3 + x k ^ 3 + x l ^ 3
-  have hprod (i : F × F) : A i r * A i j * A i k * A i l = χ (i.1 * a) * χ (i.2 * b) := by
-    simp only [A, a, b, ← AddChar.map_add_eq_mul]
+  have hprod (i : F × F) : A i r * A i j * A i k * A i l =
+      χ (i.1 * (x r + x j + x k + x l)) * χ (i.2 * (x r ^ 3 + x j ^ 3 + x k ^ 3 + x l ^ 3)) := by
+    simp only [A, ← AddChar.map_add_eq_mul]
     ring_nf
-  simp_rw [hprod, sum_prod_type, ← Finset.mul_sum, ← Finset.sum_mul, AddChar.sum_mulShift a hχ,
-    AddChar.sum_mulShift b hχ]
-  have hb : a = 0 → b ≠ 0 :=
-    sidon _ _ _ _ (x.injective.ne hj) (x.injective.ne hk) (x.injective.ne hl)
-  by_cases ha : a = 0 <;> simp [ha, hb]
+  simp_rw [hprod, sum_prod_type, ← Fintype.sum_mul_sum, AddChar.sum_mulShift _ hχ]
+  simpa using mt (sidon _ _ _ _ (x.injective.ne hj) (x.injective.ne hk) (x.injective.ne hl))
 
 end BCH
 end Signs

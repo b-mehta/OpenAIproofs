@@ -51,11 +51,8 @@ lemma sparse [Finite X] [Nonempty X] [Finite Y] [Nonempty Y] {x : X → K} {y : 
   obtain ⟨f,lf,ef⟩ := extend_local (fun i j a => (hl i j a).mp)
   obtain ⟨g,lg,eg⟩ := extend_local (fun i j a => (hl i j a).mpr)
   let z (j : X × Y) := if ∃ i, (p i, q i) = j then x j.1 else 0
-  have ex : x = z ∘ (fun j => (j,f j)) := funext fun j => by
-    dsimp [z]
-    split_ifs with c
-    · rfl
-    · exact by_contra fun h => c ((hx j h).elim fun i e => ⟨i, by rw [← e, ef]⟩)
+  have ex : x = z ∘ (fun j => (j,f j)) := funext fun j => (ite_eq_left_iff.2 fun c =>
+    by_contra fun h => c ((hx j (Ne.symm h)).elim fun i e => ⟨i, by simp [← e, ef]⟩)).symm
   have ey : y = z ∘ (fun j => (g j,j)) := funext fun j => by
     dsimp [z]
     split_ifs with c
@@ -63,7 +60,7 @@ lemma sparse [Finite X] [Nonempty X] [Finite Y] [Nonempty Y] {x : X → K} {y : 
       obtain rfl : q i = j := congrArg Prod.snd h
       rw [eg,he]
     · exact by_contra fun h => c ((hy j h).elim fun i e => ⟨i, by rw [← e, eg]⟩)
-  rw [ex,ey]
+  rw [ex, ey]
   trans P.ρ (LX.prod LY) z
   · exact P.embed (LX.local_id.prod lf) (fun _ _ e => congrArg Prod.fst e) z
       fun j n => ite_eq_right fun ⟨i, e⟩ => n ⟨p i, e ▸ Prod.ext rfl (ef _)⟩

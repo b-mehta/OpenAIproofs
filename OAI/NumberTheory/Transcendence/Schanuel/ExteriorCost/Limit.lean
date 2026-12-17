@@ -535,12 +535,9 @@ lemma extract {ι : Type} {l : Filter ι} {d : ι → ℕ}
     (hg : ∀ μ ∈ Ioc (0:ℝ) 1, Tendsto (fun i => gap (p i) (h i) μ) l (𝓝 G)) :
     Tendsto (fun i => p i (first (d i)) - h i * Real.log (d i)) l (𝓝 G) := by
   have pos := hh.eventually_gt_atTop 0
-  have act (μ) (hμ : μ ∈ Ioc (0:ℝ) 1) : Tendsto (fun i => activation (p i) (h i) μ) l (𝓝 G) := by
-    have : Tendsto (fun i => h i / mass (d i) μ) l atTop :=
-      tendsto_atTop_mono' l (pos.mono fun i hi =>
-        div_le_div_of_nonneg_left hi.le (mass_pos (hd i) μ) (mass_le (hd i) hμ.1))
-        (hh.atTop_div_const hμ.1)
-    exact ((bump_limit this).2 (hg μ hμ)).congr'
+  have act (μ) (hμ : μ ∈ Ioc (0:ℝ) 1) : Tendsto (fun i => activation (p i) (h i) μ) l (𝓝 G) :=
+    ((bump_limit (tendsto_atTop_mono' l (pos.mono fun i hi => div_le_div_of_nonneg_left hi.le
+      (mass_pos (hd i) μ) (mass_le (hd i) hμ.1)) (hh.atTop_div_const hμ.1))).2 (hg μ hμ)).congr'
       (pos.mono fun i hi => (activation_eq (hd i) hi hμ.1 _).symm)
   have near {f : ℝ → ℝ} (hf : Continuous f) (h0 : f 0 = G) {S : Set ℝ} (hS : S ∈ 𝓝 G) :
       ∃ μ ∈ Ioc (0:ℝ) 1, f μ ∈ S :=
@@ -550,8 +547,8 @@ lemma extract {ι : Type} {l : Filter ι} {d : ι → ℕ}
     (pos.mono fun i hi => coeff_first (hd i) hi _))
   · obtain ⟨μ, hμ, hlt⟩ := near (f := fun μ => G - G * rexp 1 * μ) (by fun_prop) (by simp)
       (Ioi_mem_nhds ha)
-    have := (act μ hμ).sub (((act 1 ⟨one_pos, le_rfl⟩).mul_const (rexp 1)).mul_const μ)
-    filter_upwards [this.eventually (Ioi_mem_nhds hlt), pos, hp] with i hi hpos hpi
+    filter_upwards [((act μ hμ).sub (((act 1 ⟨one_pos, le_rfl⟩).mul_const (rexp 1)).mul_const
+      μ)).eventually (Ioi_mem_nhds hlt), pos, hp] with i hi hpos hpi
     exact hi.trans_le (coeff_sandwich (hd i) hpos hpi hμ).1
   · obtain ⟨μ, hμ, hlt⟩ := near (f := fun μ => G * rexp μ) (by fun_prop) (by simp)
       (Iio_mem_nhds hb)
@@ -584,21 +581,17 @@ lemma compare_limit {d : ι → ℕ}
     Tendsto (fun z : ι × ℝ =>
       p z.1 z.2 (first (d z.1)) - z.2 * Real.log (d z.1))
       (l.curry atTop) (𝓝 (gaussianCall σ s)) := by
-  have L : Tendsto Prod.fst (l.curry (atTop : Filter ℝ)) l := tendsto_fst.mono_left curry_le_prod
-  have H : Tendsto Prod.snd (l.curry (atTop : Filter ℝ)) atTop :=
-    tendsto_snd.mono_left curry_le_prod
+  have L := tendsto_fst.mono_left (curry_le_prod (l := l) (m := (atTop : Filter ℝ)))
+  have H := tendsto_snd.mono_left (curry_le_prod (l := l) (m := (atTop : Filter ℝ)))
   have pos := H.eventually (eventually_gt_atTop 0)
   refine extract (d := fun z : ι × ℝ => d z.1) (fun z => hd z.1) H (fun z => p z.1 z.2)
     (pos.mono fun z hz => (hp _ _ hz).toLower) fun μ hμ => ?_
-  have sl : Tendsto (fun i => slack (t i) (u i)) l (𝓝 0) := by
-    simpa [slack] using ht.abs.add hu.abs
-  have hsl i : 0 ≤ slack (t i) (u i) := add_nonneg (abs_nonneg _) (abs_nonneg _)
+  have sl : Tendsto (fun i => slack (t i) (u i)) l (𝓝 0) := by simpa [slack] using ht.abs.add hu.abs
+  have bd (i) : ‖(mass (d i) μ)⁻¹‖ ≤ (μ / 2)⁻¹ := by
+    simpa [abs_of_pos (mass_pos (hd i) μ)] using inv_anti₀ (half_pos hμ.1) (mass_lower (hd i) hμ)
   have err : Tendsto (fun i => C * slack (t i) (u i) / mass (d i) μ) l (𝓝 0) := by
-    refine squeeze_zero_norm (fun i => ?_) (mul_zero (|C| / (μ / 2)) ▸ sl.const_mul _)
-    rw [norm_div, norm_mul, Real.norm_eq_abs, Real.norm_of_nonneg (hsl i),
-      Real.norm_of_nonneg (mass_pos (hd i) μ).le, mul_div_right_comm]
-    exact mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_left (abs_nonneg _) (half_pos hμ.1)
-      (mass_lower (hd i) hμ)) (hsl i)
+    simpa [div_eq_mul_inv] using (mul_zero C ▸ sl.const_mul C).zero_mul_isBoundedUnder_le
+      (isBoundedUnder_of ⟨_, bd⟩)
   have ex (b : ι → ℝ) (hb : Tendsto b l (𝓝 0)) := excess_limit s
     (.of_forall fun i => strike_nonneg (hd i) hμ) ht hu hb (hv μ hμ)
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le'

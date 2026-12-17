@@ -44,8 +44,7 @@ private lemma sampleBound (mp : ExteriorCost.MidpointBound) : SampleBound := by
   let f := (r.shearPacket c₀ z₀).galois p.σ
   have mat : f.mat = (r.shearPacket d (exp r.decayExponent)).mat :=
     Matrix.ext fun x ⟨y,b⟩ => (r.map_shearPacket p.σ c₀ z₀ x y b).trans
-      (congrArg₂ (fun c z => (r.shearPacket c z).mat x (y,b))
-        (AlgEquiv.apply_symm_apply p.σ _) (AlgEquiv.apply_symm_apply p.σ _))
+      (by rw [AlgEquiv.apply_symm_apply, AlgEquiv.apply_symm_apply])
   have push : r.shearPacket (r.echo * d) (exp (-r.s/r.t)) =
       (f.thaw r.t r.col).push (dial r) (dial_surj r) := by
     refine Gen.mk.injEq .. |>.mpr ⟨rfl, heq_of_eq (Matrix.ext fun x ⟨y,b⟩ => ?_)⟩
@@ -53,11 +52,9 @@ private lemma sampleBound (mp : ExteriorCost.MidpointBound) : SampleBound := by
     rw [r.weightSum_shearPacket, Tune.weightSum, dial, keys, Matrix.diagonal_mul, Gen.thaw_mat,
       mat, add_div, exp_add, Complex.ofReal_mul]
     ring
-  have hd' : r.t * Spectrum.depth f.mat / Fintype.card (PairWord r.n) ≤ 3*r.tail :=
-    mat ▸ r.surcharge d hd
   rw [push, Gen.vol_push, dial_det]
   linarith [(r.shearPacket c₀ z₀).sample_upper ht (r.col_score c₀ z₀) p r.side,
-    r.switch_bound mp ht hc c₀ z₀]
+    r.switch_bound mp ht hc c₀ z₀, mat ▸ r.surcharge d hd]
 
 end Shear
 

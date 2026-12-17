@@ -30,13 +30,10 @@ private lemma primrec_dvd : PrimrecRel ((· ∣ ·) : ℕ → ℕ → Prop) :=
 lemma primrec_gcd : Primrec₂ Nat.gcd := by
   have h : PrimrecRel fun (x : ℕ × ℕ) k => k ∣ x.1 ∧ k ∣ x.2 :=
     (primrec_dvd.comp snd (fst.comp fst)).and (primrec_dvd.comp snd (snd.comp fst))
-  refine Primrec₂.mk ((nat_findGreatest (nat_add.comp fst snd) h).of_eq ?_)
-  rintro ⟨a, b⟩
-  change Nat.findGreatest (fun k => k ∣ a ∧ k ∣ b) (a + b) = _
-  rw [Nat.findGreatest_eq_iff]
-  refine ⟨?_, fun _ => ⟨Nat.gcd_dvd_left .., Nat.gcd_dvd_right ..⟩, fun k hlt hle hk => ?_⟩
-  · rcases a with _ | a <;> grind [Nat.gcd_le_left, Nat.gcd_zero_left]
-  · exact hlt.not_ge (Nat.le_of_dvd (Nat.gcd_pos_iff.mpr (by omega)) (Nat.dvd_gcd hk.1 hk.2))
+  exact Primrec₂.mk ((nat_findGreatest (nat_add.comp fst snd) h).of_eq fun ⟨a, b⟩ =>
+    Nat.findGreatest_eq_iff.mpr ⟨by rcases a with _ | a <;> grind [Nat.gcd_le_left],
+      fun _ => ⟨Nat.gcd_dvd_left .., Nat.gcd_dvd_right ..⟩, fun k hlt _ hk =>
+        hlt.not_ge (Nat.le_of_dvd (by grind [Nat.gcd_pos_iff]) (Nat.dvd_gcd hk.1 hk.2))⟩)
 
 private lemma primrec_coprime : PrimrecRel Nat.Coprime :=
   Primrec.eq.comp (primrec_gcd.comp fst snd) (const 1)

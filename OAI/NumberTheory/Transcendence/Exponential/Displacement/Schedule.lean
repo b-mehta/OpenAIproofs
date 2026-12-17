@@ -297,17 +297,14 @@ private lemma exists_schedule_aux (stride : ℕ) (hp : 0 < stride) (hs : 10^1000
   let width s := (2*H.e^2+H.e) * H.dim (H.deg (J s) (N s))
   have hn : Grows N := (hl.mul (.const _)).add (.const _)
   have hd : Grows delta := (hn.add (.const _)).mul (.const _)
-  have hj : Grows J :=
-    ((Grows.const _).mul hd).mul ((Grows.base.pow _).add (.const _))
-  have hw : Grows width :=
-    (Grows.const _).mul ((hj.add hd).cardMon (Coord ι ν))
+  have hj : Grows J := ((Grows.const _).mul hd).mul ((Grows.base.pow _).add (.const _))
+  have hw : Grows width := (Grows.const _).mul ((hj.add hd).cardMon (Coord ι ν))
   obtain ⟨a,hbudget⟩ :=
     (hl.max' (.const stride)).max' (((hn.add (.const 1)).mul (.const A)).max'
       (hw.max' (hr J hj)))
   refine ⟨max a (max D H.e), le_max_of_le_right (le_max_left ..), ?_⟩
   filter_upwards [hbudget, eventually_gt_atTop 0, pow_lt_exp a] with s hbud sp hbin
-  simp only [max_le_iff] at hbud
-  obtain ⟨⟨hbl,hbs⟩,hbA,hbw,hbr⟩ := hbud
+  obtain ⟨⟨hbl,hbs⟩,hbA,hbw,hbr⟩ := by simpa only [max_le_iff] using hbud
   let S : H.Schedule :=
     { s := s, b := s^a, L := L s, stride := stride, nz_s := ⟨sp.ne'⟩,
       nz_b := ⟨(pow_pos sp a).ne'⟩, nz_L := ⟨(hLp _ sp).ne'⟩, nz_stride := ⟨hp.ne'⟩,
