@@ -108,39 +108,26 @@ lemma bounded_factors [Fintype S] [Nonempty S] [Finite X]
       (∀ s x, ‖f s x‖ ≤ B k) ∧ ∀ x, F x = ∏ s, f s x := by
   classical
   by_cases h : ∀ x, F x = 0
-  · refine ⟨fun _ _ => 0, fun _ _ _ _ => rfl, ?_, ?_⟩
-    · intro _ _; rw [norm_zero]; exact B_nn _
-    · intro x; simp [h]
+  · exact ⟨fun _ _ => 0, fun _ _ _ _ => rfl, fun _ _ => by simpa using B_nn _,
+      fun x => by simp [h]⟩
   obtain ⟨y, hy⟩ := not_forall.mp h
   have : Nonempty X := ⟨y⟩
   obtain ⟨g, hg, he⟩ := hp.factor_all
   choose p hmax using fun s => Finite.exists_max (fun x => ‖g s x‖)
   obtain ⟨z, hz⟩ := L.glue y p
-  have hm (s x) : ‖g s x‖ ≤ ‖g s z‖ := by
-    rw [hg s _ _ (hz s)]
-    exact hmax s x
-  have hn (s) : 0 < ‖g s z‖ := by
-    change F y ≠ 0 at hy
-    rw [he, Finset.prod_ne_zero_iff] at hy
-    exact (norm_pos_iff.mpr (hy _ (Finset.mem_univ s))).trans_le (hm s y)
-  have hz0 : F z ≠ 0 := by
-    rw [he, Finset.prod_ne_zero_iff]
-    exact fun s _ => norm_pos_iff.mp (hn s)
+  have hm (s x) : ‖g s x‖ ≤ ‖g s z‖ := hg s _ _ (hz s) ▸ hmax s x
+  have hn (s) : 0 < ‖g s z‖ := (norm_pos_iff.mpr (Finset.prod_ne_zero_iff.mp (he y ▸ hy) s
+    (Finset.mem_univ s))).trans_le (hm s y)
+  have hz0 : F z ≠ 0 := he z ▸ Finset.prod_ne_zero_iff.mpr fun s _ => norm_pos_iff.mp (hn s)
   let a := Classical.arbitrary S
   let c (s : S) := if s = a then F z else 1
-  refine ⟨fun s x => c s * (g s x / g s z), ?_, ?_, ?_⟩
-  · exact fun s => (hg s).then_apply (fun w => c s * (w / g s z))
-  · intro s x
-    rw [norm_mul, norm_div]
+  refine ⟨fun s x => c s * (g s x / g s z),
+    fun s => (hg s).then_apply (fun w => c s * (w / g s z)), fun s x => ?_, fun x => ?_⟩
+  · rw [norm_mul, norm_div]
     refine (mul_le_of_le_one_right (norm_nonneg _) ((div_le_one (hn s)).mpr (hm s x))).trans ?_
-    dsimp only [c]
-    split
-    · exact hb z
-    · rw [norm_one]; exact one_le_B _
-  · intro x
-    have hc : ∏ s, c s = F z := by simp [c]
-    rw [Finset.prod_mul_distrib, hc, Finset.prod_div_distrib, ← he x, ← he z,
-      mul_div_cancel₀ _ hz0]
+    by_cases hs : s = a <;> simp [c, hs, hb z, one_le_B]
+  rw [Finset.prod_mul_distrib, show ∏ s, c s = F z by simp [c], Finset.prod_div_distrib, ← he x,
+    ← he z, mul_div_cancel₀ _ hz0]
 
 lemma norm_prod_B (s : Finset I) {f : I → ℂ} (hf : ∀ i, ‖f i‖ ≤ B k) :
     ‖∏ i ∈ s, f i‖ ≤ B (k * s.card) := by

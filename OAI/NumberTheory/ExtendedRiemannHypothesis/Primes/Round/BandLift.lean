@@ -23,49 +23,27 @@ private theorem exists_band (g : Mesh B N) (a : Fin N → ℤ) {r : ℝ} (hr : 0
     (hsmall : 2 * r < B / N / 2) :
     ∃ L, g.Encodes a r L ∧ L.card ≤ N ∧ L.logLength = B - N * (2 * r) := by
   let I (i : Fin N) := (exp (g.left i (a i) + r), exp (g.right i (a i) - r))
-  have hlt (i : Fin N) : (I i).1 < (I i).2 := by
-    apply exp_lt_exp.mpr
-    linarith [(g.length i (a i)).1]
-  have hsep (i j) (hne : i ≠ j) :
-      (I i).2 ≤ (I j).1 ∨ (I j).2 ≤ (I i).1 := by
-    rcases g.separated hne (a i) (a j) with h | h
-    · left; apply exp_le_exp.mpr; linarith
-    · right; apply exp_le_exp.mpr; linarith
-  let L : Band := {
-    intervals := univ.image I
-    pos := by
-      intro J hJ
-      obtain ⟨_, -, rfl⟩ := mem_image.mp hJ
-      exact exp_pos _
-    lt := by
-      intro J hJ
-      obtain ⟨_, -, rfl⟩ := mem_image.mp hJ
-      apply hlt
-    separated := by
-      intro J hJ K hK hne
-      obtain ⟨i, -, rfl⟩ := mem_image.mp hJ
-      obtain ⟨j, -, rfl⟩ := mem_image.mp hK
-      exact hsep _ _ (fun he ↦ hne (congrArg I he))
-  }
-  refine ⟨L, ?_, ?_, ?_⟩
-  · intro x; simp [L.mem_carrier, L, I]
-  · exact card_image_le.trans (by simp)
-  · have hinj : Function.Injective I := by
-      intro i j he
-      by_contra h
-      rcases hsep _ _ h with hj | hj <;> rw [he] at hj <;>
-        exact (hlt j).not_ge hj
-    change ∑ J ∈ univ.image I, (log J.2 - log J.1) = _
-    rw [sum_image hinj.injOn]
-    calc
-      _ = ∑ i : Fin N, ((g.cut (i.val + 1) - g.cut i.val) - 2 * r) := by
-        refine sum_congr rfl fun i _ ↦ ?_
-        simp only [I, log_exp, left, right]
-        ring
-      _ = _ := by
-        rw [sum_sub_distrib, Fin.sum_univ_eq_sum_range (fun n ↦ g.cut (n + 1) - g.cut n),
-          sum_range_sub, g.last, g.zero]
-        simp
+  have hlt (i : Fin N) : (I i).1 < (I i).2 := exp_lt_exp.mpr (by linarith [(g.length i (a i)).1])
+  have hsep (i j) (hne : i ≠ j) : (I i).2 ≤ (I j).1 ∨ (I j).2 ≤ (I i).1 :=
+    (g.separated hne (a i) (a j)).imp (fun h => exp_le_exp.mpr (by linarith))
+      fun h => exp_le_exp.mpr (by linarith)
+  let L : Band := ⟨univ.image I, forall_mem_image.mpr fun _ _ => exp_pos _,
+    forall_mem_image.mpr fun i _ => hlt i, forall_mem_image.mpr fun i _ => forall_mem_image.mpr
+      fun j _ hne => hsep _ _ fun he => hne (congrArg I he)⟩
+  have hinj : Function.Injective I := fun i j he => by_contra fun h => (hsep _ _ h).elim
+    (fun hj => (hlt j).not_ge (by rwa [he] at hj)) fun hj => (hlt j).not_ge (by rwa [he] at hj)
+  refine ⟨L, fun x => by simp [L.mem_carrier, L, I], card_image_le.trans (by simp), ?_⟩
+  change ∑ J ∈ univ.image I, (log J.2 - log J.1) = _
+  rw [sum_image hinj.injOn]
+  calc
+    _ = ∑ i : Fin N, ((g.cut (i.val + 1) - g.cut i.val) - 2 * r) := by
+      refine sum_congr rfl fun i _ ↦ ?_
+      simp only [I, log_exp, left, right]
+      ring
+    _ = _ := by
+      rw [sum_sub_distrib, Fin.sum_univ_eq_sum_range (fun n ↦ g.cut (n + 1) - g.cut n),
+        sum_range_sub, g.last, g.zero]
+      simp
 
 private theorem covers {q : ℝ} (hq : 0 < q) {g : Mesh (log q) N} {a : Fin N → ℤ} {L : Band}
     (h : g.Encodes a 0 L) : L.Covers q := by

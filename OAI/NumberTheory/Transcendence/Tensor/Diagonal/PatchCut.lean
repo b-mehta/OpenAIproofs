@@ -42,43 +42,29 @@ theorem signed_family {X T : Type} [Fintype X] [Fintype T]
       ∀ x, ∃ c : I → ℤ, (∀ i, |c i| ≤ 1) ∧
         ∀ t, φ x t = ∑ i, φ (rep i) t * c i := by
   classical
-  let m := 2^(b+d+2)
-  have : NeZero m := ⟨(Nat.two_pow_pos _).ne'⟩
-  let f (x) (t) : ZMod m := φ x t
-  obtain ⟨s,hs,hc,h⟩ :=
-    Finset.exists_subset_addSpan_card_le_of_forall_addDissociated
-      (s := Finset.univ.image f) (d := 2^d) fun u _ hu => by
-        have h := dissociated_size u hu
-        rw [Fintype.card_fun, ZMod.card] at h
-        change 2^u.card ≤ (2^(b+d+2)) ^ Fintype.card T at h
-        rw [← pow_mul,
-          pow_le_pow_iff_right₀ (by decide : 1 < (2:ℕ))] at h
-        exact h.trans hT
+  let f (x) (t) : ZMod (2^(b+d+2)) := φ x t
+  obtain ⟨s,hs,hc,h⟩ := Finset.exists_subset_addSpan_card_le_of_forall_addDissociated
+    (s := Finset.univ.image f) (d := 2^d) fun u _ hu => ((Nat.pow_le_pow_iff_right one_lt_two).mp
+      (by simpa [Fintype.card_fun, ← pow_mul] using dissociated_size u hu)).trans hT
   choose rep _ e using fun i : s => Finset.mem_image.mp (hs i.property)
-  have hc' : Fintype.card s ≤ 2^d := by simpa
-  refine ⟨s, inferInstance, rep, hc', fun x => ?_⟩
+  have hc' : (Fintype.card s : ℤ) ≤ 2^d := by exact_mod_cast (by simpa using hc)
+  refine ⟨s, inferInstance, rep, by exact_mod_cast hc', fun x => ?_⟩
   obtain ⟨c,hsign,eq⟩ := Finset.mem_addSpan.mp <| h (Finset.mem_image_of_mem f (Finset.mem_univ x))
   have hsign' (i : s) : |c i| ≤ 1 := by rcases hsign i with h|h|h <;> simp [h]
-  refine ⟨fun i => c i, hsign', fun t => ?_⟩
-  apply sub_eq_zero.mp
-  apply Int.eq_zero_of_abs_lt_dvd (m := m)
+  refine ⟨fun i => c i, hsign', fun t => sub_eq_zero.mp
+    (Int.eq_zero_of_abs_lt_dvd (m := (2^(b+d+2) : ℕ)) ?_ ?_)⟩
   · rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
     simp only [Int.cast_sub, Int.cast_sum, Int.cast_mul, sub_eq_zero]
     change f x t = ∑ i : s, f (rep i) t * c i
     rw [← eq, ← s.sum_attach, Finset.sum_apply]
-    apply Finset.sum_congr rfl
-    intro i _
-    rw [Pi.smul_apply, zsmul_eq_mul, e, mul_comm]
-  · have hsum : ∑ i : s, |φ (rep i) t * c i| ≤ 2^d * (2:ℤ)^b := by
-      refine (Finset.sum_le_sum (g := fun _ => (2:ℤ)^b) (fun i _ => ?_)).trans ?_
-      · rw [abs_mul]
-        exact (mul_le_of_le_one_right (abs_nonneg _) (hsign' i)).trans (hb ..)
-      rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ]
-      exact mul_le_mul_of_nonneg_right (by exact_mod_cast hc') (by positivity)
-    refine (abs_sub ..).trans_lt <| (add_le_add (hb x t)
-      ((Finset.abs_sum_le_sum_abs ..).trans hsum)).trans_lt ?_
-    simp only [m, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat, pow_add]
-    nlinarith only [show 0 < (2:ℤ)^b by positivity, one_le_pow₀ (n := d) (show 1 ≤ (2:ℤ) by decide)]
+    exact Finset.sum_congr rfl fun i _ => by rw [Pi.smul_apply, zsmul_eq_mul, e, mul_comm]
+  have hsum := Finset.sum_le_card_nsmul Finset.univ (fun i : s => |φ (rep i) t * c i|) (2^b)
+    fun i _ => (abs_mul ..).trans_le
+      ((mul_le_of_le_one_right (abs_nonneg _) (hsign' i)).trans (hb ..))
+  rw [Finset.card_univ, nsmul_eq_mul] at hsum
+  refine (abs_sub ..).trans_lt ((add_le_add (hb x t) (Finset.abs_sum_le_sum_abs ..)).trans_lt ?_)
+  push_cast [pow_add]
+  nlinarith [show 0 < (2:ℤ)^b by positivity, one_le_pow₀ (n := d) (show 1 ≤ (2:ℤ) by decide)]
 
 variable {w s : ℕ}
 
@@ -186,39 +172,27 @@ theorem thin_noncrossing {τ : Bdy w s → ℤ} {d N : ℕ}
     Thin τ d (List.ofFn id) := by
   suffices ∀ n a b, a < s → a < b → b-a ≤ n → Allowed chord a b →
       Thin τ d (interval s a b) by
-    have hall : Allowed chord 0 N := fun i j hij => by have := hc i j hij; omega
     have he : interval s 0 N = List.ofFn id := by
       rw [interval, List.drop_zero, List.take_of_length_le (by simpa)]
-    rw [← he]
-    exact this N 0 N hs (by omega) (by omega) hall
+    exact he ▸ this N 0 N hs (by omega) (by omega) fun i j hij =>
+      ⟨fun h => lt_asymm h.2.2 (hc i j hij), by omega⟩
   intro n
   induction n with
-  | zero => intros; omega
+  | zero => exact fun _ _ _ hab hlen _ => by omega
   | succ n ih =>
     intro a b ha hab hlen h
     by_cases hspl : a+1 < b
     · obtain ⟨m,ham,hmb,hL,hR⟩ := h.split hplan hspl
-      have h₁ := ih a m ha ham (by omega) hL
       rw [interval_append ham.le hmb.le]
       by_cases hm : m < s
-      · refine h₁.fork (ih m b hm hmb (by omega) hR) ?_ ?_
-        · intro i h₁ h₂
-          rw [mem_interval] at h₁ h₂
-          omega
-        · rw [← interval_append ham.le hmb.le]
-          exact hspan a b h
-      · have : interval s m b = [] := by
-          apply List.length_eq_zero_iff.mp
-          rw [interval, List.length_drop, List.length_take, List.length_ofFn]
-          omega
-        rwa [this, List.append_nil]
-    · have hone : (interval s a b).length = 1 := by
-        rw [interval, List.length_drop, List.length_take, List.length_ofFn]
-        omega
-      obtain ⟨k,hk⟩ := List.length_eq_one_iff.mp hone
+      · exact (ih a m ha ham (by omega) hL).fork (ih m b hm hmb (by omega) hR)
+          (fun i h₁ h₂ => by grind [mem_interval]) (interval_append ham.le hmb.le ▸ hspan a b h)
+      · rw [List.length_eq_zero_iff.mp (show (interval s m b).length = 0 by
+          grind [interval, List.length_drop, List.length_take, List.length_ofFn]), List.append_nil]
+        exact ih a m ha ham (by omega) hL
+    · obtain ⟨k,hk⟩ := List.length_eq_one_iff.mp (show (interval s a b).length = 1 by
+        grind [interval, List.length_drop, List.length_take, List.length_ofFn])
       rw [hk]
-      apply Thin.leaf
-      rw [← hk]
-      exact hspan a b h
+      exact Thin.leaf k (hk ▸ hspan a b h)
 
 end OAI.NumberTheory.Transcendence.Tensor.Diagonal.Patch

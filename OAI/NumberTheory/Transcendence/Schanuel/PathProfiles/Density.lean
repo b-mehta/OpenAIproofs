@@ -24,36 +24,26 @@ private theorem interpolate {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E
       (∀ z ∈ closedBall (0:ℂ) 1, ‖f z‖ ≤ R) ∧ ∀ j, ∃ c : Circle, f c = v j := by
   let p (z : ℂ) (j : Fin n) := z ^ j.val / (Real.sqrt n : ℂ)
   let q (z : ℂ) := p z ᵥ* dft n
-  refine ⟨fun z => ∑ j, (q z j)^2 • v j, ?_, ?_, ?_⟩
+  refine ⟨fun z => ∑ j, (q z j)^2 • v j, fun z _ => ?_, fun z hz => ?_, fun j => ?_⟩
   · unfold q vecMul dotProduct p
-    intro z _; fun_prop
-  · intro z hz
-    have eq : q z ⬝ᵥ star (q z) = p z ⬝ᵥ star (p z) := by
+    fun_prop
+  · have eq : q z ⬝ᵥ star (q z) = p z ⬝ᵥ star (p z) := by
       unfold q
       rw [star_vecMul, ← dotProduct_mulVec, mulVec_mulVec,
         dft_mul_conjTranspose, one_mulVec]
-    have eq' : ∑ j, ‖q z j‖^2 = ∑ j, ‖p z j‖^2 := by
-      apply Complex.ofReal_injective
+    have eq' : ∑ j, ‖q z j‖^2 = ∑ j, ‖p z j‖^2 := Complex.ofReal_injective <| by
       simpa [dotProduct,Complex.mul_conj,Complex.normSq_eq_norm_sq] using eq
     have h : ∑ j, ‖q z j‖^2 ≤ 1 := by
       rw [eq']
-      calc
-        _ ≤ ∑ _j : Fin n, 1/(n:ℝ) := by
-          apply Finset.sum_le_sum
-          intro j _
-          simp only [p, norm_div, norm_pow, Complex.norm_real,
-            Real.norm_eq_abs, div_pow, sq_abs, Real.sq_sqrt (Nat.cast_nonneg _)]
-          gcongr; exact pow_le_one₀ (by positivity)
-            (pow_le_one₀ (by positivity) (mem_closedBall_zero_iff.mp hz))
-        _ ≤ 1 := by
-          simp; exact mul_inv_le_one
-    calc
-      _ ≤ ∑ j, ‖(q z j)^2 • v j‖ := norm_sum_le _ _
-      _ ≤ ∑ j, ‖q z j‖^2 * R := Finset.sum_le_sum fun j _ => by
-        rw [norm_smul,norm_pow]; gcongr; exact b j
-      _ ≤ R := by rw [← Finset.sum_mul]; exact mul_le_of_le_one_left nonneg h
-  · intro j
-    have e k : q (sample j) k = if j = k then 1 else 0 := by
+      refine (Finset.sum_le_card_nsmul _ _ (1/(n:ℝ)) fun j _ => ?_).trans (by simp [mul_inv_le_one])
+      simp only [p, norm_div, norm_pow, Complex.norm_real,
+        Real.norm_eq_abs, div_pow, sq_abs, Real.sq_sqrt (Nat.cast_nonneg _)]
+      gcongr
+      exact pow_le_one₀ (by positivity) (pow_le_one₀ (by positivity) (by simpa using hz))
+    refine (norm_sum_le _ _).trans <| (Finset.sum_le_sum fun j _ => ?_).trans
+      ((Finset.sum_mul _ _ R).symm.trans_le (mul_le_of_le_one_left nonneg h))
+    simpa [norm_smul] using mul_le_mul_of_nonneg_left (b j) (sq_nonneg ‖q z j‖)
+  · have e k : q (sample j) k = if j = k then 1 else 0 := by
       simpa only [q, p, Matrix.mul_apply, dft_conjTranspose_apply, Matrix.one_apply, vecMul,
         dotProduct]
         using congrArg (fun M => M j k) (dft_conjTranspose_mul n)
@@ -98,32 +88,24 @@ lemma wander {I : Type} {l : Filter I} (ε : I → ℝ)
   obtain ⟨r,posr,h⟩ := Metric.nhds_basis_closedBall.eventually_iff.mp t.eventually_sees
   choose f w ana maps close using fun i => dense t.z (half_pos posr).le (pos i)
   have cont z (hz : z ∈ closedBall t.z (r/2)) : ContinuousAt t.go z :=
-    (Holonomy.Site.continuousAt_go (h (closedBall_subset_closedBall
+    (Site.continuousAt_go (h (closedBall_subset_closedBall
       (half_le_self posr.le) hz))).comp (x := z) (continuousAt_const.prodMk continuousAt_id)
-  refine ⟨fun i => t.go ∘ f i, fun i u => w i u.z, ?_, ?_, ?_⟩
+  refine ⟨fun i => t.go ∘ f i, fun i u => w i u.z, ?_, fun i => ?_, fun a ha => ?_⟩
   · exact ⟨_, (isCompact_closedBall _ _).image_of_continuousOn
       (fun z hz => (cont z hz).continuousWithinAt), fun i _ hz => ⟨_, maps i hz,rfl⟩⟩
-  · intro i
-    refine ⟨fun z hz => (ana i z hz).congr ?_, fun z hz =>
+  · refine ⟨fun z hz => (ana i z hz).congr ?_, fun z hz =>
       (cont _ (maps i hz)).comp (ana i z hz).continuousAt⟩
-    have b : f i z ∈ ball t.z r := lt_of_le_of_lt (maps i hz) (half_lt_self posr)
-    filter_upwards [(ana i z hz).continuousAt.eventually (isOpen_ball.eventually_mem b)]
-      with u hu
-    exact (Holonomy.Site.z_go (h (ball_subset_closedBall hu))).symm
-  · intro a ha
-    have z : Tendsto (fun i => (a i).z) l (𝓝 t.z) :=
-      (Holonomy.Site.continuous_z.tendsto t).comp ha
+    filter_upwards [(ana i z hz).continuousAt.eventually (isOpen_ball.eventually_mem
+      ((maps i hz).trans_lt (half_lt_self posr)))]
+      with u hu using (Site.z_go (h (ball_subset_closedBall hu))).symm
+  · have z : Tendsto (fun i => (a i).z) l (𝓝 t.z) := (Site.continuous_z.tendsto t).comp ha
     let v i := f i (w i (a i).z)
     have d : ∀ᶠ i in l, dist (v i) (a i).z ≤ ε i :=
       (z.eventually (closedBall_mem_nhds _ (half_pos posr))).mono fun i => close i _
     have zv : Tendsto v l (𝓝 t.z) := z.congr_dist <|
-      squeeze_zero' (Eventually.of_forall fun _ => dist_nonneg)
-        (d.mono fun _ h => by rw [dist_comm]; exact h) zero
-    refine ⟨?_, ?_⟩
-    · change Tendsto (t.go ∘ v) _ _
-      simpa only [Holonomy.Site.go_self] using (cont _ (mem_closedBall_self (half_pos posr).le)).tendsto.comp zv
-    · filter_upwards [d,zv.eventually t.eventually_sees] with i hi sees
-      change dist (t.go (v i)).z _ ≤ _
-      rwa [Holonomy.Site.z_go sees]
+      squeeze_zero' (.of_forall fun _ => dist_nonneg) (d.mono fun _ h => dist_comm (v _) _ ▸ h) zero
+    refine ⟨by simpa only [Site.go_self, Function.comp_def, v] using
+      (cont _ (mem_closedBall_self (half_pos posr).le)).tendsto.comp zv, ?_⟩
+    filter_upwards [d,zv.eventually t.eventually_sees] with i hi hs using (Site.z_go hs).symm ▸ hi
 
 end OAI.NumberTheory.Transcendence.Schanuel.PathProfiles

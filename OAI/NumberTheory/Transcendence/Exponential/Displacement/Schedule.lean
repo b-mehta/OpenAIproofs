@@ -130,36 +130,19 @@ private lemma mat_bound_of_column {B : ℝ} (hb : 0 ≤ B) (l : ℕ)
     (h : ∀ i (m : H.Key J) p, ‖H.column N l i m p‖ ≤ B)
     (i : H.Island) (w : H.Space J N) (j : H.Arg J i) :
     ‖H.mat J N l i w j‖ ≤ ((l:ℝ)+1) * B := by
-  have h0 : ‖(0:ℤ)‖ ≤ ((l:ℝ)+1) * B := by rw [norm_zero]; positivity
+  have h0 : ‖(0:ℤ)‖ ≤ ((l:ℝ)+1) * B := norm_zero.trans_le (by positivity)
   have hle : B ≤ ((l:ℝ)+1) * B := le_mul_of_one_le_left hb (by simp)
-  cases i with
-  | none =>
-    change ‖H.matA J N l w j‖ ≤ _
-    rcases w with ⟨(_|r|r),p⟩
-    · exact (h _ _ _).trans hle
-    · change ‖(if r.val < j.1.val then H.column N l (H.diff j.1 r) j.2 else 0) p‖ ≤ _
-      split
-      · exact (h _ _ _).trans hle
-      · exact h0
-    · exact h0
-  | some a =>
-    change ‖H.matB J N l w j‖ ≤ _
-    rcases w with ⟨(_|r|r),p⟩
-    · exact h0
-    · let a' : Fin H.e := j.1
-      change ‖Pi.single (M := fun _ : Fin H.e => H.Track J N → ℤ)
-        a' ((-(l : ℤ)) • H.column N l 0 j.2) r p‖ ≤ _
-      erw [Pi.single_apply]
-      split
-      · rw [Pi.smul_apply, smul_eq_mul, norm_mul, norm_neg, Int.norm_natCast]
-        exact mul_le_mul (by simp) (h _ _ _) (norm_nonneg _) (by positivity)
-      · exact h0
-    · let a' : Fin H.e := j.1
-      change ‖Pi.single (M := fun _ : Fin H.e => H.Track J N → ℤ) a' (H.column N l 0 j.2) r p‖ ≤ _
-      erw [Pi.single_apply]
-      split
-      · exact (h _ _ _).trans hle
-      · exact h0
+  have hm : ‖-(l:ℤ)‖ ≤ (l:ℝ) + 1 := by simp
+  rcases i with _ | a <;> rcases w with ⟨(_|r|r),p⟩
+  all_goals
+    simp only [mat, matA, matB, tagRow]
+    erw [Matrix.of_apply]
+    simp only [Option.elim, Sum.elim_inl, Sum.elim_inr, Pi.single_apply]
+    try split_ifs
+  all_goals first
+    | with_reducible exact (h _ _ _).trans hle
+    | exact h0
+    | exact (norm_smul_le _ _).trans (mul_le_mul hm (h _ _ _) (norm_nonneg _) (by positivity))
 
 lemma exists_mat_bound :
     ∃ A : ℕ, ∀ J N l, l ≤ N → ∀ i w j,
@@ -287,24 +270,8 @@ private lemma boardModel (S : H.Schedule) (C : ℕ)
     change Nat.card (H.Space S.J S.N) = _
     simp [Space, Track, Nat.card_eq_fintype_card, dim]
     ring
-  refine {
-    e_pos := H.e_pos
-    e_le := he
-    d_le := ?_
-    d_gap := ?_
-    b_low := hL.ge.trans hl
-    b_high := hb
-    L_eq := hL
-    stride_low := hs
-    stride_high := hs'
-    ib_eq := rfl
-    card_M := Nat.card_eq_fintype_card
-    card_W := hc
-    card_A := ?_
-    card_B := ?_
-    width := hc.le.trans hw
-    T_le := fun i k => ht _ (S.time_le i k) i
-  }
+  refine ⟨H.e_pos, he, ?_, ?_, hL.ge.trans hl, hb, hL, hs, hs', rfl, Nat.card_eq_fintype_card,
+    hc, ?_, fun i => ?_, hc.le.trans hw, fun i k => ht _ (S.time_le i k) i⟩
   · unfold dim deg
     rw [Mon.card, Mon.card]
     exact Nat.choose_le_choose _ (by omega)
@@ -313,8 +280,7 @@ private lemma boardModel (S : H.Schedule) (C : ℕ)
     exact choose_gap (hg.trans (by omega))
   · change Nat.card (H.ArgA _) = _
     simp [ArgA, Nat.card_eq_fintype_card, dim]
-  · intro i
-    change Nat.card (H.ArgB _) = _
+  · change Nat.card (H.ArgB _) = _
     simp [ArgB, Nat.card_eq_fintype_card, dim]
 
 private lemma exists_schedule_aux (stride : ℕ) (hp : 0 < stride) (hs : 10^1000 ≤ stride)
@@ -338,30 +304,18 @@ private lemma exists_schedule_aux (stride : ℕ) (hp : 0 < stride) (hs : 10^1000
   obtain ⟨a,hbudget⟩ :=
     (hl.max' (.const stride)).max' (((hn.add (.const 1)).mul (.const A)).max'
       (hw.max' (hr J hj)))
-  let C := max a (max D H.e)
-  refine ⟨C, le_max_of_le_right (le_max_left ..), ?_⟩
+  refine ⟨max a (max D H.e), le_max_of_le_right (le_max_left ..), ?_⟩
   filter_upwards [hbudget, eventually_gt_atTop 0, pow_lt_exp a] with s hbud sp hbin
   simp only [max_le_iff] at hbud
   obtain ⟨⟨hbl,hbs⟩,hbA,hbw,hbr⟩ := hbud
-  let S : H.Schedule := {
-    s := s
-    b := s^a
-    L := L s
-    stride := stride
-    nz_s := ⟨sp.ne'⟩
-    nz_b := ⟨(pow_pos sp a).ne'⟩
-    nz_L := ⟨(hLp _ sp).ne'⟩
-    nz_stride := ⟨hp.ne'⟩
-    J := J s
-    N := N s
-    le := le_rfl
-  }
+  let S : H.Schedule :=
+    { s := s, b := s^a, L := L s, stride := stride, nz_s := ⟨sp.ne'⟩,
+      nz_b := ⟨(pow_pos sp a).ne'⟩, nz_L := ⟨(hLp _ sp).ne'⟩, nz_stride := ⟨hp.ne'⟩,
+      J := J s, N := N s, le := le_rfl }
   refine ⟨S,rfl,?_,hbr,hbin⟩
-  apply H.boardModel S C (le_max_of_le_right (le_max_right ..)) (hL S.board.s) hbl hs hbs
+  exact H.boardModel S _ (le_max_of_le_right (le_max_right ..)) (hL S.board.s) hbl hs hbs
     (Nat.pow_le_pow_right sp (le_max_left ..)) le_rfl hbw
-  intro l hl i w j
-  exact (ha _ _ _ hl i w j).trans
-    (Real.exp_le_exp.mpr (Nat.cast_le.mpr hbA))
+    fun l hl i w j => (ha _ _ _ hl i w j).trans (Real.exp_le_exp.mpr (Nat.cast_le.mpr hbA))
 
 /-- Fix any lower bound `D` for the controlling constant and an extra budget requirement
 `r` polynomial in `J`. Then for all large `s` we can exhibit parameters making a model. -/

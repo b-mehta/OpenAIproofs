@@ -86,46 +86,32 @@ private lemma covers (g : S.G) (v : ℓ.V) (f : I → K) {p : ℝ}
     W.Covers (ℓ.G.abs v) (ℓ.τ v) g f p := by
   let w := ℓ.spot v
   let u := (S.e g).comap w
-  change ReadAt _ ((clipped F r) u + penalty (ev ∘ f) u) p at price
-  have hpen := Cost.nonneg_iff.mp (penalty_nonneg (ev ∘ f)) u
   have hzero := ReadAt.zero price.scale_pos
-  refine ⟨hzero.mono price (add_nonneg (Cost.nonneg_iff.mp (clipped_nonneg r) u) hpen), ?_⟩
-
-  intro pos dirtyChart
+  refine ⟨hzero.mono price (add_nonneg (Cost.nonneg_iff.mp (clipped_nonneg r) u)
+    (Cost.nonneg_iff.mp (penalty_nonneg (ev ∘ f)) u)), fun pos dirtyChart => ?_⟩
   obtain ⟨a, ha⟩ := dirty S ev W φ heval ℓ f v dirtyChart
   have step : ReadAt _ w.logP _ := ℓ.step v pos
   have marked := marks w (hzero.lt step pos) a ha
-
   -- No clipping.
   have P : u.logP = w.logP := (S.e g).logP_comap w
-  have marked' : M.logAbs (M.ratHom F r) u = -u.logP := by
-    rw [P, (S.e g).logAbs_comap w, S.e_rat, marked]
   have clip : clipped F r u = M.ram F u := by
-    rw [clipped, Cost.inf_apply, Cost.abs_apply, marked', abs_neg, abs_of_nonneg u.logP_nonneg]
-    apply inf_eq_left.mpr
-    rw [← M.ram_add_step]
+    rw [clipped, Cost.inf_apply, Cost.abs_apply, (S.e g).logAbs_comap w, S.e_rat, marked,
+      abs_neg, ← P, abs_of_nonneg u.logP_nonneg, inf_eq_left, ← M.ram_add_step]
     exact le_add_of_nonneg_right u.step_nonneg
   rw [clip] at price
-
-  refine ⟨⟨t, ?_⟩, ?_, ?_⟩
+  refine ⟨⟨t, ?_⟩, fun i hi => step.mono price ?_, fun z hz hlt => ?_⟩
   · -- Marker gives a uniformizer.
-    rw [← (ℓ.val v _).eq, ht, marked]
-    exact step.neg.eq
+    rw [← (ℓ.val v _).eq, ht, marked, ← step.neg.eq]
   · -- Nonunit coordinate: total payment is a full logP.
-    intro i hi
-    apply step.mono price
-    have hn : M.logAbs (ev (f i)) u ≠ 0 := by
-      rw [(S.e g).logAbs_comap w, ← heval]
-      exact fun hz => hi (by rw [← (ℓ.val v _).eq, hz, zero_div, st_zero])
-    rw [penalty_apply, ite_eq_right (fun hu => hn (hu i)), M.ram_add_step, P]
+    rw [penalty_apply, ite_eq_right fun hu => hi (by rw [← (ℓ.val v _).eq, heval,
+      ← (S.e g).logAbs_comap w, ← Function.comp_apply (f := ev), hu i, zero_div, st_zero]),
+      M.ram_add_step, P]
   · -- Round in F's value group.
-    intro z hz hlt
     obtain ⟨b, hb⟩ := lift S ev W φ hact heval g z hz
-    have read : ReadAt (ℓ.scale v) (M.logAbs b u) (Real.log (ℓ.G.abs v z)) := by
-      rw [(S.e g).logAbs_comap w, ← hb]
-      exact ℓ.val v z
+    have read := ℓ.val v z
+    rw [hb, ← (S.e g).logAbs_comap w] at read
     exact read.mono price ((u.logAbs_lt_round b ((read.lt step hlt).trans_eq P.symm)).trans
-      (le_add_of_nonneg_right hpen))
+      (le_add_of_nonneg_right (Cost.nonneg_iff.mp (penalty_nonneg (ev ∘ f)) u)))
 
 variable [CharZero K] [DecidableEq I] [Fintype A] [Nonempty A]
 
@@ -142,40 +128,29 @@ private lemma bound
         M.logAbs (M.ratHom N r) w = -w.logP) :
     Minor H (M.mean (gain (ev ∘ J) (fun a => ev ∘ f a)) - M.disc F) := by
   -- Cost on F, pulled over to N in one copy for each group element.
-  let c := clipped F r - gain (ev ∘ J) (fun a => ev ∘ f a)
-  have ctrl g : Controlled ℓ.scl ((S.e g).pull c) := by
-    rw [show c = _ - _ from rfl, Hom.pull_sub]
-    have hl := (ℓ.ctrl_pull_logAbs (S.e g) ⟨_, ht.trans (S.e_rat g r).symm⟩).abs
-    rw [← Hom.pull_abs] at hl
-    refine (hl.of_le (y := (S.e g).pull (clipped F r)) ?_ ((S.e g).pull_mono inf_le_right)).sub
+  have ctrl g : Controlled ℓ.scl
+      ((S.e g).pull (clipped F r - gain (ev ∘ J) (fun a => ev ∘ f a))) := by
+    rw [Hom.pull_sub]
+    refine ((Hom.pull_abs (S.e g) _).symm ▸ (ℓ.ctrl_pull_logAbs (S.e g) ⟨_, ht.trans
+      (S.e_rat g r).symm⟩).abs).of_le ?_ ((S.e g).pull_mono inf_le_right) |>.sub
       (ℓ.ctrl_pull_gain _ (fun a => ⟨_, heval g _⟩) (fun a i => ⟨_, heval g _⟩))
-    rw [← (S.e g).pull_zero]
-    exact (S.e g).pull_mono (clipped_nonneg r)
+    exact (S.e g).pull_zero ▸ (S.e g).pull_mono (clipped_nonneg r)
   choose d hd using fun g => ℓ.exists_read (ctrl g)
-  have hint g := ℓ.integral (ctrl g) (hd g)
-
   -- These costs suffice: choose a maximizing chart in each copy.
   have cover g v : ∃ a, W.Covers (ℓ.G.abs v) (ℓ.τ v) g (f a)
       (d g v + Real.log (ℓ.G.abs v (W.θ g (J a)))) := by
     obtain ⟨a, ha⟩ := exists_chart (ev ∘ J) (fun a => ev ∘ f a) ((S.e g).comap (ℓ.spot v))
     refine ⟨a, covers S ev W φ hact heval ℓ r t ht g v _ (hm a) ?_⟩
     have hp := (hd g v).add (ℓ.val v (W.θ g (J a)))
-    unfold c at hp
-    rw [heval, ← Hom.logAbs_comap, Hom.pull_apply, Cost.sub_apply, ha,
+    rwa [heval, ← Hom.logAbs_comap, Hom.pull_apply, Cost.sub_apply, ha,
       Function.comp_apply, sub_sub_eq_add_sub, sub_add_cancel] at hp
-    exact hp
   obtain ⟨g, hg⟩ := W.pay ℓ.G ℓ.τ ℓ.trivial_rat hs hj b f J hf hJ hn d
-    (fun g => (hint g).1) cover
-
+    (fun g => (ℓ.integral (ctrl g) (hd g)).1) cover
   -- Nonnegative integral hence nonnegative mean up to little-o.
-  have hm := (hint g).2.neg
-  rw [Hom.mean_pull] at hm
-  have hminor := (hm.modest.st_div_nonpos_iff ℓ.unlimited.pos).mp
-    (hm.eq.trans_le (neg_nonpos.mpr hg))
-  apply hminor.of_le
-  unfold c
-  rw [mean_sub, neg_sub]
-  exact sub_le_sub_left ((M.mean_mono inf_le_left).trans M.mean_ram_le) _
+  have hm := Hom.mean_pull (S.e g) _ ▸ (ℓ.integral (ctrl g) (hd g)).2.neg
+  refine ((hm.modest.st_div_nonpos_iff ℓ.unlimited.pos).mp
+    (hm.eq.trans_le (neg_nonpos.mpr hg))).of_le ?_
+  simpa [mean_sub] using sub_le_sub_left ((M.mean_mono inf_le_left).trans M.mean_ram_le) _
 
 end
 
@@ -189,33 +164,25 @@ public theorem numberFieldJacobianBound_of_limits
   intro hdeg H hH K _ _ _ ev hht I _ _ b A _ _ f hf J hJ hn
   obtain ⟨⟨S⟩, marks⟩ := h hdeg
   let B := M.modestField N hH
-  let k := M.smallField .rat hH
   let θ (g) := (S.e g).map.comp ev
-  have hb g x : θ g x ∈ B := by
-    change Modest H (M.height (S.e g (ev x)))
-    rw [Hom.height_map]
-    exact hht x
-  have hk (q) (hq : q ∈ k) : M.ratHom N q ∈ B := by
-    change Modest H (M.height _)
-    rw [Hom.height_map]
-    exact Little.modest hq
+  have hb g x : θ g x ∈ B := show Modest H (M.height (S.e g (ev x))) from
+    Hom.height_map (S.e g) (ev x) ▸ hht x
+  have hk q (hq : q ∈ M.smallField .rat hH) : M.ratHom N q ∈ B := show Modest H (M.height _) from
+    Hom.height_map (M.ratHom N) q ▸ Little.modest hq
 
   -- Mark places where any chart test fails.
   let y := fun z : A × _ => tests (fun g i => θ g (f z.1 i)) z.2
   have hy : ∀ z, y z ∈ B := by
-    rintro ⟨a, k⟩
-    rcases k with ⟨g, i⟩ | ⟨g, j, i⟩
-    · exact hb g _
-    · exact B.sub_mem (hb g _) (hb j _)
+    rintro ⟨a, ⟨g, i⟩ | ⟨g, j, i⟩⟩
+    exacts [hb g _, B.sub_mem (hb g _) (hb j _)]
   obtain ⟨r, hr, marked⟩ := marks H y hy
 
   -- Take limit on a finitely generated, G-stable field containing
   -- marker and conjugates, with good algebraic independence.
   obtain ⟨W, φ, ψ, hφ, hact, heval, hψ, ⟨t, ht⟩, hai⟩ :=
-    exists_packet (M.ratHom N).map S.fixed θ (fun g j x => S.smul_e g j (ev x)) B hb k hk r hr
+    exists_packet (M.ratHom N).map S.fixed θ (fun g j x => S.smul_e g j (ev x)) B hb _ hk r hr
   obtain ⟨ℓ, jac⟩ := hl H φ hH hφ
-  obtain ⟨hs, hj⟩ := jac (algebraMap W.L W.E) ψ (fun x => (hψ x).symm)
-    (k := k.comap ψ) (fun x => x.property) hai
+  obtain ⟨hs, hj⟩ := jac (algebraMap W.L W.E) ψ (fun x => (hψ x).symm) (fun x => x.property) hai
 
   exact bound S ev W φ hact heval ℓ r t (ht ▸ (hψ t).symm) hs hj b f J hf hJ hn
     (fun a w hw z => marked w hw (a, z))

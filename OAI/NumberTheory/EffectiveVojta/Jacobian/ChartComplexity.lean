@@ -212,51 +212,32 @@ lemma BoundedRowReduction.forward (hM : M.det ≠ 0) (hb : 1 ≤ b) :
     ForwardGauss (BoundedRowReduction u d b M) where
   regular := by
     rintro m A ⟨_, B, ls, _, _, _, he, _⟩
-    rw [← he, det_mul, mul_ne_zero_iff] at hM
-    exact hM.2
+    exact right_ne_zero_of_mul (by rwa [← det_mul, he])
   add := by
     intro m A i j x h hij hx
-    have hc : BoundedFraction u (3 ^ m * d) x := by
-      rcases hx with rfl | rfl
-      · exact BoundedFraction.one
-      · exact (h.1 i j).neg
-    refine h.step (E := transvection i j (-x)) ?_ ?_ ?_
+    have hc : BoundedFraction u (3 ^ m * d) x := hx.elim (· ▸ .one) (· ▸ (h.1 i j).neg)
+    refine h.step (E := transvection i j (-x)) ?_ (fun B hB r s ↦ ?_) ?_
     · rw [transvection_mul_transvection_same _ _ hij, neg_add_cancel, transvection_zero]
-    · intro B hB r s
-      by_cases hr : r = i
-      · rw [hr, transvection_mul_apply_same]
-        exact ((hB i s).add (hc.mul (hB j s))).mono (by omega)
-      · rw [transvection_mul_apply_of_ne _ _ _ _ hr]
-        exact (hB r s).mono (by omega)
+    · obtain rfl | hr := eq_or_ne r i
+      · simpa using ((hB r s).add (hc.mul (hB j s))).mono (by omega)
+      · simpa [transvection_mul_apply_of_ne _ _ _ _ hr] using (hB r s).mono (by omega)
     · exact ((hc.neg.hasBoundedGenerators hb).relax le_rfl (by decide)).imp fun _ hg =>
         .inr ⟨i, j, -x, hij, rfl, hg⟩
   scale := by
     intro m A i h hx
-    let x := A i i
-    have hc : BoundedFraction u (3 ^ m * d) x := h.1 i i
-    have hc' := hc.inv hx
-    refine h.step (E := diagOne i x) ?_ ?_ ?_
-    · unfold diagOne
-      rw [diagonal_mul_diagonal, ← diagonal_one]
-      apply congrArg diagonal
-      funext j
-      split
-      · exact mul_inv_cancel₀ hx
-      · exact one_mul _
-    · intro B hB r s
-      rw [diagOne, diagonal_mul]
-      split
+    have hc' := (h.1 i i).inv hx
+    refine h.step (E := diagOne i (A i i)) ?_ (fun B hB r s ↦ ?_) ?_
+    · rw [diagOne, diagOne, diagonal_mul_diagonal, ← diagonal_one]
+      congr 1 with j
+      split_ifs <;> simp [hx]
+    · rw [diagOne, diagonal_mul]
+      split_ifs
       · exact (hc'.mul (hB r s)).mono (by omega)
-      · rw [one_mul]; exact (hB r s).mono (by omega)
-    · refine ((hc.hasBoundedGenerators hb).and (hc'.hasBoundedGenerators hb)).imp fun G hg => ?_
-      have ne j : (if j = i then x else 1) ≠ 0 := by split; exact hx; exact one_ne_zero
-      refine Or.inl ⟨fun j => Units.mk0 _ (ne j), rfl, ?_⟩
-      intro j
-      rw [Units.val_inv_eq_inv_val, Units.val_mk0]
-      split
-      · exact hg
-      · rw [inv_one, and_self]
-        exact one_mem_cost (zero_le_one.trans hb)
+      · simpa using (hB r s).mono (by omega)
+    · refine (((h.1 i i).hasBoundedGenerators hb).and (hc'.hasBoundedGenerators hb)).imp
+        fun G hg ↦ .inl ⟨fun j ↦ if j = i then Units.mk0 _ hx else 1, ?_, fun j ↦ ?_⟩
+      · simp [diagOne, apply_ite (Units.val (α := K))]
+      · by_cases hj : j = i <;> simp [hj, hg, one_mem_cost (zero_le_one.trans hb)]
 
 end
 
@@ -284,43 +265,27 @@ lemma hasBoundedGenerators_of_chart {Z : MvPolynomial I ℤ} {N : I → MvPolyno
       (fun G => ∃ m, m + 1 ≤ generatorBound n ∧ GoodChart Z N k (integral u) G b m) := by
   let q := (integral u Z)⁻¹
   let M := jac Z N (integral u) q
-  have hd : M.det ≠ 0 := by
-    rw [det_jac]
-    exact mul_ne_zero (pow_ne_zero _ (inv_ne_zero hz)) hj
   have hc : BoundedFraction u n q := (BoundedFraction.int dz).inv hz
-  have hM : BoundedEntries u (4 * n + 1) M := by
-    intro i j
-    rw [show M i j = q ^ 2 * integral u (Z * pderiv j (N i) - N i * pderiv j Z) from rfl, sq]
-    have he := (degree_clearedEntry Z (N i) j).trans (Nat.add_le_add dz (dn i))
-    exact ((hc.mul hc).mul (BoundedFraction.int he)).mono (by omega)
+  have hM : BoundedEntries u (4 * n + 1) M := fun i j ↦ by
+    simpa [M, jac, sq] using ((hc.mul hc).mul (BoundedFraction.int ((degree_clearedEntry Z
+      (N i) j).trans (Nat.add_le_add dz (dn i))))).mono (by omega)
   -- Base data at the starting degree
-  have hq := (hc.mono (show n ≤ 4 * n + 1 by omega)).hasBoundedGenerators hb
-  have hx i : BoundedFraction u (4 * n + 1) (integral u (X i)) := BoundedFraction.int (by simp)
-  have hy i : BoundedFraction u (4 * n + 1) (integral u (N i) * q) :=
-    ((BoundedFraction.int (dn i)).mul hc).mono (by omega)
-  have hx' := HasBoundedGenerators.family (fun i => (hx i).hasBoundedGenerators hb)
-  have hy' := HasBoundedGenerators.family (fun i => (hy i).hasBoundedGenerators hb)
-  have hM' := HasBoundedGenerators.family (fun i =>
-    HasBoundedGenerators.family (fun j => (hM i j).hasBoundedGenerators hb))
-  have hbase := hq.and (hx'.and (hy'.and hM'))
+  have gens {e} {x : I → K} (h : ∀ i, BoundedFraction u e (x i)) :=
+    HasBoundedGenerators.family fun i ↦ (h i).hasBoundedGenerators hb
+  have hbase := ((hc.mono (show n ≤ 4 * n + 1 by omega)).hasBoundedGenerators hb).and
+    ((gens fun i ↦ BoundedFraction.int (by simp : (X i).totalDegree ≤ 4 * n + 1)).and
+    ((gens fun i ↦ ((BoundedFraction.int (dn i)).mul hc).mono (by omega)).and
+    (HasBoundedGenerators.family fun i ↦ gens (hM i))))
   -- A factorization and the inverse matrix at the final degree
   obtain ⟨m, hm, _, B, ls, he, hB, hlen, hl, hbuy⟩ :=
-    (BoundedRowReduction.forward hd hb).reach (BoundedRowReduction.start hM)
-  have hB' := HasBoundedGenerators.family (fun i =>
-    HasBoundedGenerators.family (fun j => (hB i j).hasBoundedGenerators hb))
+    (BoundedRowReduction.forward (by simp [M, q, det_jac, hz, hj]) hb).reach
+      (BoundedRowReduction.start hM)
   -- Number of generators and degree accounting
-  have hm' : m + 1 ≤ (n + 1) ^ 2 := by
-    calc
-      _ ≤ n * (2 + n) + 1 := Nat.add_le_add_right (hm.trans (by gcongr)) _
-      _ = _ := by ring
-  have hsmall : 4 * n + 1 ≤ 3 ^ m * (4 * n + 1) :=
-    Nat.le_mul_of_pos_left _ (by positivity)
-  have hd' : 3 ^ m * (4 * n + 1) ≤ fractionDegreeBound n := by
-    unfold fractionDegreeBound
-    gcongr
-    omega
-  have hall := (hbase.relax hsmall le_rfl).and (hB'.and hbuy)
-  refine (hall.relax hd' ?_).imp ?_
+  have hm' : m + 1 ≤ (n + 1) ^ 2 := by nlinarith
+  have hall := (hbase.relax (Nat.le_mul_of_pos_left _ (pow_pos three_pos m)) le_rfl).and
+    ((HasBoundedGenerators.family fun i ↦ gens (hB i)).and hbuy)
+  refine (hall.relax (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right three_pos
+    (Nat.le_of_succ_le hm'))) ?_).imp ?_
   · linarith only [hi, hm', Nat.mul_le_mul hi hi, Nat.zero_le n]
   · rintro G ⟨⟨pq, px, py, pM⟩, pB, pls⟩
     rw [mul_one] at hl

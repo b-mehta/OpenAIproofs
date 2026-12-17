@@ -28,49 +28,35 @@ private theorem correct {M ι : Type} [Mul M] [Fintype ι] [DecidableEq ι]
     ext i j
     by_cases same : y i = y j
     · rw [← inv, Matrix.mul_apply, Matrix.mul_apply]
-      apply Finset.sum_congr rfl
-      intro k _
+      refine Finset.sum_congr rfl fun k _ => ?_
       by_cases eq : y i = y k
       · simp [red, B, eq]
       · rw [off k j (fun e => eq (same.trans e.symm)), mul_zero, mul_zero]
     · rw [one_apply_ne (ne_of_apply_ne _ same), Matrix.mul_apply]
-      apply Finset.sum_eq_zero
-      intro k _
+      refine Finset.sum_eq_zero fun k _ => ?_
       by_cases eq : y i = y k
       · rw [off k j (fun e => same (eq.trans e)), mul_zero]
       · simp [red, B, eq]
   -- The zero discrepancy matrix gives zero leakage.
   have corr : Good P y y B (Real.log (1 + (ℓ : ℝ) * Fintype.card ι)) 0 := by
     apply Good.mk'
-    · have d := congrArg det cancel
-      rw [det_mul, det_one] at d
-      have map : (red ℓ B).det = (Int.castRingHom (ZMod ℓ)) B.det :=
-        ((Int.castRingHom (ZMod ℓ)).map_det B).symm
-      intro z
-      rw [map, z, map_zero, zero_mul] at d
+    · intro z
+      have d := congrArg det cancel
+      rw [det_mul, det_one, show (red ℓ B).det = _ from ((Int.castRingHom (ZMod ℓ)).map_det B).symm,
+        z, map_zero, zero_mul] at d
       exact zero_ne_one d
     · intro i
       rw [Real.exp_log (by positivity)]
       have small (j) : |(B i j : ℝ)| ≤ ℓ := by
-        simp only [B, of_apply]
-        split
-        · rw [Int.cast_natCast, abs_of_nonneg (by positivity)]
-          exact_mod_cast (A i j).val_lt.le
-        · simp
-      refine (Finset.sum_le_sum (fun j _ => small j)).trans ?_
-      rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_comm]
-      exact le_add_of_nonneg_left zero_le_one
-    · apply Filter.Eventually.of_forall
-      intro p _ a
+        by_cases h : y i = y j <;> simp [B, h, -ZMod.natCast_val, (A i j).val_lt.le]
+      exact (Finset.sum_le_sum fun j _ => small j).trans (by
+        simpa [mul_comm] using le_add_of_nonneg_left (a := (ℓ : ℝ) * Fintype.card ι) zero_le_one)
+    · refine Filter.Eventually.of_forall fun p _ a => ?_
       have z : discrepancy ((P p).F ∘ (a * y ·)) ((P p).F ∘ (a * y ·)) (red p B) = 0 := by
         ext ⟨i, v⟩ ⟨j, b⟩
         rw [discrepancy_apply, Matrix.zero_apply]
-        by_cases same : y i = y j
-        · simp [same]
-        · simp [red, B, same]
-      unfold Leaks OAI.NumberTheory.Transcendence.MatrixApprox.LowRank
-      rw [z]
-      simp
+        by_cases same : y i = y j <;> simp [red, B, same]
+      simp [Leaks, OAI.NumberTheory.Transcendence.MatrixApprox.LowRank, z]
   exact IdTrip.mk (by simpa only [add_zero] using g.trans corr)
     (show red ℓ (B * R) = 1 by rw [red_mul, cancel])
 

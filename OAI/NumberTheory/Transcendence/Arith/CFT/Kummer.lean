@@ -304,27 +304,18 @@ theorem exists_detects (hs : s.Finite) (hc : Clears K s) :
   -- Use a packed nth root. Modulo old level it is diagonal.
   let z := packs (places K t) ht x
   obtain ⟨y,hy,b,hb⟩ := hc.factor z
-  have ha := (diag_mem_restricted t _).mpr a.property
   have htail : diag a / z^n ∈ tail (places K t) := by
     unfold z
     rw [← map_pow, hx]
-    exact div_packs_block_mem_tail ht ha
+    exact div_packs_block_mem_tail ht ((diag_mem_restricted t _).mpr a.property)
   have hd : a.val / b^n ∈ SUnits K s := by
-    rw [← diag_mem_restricted, map_div, map_pow]
-    have he : diag a / z^n ∈ restricted K s := tail_le_level _ _ htail
-    have := (restricted K s).mul_mem he ((restricted K s).pow_mem hy n)
+    have := (restricted K s).mul_mem (tail_le_level _ _ htail) ((restricted K s).pow_mem hy n)
     rw [hb, mul_pow, mul_comm, ← mul_div_assoc] at this
-    simpa using this
-  obtain ⟨c,hc'⟩ : ∃ c, c^n = (⟨_,hd⟩ : SUnits K s) := by
-    apply h
-    intro v hv
+    simpa [← diag_mem_restricted] using this
+  obtain ⟨c,hc'⟩ : ∃ c, c^n = (⟨_,hd⟩ : SUnits K s) := h _ fun v hv => by
     let w : places K t := ⟨fin v,(fin_mem_places v).mpr (.inr hv)⟩
     have hw : (x w)^n = (fin v).algebraUnits a := congrFun hx w
-    refine ⟨x w / (fin v).algebraUnits b, ?_⟩
-    change _ = (fin v).algebraUnits (a / b^n)
-    rw [div_pow, hw, map_div, map_pow]
-  refine unit_pow.mpr ⟨c * b, ?_⟩
-  rw [mul_pow]
-  exact (div_eq_iff_eq_mul.mp (congrArg Subtype.val hc').symm).symm
+    exact ⟨x w / (fin v).algebraUnits b, by simp [div_pow, hw]⟩
+  exact unit_pow.mpr ⟨c * b, by simpa [mul_pow, eq_div_iff_mul_eq'] using congrArg Subtype.val hc'⟩
 
 end OAI.NumberTheory.Transcendence.Arith.CFT.Kummer

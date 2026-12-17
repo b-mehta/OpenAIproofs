@@ -53,49 +53,36 @@ public theorem transfer {H : ColdPrice K} (menu : HeightPrice.Menu H)
     {cost : WithBot ℝ} (hcost : ∀ i, H.val L (Int.castRingHom K ∘ V i) ≤ cost) :
     H.val L (Int.castRingHom K ∘ U) ≤ cost + ↑((Flat.width s + 1) * 300 / (2 * ζ)) := by
   let fee := (Flat.width s + 1) * 300 / (2 * ζ)
-  apply WithBot.forall_le_coe_iff_le.mp
-  intro a
-  rw [← sub_add_cancel a fee]
-  intro hstep
+  refine WithBot.forall_le_coe_iff_le.mp fun a hstep => ?_
+  rw [← sub_add_cancel a fee] at hstep ⊢
   rw [WithBot.coe_add, WithBot.add_le_add_iff_right WithBot.coe_ne_bot] at hstep
 
   let M := ∏ i, d i
   -- Menu allowance: log|M|_v, minus the guaranteed saving at infinity.
-  refine menu (h := h / 2) hs hL (by positivity) hζ' ?_ ?_
+  refine menu (h := h / 2) hs hL (by positivity) hζ'
+    (by linarith only [hsize, Real.log_natCast_nonneg (Nat.card X)]) (by linarith only [hsize])
     ((Gauge.light_log (M : K)).add (Gauge.light_arch (-(ζ * h / 2)))) ?_ ?_ ?_
-  · linarith only [hsize, Real.log_natCast_nonneg (Nat.card X)]
-  · linarith only [hsize]
   · rw [Gauge.mean_add (Gauge.light_log _) (Gauge.light_arch _),
       Gauge.product_formula, Gauge.mean_arch]
     exact le_of_eq (by ring)
-  · intro v x
-    change v.abv (U x) ≤ _
-    cases v with
-    | inf w =>
-      rw [Gauge.arch_eq (by simp)]
+  · rintro (w | w) x
+    · rw [Gauge.arch_eq (by simp)]
       change w (U x) ≤ _
       rw [w.map_intCast, Int.norm_eq_abs, show 10 * (h / 2) = 5 * h by ring]
       exact habv x
-    | fin w =>
-      rw [Gauge.arch_eq_zero (by simp), Real.exp_zero]
+    · rw [Gauge.arch_eq_zero (by simp), Real.exp_zero]
       exact (Place.isNonarchimedean _ (by simp)).apply_intCast_le_one (by simp) (by simp) (by simp)
-  · intro v
-    cases v with
-    | inf w =>
-      refine ⟨0, by simp, fun x => ?_⟩
-      rw [sub_zero, Gauge.arch_eq (by simp)]
-      change w (U x) ≤ exp (log (w M) - ζ * h / 2)
-      simp only [w.map_intCast, Int.norm_eq_abs]
-      exact hgain x
-    | fin w =>
-      obtain ⟨i, hi⟩ := abv_prod hd w
-      refine ⟨_, (hcost i).trans hstep, fun x => ?_⟩
-      rw [Gauge.arch_eq_zero (by simp), add_zero]
-      obtain ⟨z, hz⟩ := hcongr i x
-      refine le_trans ?_ (Real.le_exp_log _)
-      change (Place.fin w).abv ((U x : K) - V i x) ≤ w.abv M
-      rw [← Int.cast_sub, hz, Int.cast_mul, map_mul, hi]
-      exact mul_le_of_le_one_right ((Place.fin w).abv.nonneg _)
-        ((Place.isNonarchimedean _ (by simp)).apply_intCast_le_one (by simp) (by simp) (by simp))
+  rintro (w | w)
+  · refine ⟨0, by simp, fun x => ?_⟩
+    rw [sub_zero, Gauge.arch_eq (by simp)]
+    change w (U x) ≤ exp (log (w M) - ζ * h / 2)
+    simpa only [w.map_intCast, Int.norm_eq_abs] using hgain x
+  · obtain ⟨i, hi⟩ := abv_prod hd w
+    refine ⟨_, (hcost i).trans hstep, fun x => ?_⟩
+    rw [Gauge.arch_eq_zero (by simp), add_zero]
+    refine le_trans (?_ : (Place.fin w).abv ((U x : K) - V i x) ≤ w.abv M) (Real.le_exp_log _)
+    rw [← Int.cast_sub, (hcongr i x).choose_spec, Int.cast_mul, map_mul, hi]
+    exact mul_le_of_le_one_right ((Place.fin w).abv.nonneg _)
+      ((Place.isNonarchimedean _ (by simp)).apply_intCast_le_one (by simp) (by simp) (by simp))
 
 end OAI.NumberTheory.EffectiveVojta.Obstruction.ProbeCost

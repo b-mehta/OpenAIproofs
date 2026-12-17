@@ -189,14 +189,10 @@ private lemma exists_clip (g : Geometry A R) (x : U A) :
   · have h0 : 0 < dist (x : ℂ) 0 := by rw [dist_zero_right]; linarith
     let u := rad big(R) 0 x
     have hu : ‖u‖ = big(R) := by rw [← dist_zero_right]; exact rad_dist (by linarith) h0
-    refine ⟨u, hu.le, ?_, ?_, fun _ => rfl, ?_⟩
-    · intro a ha
-      linarith [gap u a, g.norm_le ha]
-    · intro a ha hd
-      exfalso
-      linarith [gap x a, g.norm_le ha]
-    · intro hx a ha
-      unfold u
+    refine ⟨u, hu.le, fun a ha => ?_, fun a ha hd => ?_, fun _ => rfl, fun hx a ha => ?_⟩
+    · linarith [gap u a, g.norm_le ha]
+    · linarith [gap x a, g.norm_le ha]
+    · unfold u
       rw [rad_move _ h0, dist_zero_right, abs_of_nonneg (sub_nonneg.mpr hf)]
       linarith [gap x a, g.norm_le ha, hx.norm_le]
   by_cases h : ∃ a ∈ A, dist (x : ℂ) a ≤ small(R)
@@ -204,28 +200,20 @@ private lemma exists_clip (g : Geometry A R) (x : U A) :
     have hp := dist_pos_puncture x ha
     let u := rad small(R) a x
     have hu : dist u a = small(R) := rad_dist (by linarith) hp
-    have hu' : ‖u‖ ≤ big(R) := by linarith [gap u a, g.norm_le ha]
-    have hs (b) (hb : b ∈ A) (hne : a ≠ b) : 4 * (1 / R) ≤ dist a b := by
-      rw [← mul_div_assoc, mul_one]
-      exact g.sep ha hb hne
-    refine ⟨u, hu', ?_, ?_, fun h => (hf h).elim, ?_⟩
-    · intro b hb
-      by_cases h : a = b
-      · subst b; exact hu.ge
-      · linarith [hs b hb h, tl a u b]
-    · intro b hb hd'
-      have he : a = b := by
-        by_contra h
-        linarith [hs b hb h, tl a x b]
-      rw [← he]
-    · intro hx b hb
-      unfold u
+    have hs (b) (hb : b ∈ A) (hne : a ≠ b) : 4 * (1 / R) ≤ dist a b :=
+      (mul_one_div _ _).trans_le (g.sep ha hb hne)
+    refine ⟨u, by linarith [gap u a, g.norm_le ha], fun b hb => ?_, fun b hb hd' => ?_,
+      fun h => (hf h).elim, fun hx b hb => ?_⟩
+    · exact (eq_or_ne a b).elim (· ▸ hu.ge) fun h => by linarith [hs b hb h, tl a u b]
+    · exact (by_contra fun h => by linarith [hs b hb h, tl a x b] : a = b) ▸ rfl
+    · unfold u
       rw [rad_move _ hp, abs_of_nonpos (sub_nonpos.mpr hd)]
       linarith [hx.le_dist ha, hx.le_dist hb]
   · push Not at h
-    refine ⟨x, le_of_not_ge hf, fun a ha => (h a ha).le, ?_, fun h => (hf h).elim, ?_⟩
-    · exact fun a ha hd => ((h a ha).not_ge hd).elim
-    · intro hx a ha; rw [dist_self]; positivity
+    refine ⟨x, le_of_not_ge hf, fun a ha => (h a ha).le,
+      fun a ha hd => ((h a ha).not_ge hd).elim, fun h => (hf h).elim, fun hx a ha => ?_⟩
+    rw [dist_self]
+    positivity
 
 /-! ## Grid markers -/
 
@@ -558,16 +546,12 @@ private lemma exists_carrier (g : Geometry A R) (hb : InCore R b) :
   let M (x) := (exists_mark g x).some
   obtain ⟨s, hcard, hs⟩ := marker_nodes g M
   have hM (x) : (M x).pt ∈ s := (hs _).mpr ⟨x, rfl⟩
-  have hv (y) (hy : y ∈ s) : Vertex R b y := by
-    obtain ⟨x, rfl⟩ := (hs y).mp hy
-    exact .inr (M x).grid
+  have hv (y) (hy : y ∈ s) : Vertex R b y := ((hs y).mp hy).elim fun x e => e ▸ .inr (M x).grid
   obtain ⟨n, hn, j, hj₀, hj⟩ := stems g hb M s hs
   have hlen : 32 * (n + 1 + n) ≤ ⌈R ^ 30⌉₊ := by
     have h₁ : (n : ℝ) ≤ s.card + 1 := by exact_mod_cast hn
-    have h₂ : 160 ≤ R ^ 18 := calc
-      _ ≤ (100 : ℝ) ^ 2 := by norm_num
-      _ ≤ R ^ 2 := pow_le_pow_left₀ (by norm_num) g.large _
-      _ ≤ _ := pow_le_pow_right₀ g.one_le (by decide)
+    have h₂ : 160 ≤ R ^ 18 := by
+      nlinarith [pow_le_pow_right₀ g.one_le (by decide : 2 ≤ 18), g.large]
     rw [← Nat.cast_le (α := ℝ)]
     push_cast
     calc
@@ -575,38 +559,28 @@ private lemma exists_carrier (g : Geometry A R) (hb : InCore R b) :
       _ ≤ R ^ (12 + 18) := by rw [pow_add]; gcongr
       _ ≤ _ := Nat.le_ceil _
   -- Letters indexed by edges between markers
-  let pairs := (s ×ˢ s).filter (fun p => Edge R p.1 p.2)
-  let L := pairs.image (fun p => rebase j (direct p.1 p.2))
+  let L := ((s ×ˢ s).filter (fun p => Edge R p.1 p.2)).image (fun p => rebase j (direct p.1 p.2))
   have hL (p) :
       p ∈ L ↔ ∃ x y, (x ∈ s ∧ y ∈ s) ∧ Edge R x y ∧ rebase j (direct x y) = p := by
-    simp [L, pairs, and_assoc]
+    simp [L, and_assoc]
   -- Spoke: by stem to marker, then directly to the point
   let k (x) := (j (M x).pt).trans (direct (M x).pt x)
-  refine of_alphabet g hb L k ?_ ?_ ?_ hlen ?_ ?_ ?_
-  · have h : L.card ≤ s.card * s.card :=
-      Finset.card_image_le.trans ((Finset.card_filter_le ..).trans_eq (Finset.card_product ..))
-    refine (Nat.cast_le.mpr h).trans ?_
+  refine of_alphabet g hb L k ?_ (fun p hp => ?_) (fun p hp => ?_) hlen ?_
+    (fun x hx => pad ((hj _ (hM x)).step (fun _ => hv _ (hM x)) ((M x).edge hx).symm) hb (by omega))
+    (fun x y h => ?_)
+  · refine (Nat.cast_le.mpr (Finset.card_image_le.trans
+      ((Finset.card_filter_le ..).trans_eq (Finset.card_product ..)))).trans ?_
     rw [Nat.cast_mul, show 24 = 12 + 12 from rfl, pow_add]
     gcongr
-  · intro p hp
-    obtain ⟨x, y, ⟨hx, hy⟩, e, rfl⟩ := (hL _).mp hp
-    refine (hL _).mpr ⟨y, x, ⟨hy, hx⟩, e.symm, ?_⟩
-    rw [← rebase_symm, direct_symm]
-  · intro p hp
-    obtain ⟨x, y, ⟨hx, hy⟩, e, rfl⟩ := (hL _).mp hp
+  · obtain ⟨x, y, ⟨hx, hy⟩, e, rfl⟩ := (hL _).mp hp
+    exact (hL _).mpr ⟨y, x, ⟨hy, hx⟩, e.symm, by rw [← rebase_symm, direct_symm]⟩
+  · obtain ⟨x, y, ⟨hx, hy⟩, e, rfl⟩ := (hL _).mp hp
     rw [rebase, ← trans_assoc]
     exact ((hj x hx).step (fun _ => hv x hx) e).trans (reverse (hj y hy)) (hv y hy)
-  · dsimp [k]
-    rw [hj₀, ← direct_symm b _, trans_symm]
-  · intro x hx
-    exact pad
-      ((hj _ (hM x)).step (fun _ => hv _ (hM x)) ((M x).edge hx).symm)
-      hb (by omega)
-  · intro x y h
-    have hsq := square g (M x) (M y) h
+  · simp [k, hj₀, ← direct_symm b _, trans_symm]
+  · have hsq := square g (M x) (M y) h
     refine (hL _).mpr ⟨_, _, ⟨hM x, hM y⟩, hsq.edge, ?_⟩
-    rw [← hsq.eq_direct]
-    simp [rebase, k, direct_symm]
+    simp [rebase, k, direct_symm, ← hsq.eq_direct]
 
 end CarrierProof
 

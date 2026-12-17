@@ -214,30 +214,21 @@ lemma exists_tuned (sa : ScaleParams) (hq : 10 ^ 6 ≤ Q.q) (x : ℝ) :
   have hR : 100 * (Q.q : ℝ) ≤ d.R := by nlinarith [h₁ d]
   let p : Params Q.q :=
     { k := if d.low then s.m else Q.q
-      B := d.R
-      q_ge := Q.q_one_lt
-      k_ge := by split; exact s.m_ge; exact Q.q_one_lt
+      B := d.R, q_ge := Q.q_one_lt, q_bound := hR
+      k_ge := by
+        split
+        exacts [s.m_ge, Q.q_one_lt]
       k_pow := by
         split
-        · exact ⟨_, s.m_pow⟩
-        · exact ⟨1, (pow_one _).symm⟩
+        exacts [⟨_, s.m_pow⟩, ⟨1, (pow_one _).symm⟩]
       k_le := by
-        split
-        · next h =>
-            rw [d.R_low h]
-            exact le_self_pow₀ (by exact_mod_cast s.m_pos) (by decide)
+        split_ifs with h
+        · exact (d.R_low h).symm ▸ le_self_pow₀ (by exact_mod_cast s.m_pos) (by decide)
         · linarith
-      q_bound := hR
       B_ge := by linarith }
-  exact ⟨p,
-    { prime_large := hq
-      B := rfl
-      k := rfl
-      input := (Real.le_log_iff_exp_le p.B_pos).mpr (h₃ d)
-      input_le := h₅
-      prime_le := (Real.le_log_iff_exp_le p.B_pos).mpr (h₂ d)
-      secant := h₁ d },
-    h₄ d⟩
+  exact ⟨p, { prime_large := hq, B := rfl, k := rfl, input_le := h₅, secant := h₁ d
+              input := (Real.le_log_iff_exp_le p.B_pos).mpr (h₃ d)
+              prime_le := (Real.le_log_iff_exp_le p.B_pos).mpr (h₂ d) }, h₄ d⟩
 
 variable {Q} {p : Params Q.q} {d : Digit s}
 

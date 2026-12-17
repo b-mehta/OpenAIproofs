@@ -313,49 +313,34 @@ theorem pascal_gram_minor {N : ℕ} {I J : Finset ℕ} (hI : I ⊆ range N) :
       Matrix.of fun j k ↦ ((J.orderEmbOfFin hJ j).choose k : ℤ)
     have hgram : stateMinor (fun i j ↦ ((i + j).choose i : ℤ)) I J = (A * B.transpose).det := by
       rw [stateMinor_of_card _ rfl hJ]
-      congr 1
-      ext i j
-      change _ = ∑ k : Fin N, _
-      exact ((Fin.sum_univ_eq_sum_range _ _).trans <|
-        pascal_gram_entry (j := J.orderEmbOfFin hJ j) (mem_range.mp (hI (I.orderEmbOfFin_mem rfl i)))).symm
+      congr 1 with i j
+      exact ((Fin.sum_univ_eq_sum_range _ _).trans <| pascal_gram_entry (j := J.orderEmbOfFin hJ j)
+        (mem_range.mp (hI (I.orderEmbOfFin_mem rfl i)))).symm
     rw [hgram, principal]
     let F := fun S ↦ pascalMinor I S * pascalMinor J S
     calc
       _ = ∑ S ∈ (univ : Finset (Fin N)).powersetCard I.card, F (S.map Fin.valEmbedding) := by
-        apply sum_congr rfl
-        intro S hS
+        refine sum_congr rfl fun S hS => ?_
         have hc := (mem_powersetCard.mp hS).2
-        let e := (S.orderIsoOfFin hc).toEquiv
         let col := fun i : Fin I.card ↦ S.orderEmbOfFin hc i
         have hA : (A.submatrix id col).det = pascalMinor I (S.map Fin.valEmbedding) := by
           rw [pascalMinor, stateMinor_of_card _ rfl ((card_map _).trans hc)]
-          congr 1
-          ext i j
+          congr 1 with i j
           simp only [Matrix.submatrix_apply, Matrix.of_apply, id_eq, A, col, orderEmb_map_val]
         have hB : (B.submatrix id col).det = pascalMinor J (S.map Fin.valEmbedding) := by
           rw [pascalMinor, stateMinor_of_card _ hJ ((card_map _).trans hc)]
-          congr 1
-          ext i j
+          congr 1 with i j
           simp only [Matrix.submatrix_apply, Matrix.of_apply, id_eq, B, col, orderEmb_map_val]
-        rw [← Matrix.det_submatrix_equiv_self e]
+        rw [← Matrix.det_submatrix_equiv_self (S.orderIsoOfFin hc).toEquiv]
         change ((B.transpose * A).submatrix col col).det = _
-        rw [← Matrix.submatrix_mul_equiv B.transpose A col (Equiv.refl _) col, Matrix.det_mul]
-        change ((B.submatrix id col).transpose).det * (A.submatrix id col).det = _
-        rw [Matrix.det_transpose, hA, hB, mul_comm]
+        rw [← Matrix.submatrix_mul_equiv B.transpose A col (Equiv.refl _) col, Matrix.det_mul,
+          Equiv.coe_refl, ← Matrix.transpose_submatrix, Matrix.det_transpose, hA, hB, mul_comm]
       _ = ∑ S ∈ (range N).powersetCard I.card, F S := sum_powersetCard_fin_val ..
-      _ = _ := by
-        apply sum_subset (by simp [powersetCard_eq_filter])
-        intro S hS hout
-        have hc : S.card ≠ I.card := fun h ↦ hout (mem_powersetCard.mpr ⟨mem_powerset.mp hS, h⟩)
-        simp [F, pascalMinor, stateMinor, hc]
+      _ = _ := sum_subset (by simp [powersetCard_eq_filter]) fun S hS hout => by
+        simp_all [F, pascalMinor, stateMinor]
   · rw [stateMinor, dite_eq_right hJ]
-    symm
-    apply sum_eq_zero
-    intro S _
-    by_cases hS : S.card = I.card
-    · have hSJ : S.card ≠ J.card := fun h ↦ hJ (h.symm.trans hS)
-      simp [pascalMinor, stateMinor, hSJ]
-    · simp [pascalMinor, stateMinor, hS]
+    refine (sum_eq_zero fun S _ => ?_).symm
+    by_cases hS : S.card = I.card <;> simp [pascalMinor, stateMinor, hS, Ne.symm hJ]
 
 end Fermion
 
@@ -475,29 +460,15 @@ private theorem gram_pairing (H : ℕ) :
   simp only [Matrix.of_apply, pairing, Matrix.mul_apply,
     Matrix.transpose_apply, pascalMatrix]
   congr 1
-  have hset {S : Finset ℕ} (hS : S ∈ (states (H : ℤ)).erase ∅) : S ⊆ range H := by
-    intro k hk
-    exact mem_range.mpr ((mode_lt_weight hk).trans_le (label_weight_le ⟨S,hS⟩))
+  have hset {S : Finset ℕ} (hS : S ∈ (states (H : ℤ)).erase ∅) : S ⊆ range H := fun k hk =>
+    mem_range.mpr ((mode_lt_weight hk).trans_le (label_weight_le ⟨S,hS⟩))
   rw [pascal_gram_minor (hset i.property)]
-  change _ = ∑ a : Label H, pascalMinor i.val a.val * pascalMinor j.val a.val
-  rw [Finset.sum_coe_sort ((states (H : ℤ)).erase ∅) (fun S ↦ pascalMinor i.val S * pascalMinor j.val S)]
-  symm
-  apply sum_subset (fun S hS ↦ mem_powerset.mpr (hset hS))
-  intro S _ hS
-  by_cases hn : pascalMinor i.val S = 0
-  · simp [hn]
-  · apply False.elim (hS _)
-    apply mem_erase.mpr
-    constructor
-    · intro h0
-      subst S
-      have hc : (∅ : Finset ℕ).card ≠ i.val.card := by
-        simpa using (label_nonempty i).card_pos.ne
-      exact hn (by rw [pascalMinor, stateMinor, dite_eq_right hc])
-    · rw [mem_states, Int.ofNat_le]
-      rcases eq_or_weight_lt_of_pascalMinor_ne_zero hn with he | he
-      · exact he ▸ label_weight_le i
-      · exact he.le.trans (label_weight_le i)
+  rw [Finset.sum_coe_sort _ (fun S ↦ pascalMinor i.val S * pascalMinor j.val S)]
+  refine (sum_subset (fun S hS ↦ mem_powerset.mpr (hset hS)) fun S _ hS => ?_).symm
+  refine mul_eq_zero_of_left (by_contra fun hn => hS (mem_erase.mpr ⟨fun h0 => ?_, ?_⟩)) _
+  · exact hn (by simp [h0, pascalMinor, stateMinor, (label_nonempty i).card_pos.ne])
+  · exact mem_states.mpr <| Int.ofNat_le.mpr <| (eq_or_weight_lt_of_pascalMinor_ne_zero hn).elim
+      (· ▸ label_weight_le i) fun he => he.le.trans (label_weight_le i)
 
 /-- The finite truncated coefficient pairing admits an integral left inverse
 for all energy cutoffs, including an empty label set. -/
@@ -638,49 +609,33 @@ theorem coefficientIdentity_of_truncated (h : TruncatedIdentity) :
   have hL : L ≤ H := by dsimp [L, order]; omega
   obtain ⟨N, hN, hN'⟩ := ((h i.val j.val α.val β.val (label_nonempty i) hij s).and
     (eventually_ge_atTop (max (E+H+2*s).toNat (E+H-2*s).toNat))).exists
+  let P (a : ℕ) k := blockMode i.val (-s-1-L+a) α.val k * blockMode j.val (s-a) k β.val
+  let Q (a : ℕ) k := blockMode j.val (s-a) α.val k * blockMode i.val (-s-1-L+a) k β.val
   let term (U V : Finset State) (a : ℕ) : ℤ := multiplier L a *
-    ((∑ k ∈ U, blockMode i.val (-s-1-L+a) α.val k * blockMode j.val (s-a) k β.val) -
-      (-1)^(i.val.card*j.val.card) * ∑ k ∈ V,
-        blockMode j.val (s-a) α.val k * blockMode i.val (-s-1-L+a) k β.val)
-  have hc : α = β ↔ α.val = β.val := Subtype.ext_iff
-  rw [if_congr hc rfl rfl, hN]
+    ((∑ k ∈ U, P a k) - (-1)^(i.val.card*j.val.card) * ∑ k ∈ V, Q a k)
+  rw [if_congr Subtype.ext_iff rfl rfl, hN]
   dsimp only
   trans ∑ a : Fin (H+1), term (states (E+H+2*s)) (states (E+H-2*s)) a.val
   swap
-  · apply sum_congr rfl
-    intro a _
-    dsimp only [term]
-    rw [sum_coe_sort (states (E+H+2*s)) (fun k ↦ blockMode i.val (-s-1-L+a) α.val k *
-      blockMode j.val (s-a) k β.val),
-      sum_coe_sort (states (E+H-2*s)) (fun k ↦ blockMode j.val (s-a) α.val k *
-        blockMode i.val (-s-1-L+a) k β.val)]
+  · exact sum_congr rfl fun a _ => by rw [sum_coe_sort _ (P a), sum_coe_sort _ (Q a)]
   rw [Fin.sum_univ_eq_sum_range]
   apply Finset.sum_subset_zero_on_sdiff (range_mono (Nat.succ_le_succ hL))
   · intro a ha
-    have hla : L < a := by
-      have hn := (mem_sdiff.mp ha).2
-      simpa only [mem_range, not_lt, Nat.succ_le_iff] using hn
+    have hla : L < a := by simpa only [mem_range, not_lt, Nat.succ_le_iff] using (mem_sdiff.mp ha).2
     simp [term, multiplier, Nat.choose_eq_zero_of_lt hla]
   · intro a ha
     have haL := mem_range_succ_iff.mp ha
-    dsimp only [term]
-    congr 1
-    congr 1
-    · apply (sum_subset (states_subset (B := E+H+2*s) (by omega)) ?_).symm
-      intro k _ hk
+    refine congrArg _ (congrArg₂ _ ?_ (congrArg _ ?_))
+    · refine (sum_subset (states_subset (B := E+H+2*s) (by omega)) fun k _ hk => ?_).symm
+      refine mul_eq_zero_of_right _ (by_contra fun hmk => ?_)
+      have hw := weight_eq_of_blockMode_ne_zero hmk
       rw [mem_states] at hk
-      by_cases hmk : blockMode j.val (s-a) k β.val = 0
-      · simp [hmk]
-      · have hw := weight_eq_of_blockMode_ne_zero hmk
-        omega
-    · congr 1
-      apply (sum_subset (states_subset (B := E+H-2*s) (by omega)) ?_).symm
-      intro k _ hk
+      omega
+    · refine (sum_subset (states_subset (B := E+H-2*s) (by omega)) fun k _ hk => ?_).symm
+      refine mul_eq_zero_of_right _ (by_contra fun hmk => ?_)
+      have hw := weight_eq_of_blockMode_ne_zero hmk
       rw [mem_states] at hk
-      by_cases hmk : blockMode i.val (-s-1-L+a) k β.val = 0
-      · exact mul_eq_zero_of_right _ hmk
-      · have hw := weight_eq_of_blockMode_ne_zero hmk
-        omega
+      omega
 
 end Fermion
 

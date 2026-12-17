@@ -146,20 +146,10 @@ theorem PrimeSpectrum.height_add_coheight_eq_of_jacobson
       (s : Set A) (Ideal.span_le.mp hJm)
   refine hd.trans (add_le_add_left ?_ _)
   rw [← WithBot.coe_le_coe, Order.height_eq_krullDim_Iic, Order.coheight_eq_krullDim_Ici]
-  have hz : Ideal.comap q z.asIdeal = m := by
-    rw [show z.asIdeal = _ from rfl, Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective]
-    apply sup_eq_left.mpr
-    exact fun x hx => hJm (Ideal.Quotient.eq_zero_iff_mem.mp hx)
-  let φ (w : Set.Iic z) : Set.Ici p :=
-    ⟨comap q w, by
-      refine iso _ (comap q w).isPrime ?_ ?_
-      · intro x hx
-        change q x ∈ w.val.asIdeal
-        rw [show q x = 0 from Ideal.Quotient.eq_zero_iff_mem.mpr hx]
-        exact Ideal.zero_mem _
-      · exact le_trans (Ideal.comap_mono w.property) hz.le⟩
-  apply Order.krullDim_le_of_strictMono φ
-  intro w w' hw
+  let φ (w : Set.Iic z) : Set.Ici p := ⟨comap q w, iso _ (comap q w).isPrime
+    (Ideal.mk_ker.symm.trans_le (Ideal.comap_mono bot_le))
+    ((Ideal.comap_mono w.property).trans (Ideal.comap_map_mk hJm).le)⟩
+  refine Order.krullDim_le_of_strictMono φ fun w w' hw => ?_
   change Ideal.comap q _ < Ideal.comap q _
   simp only [lt_iff_le_not_ge, Ideal.comap_le_comap_iff_of_surjective q
     Ideal.Quotient.mk_surjective]

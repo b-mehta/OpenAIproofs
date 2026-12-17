@@ -176,9 +176,7 @@ lemma robust (hH : 4 ≤ H) (core : Core L H P) (coreR : Core L H R)
     v.base.image_subset
   refine ⟨min (exp (-6 * H)) (exp (-(J+1))), lt_min (Real.exp_pos _) (Real.exp_pos _),
     J+1, ?_⟩
-  filter_upwards [v.lifted] with i hi
-  obtain ⟨l, hl⟩ := hi
-  intro p' r' z' K hp hr hz' hd hK
+  filter_upwards [v.lifted] with i ⟨l, hl⟩ p' r' z' K hp hr hz' hd hK
   let u' (t : ℂ) := u t + (z' - z)
   have ha : AnalyticOnNhd ℂ u' (closedBall 0 1) := v.analytic.add analyticOnNhd_const
   have h0 : u' 0 = z' := by simp [u', v.start]
@@ -187,30 +185,21 @@ lemma robust (hH : 4 ≤ H) (core : Core L H P) (coreR : Core L H R)
   have close (t : Circle) (ht : t ∈ m.good) : dist (u' t) P ≤ 2 * exp (-4 * H) := by
     have h1 : exp (-6 * H) ≤ exp (-4 * H) := Real.exp_le_exp.mpr (by linarith)
     linarith only [dist_triangle (u' t) (u t) P, v.close t ht, d t, hd.1, h1]
-  refine ⟨u', fun t => (l t).move (u' t), ⟨?_, h0, ha, ?_, ?_, ?_⟩⟩
+  refine ⟨u', fun t => (l t).move (u' t),
+    ⟨?_, h0, ha, fun t ht => ?_, fun t ht => ?_, fun t ht => ?_⟩⟩
   · apply refollow hH core coreR hp hr v.analytic ha
       (fun t ht => hc _ (mem_image_of_mem _ ht)) _ _ _ _ _ hl
-    · intro t ht
-      rw [mem_ball, d]
-      exact hd.2.trans (Real.exp_lt_exp.mpr (by linarith))
-    · rw [v.start]
-      exact hz.1.trans_lt (Real.exp_lt_exp.mpr (by linarith))
-    · rw [h0]
-      exact hz'.1.trans_lt (Real.exp_lt_exp.mpr (by linarith))
-    · intro t ht
-      exact (v.close t ht).trans_lt (Real.exp_lt_exp.mpr (by linarith))
-    · intro t ht
-      rw [mem_ball]
-      linarith only [close t ht, gap hH (-4*H) (-H) (by linarith), Real.exp_pos (-4*H)]
-  · intro t ht
-    exact ((hc _ (mem_image_of_mem _ ht)).near hJ ((d t).trans_le hd.2.le)).mono hK
-  · intro t ht
-    linarith only [v.away t ht, gap hH (-6*H) (-5*H) (by linarith),
-      Real.exp_pos (-6*H), hd.1, d t, hp.near',
-      dist_triangle (u t) (u' t) P, dist_comm (u' t) (u t),
-      dist_triangle (u' t) p'.z P]
-  · intro t ht
-    linarith only [close t ht, gap hH (-6*H) (-3*H) (by linarith),
+    · exact fun t ht => mem_ball.2 ((d t).trans_lt
+        (hd.2.trans (Real.exp_lt_exp.mpr (by linarith))))
+    · exact v.start ▸ hz.1.trans_lt (Real.exp_lt_exp.mpr (by linarith))
+    · exact h0 ▸ hz'.1.trans_lt (Real.exp_lt_exp.mpr (by linarith))
+    · exact fun t ht => (v.close t ht).trans_lt (Real.exp_lt_exp.mpr (by linarith))
+    · exact fun t ht => mem_ball.2 <|
+        by linarith only [close t ht, gap hH (-4*H) (-H) (by linarith), Real.exp_pos (-4*H)]
+  · exact ((hc _ (mem_image_of_mem _ ht)).near hJ ((d t).trans_le hd.2.le)).mono hK
+  · linarith only [v.away t ht, gap hH (-6*H) (-5*H) (by linarith), Real.exp_pos (-6*H), hd.1, d t,
+      hp.near', dist_triangle (u t) (u' t) P, dist_comm (u' t) (u t), dist_triangle (u' t) p'.z P]
+  · linarith only [close t ht, gap hH (-6*H) (-3*H) (by linarith),
       gap hH (-4*H) (-3*H) (by linarith), Real.exp_pos (-3*H),
       dist_triangle_right (u' t) p'.z P, hp.near']
 

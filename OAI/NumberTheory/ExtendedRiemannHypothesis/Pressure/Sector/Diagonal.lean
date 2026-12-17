@@ -81,36 +81,25 @@ theorem pressure_diagonal
   have ht : p.cost (b.sectorView n e) T ≤ a.cost p n (r e) := by
     rw [cost, ← p.cost_comap_equiv _ E]
     refine p.cost_mono ?_ _
-    unfold sectorView
-    rw [hr]
+    rw [sectorView, hr]
     exact fun _ _ _ h => ⟨fun i => hl (h.1 i), h.2⟩
   have hu' : p.cost (b.wordLayout n e).view U ≤ ↑(a.score (r e) + n * η - b.score e) := by
-    apply cost_pure
+    refine cost_pure p ?_ _ fun w hw => ?_
     · rw [b.view_wordLayout, hr]
       exact View.pure_prod (fun i _ =>
         hu.pull (f := fun w : Word n e => r (w i)) (fun _ _ _ h => h i))
-    · intro w hw
-      have hne := Finset.prod_ne_zero_iff.mp hw
-      have hs := Finset.sum_le_sum (fun i hi => hscore (w i) (hne i hi))
-      unfold U
-      rw [le_sub_iff_add_le', map_prod,
-        Real.log_prod (fun i hi => v.eq_zero.not.mpr (hne i hi))]
-      simpa only [Finset.sum_add_distrib, ← map_sum, w.sum_eq, Finset.sum_const, Finset.card_univ,
-        Fintype.card_fin, nsmul_eq_mul] using hs
+    have hne := Finset.prod_ne_zero_iff.mp hw
+    rw [le_sub_iff_add_le', map_prod, Real.log_prod fun i hi => v.eq_zero.not.mpr (hne i hi)]
+    simpa only [Finset.sum_add_distrib, ← map_sum, w.sum_eq, Finset.sum_const, Finset.card_univ,
+      Fintype.card_fin, nsmul_eq_mul] using Finset.sum_le_sum fun i hi => hscore (w i) (hne i hi)
   have hc : b.cost p n e ≤ a.cost p n (r e) + ↑(a.score (r e) + n * η - b.score e) := by
-    have he : b.sector n e = fun x => T x * U x.2 := by
-      funext x
-      simp only [sector, hcoeff, Finset.prod_mul_distrib]
-      rfl
-    rw [cost, he]
-    refine le_trans ?_ (add_le_add ht hu')
-    exact cost_diag p Prod.snd (by rw [b.sectorView_eq]; exact le_sup_right)
-      (Layout.separates_view _) T U
-  rw [b.cost_eq p hn hb] at hc
+    rw [cost, show b.sector n e = fun x => T x * U x.2 from funext fun x =>
+      (Finset.prod_congr rfl fun i _ => hcoeff _ _).trans Finset.prod_mul_distrib]
+    exact (cost_diag p Prod.snd (le_sup_right.trans_eq (b.sectorView_eq n e).symm)
+      (Layout.separates_view _) T U).trans (add_le_add ht hu')
   rw [← EReal.sub_le_iff_le_add (by simp) (by simp), ← EReal.coe_sub]
-  apply a.le_pressure p hn (d := r e)
-  refine (WithBot.add_le_add_iff_right WithBot.coe_ne_bot).mp (le_trans ?_ hc)
-  rw [← WithBot.coe_add, WithBot.coe_le_coe]
-  exact le_of_eq (by ring)
+  refine a.le_pressure p hn (d := r e) <| (WithBot.add_le_add_iff_right WithBot.coe_ne_bot).mp
+    (le_trans ?_ (b.cost_eq p hn hb ▸ hc))
+  exact (WithBot.coe_add ..).symm.trans_le (WithBot.coe_le_coe.mpr (le_of_eq (by ring)))
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Graded

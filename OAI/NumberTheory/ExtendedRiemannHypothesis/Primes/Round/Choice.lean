@@ -97,48 +97,32 @@ public theorem choose_options [Fintype ι] (T : Finset τ) {K : Finset κ} (hK :
       ∑ i, ∑ k ∈ K, p i k * score i k t ≤ (∑ i, score i (a i) t) + ε := by
   let base i t := ∑ k ∈ K, p i k * score i k t
   let loss i k t := θ * (base i t - score i k t)
-  have hx (i : ι) (k : κ) (hk : k ∈ K) (t : τ) (ht : t ∈ T) :
-      |loss i k t| ≤ θ * M := by
-    have h0 : 0 ≤ base i t := sum_nonneg fun j hj ↦
-      mul_nonneg (hp i j hj) (hs i j hj t ht).1
-    have h1 : base i t ≤ M :=
-      average_le K (hp i) (hprob i) hM (fun j hj ↦ (hs i j hj t ht).2)
-    dsimp [loss]
+  have hx i (k) (hk : k ∈ K) t (ht : t ∈ T) : |loss i k t| ≤ θ * M := by
     rw [abs_mul, abs_of_pos hθ]
-    obtain ⟨h2, h3⟩ := hs i k hk t ht
-    refine mul_le_mul_of_nonneg_left (abs_le.mpr ⟨?_, ?_⟩) hθ.le <;> linarith
+    exact mul_le_mul_of_nonneg_left (abs_sub_le_of_nonneg_of_le
+      (sum_nonneg fun j hj ↦ mul_nonneg (hp i j hj) (hs i j hj t ht).1)
+      (average_le K (hp i) (hprob i) hM fun j hj ↦ (hs i j hj t ht).2)
+      (hs i k hk t ht).1 (hs i k hk t ht).2) hθ.le
   have resp (i : ι) (w : τ → ℝ) (hw : ∀ t, 0 ≤ w t) :
       ∃ k ∈ K, ∑ t ∈ T, w t * loss i k t ≤ 0 := by
     let total k := ∑ t ∈ T, w t * score i k t
     obtain ⟨k, hk, hk'⟩ := K.exists_max_image total hK
-    have htotal : 0 ≤ total k := sum_nonneg fun t ht ↦
-      mul_nonneg (hw t) (hs i k hk t ht).1
+    have h := average_le K (hp i) (hprob i)
+      (sum_nonneg fun t ht ↦ mul_nonneg (hw t) (hs i k hk t ht).1) hk'
     refine ⟨k, hk, ?_⟩
-    suffices ∑ t ∈ T, w t * base i t ≤ total k by
-      calc
-        _ = θ * ((∑ t ∈ T, w t * base i t) - total k) := by
-          dsimp [loss, total]
-          rw [← sum_sub_distrib, mul_sum]
-          apply sum_congr rfl
-          intros; ring
-        _ ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hθ.le (sub_nonpos.mpr this)
-    calc
-      _ = ∑ j ∈ K, p i j * total j := by
-        simp only [base, total, mul_sum]
-        rw [sum_comm]
-        exact sum_congr rfl fun j _ ↦ sum_congr rfl fun t _ ↦ mul_left_comm _ _ _
-      _ ≤ total k := average_le K (hp i) (hprob i) htotal hk'
+    have e : ∑ t ∈ T, w t * loss i k t = θ * (∑ j ∈ K, p i j * total j - total k) := by
+      simp only [loss, base, total, mul_sub, mul_sum, sum_sub_distrib]
+      rw [sum_comm]
+      ac_rfl
+    rw [e]
+    exact mul_nonpos_of_nonneg_of_nonpos hθ.le (sub_nonpos.mpr h)
   obtain ⟨a, ha, H⟩ := potential T hK loss hsmall hx resp univ
   refine ⟨a, ha, fun t ht ↦ ?_⟩
-  have h : ∑ i, loss i (a i) t ≤ θ * ε := by
-    apply exp_le_exp.mp
-    refine le_trans ?_ (H.trans ?_)
-    · exact single_le_sum (fun t _ ↦ (exp_pos (∑ i, loss i (a i) t)).le) ht
-    · rw [card_univ]
-      rwa [← le_div_iff₀ (exp_pos _), ← exp_sub]
-  rw [show ∑ i, loss i (a i) t = θ * ∑ i, (base i t - score i (a i) t)
-        by rw [mul_sum], sum_sub_distrib] at h
-  rw [add_comm _ ε, ← sub_le_iff_le_add]
-  exact le_of_mul_le_mul_left h hθ
+  have h := (single_le_sum (fun t _ ↦ (exp_pos _).le) ht).trans
+    (H.trans (mul_le_mul_of_nonneg_right hunion (exp_pos _).le))
+  rw [card_univ, ← exp_add, sub_add_cancel, exp_le_exp] at h
+  simp only [loss, ← mul_sum, sum_sub_distrib] at h
+  have := le_of_mul_le_mul_left h hθ
+  linarith
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Round

@@ -115,34 +115,26 @@ private lemma precision {J E p : ℝ} (hj : 0 ≤ J) (he : 0 ≤ E)
       J * (L / F.k + 1) ≤ F.m ∧
       ‖F.alpha‖^2 * (E * v.im * (v.im + L)) ≤ v.im * F.m := by
   let L := p * (F.Y + F.n)
-  have t := F.k_le_total
-  have l : 8 * F.k ≤ L := mul_le_mul hp t F.k₀.le (by linarith)
+  have l : 8 * F.k ≤ L := mul_le_mul hp F.k_le_total F.k₀.le (by linarith)
   have l₀ : 0 ≤ L := by linarith [F.k₀]
-  have pl : p * L ≤ F.k * F.m := by
-    unfold L; rw [← mul_assoc, ← sq]; exact hr
-  have tp := F.k₀.le.trans t
+  have pl : p * L ≤ F.k * F.m := by simpa only [L, ← mul_assoc, ← sq, Room] using hr
+  have tp := F.k₀.le.trans F.k_le_total
   refine ⟨L, l, ?_, ?_, ?_⟩
-  · refine (mul_le_mul_of_nonneg_left (F.tariff_bound hv) hj).trans ?_
-    rw [← mul_assoc, mul_comm J]
-    exact mul_le_mul_of_nonneg_right hJ tp
-  · have tk : F.k ≤ L := by linarith [F.k₀]
-    rw [div_add_one F.k₀.ne', ← mul_div_assoc, div_le_iff₀ F.k₀, mul_comm F.m]
+  · exact (mul_le_mul_of_nonneg_left (F.tariff_bound hv) hj).trans
+      (by linarith [mul_le_mul_of_nonneg_right hJ tp, mul_nonneg hj tp])
+  · rw [div_add_one F.k₀.ne', ← mul_div_assoc, div_le_iff₀ F.k₀, mul_comm F.m]
     refine le_trans ?_ pl
-    linarith only [mul_le_mul_of_nonneg_left tk hj,
+    linarith only [mul_le_mul_of_nonneg_left (show F.k ≤ L by linarith [F.k₀]) hj,
       mul_le_mul_of_nonneg_right (show 2 * J ≤ p by linarith) l₀]
-  · have vi := v.im_pos
-    have vl : v.im ≤ L :=
-      (hv.trans (le_add_of_nonneg_right (Nat.cast_nonneg _))).trans
-        (le_mul_of_one_le_left tp (by linarith))
+  · have vl : v.im ≤ L := (hv.trans (le_add_of_nonneg_right (Nat.cast_nonneg _))).trans
+      (le_mul_of_one_le_left tp (by linarith))
     apply le_of_mul_le_mul_right _ F.k₀
+    have := F.alpha_sq
     calc
       _ = v.im * (‖F.alpha‖^2 * F.k * E * (v.im + L)) := by ring
-      _ ≤ v.im * (4 * E * (L + L)) := by
-        have := F.alpha_sq
-        gcongr
-      _ = v.im * (8 * E * L) := by ring
-      _ ≤ v.im * (F.k * F.m) :=
-        mul_le_mul_of_nonneg_left ((mul_le_mul_of_nonneg_right hE l₀).trans pl) vi.le
+      _ ≤ v.im * (4 * E * (L + L)) := by gcongr
+      _ ≤ v.im * (F.k * F.m) := mul_le_mul_of_nonneg_left
+        (by linarith [(mul_le_mul_of_nonneg_right hE l₀).trans pl]) v.im_pos.le
       _ = _ := by ring
 
 private lemma pass_bound {p K B w : ℝ} (hk : 1 ≤ K)
@@ -209,53 +201,37 @@ theorem lens_available [ControlLaw]
   obtain ⟨E, he, exit⟩ := he
   obtain ⟨J, hj, proxies⟩ := hp c hc
   obtain ⟨K, hk, pass⟩ := hk c hc
-  let p := 8 * (1 + E + J + K)
-  have hp : 8 ≤ p := by unfold p; linarith
-  have hJ : 8 * J ≤ p := by unfold p; linarith
-  have hE : 8 * E ≤ p := by unfold p; linarith
-  have hK : 4 * K ≤ p := by unfold p; linarith
-  refine ⟨p^2, ?_⟩
-  intro G hr
+  refine ⟨(8 * (1 + E + J + K)) ^ 2, fun G hr => ?_⟩
   obtain ⟨z⟩ := proxies _ _ G.T G.coarse G.level G.PackingIndex G.spot
     G.level_pos G.spot_off G.spot_level
-  refine ⟨⟨fun τ x => z.D τ (run G.bind x), ?_, ?_, ?_, ?_⟩⟩
-  · intro τ x y
-    simpa only [dist_run] using z.upper τ (run G.bind x) (run G.bind y)
-  · intro τ x y
-    simpa only [dist_run] using z.lower τ (run G.bind x) (run G.bind y)
+  refine ⟨⟨fun τ x => z.D τ (run G.bind x), ?_, ?_, ?_, fun τ γ hv => ?_⟩⟩
+  · exact fun τ x y => by simpa only [dist_run] using z.upper τ (run G.bind x) (run G.bind y)
+  · exact fun τ x y => by simpa only [dist_run] using z.lower τ (run G.bind x) (run G.bind y)
   · intro t hol u
-    let u' : C(Circle, G.A G.Book) :=
-      ⟨_, (continuous_run G.bind).comp u.continuous⟩
+    let u' : C(Circle, G.A G.Book) := ⟨_, (continuous_run G.bind).comp u.continuous⟩
     rw [(PreservesInterpolation.wMap_run G.bind).map u u' (fun _ => rfl)]
     exact z.disk t hol.continuousOn (hol.differentiableOn.mono ball_subset_closedBall) u'
-  intro τ γ hv
   have j : 0 ≤ J := zero_le_one.trans hj
-  obtain ⟨L,hl,hL,hp',hm⟩ := G.precision j he.le hJ hE hp hr hv.2.1
-  have l : 0 ≤ L := (mul_nonneg (by norm_num) G.k₀.le).trans hl
+  obtain ⟨L,hl,hL,hp',hm⟩ := G.precision j he.le (by linarith) (by linarith) (by linarith) hr hv.2.1
   obtain ⟨ε,hε,hw,hw'⟩ := choose_eps (width G.Book) (√(width G.PackingIndex))
   have disks := exit (γ • τ) hv.1 _ (exp_pos (-L))
-  rw [log_exp, abs_neg, abs_of_nonneg l] at disks
+  rw [log_exp, abs_neg, abs_of_nonneg ((mul_nonneg (by norm_num) G.k₀.le).trans hl)] at disks
   obtain ⟨P⟩ := disks.cast hv.1 (exp_pos _) (G.radius_small hl) (G.location γ (γ • τ)) hε
   let y := portrait G.A G.coarse γ P
   refine ⟨run G.bind.symm y, ?_, ?_⟩
-  · have e : run G.bind (run G.bind.symm y) = y := run_inv G.bind.symm y
-    rw [e]
+  · rw [show run G.bind (run G.bind.symm y) = y from run_inv G.bind.symm y]
     exact (z.exacting τ γ hv.1 hL P).trans
       ((mul_le_mul_of_nonneg_left (add_le_add le_rfl hw') j).trans hp')
-  have eq : G.swing γ (run G.bind.symm y) = run (G.view γ) y :=
-    (run_seq G.bind.symm (motion G.n γ) y).symm
-  rw [eq, G.view_dist]
+  rw [show G.swing γ (run G.bind.symm y) = run (G.view γ) y from
+    (run_seq G.bind.symm (motion G.n γ) y).symm, G.view_dist]
   have rs := G.radius_exit hl
-  refine ⟨G.port_rough (hr.mono (by nlinarith only [hp])) γ hv P rs hm hw, ?_⟩
-  intro a ha
+  refine ⟨G.port_rough (hr.mono (by nlinarith)) γ hv P rs hm hw, fun a ha => ?_⟩
   obtain ⟨lo, d, fee⟩ := pass G.T (G.code γ hv.1) P rs (G.inspect γ a.1)
-    (fun _ => (G.ask_norm' a.2.1 _).trans (by norm_num))
-    (ha.inspect γ)
-  have b := G.pass_bound hk hK hr hw
+    (fun _ => (G.ask_norm' a.2.1 _).trans (by norm_num)) (ha.inspect γ)
+  have b := G.pass_bound hk (by linarith) hr hw
     (hm.trans (mul_le_mul_of_nonneg_right ha.high G.m₀.le))
-  refine ⟨lo.run _, ?_, ?_⟩
-  · rw [G.T.pay_run]; exact fee.trans b
-  · rw [G.view_dist]; exact d.trans (add_le_add le_rfl b)
+  exact ⟨lo.run _, (G.T.pay_run ..).trans_le (fee.trans b),
+    (G.view_dist _ _).trans_le (d.trans (add_le_add le_rfl b))⟩
 
 /-! ### Return disks -/
 
@@ -348,37 +324,28 @@ theorem transport (hr : F.Room 1) (hy : 5 ≤ F.Y)
     {x y} (hx : F.NearOptimal a.1 x) (hy' : F.NearOptimal b.1 y) :
     dist (p.run (fun g => F.swing g) x) y ≤ 500 * (F.loss + ε * F.R) := by
   let u := p.boundary (fun g => F.swing g) x
-  have center : l.D (r.τ 0) y ≤ 201 * F.loss := by
-    have h := l.good hy (r.τ 0) 1 (by rw [inv_one, one_smul]; exact r.center) hy'
-    rwa [F.swing_one] at h
-  have disk := l.disk r.τ r.hol u
-  have q : CircleIntegralBound r.q ε := ⟨r.q.continuous, r.mean⟩
   have c : 0 ≤ 216 * F.R := by linarith [F.R₀]
-  have bnd := (CircleIntegralBound.const (201 * F.loss)).add (q.mul c)
-  suffices h : l.D (r.τ 0) (wCenter u) ≤ 201 * F.loss + 216 * F.R * ε by
-    refine (l.lower (r.τ 0) (wCenter u) y).trans ((add_le_add h center).trans ?_)
-    linarith only [F.loss₀, mul_nonneg F.R₀.le (eps_nonneg r)]
-  refine disk.2.trans (bnd.smaller disk.1 ?_).le
-  intro z
-  rw [show u z = chord x (F.swing (p.g z) x) (p.a z) from rfl]
-  rcases lt_or_ge (r.q z) (1/2) with h|h
-  · obtain ⟨a1, near⟩ := r.good z h
-    rw [a1, chord_one]
-    exact (l.good hy _ _ near hx).trans
-      (le_add_of_nonneg_right (mul_nonneg c (r.nonneg z)))
-  refine (l.upper _ _ (F.swing (p.g z) x)).trans ?_
-  obtain ⟨δ, hδ, tile⟩ := r.tile z
-  have dist : dist (F.swing (p.g z) x) (chord x (F.swing (p.g z) x) (p.a z))
-      ≤ 8 * r.q z := by
-    by_cases one : p.a z = 1
-    · rw [one, chord_one, dist_self]; linarith
-    rw [dist_comm, dist_chord_right, dist_comm]
-    exact (mul_le_of_le_one_left dist_nonneg (sub_le_self _ (p.a z).2.1)).trans
-      ((F.nearOptimal_swing hr hx (p.g z)).trans (mul_le_mul_of_nonneg_left
-        (F.kY.trans (r.smooth z one)) (by norm_num)))
-  refine (add_le_add (l.poor _ δ (p.g z) (cost δ hδ) tile hx) dist).trans ?_
-  linarith only [F.loss₀, mul_le_mul_of_nonneg_left h F.R₀.le,
-    mul_le_mul_of_nonneg_right F.R₁ (r.nonneg z)]
+  refine (l.lower (r.τ 0) (wCenter u) y).trans ((add_le_add ((l.disk r.τ r.hol u).2.trans
+    (((CircleIntegralBound.const (201 * F.loss)).add (CircleIntegralBound.mul
+      ⟨r.q.continuous, r.mean⟩ c)).smaller (l.disk r.τ r.hol u).1 fun z => ?_).le)
+    (F.swing_one y ▸ l.good hy (r.τ 0) 1 (by simpa only [inv_one, one_smul, Near] using r.center)
+      hy')).trans ?_)
+  · rw [show u z = chord x (F.swing (p.g z) x) (p.a z) from rfl]
+    rcases lt_or_ge (r.q z) (1/2) with h|h
+    · obtain ⟨a1, near⟩ := r.good z h
+      rw [a1, chord_one]
+      exact (l.good hy _ _ near hx).trans (le_add_of_nonneg_right (mul_nonneg c (r.nonneg z)))
+    obtain ⟨δ, hδ, tile⟩ := r.tile z
+    have dist : dist (F.swing (p.g z) x) (chord x (F.swing (p.g z) x) (p.a z)) ≤ 8 * r.q z := by
+      by_cases one : p.a z = 1
+      · simp [one, chord_one, r.nonneg z]
+      rw [dist_comm, dist_chord_right, dist_comm]
+      exact (mul_le_of_le_one_left dist_nonneg (sub_le_self _ (p.a z).2.1)).trans
+        ((F.nearOptimal_swing hr hx (p.g z)).trans (by linarith [F.kY.trans (r.smooth z one)]))
+    exact (l.upper _ _ (F.swing (p.g z) x)).trans <| (add_le_add (l.poor _ δ (p.g z) (cost δ hδ)
+      tile hx) dist).trans (by linarith only [F.loss₀, mul_le_mul_of_nonneg_left h F.R₀.le,
+        mul_le_mul_of_nonneg_right F.R₁ (r.nonneg z)])
+  linarith only [F.loss₀, mul_nonneg F.R₀.le (eps_nonneg r)]
 
 end ThetaApproximation
 

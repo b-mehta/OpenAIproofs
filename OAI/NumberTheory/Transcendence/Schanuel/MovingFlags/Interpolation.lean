@@ -174,22 +174,12 @@ lemma ActiveFiltration.exists_regularSplit (l : ActiveFiltration M β' η) (h' :
   have le := anti (Nat.zero_le N)
   obtain ⟨bad,hbad,hgen⟩ := generic_fitting (maxwell N) (maxwell 0) le
     (c := N) (by rw [score.gap le, degree, map_natCast])
-  refine ⟨bad,hbad,?_⟩
-  intro β lo lt hβ
+  refine ⟨bad, hbad, fun β lo lt hβ => ?_⟩
   obtain ⟨i,j,hfit⟩ := hgen _ lo (lt.trans h') hβ
   let s : SplitFiltration M (M.K.pow β lo) N := {
-    mid := IntermediateScale.pow _ lo (lt.trans h')
-    p := p
-    axis := fun
-      | .active => i
-      | .dormant => j
-    anti := anti
-    degree := degree
-    maxwell := maxwell
-    tight := l.tight
-    transv n := BoundedObject.ext (l.transverse n)
-    fitting ha := hfit _ ha
-  }
+    mid := IntermediateScale.pow _ lo (lt.trans h'), p, anti, degree, maxwell, tight := l.tight
+    axis := fun | .active => i | .dormant => j
+    transv n := BoundedObject.ext (l.transverse n), fitting ha := hfit _ ha }
   refine ⟨s,l.zero,l.resolved N,fun b => l.disc b,fun n hn => ⟨?_,s.inc_le hn⟩⟩
   obtain ⟨t,ht,ht'⟩ := LogScale.pow_shade_factor (K := M.K) lo h' lt 1 one_pos
   rw [← algebraMap_le_algebraMap (β := RealGerm M.U)]

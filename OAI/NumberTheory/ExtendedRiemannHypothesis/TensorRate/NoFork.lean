@@ -156,39 +156,26 @@ lemma walk {h : ℝ} (hh : 0 < h) (n i j : ℕ) (hn : i+j ≤ n)
   | ind n ih =>
     cases i
     · simp only [Nat.cast_zero,zero_mul,zero_sub,neg_sq,zero_add] at hz ⊢
-      apply le_add_of_le_of_nonneg _ (by positivity)
-      apply pow_le_pow_left₀ (p.d_nonneg ..)
-      apply (PlacementMetric.triangle p z y w).trans
-      rw [hz.2,p.d_symm,hw.2,zero_add]
+      refine le_add_of_le_of_nonneg (pow_le_pow_left₀ (p.d_nonneg ..) ?_ _) (by positivity)
+      linarith only [PlacementMetric.triangle p z y w, hz.2, hw.2, p.d_symm y w]
     cases j
     · simp only [Nat.cast_zero,zero_mul,sub_zero,add_zero] at hw ⊢
-      apply le_add_of_le_of_nonneg _ (by positivity)
-      apply pow_le_pow_left₀ (p.d_nonneg ..)
-      apply (PlacementMetric.triangle p z y w).trans
-      rw [hz.2,p.d_symm,hw.2,add_zero]
+      refine le_add_of_le_of_nonneg (pow_le_pow_left₀ (p.d_nonneg ..) ?_ _) (by positivity)
+      linarith only [PlacementMetric.triangle p z y w, hz.2, hw.2, p.d_symm y w]
     rename_i i j
-    have hz₀ := hz
-    rw [Nat.cast_succ,add_mul,one_mul] at hz₀
-    obtain ⟨p',rfl,ez,hz'⟩ := advance p (by positivity) hh hz₀
-    rw [arm_pull] at hw hz
-    have hw₀ := hw
-    rw [Nat.cast_succ,add_mul,one_mul] at hw₀
-    obtain ⟨q,rfl,ew,hw'⟩ := advance p' (by positivity) hh hw₀
-    rw [Price.d_pull] at ez
-    rw [arm_pull] at hw hz hz'
-    rw [Price.d_pull,Price.d_pull]
+    obtain ⟨p',rfl,ez,hz'⟩ := advance p (a := i*h) (by positivity) hh
+      (by rwa [Nat.cast_succ,add_mul,one_mul] at hz)
+    obtain ⟨q,rfl,ew,hw'⟩ := advance p' (a := j*h) (by positivity) hh
+      (by rwa [arm_pull,Nat.cast_succ,add_mul,one_mul] at hw)
+    simp only [Price.d_pull, arm_pull] at ez hw hz hz' ⊢
+    have s := shift q (x := some (some x)) (y := some (some y)) hh (ez := ez) (ew := ew)
+      (by linear_combination hz'.2 + hz.1 - h * Nat.cast_succ (R := ℝ) i)
+      (by linear_combination hw'.2 + hw.1 - h * Nat.cast_succ (R := ℝ) j)
     have a := ih (n-1) (by omega) i (j+1) (by omega) q hz' hw
     have b := ih (n-1) (by omega) (i+1) j (by omega) q hz hw'
-    have s := shift q (x := some (some x)) (y := some (some y)) hh (ez := ez) (ew := ew)
-      (by rw [hz'.2, ← hz.1,Nat.cast_succ]; ring)
-      (by rw [hw'.2, ← hw.1,Nat.cast_succ]; ring)
-    have avg {x y z : ℝ} (hz : 0 ≤ z) (h : 2*z ≤ x+y) :
-        z^2 ≤ (x^2 + y^2)/2 := by
-      linarith only [pow_le_pow_left₀ (by positivity) h 2, sq_nonneg (x-y)]
-    refine ((avg (q.d_nonneg ..) s).trans (div_le_div_of_nonneg_right
-      (add_le_add a b) (by norm_num))).trans_eq ?_
-    push_cast
-    ring
+    push_cast at a b ⊢
+    nlinarith [pow_le_pow_left₀ (mul_nonneg zero_le_two (q.d_nonneg ..)) s 2,
+      sq_nonneg (q.d (some none) (some (some w)) - q.d (some (some z)) none)]
 
 /-- Uniqueness of intermediate points. -/
 lemma noFork (p : Price K S) {x y z w : S} {t : ℝ}

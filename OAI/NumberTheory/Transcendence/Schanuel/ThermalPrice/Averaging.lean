@@ -71,52 +71,38 @@ lemma payout (hv : v.Tight)
     PriceGain v t LX x (g - (d - n/2)*t) := by
   obtain ⟨A,val,m,ready,mi,paid,deliver,mass⟩ := cash
   -- shifted query
-  let js (s : Seed H) i b :=
-    phase H s (i + -s.1.val) * j (i + -s.1.val,b)
+  let js (s : Seed H) i b := phase H s (i + -s.1.val) * j (i + -s.1.val,b)
   let k s : Matrix A.X X ℂ := Matrix.of fun a i => ∑ b, m (b,a) * js s i b
-  have act s z : k s *ᵥ z =
-      fun a => ∑ b, m (b,a) * (∑ i, run H s z i * j (i,b)) := by
+  have act s z : k s *ᵥ z = fun a => ∑ b, m (b,a) * (∑ i, run H s z i * j (i,b)) := by
     ext a
-    simp only [Matrix.mulVec,dotProduct,k,Matrix.of_apply,Finset.sum_mul]
+    simp only [Matrix.mulVec,dotProduct,k,Matrix.of_apply,Finset.sum_mul,Finset.mul_sum]
     rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun b _ => ?_
-    rw [Finset.mul_sum]
-    refine Eq.symm (Fintype.sum_equiv (Equiv.addRight s.1.val) _ _ fun i => ?_)
-    simp [js,run]
-    ring
-  refine stamp hv hx ready k ?_ ?_ ?_ ?_
-  · intro s a i
-    refine Subring.sum_mem _ fun b _ => mul_mem (mi _) (mul_mem ?_ ?_)
+    exact Finset.sum_congr rfl fun b _ => (Fintype.sum_equiv (Equiv.addRight s.1.val) _ _
+      fun i => by simp [js, run, mul_comm, mul_left_comm]).symm
+  refine stamp hv hx ready k (fun s a i => ?_) (fun s => ?_) (fun s => ?_) (fun z => ?_)
+  · refine Subring.sum_mem _ fun b _ => mul_mem (mi _) (mul_mem ?_ ?_)
     · rcases bit.sign (phase H s) (i + -s.1.val) with e|e <;> simp [e]
     · rcases bin (i + -s.1.val,b) with e|e <;> simp [e]
-  · intro s
-    rw [act,indicate,run_ind,← indicate]
+  · rw [act,indicate,run_ind,← indicate]
     ext
     simp_rw [send,mul_comm _ (P _),deliver]
-  · intro s
-    let R := (A.L.prod LX).prod LB
-    have m' : Cost v R (fun z => m (z.2,z.1.1)) (val-g) :=
-      (flatTest_iff.mp paid v hv).pull (fun _ _ _ h => ⟨h.2,h.1.1⟩)
-    have loc : R.Local LX (fun z => z.1.2 + -s.1.val) :=
-      fun _ _ _ h => bit.translate _ _ h.1.2
-    have j' : R.Pure (fun z => js s z.1.2 z.2) :=
-      ((bit.pure (phase H s)).pull loc).mul
-        (free.pull (fun _ _ _ h => ⟨loc _ h,h.2⟩))
-    exact ((m'.mul (Cost.pure j')).contract).mono (add_zero _).le
-  · intro z
-    simp_rw [act]
+  · let R := (A.L.prod LX).prod LB
+    have loc : R.Local LX (fun z => z.1.2 + -s.1.val) := fun _ _ _ h => bit.translate _ _ h.1.2
+    have j' : R.Pure (fun z => js s z.1.2 z.2) := ((bit.pure (phase H s)).pull loc).mul
+      (free.pull (fun _ _ _ h => ⟨loc _ h,h.2⟩))
+    exact ((((flatTest_iff.mp paid v hv).pull (fun _ _ _ h => ⟨h.2,h.1.1⟩) : Cost v R
+      (fun z => m (z.2,z.1.1)) (val-g)).mul (Cost.pure j')).contract).mono (add_zero _).le
+  · simp_rw [act]
     refine le_trans (expect_post m mass _ (s := energy z / Fintype.card H)
       (div_nonneg (energy_nonneg _) (by positivity)) (fun b => ?_)) ?_
     · let S := Finset.univ.filter (fun i => j (i,b) ≠ 0)
       have e s : ∑ i, run H s z i * j (i,b) = ∑ i ∈ S, run H s z i := by
         rw [Finset.sum_filter]
-        refine Finset.sum_congr rfl fun i _ => ?_
-        rcases bin (i,b) with h|h <;> simp [h]
+        exact Finset.sum_congr rfl fun i _ => by rcases bin (i,b) with h|h <;> simp [h]
       simp_rw [e]
       exact expect_sq_sum_le H z S (fun i hi i' hi' =>
         sep i i' b (Finset.mem_filter.mp hi).2 (Finset.mem_filter.mp hi').2)
-    · have q : ((2:ℝ)^(n/2))^2 = (2:ℝ)^n := by
-        rw [sq, ← Real.rpow_add (by norm_num : (0:ℝ)<2), add_halves]
+    · have q : ((2:ℝ)^(n/2))^2 = (2:ℝ)^n := by rw [sq, ← Real.rpow_add two_pos, add_halves]
       rw [Real.rpow_sub (by norm_num : (0:ℝ)<2), div_pow, q, hn,eu_sq,energy]
       exact le_of_eq (by ring)
 

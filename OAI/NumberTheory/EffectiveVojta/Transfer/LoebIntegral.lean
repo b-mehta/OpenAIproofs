@@ -103,13 +103,9 @@ private lemma bound_aux (n : ℕ) (hx : Controlled D.d x)
     (hl : -D.d ≤ x) (hu : x ≤ n • D.d) : D.err x ≤ st (L.mean D.d) := by
   induction n generalizing x with
   | zero =>
-    rw [zero_smul] at hu
-    have hint : (∫ v, D.read x v ∂D.μ) ≤ 0 := by
-      apply integral_nonpos
-      intro v
-      have he := L.eval_mono v.place hu
-      rw [map_zero] at he
-      exact st_nonpos (div_nonpos_of_nonpos_of_nonneg he v.pos.le)
+    have hint : (∫ v, D.read x v ∂D.μ) ≤ 0 := integral_nonpos fun v => st_nonpos
+      (div_nonpos_of_nonpos_of_nonneg ((L.eval_mono v.place (hu.trans_eq (zero_smul _ _))).trans_eq
+        (map_zero _)) v.pos.le)
     have he := (D.limited D.ctrl.neg).st_le (D.limited hx) (L.mean_mono hl)
     rw [map_neg, st_neg] at he
     rw [err]
@@ -123,22 +119,16 @@ private lemma bound_aux (n : ℕ) (hx : Controlled D.d x)
     apply ih hc
     · refine D.le D.ctrl.neg hc fun v => ?_
       rw [map_sub, hy.eval]
-      split
-      · rename_i h
-        rw [mem_ofPred_eq] at h
-        rw [map_neg, le_sub_iff_add_le, neg_add_cancel]
-        exact h.le
-      · rw [sub_zero]
-        exact L.eval_mono _ hl
+      split_ifs with h
+      · rw [map_neg, le_sub_iff_add_le, neg_add_cancel]
+        exact le_of_lt h
+      · exact (L.eval_mono _ hl).trans_eq (sub_zero _).symm
     · refine D.le hc (D.ctrl.nsmul n) fun v => ?_
       rw [map_sub, hy.eval]
-      split
+      split_ifs with h
       · rw [sub_le_iff_le_add, ← map_add, ← succ_nsmul]
         exact L.eval_mono _ hu
-      · rename_i h
-        rw [mem_ofPred_eq, not_lt] at h
-        rw [sub_zero]
-        exact h.trans (L.eval_nonneg (nsmul_nonneg D.nonneg _) _)
+      · exact (sub_zero _).trans_le ((not_lt.1 h).trans (L.eval_nonneg (nsmul_nonneg D.nonneg _) _))
 
 private lemma bound (hx : Controlled D.d x) : D.err x ≤ st (L.mean D.d) := by
   obtain ⟨n, hn⟩ := id hx

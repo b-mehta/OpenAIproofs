@@ -112,36 +112,26 @@ lemma press_addTap_row (x : X) :
     (fun _ e => if (splitTap e).2 ≤ e.1 x then 1 else 0) le_rfl ?_ ?_ ?_ ?_
   · intro s d e h
     obtain ⟨⟨hr, ht⟩, hp⟩ := (T.seat_addTap _ _).mp h
-    refine ⟨?_, ht⟩
-    intro y hy
-    have he : d.1 y = e.1 y := hr y hy
-    simp only [Finsupp.tsub_apply, Finsupp.single_apply, he]
-    split
-    · subst y
-      rw [hp hy]
-    · rfl
-  · apply View.Has.pure (s := (T.row x).site)
-    intro d e h
-    exact congrArg₂ (fun n m : ℕ => if n ≤ m then 1 else (0 : R))
-      (((T.seat_addTap _ _).mp h.2).2 rfl) (h.2.1 x rfl)
+    refine ⟨fun y hy ↦ ?_, ht⟩
+    rcases eq_or_ne x y with rfl | hxy
+    · simp [show d.1 x = e.1 x from hr x hy, hp hy]
+    · simpa [Finsupp.single_apply, hxy] using (show d.1 y = e.1 y from hr y hy)
+  · exact View.Has.pure (s := (T.row x).site) fun d e h ↦
+      congrArg₂ (fun n m : ℕ => if n ≤ m then 1 else (0 : R))
+        (((T.seat_addTap _ _).mp h.2).2 rfl) (h.2.1 x rfl)
   · intro l e
-    rw [entry_eq, payload_addTap, series_var, MvPowerSeries.X_pow_eq,
-      MvPowerSeries.coeff_mul_monomial]
-    simp only [Finsupp.single_le_iff]
-    split
-    · rw [map_one]
-      rfl
+    simp only [entry_eq, payload_addTap, series_var, MvPowerSeries.X_pow_eq,
+      MvPowerSeries.coeff_mul_monomial, Finsupp.single_le_iff]
+    split_ifs
+    · exact congrArg₂ (· * ·) rfl (map_one _).symm
     · rw [map_zero, mul_zero]
   · intro l e h
-    split at h
-    next hn =>
-      have he : (e.1 - Finsupp.single x (splitTap e).2, (splitTap e).1.2) +
-          ((Finsupp.single x (splitTap e).2, 0) : Deg X T.I) = (splitTap e).1 :=
-        Prod.ext (tsub_add_cancel_of_le (Finsupp.single_le_iff.mpr hn)) (add_zero _)
-      rw [score_split, ← congrArg (T.score t) he, map_add, score_row_single,
-        neg_add_cancel_right]
-    · rw [map_zero, mul_zero] at h
-      exact (h rfl).elim
+    split_ifs at h with hn
+    · rw [score_split, ← congrArg (T.score t) (Prod.ext (tsub_add_cancel_of_le
+        (Finsupp.single_le_iff.mpr hn)) (add_zero _) : (e.1 - Finsupp.single x (splitTap e).2,
+          (splitTap e).1.2) + ((Finsupp.single x (splitTap e).2, 0) : Deg X T.I) = (splitTap e).1),
+        map_add, score_row_single, neg_add_cancel_right]
+    · simp at h
 
 /-! ## Products -/
 
@@ -169,39 +159,29 @@ lemma press_addTap_mul (s : Plane) (a b : ℝ) :
 lemma press_addTap_add (a : Pair) :
     (T.addTap a (x + y)).press P t w ≤ ((T.addTap a x).addTap a y).press P t w := by
   -- Branch on the exponent chosen for x, using a binomial multiplier.
-  have hk {n j : ℕ} {c : K} (h : c * P.map (n.choose j) ≠ 0) : j ∈ Finset.range (n + 1) := by
-    rw [Finset.mem_range, Nat.lt_succ_iff]
-    by_contra! hj
-    exact h (by simp [Nat.choose_eq_zero_of_lt hj])
+  have hk {n j : ℕ} {c : K} (h : c * P.map (n.choose j) ≠ 0) : j ∈ Finset.range (n + 1) :=
+    Finset.mem_range_succ_iff.mpr (not_lt.mp fun hj => h (by simp [Nat.choose_eq_zero_of_lt hj]))
   refine press_le_branch P t _ _ w w
     (fun e j => splitTap.symm (splitTap.symm ((splitTap e).1, j), (splitTap e).2 - j))
     (fun d => (splitTap (splitTap d).1).2)
-    (fun _ e j => (splitTap e).2.choose j)
-    le_rfl ?_ ?_ ?_ ?_ ?_ ?_
-  · intro e j
-    simp only [AddEquiv.apply_symm_apply]
+    (fun _ e j => (splitTap e).2.choose j) le_rfl ?_ ?_ ?_ ?_ ?_ ?_
+  · simp
   · intro s p q h
-    obtain ⟨ho, hn⟩ := (T.seat_addTap _ _).mp h.2
     have hx := ((T.seat_addTap _ _).mp ((seat_addTap _ _ _).mp h.1).1).2
-    simp only [View.rel_comap, seat_addTap, AddEquiv.apply_symm_apply]
-    exact ⟨⟨ho, hx⟩, fun e => congrArg₂ _ (hn e) (hx e)⟩
-  · apply View.Has.pure (s := a.site)
-    intro p q h
-    exact congrArg₂ (fun n j : ℕ => (n.choose j : R))
+    simp_all [View.rel_comap, seat_addTap]
+  · exact View.Has.pure (s := a.site) fun p q h => congrArg₂ (fun n j : ℕ => (n.choose j : R))
       (((T.seat_addTap _ _).mp h.2.2).2 rfl)
       (((T.seat_addTap _ _).mp ((seat_addTap _ _ _).mp h.2.1).1).2 rfl)
+  · exact fun l e => (Finset.finite_toSet _).subset fun _ h => hk h
   · intro l e
-    exact (Finset.finite_toSet _).subset fun _ h => hk h
-  · intro l e
-    rw [finsum_eq_sum_of_support_subset _ (fun _ h => hk h)]
-    rw [entry_eq, payload_addTap, map_add, add_pow, Finset.mul_sum, map_sum]
+    rw [finsum_eq_sum_of_support_subset _ (fun _ h => hk h), entry_eq, payload_addTap, map_add,
+      add_pow, Finset.mul_sum, map_sum]
     refine Finset.sum_congr rfl fun j _ => ?_
     simp only [entry_eq, payload_addTap, AddEquiv.apply_symm_apply, map_natCast, ← mul_assoc]
     rw [← map_natCast (MvPowerSeries.C (σ := X) (R := K)), MvPowerSeries.coeff_mul_C]
     rfl
   · intro l e j h
-    have hj := Nat.lt_succ_iff.mp (Finset.mem_range.mp (hk h))
-    rw [score_split, score_addTap, score_addTap, Nat.cast_sub hj, add_assoc, ← add_div,
-      ← add_mul, add_sub_cancel]
+    rw [score_split, score_addTap, score_addTap, Nat.cast_sub (Finset.mem_range_succ_iff.mp (hk h)),
+      add_assoc, ← add_div, ← add_mul, add_sub_cancel]
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Bose

@@ -44,48 +44,36 @@ lemma one (s : Finset E) (D : E →ₗ[ℝ] ℝ) :
   let flat := s.filter (fun x => D x = 0)
   let lo := s.filter (fun x => D x < 0)
   let hi := s.filter (fun x => 0 < D x)
-  let mix (x y : E) :=
-    (D y / (D y - D x)) • x + (-D x / (D y - D x)) • y
-  refine ⟨flat ∪ Finset.image₂ mix lo hi, ?_, ?_⟩
-  · intro z hz
-    rcases Finset.mem_union.mp hz with hz | hz
-    · obtain ⟨hz, hD⟩ := Finset.mem_filter.mp hz
-      exact ⟨subset_convexHull ℝ _ hz, hD⟩
-    · obtain ⟨x, hx, y, hy, rfl⟩ := Finset.mem_image₂.mp hz
-      obtain ⟨hx, hx'⟩ := Finset.mem_filter.mp hx
-      obtain ⟨hy, hy'⟩ := Finset.mem_filter.mp hy
-      have hd : 0 < D y - D x := sub_pos.mpr (hx'.trans hy')
-      dsimp [mix]
-      constructor
-      · apply convex_convexHull ℝ _ (subset_convexHull ℝ _ hx) (subset_convexHull ℝ _ hy)
-        · exact div_nonneg hy'.le hd.le
-        · exact div_nonneg (neg_nonneg.mpr hx'.le) hd.le
-        · rw [← add_div, ← sub_eq_add_neg, div_self hd.ne']
-      · simp only [map_add, map_smul, smul_eq_mul]
-        ring
-  · intro L r h
-    let bound (x : E) := (r - L x) / D x
-    have hb : ∀ u ∈ lo.image bound, ∀ v ∈ hi.image bound, u ≤ v := by
-      intro _ hu _ hv
-      obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hu
-      obtain ⟨y, hy, rfl⟩ := Finset.mem_image.mp hv
+  let mix (x y : E) := (D y / (D y - D x)) • x + (-D x / (D y - D x)) • y
+  refine ⟨flat ∪ Finset.image₂ mix lo hi, fun z hz => ?_, fun L r h => ?_⟩
+  · rcases Finset.mem_union.mp hz with hz | hz
+    · exact ⟨subset_convexHull ℝ _ (Finset.mem_filter.mp hz).1, (Finset.mem_filter.mp hz).2⟩
+    simp only [Finset.mem_image₂, Finset.mem_filter, lo, hi] at hz
+    obtain ⟨x, ⟨hx, hx'⟩, y, ⟨hy, hy'⟩, rfl⟩ := hz
+    have hd : 0 < D y - D x := sub_pos.mpr (hx'.trans hy')
+    refine ⟨convex_convexHull ℝ _ (subset_convexHull ℝ _ hx) (subset_convexHull ℝ _ hy)
+      (div_nonneg hy'.le hd.le) (div_nonneg (neg_nonneg.mpr hx'.le) hd.le) ?_, ?_⟩
+    · rw [← add_div, ← sub_eq_add_neg, div_self hd.ne']
+    · simp only [mix, map_add, map_smul, smul_eq_mul]
+      ring
+  let bound (x : E) := (r - L x) / D x
+  have hb : ∀ u ∈ lo.image bound, ∀ v ∈ hi.image bound, u ≤ v :=
+    Finset.forall_mem_image.2 fun x hx => Finset.forall_mem_image.2 fun y hy => by
       specialize h _ (Finset.mem_union_right _ (Finset.mem_image₂.mpr ⟨_, hx, _, hy, rfl⟩))
-      have hx' := (Finset.mem_filter.mp hx).2
-      have hy' := (Finset.mem_filter.mp hy).2
+      obtain ⟨⟨-, hx'⟩, -, hy'⟩ := And.intro (Finset.mem_filter.mp hx) (Finset.mem_filter.mp hy)
       have hd : 0 < D y - D x := sub_pos.mpr (hx'.trans hy')
       simp only [mix, map_add, map_smul, smul_eq_mul] at h
       field_simp at h
       dsimp only [bound]
       rw [← neg_div_neg_eq (r - L x), div_le_div_iff₀ (neg_pos.mpr hx') hy']
       linarith only [h]
-    obtain ⟨a, hlo, hhi⟩ := between _ _ hb
-    refine ⟨a, fun x hx => ?_⟩
-    rcases lt_trichotomy (D x) 0 with hD | hD | hD
-    · have := hlo _ (Finset.mem_image_of_mem bound (Finset.mem_filter.mpr ⟨hx, hD⟩))
-      exact add_le_of_le_sub_left ((div_le_iff_of_neg' hD).mp this)
-    · simpa [hD] using h x (Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hx, hD⟩))
-    · have := hhi _ (Finset.mem_image_of_mem bound (Finset.mem_filter.mpr ⟨hx, hD⟩))
-      exact add_le_of_le_sub_left ((le_div_iff₀' hD).mp this)
+  refine (between _ _ hb).imp fun a ⟨hlo, hhi⟩ x hx => ?_
+  rcases lt_trichotomy (D x) 0 with hD | hD | hD
+  · have := hlo _ (Finset.mem_image_of_mem bound (Finset.mem_filter.mpr ⟨hx, hD⟩))
+    exact add_le_of_le_sub_left ((div_le_iff_of_neg' hD).mp this)
+  · simpa [hD] using h x (Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hx, hD⟩))
+  · have := hhi _ (Finset.mem_image_of_mem bound (Finset.mem_filter.mpr ⟨hx, hD⟩))
+    exact add_le_of_le_sub_left ((le_div_iff₀' hD).mp this)
 
 lemma plane (s : Finset E) (D : E →ₗ[ℝ] Plane) :
     ∃ t : Finset E, (∀ x ∈ t, x ∈ convexHull ℝ (s : Set E) ∧ D x = 0) ∧

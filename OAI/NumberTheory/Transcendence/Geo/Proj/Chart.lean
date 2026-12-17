@@ -86,38 +86,27 @@ theorem bijective_into : Function.Bijective (into i) := by
   let D := Away 𝒜 (X i)
   let L := Localization (Submonoid.powers (X i : A))
   have hf : IsUnit (f (X i)) := fi.symm ▸ isUnit_one
-  constructor
+  refine ⟨?_, fun z => ?_⟩
   · let g : D →+* B := (IsLocalization.Away.lift _ hf).comp (algebraMap D L)
-    suffices h : g.comp (into i) = RingHom.id B from
-      Function.LeftInverse.injective (f := into i) (g := g) (RingHom.congr_fun h)
-    apply ringHom_ext'
-    · exact RingHom.ext_int _ _
-    · intro j
-      change IsLocalization.Away.lift _ hf ((into i (X j)).val) = X j
-      rw [into_X, val_frac]
-      rw [IsLocalization.Away.lift, IsLocalization.lift_mk'_spec]
-      change _ = f (X i) * _
-      rw [fj, fi, one_mul]
-  · intro z
-    obtain ⟨n, p, hp, rfl⟩ := Away.mk_surjective 𝒜 (x_mem i) z
-    use f p
-    symm
-    apply val_injective
-    rw [Away.val_mk, Localization.mk_eq_mk', IsLocalization.mk'_eq_iff_eq_mul]
-    have hp' : p.IsHomogeneous n := by
-      rw [smul_eq_mul, mul_one] at hp
-      exact hp
-    let g := (algebraMap D L).comp ((into i).comp f)
-    change algebraMap A L p = g p * algebraMap A L (X i ^ n)
-    rw [map_pow, mul_comm]
-    apply hom_eval_scale hp'
-    · exact RingHom.congr_fun (RingHom.ext_int ((algebraMap A L).comp C) (g.comp C))
-    · intro k
-      change _ = _ * (into i (f (X k))).val
-      by_cases h : k = i
-      · rw [h, fi, map_one, val_one, mul_one]
-      rw [fj ⟨k, h⟩, into_X, val_frac, mul_comm]
-      exact (IsLocalization.mk'_spec _ _ _).symm
+    refine Function.LeftInverse.injective (f := into i) (g := g) (RingHom.congr_fun
+      (ringHom_ext' (RingHom.ext_int _ _) fun j => ?_ : g.comp (into i) = RingHom.id B))
+    change IsLocalization.Away.lift _ hf ((into i (X j)).val) = X j
+    rw [into_X, val_frac, IsLocalization.Away.lift, IsLocalization.lift_mk'_spec]
+    change _ = f (X i) * _
+    rw [fj, fi, one_mul]
+  obtain ⟨n, p, hp, rfl⟩ := Away.mk_surjective 𝒜 (x_mem i) z
+  refine ⟨f p, (val_injective _ ?_).symm⟩
+  rw [Away.val_mk, Localization.mk_eq_mk', IsLocalization.mk'_eq_iff_eq_mul]
+  let g := (algebraMap D L).comp ((into i).comp f)
+  change algebraMap A L p = g p * algebraMap A L (X i ^ n)
+  rw [map_pow, mul_comm]
+  have hp' : p.IsHomogeneous n := by rwa [smul_eq_mul, mul_one] at hp
+  refine hom_eval_scale hp' _ _ _
+    (RingHom.congr_fun (RingHom.ext_int ((algebraMap A L).comp C) (g.comp C))) fun k => ?_
+  change _ = _ * (into i (f (X k))).val
+  by_cases h : k = i
+  · rw [h, fi, map_one, val_one, mul_one]
+  rw [fj ⟨k, h⟩, into_X, val_frac, mul_comm, IsLocalization.mk'_spec]
 
 end
 

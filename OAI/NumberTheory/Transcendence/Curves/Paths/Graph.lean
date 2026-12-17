@@ -220,41 +220,31 @@ lemma from_frames {U V : Set X} (ou : IsOpen U) (ov : IsOpen V) (cover : ∀ x, 
     ∃ t : Trace X G, t.Flat U (fun _ => 1) ∧ t.Flat V w := by
   let h : Bool → X → G := fun b => if b then w else fun _ => 1
   let a : FrameAtlas (fun _ : X => G) Bool :=
-    { patch := fun b => if b then V else U
-      isOpen := fun | true => ov | false => ou
+    { patch := fun b => if b then V else U, isOpen := fun | true => ov | false => ou
       covers := fun x => (cover x).elim (fun m => ⟨false, m⟩) (fun m => ⟨true, m⟩)
-      label := fun _ => G
-      val := fun b x _ => Equiv.mulLeft (h b x)
-      compat := by
-        intro i j r s x m n e
+      label := fun _ => G, val := fun b x _ => Equiv.mulLeft (h b x)
+      compat := fun i j r s x m n e => by
         by_cases eq : i = j
-        · subst j
-          cases (Equiv.mulLeft _).injective e
-          exact Filter.Eventually.of_forall fun _ _ _ => rfl
+        · subst eq
+          exact (Equiv.mulLeft _).injective e ▸ .of_forall fun _ _ _ => rfl
         have hx : x ∈ U ∩ V := by cases i <;> cases j <;> grind
         filter_upwards [hw x hx] with y hy _ _
         have g (b) : h b y = h b x := by cases b <;> simp [h, hy]
-        rw [g, g]
-        exact e }
+        simpa only [g] using e }
   have loc (i) {x y} (p : Path x y) (hp : range p ⊆ a.patch i) (r) :
       a.action.act (.mk p) (h i x * r) = h i y * r :=
     a.act_val i p hp r
   have right : ∀ x y (p : πpath x y) (r s),
       a.action.act p r * s = a.action.act p (r*s) := by
-    apply path_induction
-    · intro x y z p q hp hq r s
-      rw [PathAction.act_trans, hq, hp, PathAction.act_trans]
-    · intro x
-      obtain ⟨i, hi⟩ := a.covers x
+    refine path_induction _ (fun x y z p q hp hq r s => ?_) fun x => ?_
+    · rw [PathAction.act_trans, hq, hp, PathAction.act_trans]
+    · obtain ⟨i, hi⟩ := a.covers x
       refine ⟨_, (a.isOpen i).mem_nhds hi, fun y z p hp r s => ?_⟩
       rw [← mul_inv_cancel_left (h i y) r, loc i p hp, mul_assoc (h i y), loc i p hp, mul_assoc]
   let t : Trace X G := ⟨fun p => a.action.act p 1,
     fun p q => by rw [PathAction.act_trans, right, one_mul]⟩
-  have flat (i) : t.Flat (a.patch i) (h i) := by
-    intro x y p hp
-    change a.action.act _ 1 * _ = _
-    rw [right, one_mul]
-    simpa only [mul_one] using loc i p hp 1
+  have flat (i) : t.Flat (a.patch i) (h i) := fun x y p hp => by
+    simpa [t, right] using loc i p hp 1
   exact ⟨t, flat false, flat true⟩
 
 end Trace
@@ -394,36 +384,26 @@ lemma Frames.surj (h : D.Frames t s f) (tree : Tree D.l D.r T) (ht : ∀ e ∈ T
   let P i z g := ∃ p : πpath x z, t.val p = f i z * g
   let V i g := ∀ z ∈ D.patch i, P i z g
   have step {i z g} (hz : z ∈ D.patch i) : V i g ↔ P i z g := by
-    refine ⟨fun hv => hv z hz, ?_⟩
-    rintro ⟨p, hp⟩ z' hz'
+    refine ⟨fun hv => hv z hz, fun ⟨p, hp⟩ z' hz' => ?_⟩
     obtain ⟨q, hq⟩ := (D.patch_sc i).isPathConnected.joinedIn _ hz _ hz'
-    refine ⟨p.trans (.mk q), ?_⟩
-    rw [t.mul, hp, ← mul_assoc, h.flat i q (range_subset_iff.mpr hq)]
+    exact ⟨p.trans (.mk q), by rw [t.mul, hp, ← mul_assoc, h.flat i q (range_subset_iff.mpr hq)]⟩
   have edge e g : V (D.l e) g ↔ V (D.r e) (s e * g) := by
     rw [step (D.band_left _ (D.point e).property), step (D.band_right _ (D.point e).property)]
-    unfold P
-    rw [← mul_assoc, h.transition e (D.point e).property]
+    simp only [P, ← mul_assoc, h.transition e (D.point e).property]
   have same i j g : V i g ↔ V j g := by
-    have a := tree.joins (fun i => V i g) (fun e he => by
-      simpa [ht e he] using edge e g)
+    have a := tree.joins (fun i => V i g) fun e he => by simpa [ht e he] using edge e g
     exact ⟨a i trivial j trivial, a j trivial i trivial⟩
   obtain ⟨i, hi⟩ := D.covers_patch x
   obtain ⟨j, hj⟩ := D.covers_patch y
-  have trans (a : G) : ∀ g, V i g ↔ V i (a * g) := by
-    have ma : a ∈ Subgroup.closure (range s) := gen ▸ Subgroup.mem_top _
-    induction ma using Subgroup.closure_induction with
-    | mem _ m =>
-      obtain ⟨e, rfl⟩ := m
-      exact fun g => (same i _ _).trans ((edge e g).trans (same _ i _))
-    | one => simp
-    | mul a b _ _ ha hb => intro g; rw [mul_assoc, ← ha, ← hb]
-    | inv a _ ha => intro g; simpa using (ha (a⁻¹ * g)).symm
+  have trans (a : G) : ∀ g, V i g ↔ V i (a * g) :=
+    Subgroup.closure_induction (k := range s) (p := fun a _ => ∀ g, V i g ↔ V i (a * g))
+    (fun _ ⟨e, he⟩ g => he ▸ (same i _ _).trans ((edge e g).trans (same _ i _))) (by simp)
+    (fun a b _ _ ha hb g => by rw [mul_assoc, ← ha, ← hb])
+    (fun a _ ha g => by simpa using (ha (a⁻¹ * g)).symm) (gen ▸ Subgroup.mem_top a)
   have full (g) : V j g := by
     rw [same j i, trans ((f i x)⁻¹ * g⁻¹), inv_mul_cancel_right, step hi]
     exact ⟨.refl x, by rw [t.refl, mul_inv_cancel]⟩
-  intro a
-  obtain ⟨p, hp⟩ := full ((f j y)⁻¹ * a) y hj
-  exact ⟨p, hp.trans (mul_inv_cancel_left _ _)⟩
+  exact fun a => (full ((f j y)⁻¹ * a) y hj).imp fun p hp => hp.trans (mul_inv_cancel_left _ _)
 
 lemma Frames.factor (h : D.Frames t s f)
     {H : Type} [Group H] {t' : Trace X H} {f' : A ⊕ B → X → H} {s' : E → H}
@@ -462,31 +442,22 @@ lemma tree_basis (tree : Tree D.l D.r T) (lab : ↥(Tᶜ) ≃ α) :
         x ∈ D.band.part e → y ∈ D.band.part e' →
         b.equiv (.mk p) = (canonical lab e')⁻¹ * canonical lab e) := by
   obtain ⟨t, tu, tv, f, h⟩ := D.trace_of_label (canonical lab)
-  have surj := h.surj tree (fun e m => by simp [canonical, m]) ?_
-  swap
-  · rw [eq_top_iff, ← FreeGroup.closure_range_of]
-    apply Subgroup.closure_mono
-    rintro _ ⟨a, rfl⟩
-    obtain ⟨⟨e, m⟩, rfl⟩ := lab.surjective a
-    exact ⟨e, dite_eq_left m⟩
+  have surj := h.surj tree (fun e m => by simp [canonical, m]) <| by
+    rw [eq_top_iff, ← FreeGroup.closure_range_of]
+    exact Subgroup.closure_mono <| Set.range_subset_iff.2 <|
+      lab.forall_congr_right.1 fun ⟨e, m⟩ => ⟨e, dite_eq_left m⟩
   have inj (x y : X) : Injective (t.val (x := x) (y := y)) := by
-    have : PathConnectedSpace X := by
-      refine ⟨⟨x⟩, fun a b => ?_⟩
-      obtain ⟨⟨p⟩, -⟩ := surj a b 1
-      exact ⟨p⟩
+    have : PathConnectedSpace X := ⟨⟨x⟩, fun a b => ⟨(surj a b 1).choose.out⟩⟩
     obtain ⟨t', hi⟩ := Trace.exists_faithful x
     obtain ⟨s', f', h', k⟩ := D.normalized_frames tree t'
-    obtain ⟨g, hg⟩ := h.factor h' (FreeGroup.lift fun a => s' (lab.symm a).val) (by
-      intro e
+    obtain ⟨g, hg⟩ := h.factor h' (FreeGroup.lift fun a => s' (lab.symm a).val) fun e => by
       by_cases m : e ∈ T <;> simp [canonical, m]
-      exact (k e m).symm)
+      exact (k e m).symm
     intro p q e
     apply hi
-    apply mul_right_cancel (b := g x)
-    rw [hg, hg, e]
+    exact mul_right_cancel (b := g x) (by rw [hg, hg, e])
   refine ⟨⟨Equiv.ofBijective t.val ⟨inj _ _, surj _ _⟩, fun p q => t.mul p q⟩,
-    fun p hp => (mul_one _).symm.trans (tu p hp), ?_⟩
-  intro e e' x y p hp hx hy
+    fun p hp => (mul_one _).symm.trans (tu p hp), fun p hp hx hy => ?_⟩
   have v := tv p hp
   rw [D.rightFrame_apply _ hx, D.rightFrame_apply _ hy] at v
   exact (mul_inv_eq_iff_eq_mul.mp v)

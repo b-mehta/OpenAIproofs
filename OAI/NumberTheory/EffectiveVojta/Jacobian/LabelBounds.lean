@@ -181,33 +181,24 @@ public lemma short_label {u : LabelData I A} (hx : ∀ i, Short (M ^ 2 * r) (u.x
     mul_le_mul_of_nonneg_right (pow_le_pow_right₀ hm ij) (zero_le_one.trans h.one)
   have hz := h.short_z hx
   have hj := h.short_j hx
-  have twist : Short (M ^ 19 * r) (C.twist u.x) := by
-    refine (hz.pow _).mono ?_
-    rw [denominatorExponent, h.scale]
-    scl only [h.n0, h.n_le, h.ci, h.one]
-  have retractionFactor : Short (M ^ 19 * r) (C.retractionFactor u) := by
-    refine ((hz.pow _).mul (hw.pow _)).mono ?_
-    rw [homogenizingExponent, h.scale]
-    scl only [h.n0, h.n_le, h.ci, h.one]
-  have lin : Short (M ^ 19 * r) (C.linear u) := by
-    refine (Short.sum (fun a => (ht a).mul (hj a))).mono ?_
-    scl only [h.n0, h.n_le, h.ca, h.one]
+  have twist : Short (M ^ 19 * r) (C.twist u.x) := (hz.pow _).mono
+    (by scl unfold [denominatorExponent] only [h.scale, h.n0, h.n_le, h.ci, h.one])
+  have retractionFactor : Short (M ^ 19 * r) (C.retractionFactor u) :=
+    ((hz.pow _).mul (hw.pow _)).mono
+      (by scl unfold [homogenizingExponent] only [h.scale, h.n0, h.n_le, h.ci, h.one])
+  have lin : Short (M ^ 19 * r) (C.linear u) := (Short.sum (fun a => (ht a).mul (hj a))).mono
+    (by scl only [h.n0, h.n_le, h.ca, h.one])
   have jac := (hj C.star).mono (grow (j := 19) (by decide))
   have add₃ : M ^ 19 * r + M ^ 19 * r + M ^ 19 * r ≤ M ^ 20 * r := by
     scl only [h.n0, h.n_le, h.one]
-  have add₂ : M ^ 19 * r + M ^ 19 * r ≤ M ^ 20 * r :=
-    (le_add_of_nonneg_right
-      (mul_nonneg (by positivity) (zero_le_one.trans h.one))).trans add₃
-  refine ⟨hz.mono (grow (by decide)), ?_⟩
-  intro i
-  cases i with
-  | x i => exact (hx i).mono (grow (by decide))
-  | w => exact hw.mono (grow (by decide))
-  | y a i => exact (hy a i).mono (grow (by decide))
-  | t a => exact (ht a).mono (grow (by decide))
-  | r => exact (lin.mul twist).mono add₂
-  | d => exact (jac.mul twist).mono add₂
-  | b => exact ((lin.mul retractionFactor).mul jac).mono add₃
+  have add₂ : M ^ 19 * r + M ^ 19 * r ≤ M ^ 20 * r := by
+    scl only [h.n0, h.n_le, h.one]
+  refine ⟨hz.mono (grow (by decide)), fun i => ?_⟩
+  cases i
+  exacts [(hx _).mono (grow (by decide)), hw.mono (grow (by decide)),
+    (hy _ _).mono (grow (by decide)), (ht _).mono (grow (by decide)),
+    (lin.mul twist).mono add₂, ((lin.mul retractionFactor).mul jac).mono add₃,
+    (jac.mul twist).mono add₂]
 
 end Bounds
 end Frame

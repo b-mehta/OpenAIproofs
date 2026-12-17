@@ -104,44 +104,22 @@ lemma decorate (s : Stops) (h : Lambda l) (lift : CanLift l H) (hH : 0 ≤ H)
     (u : Disk l H r (δ/2) a v)
     (b : CompactRegion) (hv : ‖(v : ℂ) - (b.val : ℂ)‖ ≤ exp (-H)) :
     ∃ p, ∃ t : ReturnDisk l s.S H Y δ a b p, t.τ 0 = v := by
-  have local_fit (z) : ∃ γ, ∀ᶠ w in 𝓝 z, fits s u w γ := by
-    obtain ⟨γ,hγ⟩ := fits_exists s h lift hH u z
-    exact ⟨γ,(fits_open s u γ).mem_nhds hγ⟩
-  obtain ⟨g,c,q,fg,fit,loc,qn,qh,qi⟩ :=
-    taper circleMeasure (fits s u) local_fit Y (δ/2)
-      (one_pos.trans_le y1) (half_pos hδ)
-  let p : BoundaryRotation Deck := ⟨c,g,fg,loc⟩
-  have pay (z) := s.pay hY (u.bound z) (p.g z) (fit z).1
-  let Q := u.q + q
-  have le_u (z) : u.q z ≤ Q z := le_add_of_nonneg_right (qn z)
-  have smooth z (hz : p.a z ≠ 1) : Y ≤ Q z :=
+  obtain ⟨g, c, q, fg, fit, loc, qn, qh, qi⟩ := taper circleMeasure (fits s u)
+    (fun z => (fits_exists s h lift hH u z).imp fun γ => (fits_open s u γ).mem_nhds) Y (δ/2)
+    (one_pos.trans_le y1) (half_pos hδ)
+  have pay (z) := s.pay hY (u.bound z) (g z) (fit z).1
+  have le_u (z) : u.q z ≤ (u.q + q) z := le_add_of_nonneg_right (qn z)
+  have smooth z (hz : c z ≠ 1) : Y ≤ (u.q + q) z :=
     (qh z hz).trans (le_add_of_nonneg_left (u.nonneg z))
   have int (q : C(Circle,ℝ)) : Integrable q circleMeasure :=
     q.continuous.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have mean : (∫ z, Q z ∂circleMeasure) ≤ δ := by
-    change (∫ z, u.q z + q z ∂circleMeasure) ≤ _
-    rw [integral_add (int _) (int _)]
-    linarith only [qi,u.mean]
-  refine ⟨p,{
-    τ := u.τ
-    hol := u.hol
-    center := by rwa [u.center]
-    size := fun z => (pay z).1
-    tile := fun z => (pay z).2
-    q := Q
-    nonneg := fun z => (u.nonneg z).trans (le_u z)
-    mean := mean
-    good := ?_
-    smooth := smooth
-    avoids := u.avoid
-    near := fun z hz => u.hit z (((le_u z).trans_lt hz).trans (by norm_num))
-    analytic := comp_upper u.hol (lambda_an h)
-  },u.center⟩
-  intro z hz
-  have good := (fit z).2.resolve_right ((le_u z).trans_lt hz).asymm
-  refine ⟨?_,good.le⟩
-  by_contra e
-  linarith only [smooth z e,hz,y1]
+  refine ⟨⟨c, g, fg, loc⟩, ⟨⟨u.τ, u.hol, by rwa [u.center], fun z => (pay z).1,
+    fun z => (pay z).2, u.q + q, fun z => (u.nonneg z).trans (le_u z),
+    (integral_add (int u.q) (int q)).trans_le (by linarith only [qi, u.mean]),
+    fun z hz => ⟨Classical.byContradiction fun e => by linarith only [smooth z e, hz, y1],
+      ((fit z).2.resolve_right ((le_u z).trans_lt hz).asymm).le⟩, smooth⟩, u.avoid,
+    fun z hz => u.hit z (((le_u z).trans_lt hz).trans (by norm_num)),
+    comp_upper u.hol (lambda_an h)⟩, u.center⟩
 
 lemma choose_start (x y : ℂ) (r : ℝ) (hr : 0 ≤ r) :
     ∃ w : ℂ, ‖w - y‖ ≤ r ∧ r ≤ ‖w - x‖ := by

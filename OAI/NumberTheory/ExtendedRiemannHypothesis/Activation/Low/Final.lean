@@ -30,9 +30,7 @@ private lemma eligible (tr : Transfer.Theorem)
     (hr : ∀ i, Reaches S (lows i) ρ)
     (h : Gal(K/ℚ)) (j : Fin n) :
     High.Eligible s h⁻¹ V S (h • y j) := by
-  intro T hT
-  refine ⟨ρ, hρ, ?_⟩
-  intro v hf hv x hx hℓ
+  refine fun T hT => ⟨ρ, hρ, fun v hf hv x hx hℓ => ?_⟩
   -- Compact target strip: horizontal coordinate log-close to x
   let I := Icc (exp (log x - ρ)) (exp (log x + ρ))
   let D := Momentum.s ⁻¹' ((fun μ : ℝ => (μ : EReal)) '' I)
@@ -41,31 +39,23 @@ private lemma eligible (tr : Transfer.Theorem)
   let μ (P : Momentum) := P.s.toReal
   have hs : ∀ P ∈ D, P.s = μ P ∧ 0 < μ P ∧ |log (μ P) - log x| ≤ ρ := by
     rintro P ⟨u, hu, e⟩
-    unfold μ
-    rw [← e, EReal.toReal_coe]
-    exact ⟨rfl, mem_log_Icc.mp hu⟩
-  have cμ : ContinuousOn μ D := by
-    refine EReal.continuousOn_toReal.comp continuous_s.continuousOn ?_
-    rintro P ⟨u, -, e⟩
-    rw [← e]
-    simp
+    simpa [μ, ← e] using mem_log_Icc.mp hu
+  have cμ : ContinuousOn μ D := EReal.continuousOn_toReal.comp continuous_s.continuousOn
+    fun P ⟨u, _, e⟩ => by simp [← e]
   -- Transfer with gap μ · 3/4
   let gap := fun P => μ P * (3 / 4)
   have hgap (P) (hP : P ∈ D) : 0 < gap P := mul_pos (hs P hP).2.1 (by norm_num)
   apply Bose.VTag.mono (req := fun f => ∀ P ∈ D, ↑(gap P) < f.eval P)
   · refine tr ((T.map v.toWhole).bose V) (residue v.whole) residue_surjective
       (v.resPrime_dvd_whole hf.1) (v.toWhole ∘ (h • y j)) (le_refl s.m)
-      D hc gap (cμ.mul continuousOn_const) hgap ?_
-    intro P hP
+      D hc gap (cμ.mul continuousOn_const) hgap fun P hP => ?_
     obtain ⟨he, hp, hd⟩ := hs P hP
     refine pass ha (fun i => (hr i).mono hT) j hf hv he hp hℓ ?_
     have hn : (v.resPrime.val : ℝ) ≠ 0 := by exact_mod_cast v.resPrime.property.ne_zero
-    simpa only [mul_comm x, log_mul hn hp.ne', log_mul hn hx.ne', add_sub_add_left_eq_sub]
-      using hd
-  · intro f hf' Y hY hd
-    have := hf' (of Y) ⟨_, mem_log_Icc.mpr ⟨hY, hd⟩, (of_s Y).symm⟩
-    simpa only [PL.eval_of, gap, μ, of_s, EReal.toReal_coe, EReal.coe_le_coe_iff,
-      mul_comm (Y 0)] using this.le
+    simpa only [mul_comm x, log_mul hn hp.ne', log_mul hn hx.ne', add_sub_add_left_eq_sub] using hd
+  · exact fun f hf' Y hY hd => by
+      simpa only [PL.eval_of, gap, μ, of_s, EReal.toReal_coe, EReal.coe_le_coe_iff,
+        mul_comm (Y 0)] using (hf' (of Y) ⟨_, mem_log_Icc.mpr ⟨hY, hd⟩, (of_s Y).symm⟩).le
 
 private lemma ample {n m b : ℝ} (hn : 0 ≤ n) (hm : 1 ≤ m) (hb : 2 ≤ b) :
     b ^ 2 * (n * (m ^ 2 * b ^ 50)) + n ≤ n * (m ^ 2 * b ^ 60) := by

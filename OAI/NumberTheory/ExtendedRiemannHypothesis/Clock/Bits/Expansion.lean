@@ -90,30 +90,22 @@ theorem expansion (K : Type) [Field K] [NumberField K] :
   let C := widthCoordCost K
   have h : ∀ᶠ B : ℕ in atTop, exp (B + C) < 2 ^ (4 * B) ∧
       Fintype.card I * (2 * (4 * B)) ≤ B ^ 3 ∧
-      2 ^ (4 * B) ≤ exp ((B : ℝ) ^ 2 - C) := by
-    scl only
+      2 ^ (4 * B) ≤ exp ((B : ℝ) ^ 2 - C) := by scl only
   filter_upwards [h] with B hB
   refine ⟨⟨I × Bool × Fin (4 * B),
     fun i x => (signedDigit (b.repr x i.1) i.2).val,
     fun i => coeff i.2 * b i.1,
-    ?_, ?_, ?_, ?_⟩⟩
-  · intro i x
-    generalize signedDigit (b.repr x i.1) i.2 = z
+    fun i x => ?_, by simpa using hB.2.1, fun x hx => sum_signedDigit_basis b (4 * B) x
+      fun i => by exact_mod_cast ((hx.coord i).trans_lt hB.1), fun i => ?_⟩⟩
+  · generalize signedDigit (b.repr x i.1) i.2 = z
     fin_cases z <;> simp
-  · simpa using hB.2.1
-  · intro x hx
-    refine sum_signedDigit_basis b (4 * B) x ?_
-    intro i
-    exact_mod_cast ((hx.coord i).trans_lt hB.1)
-  · intro i
-    rw [← sub_add_cancel ((B : ℝ) ^ 2) C, ← zsmul_eq_mul]
-    refine WidthLE.of_coord fun j => le_trans ?_ hB.2.2
-    change |(b.repr (_ • b _) j : ℝ)| ≤ _
-    rw [map_smul, Basis.repr_self, Finsupp.smul_apply, Finsupp.single_apply]
-    split
-    · rw [smul_eq_mul, mul_one]
-      exact_mod_cast coeff_abs i.2
-    · simp
+  rw [← sub_add_cancel ((B : ℝ) ^ 2) C, ← zsmul_eq_mul]
+  refine WidthLE.of_coord fun j => le_trans ?_ hB.2.2
+  change |(b.repr (_ • b _) j : ℝ)| ≤ _
+  rw [map_smul, Basis.repr_self, Finsupp.smul_apply, Finsupp.single_apply]
+  split
+  · simpa using (Int.cast_le (R := ℝ)).2 (coeff_abs i.2)
+  · simp
 
 end
 

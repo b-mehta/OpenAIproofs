@@ -167,23 +167,16 @@ theorem coupons [Laws] (p : Price K S) {a b : S} (one : p.d a b = 1)
     ∃ D C Y : Menu K S, p.pay Y < p.pay D ∧ ∀ q, BoundaryBound U γ R D C Y q := by
   have pos : 0 < p.width id :=
     (lt_of_lt_of_eq zero_lt_one one.symm).trans_le (Laws.d_width p id a b)
-  obtain ⟨d,c,y, gap, hd, hy⟩ := seed_coupon p hg one
+  obtain ⟨d, c, y, gap, hd, hy⟩ := seed_coupon p hg one
   let near := U ∩ {q | q.pay d < q.pay c + (γ - 1) ∧ q.pay c + (γ - 10) < q.pay y}
-  have near_mem : near ∈ 𝓝 p := by
-    refine inter_mem mem ?_
-    rw [Set.setOf_and]
-    refine inter_mem ?_ ?_
-    · exact (isOpen_lt (Price.pay_continuous d)
-        ((Price.pay_continuous c).add continuous_const)).mem_nhds hd
-    · exact (isOpen_lt ((Price.pay_continuous c).add continuous_const)
-        (Price.pay_continuous y)).mem_nhds hy
-  obtain ⟨N, sub, opn, pin⟩ := mem_nhds_iff.mp near_mem
+  have pc := Price.pay_continuous (K := K) (S := S)
+  obtain ⟨N, sub, opn, pin⟩ := mem_nhds_iff.mp (inter_mem mem <| Filter.Eventually.and
+    ((isOpen_lt (pc d) ((pc c).add continuous_const)).mem_nhds hd)
+    ((isOpen_lt ((pc c).add continuous_const) (pc y)).mem_nhds hy) : near ∈ 𝓝 p)
   have cont : Continuous (fun q : Price K S =>
       max (q.pay d - q.pay c) (q.pay c + R*q.width id - q.pay y)) :=
-    ((Price.pay_continuous d).sub (Price.pay_continuous c)).max
-      (((Price.pay_continuous c).add (continuous_const.mul width_cont)).sub
-        (Price.pay_continuous y))
-  obtain ⟨x,z, eq, mono, big⟩ := penalty p ruler (by rwa [ruler_pay])
+    ((pc d).sub (pc c)).max (((pc c).add (continuous_const.mul width_cont)).sub (pc y))
+  obtain ⟨x, z, eq, mono, big⟩ := penalty p ruler (by rwa [ruler_pay])
     ((compact_slice (p.width id)).diff opn)
     (fun _ h => by rw [ruler_pay, ruler_pay]; exact h.1) (fun h => h.2 pin) cont
   refine ⟨d*x*x, c*x*z, y*z*z, ?_, BoundaryBound.all pos (fun q norm => ?_)⟩
@@ -191,13 +184,10 @@ theorem coupons [Laws] (p : Price K S) {a b : S} (one : p.d a b = 1)
     linarith only [gap]
   · by_cases h : q ∈ N
     · obtain ⟨mem, low, high⟩ := sub h
-      left
       have e : q.scale 1 zero_le_one = q := by ext; simp
-      refine ⟨1, zero_lt_one, by rwa [e], ?_, ?_⟩
-      · simp only [q.pay_mul, one_mul]
-        linarith only [low, mono q]
-      · simp only [q.pay_mul, one_mul]
-        linarith only [high, mono q]
+      refine .inl ⟨1, zero_lt_one, by rwa [e], ?_, ?_⟩
+      all_goals simp only [q.pay_mul, one_mul]
+      all_goals linarith only [low, high, mono q]
     · obtain ⟨low, high⟩ := max_le_iff.mp (big q ⟨norm,h⟩)
       right
       simp only [q.pay_mul]

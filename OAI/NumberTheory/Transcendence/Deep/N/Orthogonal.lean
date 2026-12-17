@@ -27,46 +27,35 @@ private theorem extend_one {P : Submodule K V} (ht : P ≠ ⊤) (hc : IsClosed (
     (c : ℝ) (hc₁ : 1 ≤ c) (hd : c = 1 → DiscreteValues P) :
     ∃ y : V, y ≠ 0 ∧ ∀ z ∈ P, ∀ a : K,
       max ‖a • y‖ ‖z‖ ≤ c * ‖a • y + z‖ := by
-  obtain ⟨x, hx⟩ : ∃ x : V, x ∉ P := by
-    by_contra! h
-    exact ht (top_unique fun x _ => h x)
+  obtain ⟨x, -, hx⟩ := SetLike.exists_of_lt ht.lt_top
   let d := Metric.infDist x (P : Set V)
   have hne : (P : Set V).Nonempty := ⟨_, P.zero_mem⟩
-  have hpos : 0 < d := (Metric.infDist_pos_iff_notMem_closure hne).mp (by rw [hc.closure_eq]; exact hx)
+  have hpos : 0 < d := (Metric.infDist_pos_iff_notMem_closure hne).mp (by rwa [hc.closure_eq])
   obtain ⟨w, hwP, hw⟩ : ∃ w ∈ P, dist x w ≤ c * d := by
     rcases hc₁.eq_or_lt with rfl | h
     · obtain ⟨r, hr, hr'⟩ := hd rfl d hpos
       obtain ⟨w, hwP, hw⟩ := (Metric.infDist_lt_iff hne).mp hr
-      refine ⟨w, hwP, ?_⟩
-      rw [one_mul]
-      by_contra! h
+      refine ⟨w, hwP, (one_mul d).ge.trans' (not_lt.mp fun h => ?_)⟩
       obtain ⟨u, huP, hu⟩ := (Metric.infDist_lt_iff hne).mp h
-      have hw' : dist u w < r :=
-        (IsUltrametricDist.dist_triangle_max u x w).trans_lt
-          (max_lt (by rw [dist_comm]; exact hu.trans hw) hw)
-      have hs : dist u w ≤ d := by
-        rw [dist_eq_norm] at hw' ⊢
-        exact hr' ⟨_, P.sub_mem huP hwP⟩ hw'
-      exact lt_irrefl _ ((IsUltrametricDist.dist_triangle_max x u w).trans_lt
-        (max_lt hu (hs.trans_lt h)))
-    · obtain ⟨w, hwP, hw⟩ := (Metric.infDist_lt_iff hne).mp (show d < c * d from lt_mul_of_one_lt_left hpos h)
+      have hw' := (IsUltrametricDist.dist_triangle_max u x w).trans_lt
+        (max_lt ((dist_comm u x).trans_lt (hu.trans hw)) hw)
+      exact (IsUltrametricDist.dist_triangle_max x u w).not_gt (max_lt hu ((dist_eq_norm u w ▸
+        hr' ⟨_, P.sub_mem huP hwP⟩ ((dist_eq_norm u w).symm.trans_lt hw')).trans_lt h))
+    · obtain ⟨w, hwP, hw⟩ := (Metric.infDist_lt_iff hne).mp (lt_mul_of_one_lt_left hpos h)
       exact ⟨_, hwP, hw.le⟩
-  refine ⟨x - w, sub_ne_zero.mpr (by rintro rfl; contradiction), ?_⟩
-  intro z hz a
+  refine ⟨x - w, sub_ne_zero.mpr fun h => hx (h ▸ hwP), fun z hz a => ?_⟩
   have hc₀ : 0 ≤ c := zero_le_one.trans hc₁
   have hb : ‖a • (x - w)‖ ≤ c * ‖a • (x - w) + z‖ := by
     rcases eq_or_ne a 0 with rfl | ha
-    · simp only [zero_smul, norm_zero]; exact mul_nonneg hc₀ (norm_nonneg _)
+    · simpa using mul_nonneg hc₀ (norm_nonneg z)
     rw [norm_smul, ← dist_eq_norm, show a • (x - w) + z = a • (x - (w - a⁻¹ • z)) by
          rw [← sub_add, smul_add, smul_inv_smul₀ ha],
         norm_smul, mul_left_comm c, ← dist_eq_norm]
     exact mul_le_mul_of_nonneg_left (hw.trans (mul_le_mul_of_nonneg_left
-      (Metric.infDist_le_dist_of_mem (show _ ∈ (P : Set V) from P.sub_mem hwP (P.smul_mem _ hz))) hc₀))
-      (norm_nonneg _)
-  refine max_le hb ?_
+      (Metric.infDist_le_dist_of_mem (P.sub_mem hwP (P.smul_mem _ hz))) hc₀)) (norm_nonneg _)
   have h := IsUltrametricDist.norm_add_le_max (-(a • (x - w))) (a • (x - w) + z)
   rw [neg_add_cancel_left, norm_neg] at h
-  exact h.trans (max_le hb (le_mul_of_one_le_left (norm_nonneg _) hc₁))
+  exact max_le hb (h.trans (max_le hb (le_mul_of_one_le_left (norm_nonneg _) hc₁)))
 
 
 variable {ι : Type*} [Fintype ι]
@@ -116,39 +105,23 @@ theorem exists_frame [CompleteSpace K] [FiniteDimensional K V] {n : ℕ} (hn : n
   | succ n ih =>
     have hroot := Real.one_le_sqrt.mpr hc
     have hmul := Real.mul_self_sqrt (zero_le_one.trans hc)
-    have hd' : √c = 1 → DiscreteValues K :=
-      fun h => hd (by rw [← hmul, h, one_mul])
+    have hd' : √c = 1 → DiscreteValues K := fun h => hd (by rw [← hmul, h, one_mul])
     obtain ⟨e, he⟩ := ih (Nat.le_of_succ_le hn) hroot hd'
     let P := Submodule.span K (Set.range e)
-    have ht : P ≠ ⊤ := by
-      have : finrank K P = n := (finrank_span_eq_card he.linearIndependent).trans (Fintype.card_fin _)
-      intro h
+    have ht : P ≠ ⊤ := fun h => by
+      have : finrank K P = n :=
+        (finrank_span_eq_card he.linearIndependent).trans (Fintype.card_fin _)
       rw [h, finrank_top] at this
       omega
-    have hdP : √c = 1 → DiscreteValues P := by
-      intro h
-      rw [h] at he
-      exact he.discrete (hd' h)
-    obtain ⟨y, hy, hy'⟩ := extend_one ht P.closed_of_finiteDimensional _ hroot hdP
-    refine ⟨Fin.cons y e, ?_, ?_⟩
-    · intro i
-      cases i using Fin.cases with
-      | zero => simpa using hy
-      | succ i => simpa using he.1 i
-    · intro a i
-      simp only [Fin.sum_univ_succ, Fin.cons_zero, Fin.cons_succ]
-      let b := fun j : Fin n => a j.succ
-      have hz : (∑ j, b j • e j) ∈ P :=
-        (Submodule.mem_span_range_iff_exists_fun K).mpr ⟨b, rfl⟩
-      obtain ⟨h1, h2⟩ := max_le_iff.mp (hy' _ hz (a 0))
-      rw [← hmul, mul_assoc]
-      cases i using Fin.cases with
-      | zero =>
-        rw [Fin.cons_zero]
-        exact h1.trans (le_mul_of_one_le_left (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _)) hroot)
-      | succ j =>
-        rw [Fin.cons_succ]
-        exact (he.2 b j).trans (mul_le_mul_of_nonneg_left h2 (Real.sqrt_nonneg _))
+    obtain ⟨y, hy, hy'⟩ := extend_one ht P.closed_of_finiteDimensional _ hroot
+      fun h => (h ▸ he).discrete (hd' h)
+    refine ⟨Fin.cons y e, Fin.cases (by simpa using hy) (by simpa using he.1), fun a i => ?_⟩
+    obtain ⟨h1, h2⟩ := max_le_iff.mp (hy' _ ((Submodule.mem_span_range_iff_exists_fun K).mpr
+      ⟨fun j => a j.succ, rfl⟩) (a 0))
+    rw [← hmul, mul_assoc]
+    cases i using Fin.cases <;> simp only [Fin.sum_univ_succ, Fin.cons_zero, Fin.cons_succ]
+    · exact h1.trans (le_mul_of_one_le_left (by positivity) hroot)
+    · exact (he.2 _ _).trans (mul_le_mul_of_nonneg_left h2 (Real.sqrt_nonneg _))
 
 variable (K V)
 

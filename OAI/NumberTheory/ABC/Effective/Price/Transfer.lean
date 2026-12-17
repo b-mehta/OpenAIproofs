@@ -142,23 +142,18 @@ public theorem transfer (P : ColdPrice K) (menu : HeightPrice.Menu P)
     (hcongr : ∀ (ℓ : ps) x, (ℓ.val : 𝓞 K) ∣ U x - V ℓ x) :
     ∃ ℓ : ps, P.real L (up ∘ U) ≤ P.real L (up ∘ V ℓ) + c := by
   -- Cost the fixed fee once for an n-fold tensor power.
-  let fee := (Flat.width sites + 1) * 300
-  let n := ⌊fee / c⌋₊ + 1
-  have hn : (1 : ℝ) ≤ n := by exact_mod_cast Nat.succ_pos _
-  have hfee : fee < n * c := (div_lt_iff₀ hc).mp (by
-    simpa [n] using Nat.lt_floor_add_one (fee / c))
+  let n := ⌊(Flat.width sites + 1) * 300 / c⌋₊ + 1
+  have hfee : (Flat.width sites + 1) * 300 < n * c := (div_lt_iff₀ hc).mp (by
+    simpa [n] using Nat.lt_floor_add_one ((Flat.width sites + 1) * 300 / c))
   have hmany : 10 * (n * A) ≤ ps.card := by
-    rw [mul_left_comm]
-    have hw := P.width_nonneg sites hsites
-    have h : (n : ℝ) ≤ 1 + fee / c := by
-      rw [add_comm]
-      simp only [n, Nat.cast_add, Nat.cast_one, add_le_add_iff_right]
-      exact Nat.floor_le (by unfold fee; positivity)
-    exact (mul_le_mul_of_nonneg_right h (by
-      linarith only [hspace, Real.log_natCast_nonneg (Nat.card X)])).trans hcount
+    have h : (⌊(Flat.width sites + 1) * 300 / c⌋₊ : ℝ) ≤ (Flat.width sites + 1) * 300 / c :=
+      Nat.floor_le (div_nonneg (by linarith [P.width_nonneg sites hsites]) hc.le)
+    have hA : 0 ≤ A := by linarith only [hspace, Real.log_natCast_nonneg (Nat.card X)]
+    push_cast [n]
+    nlinarith [hcount, h, hA]
   have hsize : 16 + 8 * log (Nat.card (Fin n → X)) ≤ n * A := by
     rw [Nat.card_fun, Nat.card_fin, Nat.cast_pow, Real.log_pow]
-    linear_combination (n : ℝ) * hspace + 16 * hn
+    linear_combination (n : ℝ) * hspace + 16 * (by exact_mod_cast Nat.succ_pos _ : (1 : ℝ) ≤ n)
 
   by_contra! h
   have low (ℓ : ps) :
@@ -166,15 +161,11 @@ public theorem transfer (P : ColdPrice K) (menu : HeightPrice.Menu P)
     rw [map_tpow, P.val_tpow, ← nsmul_eq_mul, WithBot.coe_nsmul]
     exact nsmul_le_nsmul_right ((P.val_le_real ..).trans
       (WithBot.coe_le_coe.mpr (le_sub_iff_add_le.mpr (h ℓ).le))) _
-  have high := coarse P menu (U := tpow U n) (fun ℓ => tpow (V ℓ) n)
-    (n * A) (n * (P.real L (up ∘ U) - c))
-    hprimes hmany hsites ((L.supp_pow n).trans hL) hsize
-    (fun v => abv_tpow v (habv v))
-    (fun ℓ => dvd_tpow (hcongr ℓ))
-    low
+  have high := coarse P menu (U := tpow U n) (fun ℓ => tpow (V ℓ) n) (n * A)
+    (n * (P.real L (up ∘ U) - c)) hprimes hmany hsites ((L.supp_pow n).trans hL) hsize
+    (fun v => abv_tpow v (habv v)) (fun ℓ => dvd_tpow (hcongr ℓ)) low
   rw [map_tpow, P.val_tpow, P.val_eq_real _ hne, ← WithBot.coe_nsmul,
     WithBot.coe_le_coe, nsmul_eq_mul] at high
-  unfold fee at hfee
   linarith only [high, hfee]
 
 end OAI.NumberTheory.ABC.Effective.Price

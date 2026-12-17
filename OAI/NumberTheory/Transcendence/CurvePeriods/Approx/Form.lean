@@ -72,7 +72,6 @@ lemma growth (g : ι → A) {D : ℕ} (hdim : ringKrullDim A ≤ D) :
   have : Module.Finite R A := hm
   rw [(AffineDimension.dimension_of_normalization p d f hf
     (Algebra.IsIntegral.isIntegral (R := R))).2] at hdim
-  have hd : d ≤ D := by exact_mod_cast hdim
   obtain ⟨r,v,hv⟩ := Module.Finite.exists_fin (R := R) (M := A)
   have gen (x : A) : ∃ c : Fin r → R, ∑ i, c i • v i = x :=
     (Submodule.mem_span_range_iff_exists_fun R).mp (hv.symm ▸ Submodule.mem_top)
@@ -83,35 +82,22 @@ lemma growth (g : ι → A) {D : ℕ} (hdim : ringKrullDim A ≤ D) :
   have repr (t) (w : Fin t → ι) : ∃ e : Fin r → R,
       ∑ i, e i • v i = ∏ i, g (w i) ∧ ∀ i, totalDegree (e i) ≤ b*(t+1) := by
     induction t with
-    | zero =>
-      simp only [Finset.univ_eq_empty, Finset.prod_empty, Nat.reduceAdd, mul_one]
-      exact ⟨c,hc,fun i ↦ hb (Or.inl ⟨i,rfl⟩)⟩
+    | zero => exact ⟨c, by rwa [Fin.prod_univ_zero], fun i ↦ (hb (Or.inl ⟨i,rfl⟩)).trans (by simp)⟩
     | succ t ih =>
       obtain ⟨e,he,hle⟩ := ih (fun i ↦ w i.succ)
       refine ⟨fun i ↦ ∑ j, e j * a (w 0) j i, ?_, fun i ↦ totalDegree_finsetSum_le fun j _ ↦ ?_⟩
-      · rw [Fin.prod_univ_succ, ← he]
-        dsimp only
-        simp_rw [Finset.sum_smul (R := R), mul_smul]
-        rw [Finset.sum_comm]
-        simp_rw [← Finset.smul_sum, ha, ← mul_smul_comm, ← Finset.mul_sum]
-      · rw [Nat.mul_add, mul_one]
-        exact totalDegree_mul _ _ |>.trans <| add_le_add (hle _)
-          (hb (Or.inr ⟨⟨w 0,j,i⟩,rfl⟩))
-  refine ⟨r * (b+1)^d, fun n ↦ ?_⟩
-  let U := restrictTotalDegree (Fin d) k (b*(n+1))
-  let L : (Fin r → U) →ₗ[k] A := {
-    toFun x := ∑ i, ((x i).val : R) • v i
-    map_add' x y := by simp [add_smul, Finset.sum_add_distrib, R]
-    map_smul' z x := by simp [smul_assoc, Finset.smul_sum, R]
-  }
-  refine ⟨L.range, inferInstance, L.finrank_range_le.trans ?_, fun t ht w ↦ ?_⟩
-  · rw [finrank_pi_fintype, mul_assoc]
-    simpa using Nat.mul_le_mul_left r (show finrank k U ≤ (b+1)^d * (n+1)^D from
-      (finrank_box _ _).trans (calc
-        _ ≤ ((b+1)*(n+1))^d := Nat.pow_le_pow_left (by rw [add_mul]; omega) _
-        _ ≤ _ := by rw [mul_pow]; gcongr))
-  · obtain ⟨e,he,h⟩ := repr t w
-    exact ⟨fun i ↦ ⟨e i,(mem_restrictTotalDegree _ _ _).mpr ((h i).trans (by gcongr))⟩,he⟩
+      · simp_rw [Fin.prod_univ_succ, ← he, Finset.mul_sum, Finset.sum_smul, mul_smul,
+          mul_smul_comm]
+        exact Finset.sum_comm.trans (by simp_rw [← Finset.smul_sum, ha])
+      · exact (totalDegree_mul _ _).trans (by nlinarith [hle j, hb (Or.inr ⟨⟨w 0,j,i⟩,rfl⟩)])
+  refine ⟨r * (b+1)^d, fun n ↦ ⟨LinearMap.range ((Fintype.linearCombination R v).restrictScalars k
+    ∘ₗ LinearMap.piMap fun _ ↦ (restrictTotalDegree (Fin d) k (b*(n+1))).subtype), inferInstance,
+    (LinearMap.finrank_range_le _).trans ?_, fun t ht w ↦ ?_⟩⟩
+  · simpa [finrank_pi_fintype, mul_assoc] using Nat.mul_le_mul_left r ((finrank_box _ _).trans <|
+      (Nat.pow_le_pow_left (show _ ≤ (b+1)*(n+1) by nlinarith) d).trans <| (mul_pow ..).trans_le <|
+        Nat.mul_le_mul_left _ <| Nat.pow_le_pow_right n.succ_pos (by exact_mod_cast hdim))
+  · exact (repr t w).elim fun e ⟨he, h⟩ ↦ ⟨fun i ↦ ⟨e i,(mem_restrictTotalDegree _ _ _).mpr
+      ((h i).trans (by gcongr))⟩, by simpa [Fintype.linearCombination_apply] using he⟩
 
 end Growth
 

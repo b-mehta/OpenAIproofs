@@ -184,23 +184,15 @@ lemma Ready.good (ok : Ready c A r) (b) :
   rough f p := rough f p
   lower := ok.lower
   upper := by
-    intro B' _ f q h
-    change Boundary ι r → B' at f
-    change c.Near (q.pull f) at h
+    intro B' _ (f : Boundary ι r → B') q (h : c.Near (q.pull f))
     have : Nonempty B' := ⟨f (anchor r 0)⟩
     obtain ⟨X, _, _, p, k, e, rfl⟩ := Geodesic.realize q
     rw [← Price.pull_comp] at h
     obtain ⟨D, hm, hF, smooth⟩ := (h.net e).upper b c.allowance_nonneg
     obtain ⟨err, nn, avg, good⟩ := ok.frame e h D hF
-    let F : B' ⊕ Hidden ι r b → X := Sum.elim k (fun x => D.g x.val)
-    refine ⟨p.pull F, (Price.pull_comp ..).symm, ?_⟩
-    have eq : (p.pull F).pull (Sum.map f id) = p.pull (fill b (k ∘ f) D.g) := by
-      rw [← Price.pull_comp]
-      congr 1
-      funext i
-      cases i <;> rfl
-    rw [eq]
-    refine ⟨?_, fun x : Tile ι r b => err x.val, fun x => nn _, ?_, ?_⟩
+    refine ⟨p.pull (Sum.elim k fun x => D.g x.val), (Price.pull_comp ..).symm, ?_⟩
+    rw [← Price.pull_comp, Sum.elim_comp_map]
+    refine ⟨?_, fun x : Tile ι r b => err x.val, fun x => nn _, ?_, fun x W hW => ?_⟩
     · refine (smooth.expense e).trans (mul_le_mul_of_nonneg_left ?_ (by positivity))
       change _ ≤ baseline (c.ref r) + 1
       linarith only [(abs_le.mp h.estimate).2]
@@ -208,9 +200,7 @@ lemma Ready.good (ok : Ready c A r) (b) :
       change _ ≤ (N r b : ℝ) * (J ι r b:ℝ)
       rw [← tiles_real, ← hm, ← card_mul_expect]
       exact mul_le_of_le_one_right (by positivity) (avg.trans (by norm_num))
-    · intro x W hW
-      rw [tile_fill]
-      exact (good x.val).2 W hW
+    · exact (tile_fill p (k ∘ f) D.g x W).symm ▸ (good x.val).2 W hW
 
 lemma wins (c : Challenge K ι) : c.Won := by
   obtain ⟨_, r, ok⟩ := prep c

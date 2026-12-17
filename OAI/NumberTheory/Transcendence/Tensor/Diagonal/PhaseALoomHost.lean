@@ -153,38 +153,27 @@ theorem fast (h : B.Small) : B.loom.Fast B.recordCodec := by
   have mark : Bit W src 1 (fun t => B.marked t.2) :=
     (r.snd.gate h.narrow B.marked).mono (by rw [Nat.mul_zero])
   have anchor : Test W src Q (fun t => B.marked t.2 ∧ t.1.1 = s.origin) :=
-    (mark.test.and (r.fst.fst.eq_const s.origin)).mono (by
-      rw [s.pid_len]
-      diag_bound s)
+    (mark.test.and (r.fst.fst.eq_const s.origin)).mono (s.pid_len ▸ by diag_bound s)
   have shift : Digits W src R (fun t => s.shift t.1.2.2) :=
     (r.fst.snd.snd.fin_val.cast.neg Q
       (fun _ => (pin_bound _).trans (by diag_bound s))).mono (by diag_bound s)
-  have offset (d : B.D) : Digits W src Z (fun t => B.offset t.1.2.2 d) := by
-    have a : Digits W src 0 (fun _ => B.gate.slope d) := .const _
-    have b : Digits W src 0 (fun _ => B.gate.limit d) := .const _
-    have c := a.mul shift Q (fun _ => (h.step_bound _ d).trans (by diag_bound s))
-    exact (c.sub b Q (fun _ => (h.offset_bound _ d).trans (by diag_bound s))).mono
-      (by diag_bound s)
+  have offset (d : B.D) : Digits W src Z (fun t => B.offset t.1.2.2 d) :=
+    (((Digits.const (k := 0) (B.gate.slope d)).mul shift Q (fun _ => (h.step_bound _ d).trans
+      (by diag_bound s))).sub (Digits.const (k := 0) (B.gate.limit d)) Q
+      (fun _ => (h.offset_bound _ d).trans (by diag_bound s))).mono (by diag_bound s)
   have zero : Digits W src 0 (fun _ => 0) := .const _
-  have tile (d : B.D) : Digits W src 1 (fun t => B.kit.charge t.2 d) :=
-    (r.snd.gate_digits h.narrow (fun v => B.kit.charge v d)).mono (by rw [Nat.mul_zero])
+  have gd (f : _ → ℤ) : Digits W src 1 (fun t => f t.2) :=
+    (r.snd.gate_digits h.narrow f).mono (by rw [Nat.mul_zero])
   have le : 2^Q ≤ 2^K := by diag_bound s
-  refine {
-    dim := h.dim
-    row_fast := (s.fast_headerCodec.prod (fast_short h.narrow)).mono
-      (by diag_bound s [h.tile_len])
-    test := h.test
-    mark := mark.mono (s.B_pos _)
-    label := (r.fst.fst.prod r.fst.snd.fst).mono (Nat.zero_le _)
-    weight := (r.snd.gate_digits h.narrow B.kit.wt).mono (by rw [Nat.mul_zero]; diag_bound s)
-    exp := ((Digits.ite anchor shift zero).add (tile B.gate.τ) Q h.exp_bound).mono (by diag_bound s)
-    exp_small := fun t => (h.exp_bound t).trans le
-    charge := fun d => ?_
-    charge_small := fun t d => (h.charge_bound t d).trans le
-  }
-  have bonus : Digits W src (Q+Z+0+1) (fun t => B.bonus B.offset t d) :=
-    (Digits.ite anchor (offset d) zero).congr (by intro t; rw [Bus.bonus]; split <;> rfl)
-  exact ((tile d).add bonus Q (fun t => h.charge_bound t d)).mono (by diag_bound s)
+  refine ⟨h.dim,
+    (s.fast_headerCodec.prod (fast_short h.narrow)).mono (by diag_bound s [h.tile_len]),
+    h.test, mark.mono (s.B_pos _), (r.fst.fst.prod r.fst.snd.fst).mono (Nat.zero_le _),
+    (gd B.kit.wt).mono (by diag_bound s), ((Digits.ite anchor shift zero).add
+      (gd (B.kit.charge · B.gate.τ)) Q h.exp_bound).mono (by diag_bound s),
+    fun t => (h.exp_bound t).trans le, fun d => ?_, fun t d => (h.charge_bound t d).trans le⟩
+  exact ((gd (B.kit.charge · d)).add ((Digits.ite anchor (offset d) zero).congr fun t => by
+    simp only [Bus.bonus, apply_ite (fun g : B.D → ℤ => g d), Pi.zero_apply]) Q
+    (fun t => h.charge_bound t d)).mono (by diag_bound s)
 
 end Small
 end Bus

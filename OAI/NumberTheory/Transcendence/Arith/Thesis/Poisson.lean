@@ -75,36 +75,24 @@ lemma traceSum_hat {s : Set (Adele K)}
   have hp : P 0 = traceSum f := by simp [P, D, traceSum]
   rw [← hp]
   have := Adele.compact_quotient K
-  have hχ (i : K) (x : Adele.principal K) : χ i x = 1 := by
-    obtain ⟨_, a, rfl⟩ := x
-    change Adele.psi (D i * D a) = _
-    rw [← map_mul]
-    exact Adele.psi_diag _
+  have hχ (i : K) : ∀ x : Adele.principal K, χ i x = 1 := by
+    rintro ⟨_, a, rfl⟩
+    exact (congrArg Adele.psi (map_mul D i a).symm).trans (Adele.psi_diag _)
   refine quotient_series hs hvol χ (fun _ => Adele.continuous_psi.comp
-    (continuous_const.mul continuous_id)) ?_ ?_ (fun _ _ => Adele.norm_psi _) hχ ?_
-    psi_nondegenerate P hf.period_continuous ?_ _ hf.hat.summable ?_
-  · intro x
-    change Adele.psi (D 0 * x) = _
-    simp
-  · intro i j x
-    change Adele.psi (D (i+j) * x) = _
-    rw [map_add, add_mul, AddChar.map_add_eq_mul]; rfl
+    (continuous_const.mul continuous_id)) (fun x => by simp [χ, D])
+    (fun i j x => by simp [χ, D, add_mul, AddChar.map_add_eq_mul]) (fun _ _ => Adele.norm_psi _)
+    hχ ?_ psi_nondegenerate P hf.period_continuous ?_ _ hf.hat.summable fun i => ?_
   · exact fun x hx => Adele.psi_separates x fun a => by rw [mul_comm]; exact hx a
   · rintro ⟨_, x, rfl⟩ y
     change P (D x + y) = _
     simp_rw [P, ← add_assoc, ← map_add]
     exact (Equiv.addRight x).tsum_eq (fun t => tensor f (D t + y))
-  intro i
   let g (y) := tensor f y * χ (-i) y
-  have he : g = (fun y => tensor f y * Adele.psi (-(D i * y))) := by
-    funext y
-    change _ * Adele.psi (D (-i) * y) = _
-    rw [map_neg, neg_mul]
+  have he : g = (fun y => tensor f y * Adele.psi (-(D i * y))) := funext fun y => by simp [g, χ, D]
   have hi : Integrable g (Adele.dx K) := he.symm ▸ (global_fourier hf (D i)).1
   have eq : (fun y => P y * χ (-i) y) =
       fun y => ∑' x : K, g (Adele.principalEquiv K x +ᵥ y) := by
     funext y
-    unfold P
     rw [← tsum_mul_right]
     refine tsum_congr fun x => ?_
     change _ = tensor f (D x + y) * χ (-i) ((Adele.principalEquiv K x).val + y)

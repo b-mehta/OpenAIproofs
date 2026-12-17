@@ -35,32 +35,23 @@ lemma exists_b_injective_approx (f : ι → Pair) {ε : ℝ} (hε : 0 < ε) :
   have hinj : Injective k := fun i j e =>
     (Fintype.equivFin ι).injective (Fin.ext (Nat.cast_injective (add_right_cancel e)))
   let b (t : ℝ) (i : ι) := (f i).b - t * k i
-  have hsmall : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ i, t * k i < ε := by
-    rw [eventually_all]
-    intro i
-    exact (continuousWithinAt_id.mul continuousWithinAt_const).eventually
+  have hsmall : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ i, t * k i < ε := eventually_all.2 fun i =>
+    (continuousWithinAt_id.mul continuousWithinAt_const).eventually
       (gt_mem_nhds (by simpa using hε))
 
   have hsep : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ i j, b t i = b t j → i = j := by
-    rw [eventually_all]
-    intro i
-    rw [eventually_all]
-    intro j
+    refine eventually_all.2 fun i => eventually_all.2 fun j => ?_
     by_cases e : (f i).b = (f j).b
     · filter_upwards [self_mem_nhdsWithin] with t (ht : 0 < t) h
-      simp only [b, e] at h
-      exact hinj (mul_left_cancel₀ ht.ne' (sub_right_inj.mp h))
+        using hinj (mul_left_cancel₀ ht.ne' (by simpa [b, e] using h))
     · have hc : Continuous (fun t => b t i - b t j) := by unfold b; fun_prop
       have h0 : b 0 i - b 0 j ≠ 0 := by simpa [b, sub_eq_zero]
-      filter_upwards [hc.continuousWithinAt.eventually (eventually_ne_nhds h0)] with t h h'
+      filter_upwards [nhdsWithin_le_nhds (hc.continuousAt.eventually_ne h0)] with t h h'
       exact (h (sub_eq_zero.mpr h')).elim
-  obtain ⟨t, ⟨hsmall, hsep⟩, ht⟩ :=
-    ((hsmall.and hsep).and (eventually_mem_nhdsWithin)).exists
+  obtain ⟨t, ⟨hsmall, hsep⟩, ht⟩ := ((hsmall.and hsep).and eventually_mem_nhdsWithin).exists
   refine ⟨fun i => ⟨(f i).site, b t i⟩, fun _ _ => hsep _ _, fun i P => ?_⟩
-  have := mul_pos (show 0 < t from ht) (hk i)
-  specialize hsmall i
   simp only [apply_def, b]
-  constructor <;> linarith
+  constructor <;> nlinarith [hsmall i, hk i, ht.out]
 
 end Pair
 end OAI.NumberTheory.ExtendedRiemannHypothesis

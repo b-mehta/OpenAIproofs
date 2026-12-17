@@ -124,31 +124,21 @@ private lemma cut {p : Bool → ℂ} {H B ε : ℝ} {x t : ℂ} {f : ℂ → ℂ
   obtain ⟨P, hp, hpn, hp0, hpeq⟩ := pay q hq
   let U := {z ∈ ball 0 1 | V z < 1}
   let K := {z ∈ D | V z ≤ 1}
-  have ho : IsOpen U :=
-    (cv.mono ball_subset_closedBall).isOpen_inter_preimage isOpen_ball isOpen_Iio
   have hu : U ⊆ K := fun z hz => ⟨ball_subset_closedBall hz.1, hz.2.le⟩
   have hs : K ⊆ D := fun _ h => h.1
-  have hps : Subharmonic (-(P + V)) K := by
-    rw [neg_add]
-    exact (hp.mono hs).add hv
-  have he : (P + V) 0 < ε + V 0 := by simpa only [Pi.add_apply, hp0, add_lt_add_iff_right]
-  have edge z (hz : z ∈ K) (hz' : z ∉ U) (hc : (P + V) z < 1) :
-      dist (f z) t < exp (-4.25 * H) := by
-    rw [Pi.add_apply] at hc
-    have h1 : V z < 1 := (le_add_of_nonneg_left (hpn _ hz.1)).trans_lt hc
-    have h2 : P z < 1 := (le_add_of_nonneg_right (hvn _ hz.1)).trans_lt hc
-    have hsph : z ∈ sphere 0 1 :=
-      le_antisymm (mem_closedBall.mp hz.1) (le_of_not_gt fun h => hz' ⟨h, h1⟩)
-    exact hhit ⟨z, hsph⟩ ((hpeq _).symm.trans_lt h2)
-  obtain ⟨g, hg, hg0, hm, hb⟩ :=
-    stop (level (isCompact_closedBall ..) cv _) ho hu ⟨mem_ball_self one_pos, h0⟩
-      hps (fun z hz => add_nonneg (hpn _ hz.1) (hvn _ hz.1)) he
-      ((continuous_id.dist (continuous_const (y := t))).comp_continuousOn
-        (hf.analytic.continuousOn.mono hs)) edge
+  obtain ⟨g, hg, hg0, hm, hb⟩ := stop (level (isCompact_closedBall ..) cv _)
+    ((cv.mono ball_subset_closedBall).isOpen_inter_preimage isOpen_ball isOpen_Iio) hu
+    ⟨mem_ball_self one_pos, h0⟩ (neg_add P V ▸ (hp.mono hs).add hv)
+    (fun z hz => add_nonneg (hpn _ hz.1) (hvn _ hz.1))
+    (show (P + V) 0 < ε + V 0 by simpa only [Pi.add_apply, hp0, add_lt_add_iff_right])
+    ((continuous_id.dist (continuous_const (y := t))).comp_continuousOn
+      (hf.analytic.continuousOn.mono hs)) fun z hz hz' hc =>
+    hhit ⟨z, le_antisymm (mem_closedBall.mp hz.1) (le_of_not_gt fun h => hz' ⟨h,
+      (le_add_of_nonneg_left (hpn _ hz.1)).trans_lt hc⟩)⟩
+      ((hpeq _).symm.trans_lt ((le_add_of_nonneg_right (hvn _ hz.1)).trans_lt hc))
   have hmd : MapsTo g D D := hm.mono_right (hu.trans hs)
-  refine ⟨g, hg, hg0, fun _ hz => (hm hz).1, fun z hz => (hm hz).2, ?_⟩
-  exact ⟨hf.analytic.comp hg hmd, by simp [hg0, hf.center],
-    fun _ hz => hf.core _ (hmd hz), fun _ hz => hf.avoid _ (hmd hz), hb⟩
+  exact ⟨g, hg, hg0, fun _ hz => (hm hz).1, fun z hz => (hm hz).2, hf.analytic.comp hg hmd,
+    by simp [hg0, hf.center], fun _ hz => hf.core _ (hmd hz), fun _ hz => hf.avoid _ (hmd hz), hb⟩
 
 private abbrev ld (p z : ℂ) := log (dist z p)
 
@@ -333,16 +323,10 @@ public theorem CylinderReturns.of_estimates (w : StoppingDisks) : CylinderReturn
   obtain ⟨B, hab, hb⟩ := choose_large ha (y := min (ε / 2) 1) (by positivity)
   refine ⟨B, ha.trans hab, fun H hh x t hx ht => ?_⟩
   have hr := (Complex.abs_re_le_norm x).trans hx
-  have hc := (real_clear _ x).mpr (hr.trans (show H ≤ 2 * H by linarith))
-  have hd : dist (Complex.exp x) t ≤ exp (2 * H) := calc
-    _ ≤ ‖Complex.exp x‖ + ‖t‖ := dist_le_norm_add_norm ..
-    _ ≤ exp H + exp H := add_le_add (by
-      rw [Complex.norm_exp]; exact exp_le_exp.mpr (abs_le.mp hr).2) ht
-    _ ≤ _ := by
-      rw [two_mul, exp_add, ← two_mul]
-      gcongr
-      linarith [add_one_le_exp H]
-  obtain ⟨f, hf⟩ := hA 0 H hh _ _ hc hd
+  have hd : dist (Complex.exp x) t ≤ exp (2 * H) := (dist_le_norm_add_norm _ _).trans <| by
+    rw [two_mul, exp_add, Complex.norm_exp]
+    nlinarith [add_one_le_exp H, exp_le_exp.mpr (abs_le.mp hr).2]
+  obtain ⟨f, hf⟩ := hA 0 H hh _ _ ((real_clear _ x).mpr (hr.trans (by linarith))) hd
   obtain ⟨u, hu, h0, hu'⟩ := liftLog hf.analytic
     (fun z hz => (hf.core z hz).ne false) hf.center.symm
   have hret := hf.congr hu'
@@ -352,25 +336,17 @@ public theorem CylinderReturns.of_estimates (w : StoppingDisks) : CylinderReturn
   have hh0 := zero_lt_one.trans_le hh
   have hb0 := mul_pos (zero_lt_one.trans_le (ha.trans hab)) hh0
   have hvb z (hz : z ∈ D) := re_bound ((real_clear _ _).mp (hret.core z hz))
-  have hvn z (hz : z ∈ D) : 0 ≤ V z :=
-    mul_nonneg (by positivity) ((sq_nonneg _).trans (hvb z hz))
-  have hv : V 0 < min (ε / 2) 1 := by
-    apply (inv_mul_lt_iff₀ (sq_pos_of_pos hb0)).mpr
+  have hv : V 0 < min (ε / 2) 1 := (inv_mul_lt_iff₀ (sq_pos_of_pos hb0)).mpr <| by
     rw [h0]
-    calc
-      _ ≤ (2 * A ^ 2 + 1) * H ^ 2 := by
-        have : -(x ^ 2).re ≤ H ^ 2 := (neg_le_abs _).trans
-          ((Complex.abs_re_le_norm _).trans (by rw [norm_pow]; gcongr))
-        linarith only [this]
-      _ < _ := by rw [mul_pow B, mul_right_comm]; gcongr
-  obtain ⟨hve, hv1⟩ := lt_min_iff.mp hv
-  obtain ⟨g, hg, hg0, hm, hgv, hfin⟩ := w.cut hret V harm.continuousOn hvn hv1
-    ((Subharmonic.harmonicOnNhd harm.neg).mono (fun _ h => h.1))
+    linarith [mul_lt_mul_of_pos_right hb (pow_pos hh0 2), (neg_le_abs (x ^ 2).re).trans
+      ((Complex.abs_re_le_norm _).trans (norm_pow x 2 ▸ pow_le_pow_left₀ (norm_nonneg _) hx 2))]
+  obtain ⟨g, hg, hg0, hm, hgv, hfin⟩ := w.cut hret V harm.continuousOn
+    (fun z hz => mul_nonneg (by positivity) ((sq_nonneg _).trans (hvb z hz)))
+    (lt_min_iff.mp hv).2 ((Subharmonic.harmonicOnNhd harm.neg).mono (fun _ h => h.1))
   have hmd := hm.mono_right ball_subset_closedBall
-  refine ⟨u ∘ g, hu.comp hg hmd, by simpa [hg0], ?_, hfin.mono (by gcongr) (by linarith)⟩
-  intro z hz
-  apply le_of_sq_le_sq _ hb0.le
-  refine (hvb _ (hmd hz)).trans ?_
-  simpa using ((inv_mul_lt_iff₀ (sq_pos_of_pos hb0)).mp (hgv z hz)).le
+  refine ⟨u ∘ g, hu.comp hg hmd, by simpa [hg0], fun z hz => le_of_sq_le_sq ?_ hb0.le,
+    hfin.mono (by gcongr) (by linarith [(lt_min_iff.mp hv).1])⟩
+  exact (hvb _ (hmd hz)).trans
+    (by simpa using ((inv_mul_lt_iff₀ (sq_pos_of_pos hb0)).mp (hgv z hz)).le)
 
 end OAI.NumberTheory.Transcendence.Schanuel.DiskReturn

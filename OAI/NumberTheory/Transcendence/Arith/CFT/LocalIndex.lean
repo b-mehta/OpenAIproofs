@@ -77,35 +77,25 @@ private lemma of_regular (A : Type) [CommGroup A]
     (he : ∀ (g : Gal(L/K)) x, field K L g (j x) = j (perm _ _ A g x)) :
     (Units.map (Algebra.norm K (S := L))).range.index = Module.finrank K L := by
   obtain ⟨t,ht⟩ := NormedField.exists_one_lt_norm K
-  let u : Lˣ := Units.mk0 (algebraMap K L t)
-    ((map_ne_zero _).mpr (norm_pos_iff.mp (zero_lt_one.trans ht)))
+  let u : Lˣ := Units.mk0 (algebraMap K L t) (by simpa using norm_pos_iff.mp (one_pos.trans ht))
   have hu : 1 < ‖(u : L)‖ := by simpa [u] using ht
-  let f : ((Gal(L/K) → A) × Multiplicative ℤ) →* Lˣ :=
-    MonoidHom.mk' (fun x ↦ j x.1 * u ^ x.2.toAdd) (by
-      intros; simp [zpow_add, mul_mul_mul_comm])
+  let f : ((Gal(L/K) → A) × Multiplicative ℤ) →* Lˣ := MonoidHom.mk'
+    (fun x ↦ j x.1 * u ^ x.2.toAdd) fun _ _ ↦ by simp [zpow_add, mul_mul_mul_comm]
   obtain ⟨g,hg⟩ := IsCyclic.exists_generator (α := Gal(L/K))
   obtain ⟨ha,hb⟩ := regular Gal(L/K) A hg
-  rw [← field_h0,
-    ← transfer _ _ hg (H90_prod _ _ ha (H90_Z g)) (field_H90 K L hg) f,
-    h0_prod, hb, one_mul, h0_Z, ← Nat.card_eq_fintype_card,
-    IsGalois.card_aut_eq_finrank]
+  rw [← field_h0, ← transfer _ _ hg (H90_prod _ _ ha (H90_Z g)) (field_H90 K L hg) f,
+    h0_prod, hb, one_mul, h0_Z, ← Nat.card_eq_fintype_card, IsGalois.card_aut_eq_finrank]
   · refine (injective_iff_map_eq_one f).mpr ?_
     rintro ⟨x,n⟩ (e : j x * u ^ n.toAdd = 1)
-    have hz : n = 1 := by
-      apply Multiplicative.toAdd.injective
-      apply (zpow_right_strictMono₀ hu).injective
-      simpa [norm_mul, hn] using congrArg (fun y : Lˣ ↦ ‖(y : L)‖) e
-    refine Prod.ext (hi ?_) hz
-    simpa [hz] using e
+    have hz : n = 1 := Multiplicative.toAdd.injective ((zpow_right_strictMono₀ hu).injective
+      (by simpa [norm_mul, hn] using congrArg (fun y : Lˣ ↦ ‖(y : L)‖) e))
+    exact Prod.ext (hi (by simpa [hz] using e)) hz
   · refine field_index_ne_zero _ (f.range.isOpen_of_mem_nhds (g := 1) ?_) u
       ⟨(1, Multiplicative.ofAdd 1), by simp [f]⟩ hu
-    refine mem_of_superset ho ?_
-    rintro _ ⟨x,rfl⟩
-    exact ⟨(x,1), by simp [f]⟩
+    exact mem_of_superset ho fun _ ⟨x, hx⟩ ↦ ⟨(x,1), by simp [f, ← hx]⟩
   · rintro g ⟨x,n⟩
-    have hfix : field K L g u = u := Units.ext (g.commutes t)
     change field K L g (j x * u ^ n.toAdd) = _
-    rw [map_mul, map_zpow, hfix, he]
+    rw [map_mul, map_zpow, show field K L g u = u from Units.ext (g.commutes t), he]
     rfl
 
 lemma nonarch_index [CompleteSpace K]
@@ -120,47 +110,35 @@ lemma nonarch_index [CompleteSpace K]
   let b := IsGalois.normalBasis K L
   let e := b.equivFun.symm.toContinuousLinearEquiv
   obtain ⟨δ,hδ,h⟩ := Metric.mem_nhds_iff.mp (e.continuous.continuousAt (x := 0)
-    (by rw [map_zero]; exact Metric.ball_mem_nhds _ hr))
+    (by simpa using Metric.ball_mem_nhds _ hr))
   let A : AddSubgroup K :=
     { carrier := {x | ‖x‖ < δ}
       add_mem' hx hy := (hu _ _).trans_lt (max_lt hx hy)
       zero_mem' := by simp [hδ]
       neg_mem' := by simp }
-  let val (x : Gal(L/K) → Multiplicative A) : Gal(L/K) → K :=
-    fun g ↦ (x g).toAdd
-  have hv (x) : ‖e (val x)‖ < r := by
-    rw [← mem_ball_zero_iff]
-    apply h
-    rw [mem_ball_zero_iff, pi_norm_lt_iff hδ]
-    exact fun g ↦ (x g).toAdd.property
-  let j := MonoidHom.mk' (fun x ↦ f (e (val x))) (by
-    intro x y
-    rw [← hf _ _ (hv x) (hv y), ← map_add]; rfl)
+  let val (x : Gal(L/K) → Multiplicative A) : Gal(L/K) → K := fun g ↦ (x g).toAdd
+  have hv (x) : ‖e (val x)‖ < r := mem_ball_zero_iff.mp (h (mem_ball_zero_iff.mpr
+    ((pi_norm_lt_iff hδ).mpr fun g ↦ (x g).toAdd.property)))
+  let j := MonoidHom.mk' (fun x ↦ f (e (val x))) fun x y ↦
+    (congrArg f (map_add e (val x) (val y))).trans (hf _ _ (hv x) (hv y))
   refine of_regular K L _ j ?_ ?_ (fun x ↦ hn _ (hv x)) ?_
-  · intro x y hxy
-    have w := e.injective
-      (hi (mem_ball_zero_iff.mpr (hv x)) (mem_ball_zero_iff.mpr (hv y)) hxy)
-    exact funext (fun g ↦ Multiplicative.toAdd.injective (Subtype.ext (congrFun w g)))
+  · exact fun x y hxy ↦ funext fun g ↦ Multiplicative.toAdd.injective (Subtype.ext (congrFun
+      (e.injective (hi (mem_ball_zero_iff.mpr (hv x)) (mem_ball_zero_iff.mpr (hv y)) hxy)) g))
   · obtain ⟨t,ht,hsub⟩ := Metric.mem_nhds_iff.mp
-      (e.symm.continuous.continuousAt (x := 0) (by rw [map_zero]; exact Metric.ball_mem_nhds _ hδ))
+      (e.symm.continuous.continuousAt (x := 0) (by simpa using Metric.ball_mem_nhds _ hδ))
     refine mem_of_superset (ho t ht) ?_
     rintro _ ⟨y,hy,rfl⟩
-    have hy' := hsub hy
-    rw [mem_preimage, mem_ball_zero_iff, pi_norm_lt_iff hδ] at hy'
+    have hy' := (pi_norm_lt_iff hδ).mp (mem_ball_zero_iff.mp (hsub hy))
     exact ⟨fun g ↦ Multiplicative.ofAdd ⟨_,hy' g⟩, congrArg f (e.apply_symm_apply y)⟩
   · intro g x
     have m (a) : g (b a) = b (g*a) := by
-      unfold b
       rw [IsGalois.normalBasis_apply a, IsGalois.normalBasis_apply (g*a)]
       rfl
     have w : g (e (val x)) = e (val (perm _ _ _ g x)) := by
       change g (b.equivFun.symm _) = b.equivFun.symm _
       rw [b.equivFun_symm_apply, b.equivFun_symm_apply, map_sum]
       exact Fintype.sum_equiv (Equiv.mulLeft g) _ _ (fun a ↦ by simp [val, m, perm_apply])
-    apply Units.ext
-    change g (f (e (val x))) = _
-    rw [he g _ (hv x), w]
-    rfl
+    exact Units.ext ((he g _ (hv x)).trans (congrArg (fun y ↦ (f y : L)) w))
 
 end
 

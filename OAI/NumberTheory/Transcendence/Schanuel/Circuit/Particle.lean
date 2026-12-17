@@ -226,33 +226,24 @@ theorem resolves_of_approx
     (p : Particle X A) : ∃ x, Resolves p x := by
   obtain ⟨r, -, hr, hr'⟩ := exists_seq_strictAnti_tendsto (0:ℝ)
   choose y hy using fun n => hs (p.series n) (hr n)
-  have hi := p.tendsto_imp
   have ht : Tendsto (fun n => delta (atom (y n)) (p.series n)) atTop (𝓝 0) :=
-    squeeze_zero (fun _ => delta_nonneg ..) hy (by simpa only [add_zero] using hi.add hr')
-  have hc : CauchySeq y := by
-    apply Metric.cauchySeq_iff.mpr
-    intro ε hε
-    have hlim := ht.add hi
-    rw [add_zero] at hlim
-    obtain ⟨N, hN⟩ := eventually_atTop.1 (hlim.eventually (gt_mem_nhds (half_pos hε)))
-    refine ⟨N, fun m hm n hn => ?_⟩
-    rw [← delta_atom_atom]
+    squeeze_zero (fun _ => delta_nonneg ..) hy (add_zero (0:ℝ) ▸ p.tendsto_imp.add hr')
+  have hc : CauchySeq y := Metric.cauchySeq_iff.mpr fun ε hε => by
+    obtain ⟨N, hN⟩ := eventually_atTop.1
+      ((add_zero (0:ℝ) ▸ ht.add p.tendsto_imp).eventually (gt_mem_nhds (half_pos hε)))
+    refine ⟨N, fun m hm n hn => (delta_atom_atom (y m) (y n)).symm ▸ ?_⟩
     refine (delta_triangle _ (p.series m) _).trans_lt ?_
     rw [delta_comm (p.series m)]
-    have h₁ : _ < ε / 2 := hN m hm
-    have h₂ : _ < ε / 2 := hN n hn
-    linear_combination h₁ + h₂ + delta_triangle (atom (y n)) (p.series n) (p.series m) +
-      delta_series p n m
+    linear_combination (hN m hm : _ < ε / 2) + (hN n hn : _ < ε / 2) +
+      delta_triangle (atom (y n)) (p.series n) (p.series m) + delta_series p n m
   obtain ⟨x,hx⟩ := cauchySeq_tendsto_of_complete hc
-  have hz : Tendsto (fun n => delta (atom x) (p.series n)) atTop (𝓝 0) := by
-    refine squeeze_zero (fun _ => delta_nonneg ..) (fun n => delta_triangle _ (atom (y n)) _) ?_
-    simp_rw [delta_atom_atom, dist_comm x]
-    simpa only [add_zero] using (tendsto_iff_dist_tendsto_zero.mp hx).add ht
-  refine ⟨x, fun n => ?_⟩
-  rw [← zero_add (delta (p.series n) (p.series n))]
-  refine ge_of_tendsto (hz.add_const _) ?_
-  filter_upwards [eventually_ge_atTop n] with m hm
-  exact (delta_triangle ..).trans (add_le_add le_rfl (delta_series_anti _ _ hm))
+  have hz : Tendsto (fun n => delta (atom x) (p.series n)) atTop (𝓝 0) :=
+    squeeze_zero (fun _ => delta_nonneg ..) (fun n => delta_triangle _ (atom (y n)) _) <| by
+      simpa only [delta_atom_atom, dist_comm x, add_zero] using
+        (tendsto_iff_dist_tendsto_zero.mp hx).add ht
+  exact ⟨x, fun n => zero_add (delta (p.series n) (p.series n)) ▸
+    ge_of_tendsto (hz.add_const _) <| (eventually_ge_atTop n).mono fun m hm =>
+      (delta_triangle ..).trans (add_le_add le_rfl (delta_series_anti _ _ hm))⟩
 
 theorem exists_resolves [Saturated X] (p : Particle X A) : ∃ x, Resolves p x := by
   apply resolves_of_approx _ p

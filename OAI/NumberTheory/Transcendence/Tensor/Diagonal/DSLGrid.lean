@@ -131,41 +131,29 @@ theorem disk (hb : b ≤ m+1) :
       ((i,j),p) ∉ List.ofFn (fun k => (start (n:=n) hb k,0)) := by
     simp [Ne.symm hp]
   have hrow (i) : ∑ j, vertexArea u (i,j) = A i 0 - A i 2 := by
-    have left := hu.zero ((i,0),3) (off _ _ (by decide)) (by simp)
     have right := hu.zero ((i,Fin.last m),1) (off _ _ (by decide)) (by simp)
     obtain ⟨hs,ha⟩ := row_sweep
       (fun j => u ((i,j),0)) (fun j => u ((i,j),1))
       (fun j => u ((i,j),2)) (fun j => u ((i,j),3))
       (fun j => by simpa [Fin.sum_univ_four] using hu.sum (i,j))
       (fun j => by simpa using hu.neg ((i,j.castSucc),1) (off _ _ (by decide))) right
-    rw [left, add_zero, List.sum_append] at hs
+    rw [hu.zero ((i,0),3) (off _ _ (by decide)) (by simp), add_zero, List.sum_append] at hs
     rw [area_append_closed _ _ hs, area_reverse] at ha
-    rw [sub_eq_add_neg]
-    exact ha
+    rwa [sub_eq_add_neg]
   have hstep (i : Fin n) : A i.succ 0 = A i.castSucc 2 := by
     unfold A
     rw [← area_map_neg (List.ofFn fun j => u ((i.castSucc,j),2)), List.map_ofFn]
     exact congrArg (area ∘ List.ofFn) (funext (fun j => by
       simpa using hu.neg ((i.castSucc,j),2) (off _ _ (by decide))))
-  have hlast : A (Fin.last n) 2 = 0 := by
-    unfold A
-    rw [area_prefix _ (Nat.zero_le _) (fun j _ =>
-      hu.zero _ (off _ _ (by decide)) (by simp))]
-    simp
-  rw [totalArea_eq, Fintype.sum_prod_type, List.map_ofFn]
-  simp_rw [hrow]
+  have hlast : A (Fin.last n) 2 = 0 := (area_prefix _ (Nat.zero_le _) fun j _ =>
+    hu.zero _ (off _ _ (by decide)) (by simp)).trans (by simp)
+  simp_rw [totalArea_eq, Fintype.sum_prod_type, List.map_ofFn, hrow]
   rw [Finset.sum_sub_distrib, Fin.sum_univ_succ,
     Fin.sum_univ_castSucc (fun i => A i 2), hlast, add_zero]
-  simp_rw [hstep]
-  rw [add_sub_cancel_right]
-  apply area_prefix _ hb
-  intro j hj
-  apply hu.zero _ _ (by simp)
-  intro he
+  simp_rw [hstep, add_sub_cancel_right]
+  refine area_prefix _ hb fun j hj => hu.zero _ (fun he => ?_) (by simp)
   obtain ⟨k,he⟩ := List.mem_ofFn.mp he
-  have hj' : Fin.castLE hb k = j := congrArg (fun x => x.1.2) he
-  subst j
-  exact Nat.not_lt_of_ge hj k.isLt
+  exact Nat.not_lt_of_ge (hj.trans_eq (congrArg (fun x => (x.1.2 : ℕ)) he).symm) k.isLt
 
 end
 

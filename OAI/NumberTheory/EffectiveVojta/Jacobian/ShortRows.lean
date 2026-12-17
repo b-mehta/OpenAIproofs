@@ -221,45 +221,26 @@ public theorem target : Nonempty (Target S B K) := by
   classical
   obtain ⟨θ, L, T, hθ, hL, lo, hi, val⟩ := modulus S g
   let t := θ ^ L * S.z₀ S.d
-  change |(t : ℝ)| = _ at val
-  have ht : t ≠ 0 := by
-    intro h
-    rw [h, Int.cast_zero, abs_zero] at val
-    exact (Real.exp_pos _).ne' val.symm
+  have ht : t ≠ 0 := Int.cast_ne_zero.mp (abs_ne_zero.mp (val ▸ (Real.exp_pos _).ne'))
   -- Apply transference with exclusion radius exp(H/c) and shortness ratio exp(−H/B).
-  have n := g.card_M S
   have size : card (M S) * exp (H / c) * exp (B / 100 * H) < |(t : ℝ)| := by
     rw [val]
-    scl only [n, g.hB, g.hc, lo, g.BK, g.KH]
+    scl only [g.card_M S, g.hB, g.hc, lo, g.BK, g.KH]
   have margin : (card (M S) : ℝ) ^ 3 * |(t : ℝ)| / exp (H / c) <
       exp ((T - 1 / B) * H) / 2 := by
     -- After canceling the modulus, the exclusion radius covers the remaining factors.
     rw [val, sub_mul, Real.exp_sub, div_div,
       div_lt_div_iff₀ (Real.exp_pos _) (mul_pos (Real.exp_pos _) (by norm_num : (0 : ℝ) < 2)),
       mul_comm _ (exp (T * H)), mul_assoc, mul_lt_mul_iff_right₀ (Real.exp_pos _)]
-    scl only [n, g.hB, g.hc, g.hc', g.expB.trans g.KH]
+    scl only [g.card_M S, g.hB, g.hc, g.hc', g.expB.trans g.KH]
   have gap : T - 1 / B ≤ T := sub_le_self _ (one_div_nonneg.mpr g.Bpos.le)
   obtain ⟨V, U, W, det, eqn, hV, hU, hW⟩ := exists_short_rows ht
     (atom_small S g g.Hpos.le S.small) (Real.exp_pos _) size (atom_avoid S g)
-    ((Real.exp_monotone (mul_le_mul_of_nonneg_right gap g.Hpos.le)).trans val.ge)
-    margin
+    ((Real.exp_monotone (mul_le_mul_of_nonneg_right gap g.Hpos.le)).trans val.ge) margin
   have one : 1 ≤ T := by linarith only [g.hB, lo]
-  refine ⟨{
-    L := L
-    hL := hL
-    z := pack S θ S.z₀ U V W
-    good := ⟨S.good, eqn⟩
-    old := rfl
-    base := hθ
-    T := T
-    hT := one
-    hT' := hi
-    value := val
-    short := fun i j => sizes_le g.Hpos
-      (sub_nonneg.mpr ((div_le_one_of_le₀ g.oneB g.Bpos.le).trans one)) (hV i j)
-    det := det
-    small := ?_
-  }⟩
+  refine ⟨⟨L, hL, pack S θ S.z₀ U V W, ⟨S.good, eqn⟩, rfl, ?_, hθ, T, one, hi, val,
+    fun i j => sizes_le g.Hpos
+      (sub_nonneg.mpr ((div_le_one_of_le₀ g.oneB g.Bpos.le).trans one)) (hV i j), det⟩⟩
   have advance {r} (hr : r ≤ B) : exp (r * H) ≤ exp (B * H) :=
     Real.exp_monotone (mul_le_mul_of_nonneg_right hr g.Hpos.le)
   rintro (_ | i | i | ⟨i, j⟩ | ⟨i, j⟩)
@@ -297,43 +278,31 @@ public theorem lift (t : Target S B K) (ℓ : ℕ) (hℓ : ℓ.Prime) (he : ¬ (
   obtain ⟨x, hx, dvd, small⟩ := S.lift ℓ hℓ he
   let q := (ℓ : ℤ) ^ S.s
   let r (i) := t.z i % q
-  let θ := r none
-  let U (i) := r (u S i)
-  let W (i j) := r (w S i j)
-  let V (i j) := U i * atom S x j + θ ^ t.L * x S.d * W i j
-  refine ⟨pack S θ x U V W, ⟨hx, fun _ _ => rfl⟩, ?_, ?_⟩
+  let V (i j) := r (u S i) * atom S x j + r none ^ t.L * x S.d * r (w S i j)
+  refine ⟨pack S (r none) x (fun i => r (u S i)) V (fun i j => r (w S i j)),
+    ⟨hx, fun _ _ => rfl⟩, ?_, ?_⟩
   · have red (i) : r i ≡ t.z i [ZMOD q] := Int.mod_modEq ..
-    have old (i) : x i ≡ (t.z ∘ seed S) i [ZMOD q] := by
-      rw [t.old]
-      exact (Int.modEq_iff_dvd.mpr (dvd i)).symm
+    have old (i) : x i ≡ (t.z ∘ seed S) i [ZMOD q] := t.old ▸ (Int.modEq_iff_dvd.mpr (dvd i)).symm
     rintro (_ | i | i | ⟨i, j⟩ | ⟨i, j⟩)
-    · exact red none
-    · exact old i
-    · exact red (u S i)
-    · change V i j ≡ t.z (v S i j) [ZMOD q]
+    exacts [red none, old i, red (u S i), by
+      change V i j ≡ t.z (v S i j) [ZMOD q]
       rw [t.good.2 i j]
-      exact ((red _).mul (atom_congr S old j)).add
-        ((((red none).pow _).mul (old S.d)).mul (red _))
-    · exact red (w S i j)
+      exact ((red _).mul (atom_congr S old j)).add ((((red none).pow _).mul (old S.d)).mul (red _)),
+      red (w S i j)]
   · have hJ := g.one_le_liftBound ℓ
     have inc {a b} (h : a ≤ b) : exp (a * liftBound K H ℓ) ≤ exp (b * liftBound K H ℓ) :=
       Real.exp_monotone (mul_le_mul_of_nonneg_right h (zero_le_one.trans hJ))
-    have old (i) : |(x i : ℝ)| ≤ exp (A * liftBound K H ℓ) := by
-      refine (small i).trans (Real.exp_monotone (mul_le_mul_of_nonneg_left
-        (add_le_add le_rfl ?_) g.Apos.le))
-      rw [mul_comm κ, ← mul_one_div]
-      exact mul_le_mul_of_nonneg_left g.hκ g.Hpos.le
+    have old (i) : |(x i : ℝ)| ≤ exp (A * liftBound K H ℓ) := (small i).trans <| by
+      grw [liftBound, g.hκ, one_div_mul_eq_div]
+      exacts [g.Hpos.le, g.Apos.le]
     have seed_small (i) := (old i).trans (inc g.AB)
     have red (i) : |(r i : ℝ)| ≤ exp (B * liftBound K H ℓ) :=
       g.abs_residue hℓ.pos (S.hs'.trans g.AB) _
     have step := inc (g.BK.trans (le_self_pow₀ g.oneK (by decide : 2 ≠ 0)))
     rintro (_ | i | i | ⟨i, j⟩ | ⟨i, j⟩)
-    · exact (red none).trans step
-    · exact (seed_small i).trans step
-    · exact (red (u S i)).trans step
-    · exact lift_bound g.toScale hJ t.hL (red none) (seed_small S.d) (red (u S i))
-        ((atom_small S g (zero_le_one.trans hJ) old j).trans
-          (inc (by linarith only [g.hB]))) (red (w S i j))
-    · exact (red (w S i j)).trans step
+    exacts [(red none).trans step, (seed_small i).trans step, (red (u S i)).trans step,
+      lift_bound g.toScale hJ t.hL (red none) (seed_small S.d) (red (u S i))
+        ((atom_small S g (zero_le_one.trans hJ) old j).trans (inc (by linarith only [g.hB])))
+        (red (w S i j)), (red (w S i j)).trans step]
 
 end OAI.NumberTheory.EffectiveVojta.Jacobian.Gluing.Preparation

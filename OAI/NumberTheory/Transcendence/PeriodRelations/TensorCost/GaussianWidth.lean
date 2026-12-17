@@ -213,12 +213,10 @@ lemma exists_side (hu : u ∈ Set.Ico (-support s (-g)) (support s g)) :
   · simp [support] at hu
   let L := s.filter fun a => X g a ≤ u
   let R := s.filter fun a => u < X g a
-  have hl : L.Nonempty := by
-    obtain ⟨x, hx, e⟩ := xmax hs (-g)
-    exact ⟨x, Finset.mem_filter.mpr ⟨hx, by simpa [← e, X_eq] using hu.1⟩⟩
-  have hr : R.Nonempty := by
-    obtain ⟨x, hx, e⟩ := xmax hs g
-    exact ⟨x, Finset.mem_filter.mpr ⟨hx, e.symm ▸ hu.2⟩⟩
+  have hl : L.Nonempty := (xmax hs (-g)).elim fun x ⟨hx, e⟩ =>
+    ⟨x, Finset.mem_filter.mpr ⟨hx, by simpa [← e, X_eq] using hu.1⟩⟩
+  have hr : R.Nonempty := (xmax hs g).elim fun x ⟨hx, e⟩ =>
+    ⟨x, Finset.mem_filter.mpr ⟨hx, e.symm ▸ hu.2⟩⟩
   obtain ⟨m, y, ⟨c, hc, ec⟩, ⟨d, hd, ed⟩, h⟩ := get_slope (g := g) hl hr
     (fun _ hc _ hd => lt_of_le_of_lt (Finset.mem_filter.mp hc).2 (Finset.mem_filter.mp hd).2)
   let F := s.filter fun a => Y g m a = y
@@ -226,21 +224,14 @@ lemma exists_side (hu : u ∈ Set.Ico (-support s (-g)) (support s g)) :
   have hd' : d ∈ F := Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp hd).1, ed⟩
   obtain ⟨a, ha, ha'⟩ := F.exists_min_image (X g) ⟨_, hc'⟩
   obtain ⟨b, hb, hb'⟩ := F.exists_max_image (X g) ⟨_, hc'⟩
-  obtain ⟨ha, ea⟩ := Finset.mem_filter.mp ha
-  obtain ⟨hb, eb⟩ := Finset.mem_filter.mp hb
+  obtain ⟨⟨ha, ea⟩, hb, eb⟩ := And.intro (Finset.mem_filter.mp ha) (Finset.mem_filter.mp hb)
   have la := (ha' _ hc').trans (Finset.mem_filter.mp hc).2
   have lb : u < X g b := lt_of_lt_of_le (Finset.mem_filter.mp hd).2 (hb' _ hd')
-  have low : Low g m (s : Set Plane) a b := by
-    refine ⟨ha, hb, la.trans_lt lb, eb.trans ea.symm, ?_, ?_⟩
-    · intro z hz
-      refine ea.le.trans (h z ?_)
-      simpa [L, R, (show z ∈ s from hz)] using le_or_gt (X g z) u
-    · intro z hz e
-      have hz' : z ∈ F := Finset.mem_filter.mpr ⟨hz, e.trans ea⟩
-      exact ⟨ha' z hz', hb' z hz'⟩
-  have hg : g ≠ 0 := by
-    intro eg
-    simpa [X_eq, eg] using low.lt
+  have low : Low g m (s : Set Plane) a b := ⟨ha, hb, la.trans_lt lb, eb.trans ea.symm,
+    fun z hz => ea.le.trans (h z (by simpa [L, R, (show z ∈ s from hz)] using le_or_gt (X g z) u)),
+    fun z hz e => ⟨ha' z (Finset.mem_filter.mpr ⟨hz, e.trans ea⟩),
+      hb' z (Finset.mem_filter.mpr ⟨hz, e.trans ea⟩)⟩⟩
+  have hg : g ≠ 0 := fun eg => by simpa [X_eq, eg] using low.lt
   exact ⟨a, ha, b, hb, (side_iff hg low.lt low.level).mpr low.convexHull, la, lb⟩
 
 abbrev sides (s : Finset Plane) := {e : Plane × Plane | Side (H s) e.1 e.2}

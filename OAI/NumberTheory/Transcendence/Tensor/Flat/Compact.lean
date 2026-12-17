@@ -36,48 +36,35 @@ lemma compact (u : Ultrafilter ι) (w : ι → Profile)
     ∃ v : Profile, v.Good ∧
       ∀ {X : Type} [Finite X] [Nonempty X] (L : Layout Plane X) (T : X → ℂ),
         Tendsto (fun i => (w i).ρ L T) u (𝓝 (v.ρ L T)) := by
-  let f {X : Type} (L : Layout Plane X) (T : X → ℂ) :=
-    limUnder (u : Filter ι) (fun i => (w i).ρ L T)
   have lim {X : Type} [Finite X] [Nonempty X] (L : Layout Plane X) (T) :
-      Tendsto (fun i => (w i).ρ L T) u (𝓝 (f L T)) := by
+      Tendsto (fun i => (w i).ρ L T) u (𝓝 (limUnder (u : Filter ι) fun i => (w i).ρ L T)) := by
     obtain ⟨p, hp⟩ := exists_tp_format L
-    have ev : ∀ᶠ i in u, (w i).ρ L T ∈ Set.Icc 0 (2 ^ p) :=
-      (h (hp T)).mono (fun i hi => ⟨(w i).nonneg .., hi⟩)
-    obtain ⟨x, _, hx⟩ := isCompact_Icc.ultrafilter_le_nhds
-      (u.map (fun i => (w i).ρ L T)) (le_principal_iff.mpr ev)
+    obtain ⟨x, _, hx⟩ := isCompact_Icc.ultrafilter_le_nhds (u.map (fun i => (w i).ρ L T))
+      (le_principal_iff.mpr ((h (hp T)).mono fun i hi => ⟨(w i).nonneg .., hi⟩))
     exact tendsto_nhds_limUnder ⟨x, hx⟩
-
   let v : Profile :=
-    { ρ := f
-      nonneg := fun _ _ => ge_of_tendsto (lim _ _) (.of_forall fun i => (w i).nonneg ..)
+    { ρ := fun L T => limUnder (u : Filter ι) fun i => (w i).ρ L T
+      nonneg := fun _ _ => ge_of_tendsto' (lim _ _) fun i => (w i).nonneg ..
       zero := fun _ => tendsto_nhds_unique (lim _ _)
-        (tendsto_const_nhds.congr' (.of_forall fun i => ((w i).zero ..).symm))
-      mono := fun e => le_of_tendsto_of_tendsto (lim _ _) (lim _ _)
-        (.of_forall fun i => (w i).mono e)
+        (tendsto_const_nhds.congr fun i => ((w i).zero ..).symm)
+      mono := fun e => le_of_tendsto_of_tendsto' (lim _ _) (lim _ _) fun i => (w i).mono e
       prod := fun L T => tendsto_nhds_unique (lim _ _)
-        ((tendsto_finsetProd Finset.univ (fun j _ => lim (L j) (T j))).congr'
-          (.of_forall fun i => ((w i).prod L T).symm))
-      weak := by
-        intro s
+        ((tendsto_finsetProd _ fun j _ => lim (L j) (T j)).congr fun i => ((w i).prod L T).symm)
+      weak := fun s => by
         obtain ⟨c, hc⟩ := exists_width s.finite_toSet
-        refine ⟨c, hc.nonneg, ?_⟩
-        intro X _ _ L hL I _ _ T
-        obtain ⟨j, hj⟩ := (frequently_exists (p := fun j i =>
-          (w i).ρ L (∑ j, T j) ≤ (w i).ρ L (T j) * 2 ^ ((w i).overhead s * bits I))
-          (l := (u : Filter ι))).mp
-          (Eventually.of_forall (fun i => (w i).sum hL T)).frequently
-
+        refine ⟨c, hc.nonneg, fun L hL I _ _ T => ?_⟩
+        obtain ⟨j, hj⟩ := frequently_exists.mp (Eventually.of_forall (f := (u : Filter ι))
+          fun i => (w i).sum hL T).frequently
         refine ⟨j, le_of_tendsto_of_tendsto_of_frequently (lim _ _)
           ((lim _ _).mul tendsto_const_nhds) ?_⟩
-        have hg : TP (sh s I) (shared _ _ ℂ) (c * bits I) :=
-          hc.tp _ (fun a => a.property) _
-        refine (hj.and_eventually (h hg)).mono (fun i hi => hi.1.trans
-          (mul_le_mul_of_nonneg_left ?_ ((w i).nonneg ..)))
+        have hg : TP (sh s I) (shared _ _ ℂ) (c * bits I) := hc.tp _ (fun a => a.property) _
+        refine (hj.and_eventually (h hg)).mono fun i hi =>
+          hi.1.trans (mul_le_mul_of_nonneg_left ?_ ((w i).nonneg ..))
         exact ((w i).sh_eq_exp _ _).symm.trans_le hi.2 }
   refine ⟨v, fun a b => ?_, lim⟩
-  have hg : v.ρ (Layout.wire a b Bool) (wire Bool ℂ) ≤ 2 ^ (dist a b * bits Bool) :=
+  have hg : v.ρ (Layout.wire a b Bool) (wire Bool ℂ) ≤ _ :=
     le_of_tendsto (lim _ _) (h (tp_wire a b Bool))
-  rwa [v.wire_eq, Real.rpow_le_rpow_left_iff (by norm_num : (1:ℝ)<2), bits_bool, mul_one, mul_one] at hg
+  simpa [v.wire_eq, Real.rpow_le_rpow_left_iff one_lt_two, bits_bool] using hg
 
 lemma overhead_bounded (s : Finset Plane) :
     ∃ c, 0 ≤ c ∧ ∀ v : Profile, v.Good → v.overhead s ≤ c := by

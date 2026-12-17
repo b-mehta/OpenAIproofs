@@ -59,33 +59,24 @@ private lemma strip_est {P : Plane} (hP : ‖P‖ = 1) :
       (diag p).indicator (fun _ => 2 * p.c) P) := by
   have hs := abs_le.mp ((P.norm_apply_le 0).trans_eq hP)
   have hr := abs_le.mp ((P.norm_apply_le 1).trans_eq hP)
-  have hm : 0 ≤ mirrorTerm P :=
-    Set.indicator_nonneg (s := cone) (fun _ h => sub_nonneg.mpr h.2.le) _
-  have hm' (h : 0 < P 0) : P 1 - P 0 ≤ mirrorTerm P := by
-    rcases le_or_gt (P 1) (P 0) with e | e
-    · exact le_trans (sub_nonpos.mpr e) hm
-    · rw [mirrorTerm, Set.indicator_of_mem (show P ∈ cone from ⟨h, e⟩)]
-  have hc : 0 ≤ 2 * p.c := by have := p.c_pos; positivity
-  have hv : 0 ≤ (vert p).indicator (fun _ => (2 : ℝ)) P :=
-    Set.indicator_nonneg (fun _ _ => by norm_num) _
-  have hd : 0 ≤ (diag p).indicator (fun _ => 2 * p.c) P :=
-    Set.indicator_nonneg (fun _ _ => hc) _
+  have hm : 0 ≤ mirrorTerm P := Set.indicator_nonneg (s := cone) (fun _ h => sub_nonneg.2 h.2.le) _
+  have hm' (h : 0 < P 0) : P 1 - P 0 ≤ mirrorTerm P := (le_or_gt (P 1) (P 0)).elim
+    (fun e => (sub_nonpos.mpr e).trans hm) fun e => by
+      rw [mirrorTerm, Set.indicator_of_mem (show P ∈ cone from ⟨h, e⟩)]
+  have hc : 0 ≤ 2 * p.c := (mul_pos two_pos p.c_pos).le
+  have hv : 0 ≤ (vert p).indicator (fun _ => (2 : ℝ)) P := Set.indicator_nonneg (by simp) _
+  have hd : 0 ≤ (diag p).indicator (fun _ => 2 * p.c) P := Set.indicator_nonneg (fun _ _ => hc) _
   refine max_le ?_ (max_le ?_ (add_nonneg hm (add_nonneg hv hd)))
   · -- Exceeding mirror with the first term forces the vertical strip.
-    rcases le_or_gt (P 1 - P 0 - wall p P) (mirrorTerm P) with h | h
-    · exact h.trans (le_add_of_nonneg_right (add_nonneg hv hd))
+    refine (le_or_gt _ _).elim (·.trans (le_add_of_nonneg_right (add_nonneg hv hd))) fun h => ?_
     have hw := wall_nonneg p (P := P)
     have hx : P ∈ vert p := by
-      have hn : P 0 ≤ 0 := le_of_not_gt fun he =>
-        h.not_ge ((sub_le_self _ hw).trans (hm' he))
+      have hn : P 0 ≤ 0 := le_of_not_gt fun he => h.not_ge ((sub_le_self _ hw).trans (hm' he))
       rw [vert, Set.mem_ofPred, abs_of_nonpos hn, le_div_iff₀ p.W_pos]
-      have : -p.W * P 0 ≤ wall p P := le_max_left _ _
-      linarith only [this, h, hm, hr.2, hs.1]
-    rw [Set.indicator_of_mem hx]
-    linarith only [hm, hr.2, hs.1, hw, hd]
+      linarith only [show -p.W * P 0 ≤ wall p P from le_max_left _ _, h, hm, hr.2, hs.1]
+    linarith only [Set.indicator_of_mem hx (fun _ => (2 : ℝ)), hm, hr.2, hs.1, hw, hd]
   · -- Likewise for the diagonal.
-    rcases le_or_gt (2 * p.c * P 0 - max (P 0 - P 1) 0) (mirrorTerm P) with h | h
-    · exact h.trans (le_add_of_nonneg_right (add_nonneg hv hd))
+    refine (le_or_gt _ _).elim (·.trans (le_add_of_nonneg_right (add_nonneg hv hd))) fun h => ?_
     have hn := le_max_right (P 0 - P 1) 0
     have hb := mul_le_of_le_one_right hc hs.2
     have hx : P ∈ diag p := by
@@ -93,8 +84,7 @@ private lemma strip_est {P : Plane} (hP : ‖P‖ = 1) :
       rw [diag, Set.mem_ofPred]
       exact abs_le.mpr ⟨by linarith only [h, hb, hn, hm' hs0],
         by linarith only [h, hb, hm, le_max_left (P 0 - P 1) 0]⟩
-    rw [Set.indicator_of_mem hx]
-    linarith only [hm, hb, hn, hv]
+    linarith only [Set.indicator_of_mem hx (fun _ => 2 * p.c), hm, hb, hn, hv]
 
 private lemma major_est :
     (∫ P, major p P ∂angular) ≤ coneIntegral + (16 / p.W + 16 * p.c ^ 2) := by

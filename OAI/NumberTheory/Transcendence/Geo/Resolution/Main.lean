@@ -92,34 +92,24 @@ private lemma hyperplane (M : Model u) [IsProjective M.π]
   obtain ⟨L,t,hL,ht,hu⟩ := ha
   obtain ⟨d,hd,v⟩ := hL.exists_isVeryAmple M.π
   obtain ⟨σ,_,s,h,_⟩ := isVeryAmple_iff.mp v
-  let s' : Option σ → M.Y.Raw
-    | none => t ^ d
-    | some i => s i
-  have g : (L ^ d).Generates s' := by
-    constructor
-    · rintro (_|i)
-      · exact ht.pow d
-      · exact h.reg i
-    · intro y
-      obtain ⟨i,hi⟩ := h.exists_isUnit y
-      exact ⟨some i,hi⟩
+  have g : (L ^ d).Generates (Option.elim · (t ^ d) s) :=
+    ⟨fun | none => ht.pow d | some i => h.reg i,
+      fun y => ⟨some _, (h.exists_isUnit y).choose_spec⟩⟩
   refine ⟨_,inferInstance,g.hom,none,?_,fun y => (g.hasCoords.mem_chart _ y).trans
     ((isUnit_pow_iff hd.ne').trans (hu y))⟩
   have := IsProjective.isProper M.π
   rw [IsClosedImmersion.iff_isProper_and_mono, ← IsProper.comp_iff (g := prod.fst),
     prod.lift_fst]
-  refine ⟨inferInstance,⟨?_⟩⟩
-  intro Z a b e
+  refine ⟨inferInstance, ⟨fun a b e => ?_⟩⟩
   have e' := congrArg (· ≫ prod.snd) e
   have e'' := congrArg (· ≫ prod.fst) e
   simp only [Category.assoc, prod.lift_snd, prod.lift_fst] at e' e''
   rw [← cancel_mono (prod.lift M.π h.hom)]
-  apply prod.hom_ext
-  · simpa only [Category.assoc, prod.lift_fst]
-  · simp only [Category.assoc, prod.lift_snd]
-    rw [(h.hasCoords.comp a).eq_iff_cross (h.hasCoords.comp b)]
-    rw [(g.hasCoords.comp a).eq_iff_cross (g.hasCoords.comp b)] at e'
-    exact fun i j => e' (some i) (some j)
+  refine prod.hom_ext (by simpa only [Category.assoc, prod.lift_fst]) ?_
+  simp only [Category.assoc, prod.lift_snd]
+  rw [(h.hasCoords.comp a).eq_iff_cross (h.hasCoords.comp b)]
+  rw [(g.hasCoords.comp a).eq_iff_cross (g.hasCoords.comp b)] at e'
+  exact fun i j => e' (some i) (some j)
 
 private lemma ample_chart {σ : Type} [Finite σ] (S : Scheme.{0}) [IsAffine S] (i : σ) :
     AmpleUnit (Set.range (PSpace.ofAffine S i)) := by

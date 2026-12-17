@@ -168,43 +168,32 @@ public theorem exists_dispersing_mesh {ι : Type*} (hB : 0 < B) (hN : 0 < N)
     ∃ g : Mesh B N, g.Disperses P x δ := by
   have hn : 1 ≤ (N : ℝ) := by exact_mod_cast hN
   obtain ⟨d, ⟨hlo, hhi⟩, hd⟩ := avoid ((range N) ×ˢ (P ×ˢ P))
-    (fun j ↦ (x j.2.1 - x j.2.2) / j.1)
-    (B / N - B / N / 2 / N) (by positivity : 0 < 6 * δ)
-  have hn0 : 0 < (N : ℝ) := by positivity
-  have hlo' : B / N / 2 ≤ d := by
-    linarith only [hlo, div_le_self (by positivity : 0 ≤ B / N / 2) hn]
+    (fun j ↦ (x j.2.1 - x j.2.2) / j.1) (B / N - B / N / 2 / N) (by positivity : 0 < 6 * δ)
+  have hlo' : B / N / 2 ≤ d := by linarith only [hlo, div_le_self (by positivity : 0 ≤ B/N/2) hn]
   have hdef : B - B / N ≤ N * d := by
     have : (N : ℝ) * (B / N - B / N / 2 / N) = B - B / N / 2 := by field_simp
-    linarith only [this, mul_le_mul_of_nonneg_left hlo hn0.le,
+    linarith only [this, mul_le_mul_of_nonneg_left hlo (by positivity : (0 : ℝ) ≤ N),
       show 0 ≤ B / N by positivity]
   have hhi' : d ≤ B / N := by
     simp only [card_product, card_range, Nat.cast_mul] at hhi
     linarith only [hhi, hroom]
   obtain ⟨g, hg⟩ := fixedWidthMesh hB hN d hlo' hdef hhi'
-  refine ⟨g, ?_⟩
-  intro t k p hp q hq i j hpi hqj
+  refine ⟨g, fun t k p hp q hq i j hpi hqj => ?_⟩
   obtain rfl | hne := eq_or_ne i j
-  · by_contra h
-    apply not_le.mpr (hspace p hp q hq h)
-    rw [abs_le]
-    obtain ⟨hp₁, hp₂⟩ := abs_le.mp hpi
-    obtain ⟨hq₁, hq₂⟩ := abs_le.mp hqj
-    constructor <;> linarith
+  · exact by_contra fun h => (hspace p hp q hq h).not_ge (abs_le.2
+      ⟨by linarith [(abs_le.1 hpi).1, (abs_le.1 hqj).2],
+        by linarith [(abs_le.1 hpi).2, (abs_le.1 hqj).1]⟩)
   wlog hji : j < i generalizing p q i j
   · exact (this q hq p hp j i hqj hpi hne.symm ((not_lt.mp hji).lt_of_ne hne)).symm
   let n := i.val - j.val
   have hn1 : 1 ≤ (n : ℝ) := by exact_mod_cast (by omega : 1 ≤ n)
   have hn' : 0 < (n : ℝ) := zero_lt_one.trans_le hn1
-  have he : (n : ℝ) = i.val - (j.val : ℝ) := Nat.cast_sub (show j.val ≤ i.val from hji.le)
   have hnear : |(n : ℝ) * d - (x p - x q)| ≤ 6 * δ := by
-    rw [he, abs_le]
+    rw [Nat.cast_sub hji.le, abs_le]
     simp only [Mesh.left, hg, abs_le] at hpi hqj
     constructor <;> linarith only [hpi.1, hpi.2, hqj.1, hqj.2]
-  have havoid : 6 * δ < |d - (x p - x q) / n| :=
-    hd (n, p, q) (mem_product.mpr
-      ⟨mem_range.mpr (by omega), mem_product.mpr ⟨hp, hq⟩⟩)
-  exfalso
-  apply not_le.mpr havoid
+  refine absurd (hd (n, p, q) (mem_product.mpr ⟨mem_range.mpr (by omega),
+    mem_product.mpr ⟨hp, hq⟩⟩)) (not_lt.2 ?_)
   rw [← mul_div_cancel_left₀ d hn'.ne', ← sub_div, abs_div, abs_of_pos hn']
   exact (div_le_self (abs_nonneg _) hn1).trans hnear
 

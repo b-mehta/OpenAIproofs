@@ -38,33 +38,25 @@ lemma reflects_linear (s : Move P Q) {H I : Ideal P.A}
   by_cases hs : s.C = ⊤
   · rw [s.strict_passive hs] at ne hi
     exact s.order_le_passive hs h.neat ne hi
-  have hs' := s.clean_strict h le
   have nh := proper_of_le le hs
   intro x hx
   have hx' := hi (Ideal.mem_map_of_mem s.φ hx)
   by_contra sharp
-  have hlin := (h.section_iff nh).mpr sharp
   have hvan : Clean (van x) 1 := by
-    have := (clean_bot.section_iff bot_ne_top).mpr
-      (fun hyp => sharp (fil_mono bot_le le_rfl hyp))
-    rwa [bot_sup_eq] at this
-  have : x ∈ fil s.C P.m 2 := by
+    simpa using (clean_bot.section_iff bot_ne_top).mpr fun hyp => sharp (fil_mono bot_le le_rfl hyp)
+  have hxC : x ∈ fil s.C P.m 2 := by
     by_contra dn
-    have := (s.transverse hc le h hvan hlin ((hc.section_iff hs).mpr dn)).1
-    rw [map_van] at this
-    exact (hs'.section_iff ne).mp this hx'
+    exact ((s.clean_strict h le).section_iff ne).mp (by simpa only [map_van] using
+      (s.transverse hc le h hvan ((h.section_iff nh).mpr sharp) ((hc.section_iff hs).mpr dn)).1) hx'
   have := s.isLocal hs
-  obtain ⟨y,hy,z,hz,rfl⟩ := Submodule.mem_sup.mp ‹x ∈ fil s.C P.m 2›
-  have hsY : y ∉ fil H P.m 2 := fun e => sharp (Ideal.add_mem _ e (pow_le_fil hz))
-  have hz' : s.φ z ∈ fil (s.strict H) Q.m 2 := by
-    have := Ideal.mem_map_of_mem s.φ hz
-    rw [Ideal.map_pow] at this
-    exact pow_le_fil (Ideal.pow_right_mono (IsLocalRing.map_maximalIdeal_le _) 2 this)
-  rw [map_add, Ideal.add_mem_iff_left _ hz'] at hx'
-  have e := ((h.section_iff nh).mpr hsY).eq_of_le hc (sup_le le (van_le.mpr hy)) hs
+  obtain ⟨y,hy,z,hz,rfl⟩ := Submodule.mem_sup.mp hxC
+  have hz' : s.φ z ∈ fil (s.strict H) Q.m 2 := pow_le_fil (Ideal.pow_right_mono
+    (IsLocalRing.map_maximalIdeal_le _) 2 (Ideal.map_pow s.φ _ 2 ▸ Ideal.mem_map_of_mem s.φ hz))
   apply (s.grade_E hs h.neat le ne).not_le
-  rw [E, ← e, Ideal.map_sup, map_van]
-  exact sup_le (s.map_le_strict.trans le_fil) (van_le.mpr hx')
+  rw [E, ← ((h.section_iff nh).mpr fun e => sharp (Ideal.add_mem _ e (pow_le_fil hz))).eq_of_le
+    hc (sup_le le (van_le.mpr hy)) hs, Ideal.map_sup, map_van]
+  exact sup_le (s.map_le_strict.trans le_fil)
+    (van_le.mpr ((Ideal.add_mem_iff_left _ hz').mp (by rwa [map_add] at hx')))
 
 end Move
 

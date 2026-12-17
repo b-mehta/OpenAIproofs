@@ -146,39 +146,26 @@ lemma tangent_sum {s : Finset Plane} (hs : s.Nonempty) (hL : L.supp ⊆ s)
     let rhs := soft (Flat.width s) (fun i => D.tangent L (T i))
     D.tangent L (∑ i, T i) ≤ rhs ∧
     (IsBlock s L (fun i => D.i ∘ T i) → D.tangent L (∑ i, T i) = rhs) := by
-  have step : ∀ a : ℝ, 0 < a →
+  have step (a : ℝ) (ha : 0 < a) :
       let rhs := soft (Flat.width s) (fun i => D.rate L (T i) a)
       D.rate L (∑ i, T i) a ≤ rhs ∧
       (IsBlock s L (fun i => D.i ∘ T i) → D.rate L (∑ i, T i) a = rhs) := by
-    intro a ha
     have haL : (L.map (a • ·)).supp ⊆ (s.image (a • ·) : Finset Plane) := by
       simpa using Set.image_mono (f := (a • ·)) hL
-    have hi : (D.i ∘ ∑ i, T i) = ∑ i, D.i ∘ T i := by ext; simp
     dsimp only [rate]
-    have haW : Flat.width s = a⁻¹ * Flat.width (s.image (a • ·)) := by
-      rw [Flat.width_image_smul s ha.le, inv_mul_cancel_left₀ ha.ne']
-    rw [haW, ← scaleBot_soft (inv_pos.mpr ha), hi]
-    constructor
-    · exact scaleBot_mono (inv_pos.mpr ha).le (D.p.val_sum_le_soft (hs.image _) haL _)
-    · intro h
-      apply congrArg
-      refine D.p.direct (hs.image _) haL ?_
-      intro z hz i j x y he
-      obtain ⟨z,hz',rfl⟩ := Finset.mem_image.mp hz
-      exact h z hz' i j x y (he z rfl)
-  intro rhs
-  have hr : Tendsto (fun a => soft (Flat.width s) (fun i => D.rate L (T i) a))
-      (𝓝[>] 0) (𝓝 rhs) :=
-    ((continuous_soft (D.p.width_nonneg s hs)).tendsto _).comp
-      (tendsto_pi_nhds.mpr (fun i => D.tendsto L (T i)))
-  constructor
-  · refine le_of_tendsto_of_tendsto (D.tendsto L _) hr ?_
-    filter_upwards [self_mem_nhdsWithin] with a ha
-    exact (step a ha).1
-  · intro h
-    refine tendsto_nhds_unique_of_eventuallyEq (D.tendsto L _) hr ?_
-    filter_upwards [self_mem_nhdsWithin] with a ha
-    exact (step a ha).2 h
+    rw [← inv_mul_cancel_left₀ ha.ne' (Flat.width s), ← Flat.width_image_smul s ha.le,
+      ← scaleBot_soft (inv_pos.mpr ha),
+      show (D.i ∘ ∑ i, T i) = ∑ i, D.i ∘ T i from funext fun _ => by simp]
+    refine ⟨scaleBot_mono (inv_pos.mpr ha).le (D.p.val_sum_le_soft (hs.image _) haL _),
+      fun h => congrArg _ (D.p.direct (hs.image _) haL fun z hz i j x y he => ?_)⟩
+    obtain ⟨z, hz', rfl⟩ := Finset.mem_image.mp hz
+    exact h z hz' i j x y (he z rfl)
+  have hr := ((continuous_soft (D.p.width_nonneg s hs)).tendsto _).comp
+    (tendsto_pi_nhds.mpr (fun i => D.tendsto L (T i)))
+  exact ⟨le_of_tendsto_of_tendsto (D.tendsto L _) hr
+      (eventually_mem_nhdsWithin.mono fun a ha => (step a ha).1),
+    fun h => tendsto_nhds_unique_of_eventuallyEq (D.tendsto L _) hr
+      (eventually_mem_nhdsWithin.mono fun a ha => (step a ha).2 h)⟩
 
 private lemma soft_pair_bot (w : ℝ) (f : Fin 2 → WithBot ℝ) (hf : f 1 = ⊥) :
     soft w f = f 0 := by

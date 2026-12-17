@@ -159,27 +159,16 @@ theorem many_integral_near_inf (c : InfinitePlace K → K) {t : ℝ} (ht : 0 ≤
   let Grid := Fin (finrank ℚ K) → Fin (⌊exp t⌋₊+1)
   let z (n : Grid) (i) : ℤ := ⌊b.repr y i⌋ + (n i)
   let x (n : Grid) := ∑ i, (z n i : ℚ) • b i
-  have repr (n : Grid) (i) : b.repr (x n) i = z n i :=
-    congrFun (b.repr_sum_self _) i
-  have inj : Function.Injective x := by
-    intro n m e
-    funext i
-    have : (z n i : ℚ) = z m i := by rw [← repr, e, repr]
-    apply Fin.ext
-    simpa [z] using this
-  refine ⟨Finset.univ.image x, ?_, ?_⟩
+  have repr (n : Grid) (i) : b.repr (x n) i = z n i := congrFun (b.repr_sum_self _) i
+  have inj : Function.Injective x := fun n m e => funext fun i => Fin.ext <| by
+    simpa [z] using (repr n i).symm.trans ((congrArg (b.repr · i) e).trans (repr m i))
+  refine ⟨Finset.univ.image x, ?_, Finset.forall_mem_image.2 fun n _ => ⟨?_, fun w => ?_⟩⟩
   · rw [Finset.card_image_of_injective _ inj, Finset.card_univ, Fintype.card_fun,
       Fintype.card_fin, Fintype.card_fin, exp_nat_mul]
     push_cast
     exact pow_lt_pow_left₀ (Nat.lt_floor_add_one _) (exp_pos _).le Module.finrank_pos.ne'
-  rintro _ hx
-  obtain ⟨n, _, rfl⟩ := Finset.mem_image.mp hx
-  constructor
-  · apply IsIntegral.sum
-    intro i _
-    rw [Rat.smul_def, Rat.cast_intCast]
-    exact (isIntegral_algebraMap).mul (hb i)
-  intro w
+  · exact IsIntegral.sum _ fun i _ => by
+      simpa [Rat.smul_def] using isIntegral_algebraMap.mul (hb i)
   have h : w (x n - y) ≤ exp (t + (spanLoss K + 1)) := by
     rw [exp_add, ← b.sum_repr (x n - y)]
     refine le_trans (b := ∑ i, w _) (w.1.sum_le ..) ?_
@@ -187,13 +176,12 @@ theorem many_integral_near_inf (c : InfinitePlace K → K) {t : ℝ} (ht : 0 ≤
     rw [Finset.mul_sum]
     refine Finset.sum_le_sum fun i _ => ?_
     rw [Rat.smul_def, map_mul, InfinitePlace.map_ratCast, map_sub, Finsupp.sub_apply, repr]
-    exact mul_le_mul_of_nonneg_right
-      (floor_shift _ (one_le_exp ht) (n i)) (w.1.nonneg _)
-  rw [← sub_add_sub_cancel (x n) y,
-    show t + spanLoss K + 2 = t + (spanLoss K + 1) + 1 by ring, exp_add]
-  refine le_trans (b := w (x n - y) + w (y - c w)) (w.1.add_le ..) ?_
-  have h1 := one_le_exp (show 0 ≤ t + (spanLoss K + 1) by linarith [spanLoss_nonneg K])
-  linear_combination h + (hy w).le + h1 + exp (t + (spanLoss K + 1)) * add_one_le_exp 1
+    exact mul_le_mul_of_nonneg_right (floor_shift _ (one_le_exp ht) (n i)) (w.1.nonneg _)
+  have h1 := one_le_exp (by linarith [spanLoss_nonneg K] : 0 ≤ t + (spanLoss K + 1))
+  rw [← sub_add_sub_cancel (x n) y, (by ring : t + spanLoss K + 2 = t + (spanLoss K + 1) + 1),
+    exp_add]
+  linear_combination (w.1.add_le (x n - y) (y - c w)) + h + (hy w).le + h1 +
+    exp (t + (spanLoss K + 1)) * add_one_le_exp 1
 
 theorem cover_fin {R : Place K → ℝ} (hR : Light R)
     (c : Place K → K) (hc : ∀ᶠ v : Place K in cofinite, v.abv (c v) ≤ 1) :
@@ -216,34 +204,26 @@ theorem cover_many {R : Place K → ℝ} (hR : Light R)
     {t : ℝ} (ht : 0 ≤ t) (hm : t + fieldLoss K - 50 ≤ mean R) :
     ∃ s : Finset K, exp (finrank ℚ K * t) < s.card ∧
       ∀ x ∈ s, ∀ v, v.abv (x - c v) ≤ exp (R v) := by
-  let C := t + spanLoss K + 2
-  have h := hR.hasMean.sub (hasMean_arch C)
+  have h := hR.hasMean.sub (hasMean_arch (t + spanLoss K + 2))
   obtain ⟨a, ha0, ha⟩ := exists_small_scalar h.light
     (fun v hv => by rw [arch_eq_zero hv, sub_zero]; exact hf v hv)
-    (by rw [h.eq]; unfold fieldLoss at hm; unfold C; linarith)
+    (by rw [h.eq]; unfold fieldLoss at hm; linarith)
   obtain ⟨y, hy⟩ := cover_fin hR c hc
   obtain ⟨s, hcard, hs⟩ := many_integral_near_inf (fun w => (c (.inf w) - y) / a) ht
-  have inj : Function.Injective (fun z => y + a * z) :=
-    fun _ _ e => mul_left_cancel₀ ha0 (add_left_cancel e)
-  refine ⟨s.image (fun z => y + a * z), by rw [Finset.card_image_of_injective _ inj]; exact hcard,
-    fun x hx v => ?_⟩
-  obtain ⟨z, hz, rfl⟩ := Finset.mem_image.mp hx
-  specialize ha v
-  match v with
-  | .inf w =>
-    rw [arch_eq (show (Place.inf w).IsInf from rfl)] at ha
+  refine ⟨s.image (fun z => y + a * z), (Finset.card_image_of_injective s fun _ _ e =>
+    mul_left_cancel₀ ha0 (add_left_cancel e)) ▸ hcard, Finset.forall_mem_image.2 fun z hz v => ?_⟩
+  match v, ha v with
+  | .inf w, ha =>
+    rw [arch_eq (rfl : (Place.inf w).IsInf)] at ha
     have he (b : K) : y + a*z - b = a * (z - (b-y)/a) := by
       rw [mul_sub, mul_div_cancel₀ _ ha0]; abel
     rw [he, map_mul]
-    refine (mul_le_mul ha ((hs z hz).2 w) (w.1.nonneg _) (exp_pos _).le).trans ?_
-    rw [← exp_add, sub_add_cancel]
-  | .fin w =>
-    have hw : ¬ (Place.fin w).IsInf := by simp
-    rw [arch_eq_zero hw, sub_zero] at ha
+    exact (mul_le_mul ha ((hs z hz).2 w) (w.1.nonneg _) (exp_pos _).le).trans (by simp [← exp_add])
+  | .fin w, ha =>
+    rw [arch_eq_zero (by simp), sub_zero] at ha
     rw [add_sub_right_comm]
-    refine (w.isNonarchimedean ..).trans (max_le (hy _ hw) ?_)
-    rw [map_mul]
-    exact (mul_le_of_le_one_right (w.abv.nonneg _)
+    refine (w.isNonarchimedean ..).trans (max_le (hy (.fin w) (by simp)) ?_)
+    exact (map_mul ..).trans_le <| (mul_le_of_le_one_right (w.abv.nonneg _)
       ((FinPlace.isIntegral_iff z).mp (hs z hz).1 w)).trans ha
 
 /-! ## Finiteness -/

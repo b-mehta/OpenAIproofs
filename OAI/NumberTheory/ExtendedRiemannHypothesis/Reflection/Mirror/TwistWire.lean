@@ -133,8 +133,7 @@ lemma wire_price (copy : CopyLaw) (cap : Capacity.ControlledVectors)
   have h := twistPrice_laws (S := S) p copy
   refine le_antisymm (wire_upper h hS hp D) ?_
   rcases (bits_nonneg D).eq_or_lt with hz | hD
-  · rw [← hz, mul_zero]
-    exact t_nonneg h _
+  · simpa [← hz] using t_nonneg h _
   let r := twistPrice p (spanWire K S D).obj / bits D
   rw [← le_div_iff₀ hD]
   by_contra! hr : r < 2
@@ -142,21 +141,14 @@ lemma wire_price (copy : CopyLaw) (cap : Capacity.ControlledVectors)
   -- then sufficiently large dimension to absorb doubling and rounding.
   obtain ⟨ε, hε, hgap⟩ : ∃ ε : ℝ, 0 < ε ∧ 0 < 2 * (1 - ε) - r :=
     ⟨(2 - r) / 4, by linarith, by linarith⟩
-  let bound := (1 + bits D) * r / (2 * (1 - ε) - r)
-  obtain ⟨N, hN⟩ := exists_nat_gt ((2:ℝ) ^ bound)
-  have hK : ¬ NumberField K := fun _ => not_finite K
-  obtain ⟨I, X, _, _, _, _, hcard, v, hv, hc⟩ := cap hK hS p hp ε hε N
+  obtain ⟨N, hN⟩ := exists_nat_gt ((2:ℝ) ^ ((1 + bits D) * r / (2 * (1 - ε) - r)))
+  obtain ⟨I, X, _, _, _, _, hcard, v, hv, hc⟩ := cap (fun _ => not_finite K) hS p hp ε hε N
   have hX : (1 + bits D) * r < bits X * (2 * (1 - ε) - r) := by
     rw [← div_lt_iff₀ hgap, ← not_le, bits_le_iff, not_le]
     exact hN.trans_le (by exact_mod_cast hcard)
-  have be : bits (X ⊕ X) = 1 + bits X := by
-    rw [bits_eq, bits_eq, Fintype.card_sum, Nat.cast_add, ← two_mul,
-      Real.logb_mul (by norm_num) (by positivity)]
-    norm_num
   rw [← cv_eq_controlled] at hv hc
-  have hwire : 2 * (p (cv S v) - wid p S * bits I) ≤ (1 + bits X + bits D) * r := by
-    rw [← be]
-    exact (wire_cv copy hS.tip_notMem p v hv).trans (wire_compare h D hD _)
+  have hwire := (wire_cv copy hS.tip_notMem p v hv).trans (wire_compare h D hD _)
+  rw [← bits_congr (Equiv.boolProdEquivSum X), bits_prod, bits_bool] at hwire
   linarith only [hwire, hc, hX]
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.Twist

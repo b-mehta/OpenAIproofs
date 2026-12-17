@@ -70,40 +70,30 @@ private lemma cast_comm {X k : Type} [CommRing k] (f : 𝓞 ℚ →+* k) (z : X 
 
 private theorem impossible (ht : d.SizeEstimates) (hd : d.Decodable) : False := by
   obtain ⟨H, menu, pf⟩ := HeightPrice.exists_price ℚ
-  have recovery : Recovery H := recovery_of_productFormulaAt H pf
 
   -- Stack bounds (in particular these prices are finite).
-  have lower := d.C_lower H hd
-  obtain ⟨u, hu⟩ := WithBot.ne_bot_iff_exists.mp (U_val_ne_bot ht menu lower)
-  have upper := d.U_upper H
-  rw [← hu, WithBot.coe_le_coe] at upper
+  obtain ⟨u, hu⟩ := WithBot.ne_bot_iff_exists.mp (U_val_ne_bot ht menu (d.C_lower H hd))
+  have upper : _ ≤ _ := WithBot.coe_le_coe.mp (hu ▸ d.U_upper H)
 
   -- Select and prepare to test.
   obtain ⟨p, hp, r, red, R, b, back, focalSize, tailSize⟩ :=
-    select_residue hd recovery (max 2 (Flat.width P.σ.scene.sites))
+    select_residue hd (recovery_of_productFormulaAt H pf) (max 2 (Flat.width P.σ.scene.sites))
       (focal d.layout P.σ.scene.M P.σ.scene.A P.σ.scene.T P.σ.mstar)
       (focus P.σ.mstar (incl ∘ d.U) (incl ∘ d.C))
-  have aspect := r.aspect_multi
-  rw [← Nat.card_eq_fintype_card, ← Nat.card_eq_fintype_card] at aspect
 
   -- Activation would give an inequality at odds with our numbers.
-  refine (Final.mismatch P.σ upper aspect).not_ge ?_
-  refine activation (L := d.layout) P.σ.mstar_gt_one
-    P.σ.scene.A_mem P.σ.scene.M_mem P.σ.scene.T_mem P.σ.scene.bonus
-    ⟨_, rfl⟩ d.layout_supp ?_ ?_ ?_ ?_
-    back (le_max_right ..) focalSize ?_
+  refine (Final.mismatch P.σ upper (by simpa only [← Nat.card_eq_fintype_card] using
+    r.aspect_multi)).not_ge (activation (L := d.layout) P.σ.mstar_gt_one P.σ.scene.A_mem
+    P.σ.scene.M_mem P.σ.scene.T_mem P.σ.scene.bonus ⟨_, rfl⟩ d.layout_supp ?_ ?_ ?_ ?_
+    back (le_max_right ..) focalSize ?_)
   · rw [cast_comm, hu]
-  · rw [cast_comm]
-    exact lower
+  · simpa only [cast_comm] using d.C_lower H hd
   · have := H.width_nonneg _ P.σ.scene.sites_nonempty
     have := P.σ.zeta_pos
-    unfold markingCost
-    positivity
-  · intro m hm hm'
-    rw [cast_comm, cast_comm, WithBot.coe_add, ← nsmul_eq_mul, WithBot.coe_nsmul, hu]
-    exact markedTensor_bound ht menu m hm hm'
-  · rw [cast_comm, cast_comm]
-    exact r.test R back.mid (le_max_left ..) tailSize
+    exact add_nonneg zero_le_one (by positivity)
+  · exact fun m hm hm' => by simpa only [cast_comm, WithBot.coe_add, ← nsmul_eq_mul,
+      WithBot.coe_nsmul, hu] using markedTensor_bound ht menu m hm hm'
+  · simpa only [cast_comm] using r.test R back.mid (le_max_left ..) tailSize
 
 end Stage
 

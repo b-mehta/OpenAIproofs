@@ -94,33 +94,23 @@ lemma weighted {D W r ρ : ℝ}
     obtain ⟨v,vm,vi⟩ := dense.inter_open_nonempty (ball (0 : Fin m → ℂ) outer)
       isOpen_ball ⟨0, mem_ball_self ((bit_pos _).trans big)⟩
     refine ⟨u,um,ui,v,vm,vi,?_⟩
-    rw [deg, Nat.cast_zero]
     rw [totalDegree_eq_zero_iff_eq_C] at deg
     rw [deg] at ne ⊢
-    rw [aeval_C, aeval_C, ← add_mul, add_sub_cancel, one_mul, eq_intCast, Complex.norm_intCast]
-    apply log_nonneg
-    have cn : (AddMonoidAlgebra.coeff P) 0 ≠ 0 := fun e ↦ ne (by rw [e, map_zero])
-    exact_mod_cast Int.one_le_abs cn
+    have := Int.one_le_abs (mt C_eq_zero.mpr ne)
+    simp only [totalDegree_C, aeval_C, ← add_mul, add_sub_cancel, one_mul, Nat.cast_zero]
+    exact log_nonneg (by simpa using (Int.cast_le (R := ℝ)).mpr this)
   obtain ⟨A,hA⟩ := exists_sharp ic_inj ne 0 32
   have large := outer_degree hA.bound ne
-  have dpos : (1:ℝ) ≤ P.totalDegree := Nat.one_le_cast.mpr (by omega)
-  have a1 : 1 ≤ A := by linarith
-  have apos := zero_le_one.trans a1
-  have tiny : ¬Bound ic P a (-W) (-(A*W/D)) := by
-    intro t
-    have le := le_mul_of_one_le_left apos hd
-    apply denial A a1 P
-    exact ⟨ne, by linarith,
-      (hA.bound.sub (by norm_num)).mono (by simpa), t⟩
-  unfold Bound at tiny
-  push Not at tiny
-  obtain ⟨u₀,ud,uh⟩ := tiny
+  have a1 : 1 ≤ A := by
+    linarith [(Nat.one_le_cast.mpr (Nat.one_le_iff_ne_zero.mpr deg) : (1:ℝ) ≤ P.totalDegree)]
+  obtain ⟨u₀,ud,uh⟩ : ∃ x, Disc a (-W) x ∧ bit(-(A*W/D)) < ‖eval₂Hom ic x P‖ := by
+    by_contra! h
+    exact denial A a1 P ⟨ne, by nlinarith, (hA.bound.sub (by norm_num)).mono (by nlinarith), h⟩
   obtain ⟨u,um,ui,cost⟩ := point hr ud uh
   obtain ⟨v₀,vd,vh⟩ := hA.attain
-  have lt : bit(A/2) < bit(A) :=
-    rpow_lt_rpow_of_exponent_lt (by norm_num) (by linarith)
-  obtain ⟨v,vm,vi,income⟩ := point big vd (lt.trans_le vh)
-  exact ⟨u,um,ui,v,vm,vi,budget apos large p q loss cost income⟩
+  obtain ⟨v,vm,vi,income⟩ := point big vd
+    ((rpow_lt_rpow_of_exponent_lt (y := A/2) (by norm_num) (by linarith)).trans_le vh)
+  exact ⟨u,um,ui,v,vm,vi,budget (by linarith) large p q loss cost income⟩
 
 lemma bit_lt {M T : ℝ} (ht : 0 ≤ T) (h : 2*M < T) : bit(-T) < exp (-M) := by
   rw [rpow_def_of_pos zero_lt_two, exp_lt_exp, mul_neg, neg_lt_neg_iff]

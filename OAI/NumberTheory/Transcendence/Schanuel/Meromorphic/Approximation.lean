@@ -70,36 +70,27 @@ lemma GrowthBound.short (hA : 0 < A.deg) (u : GrowthBound A Z (H+1) J B)
     (he : p.move q.z = q) (D : ℕ) :
     ‖exactTransport p q D - 1‖ ≤ exp (B+2 - H*D) := by
   have hp' := hp.mono (show H ≤ H+1 by linarith)
-  have hq' : dist q.z p.z ≤ exp (-(H+1)) :=
-    hq.trans (by rw [exp_le_exp]; linarith)
+  have hq' : dist q.z p.z ≤ exp (-(H+1)) := hq.trans (exp_le_exp.mpr (by linarith))
   have h : Disk p.z (H+1+1) (B+30*(H+1)*D+1) (gap p q D) := by
     intro z hz
     obtain ⟨ha,hb⟩ := u.disk hJ hp' (hp.near (by linarith) hq').1 D hp' z hz
-    refine ⟨ha.sub (analytic_bar ..),
-      (norm_sub_le ..).trans ((add_le_add hb ((norm_bar D ?_).trans ?_)).trans double)⟩
-    · refine (dist_triangle z p.z q.z).trans ?_
-      rw [dist_comm p.z q.z]
-      have hz' : dist z p.z ≤ exp (-(H+1)) := hz.trans (by rw [exp_le_exp]; linarith)
-      exact (add_le_add hz' hq').trans (double.trans (exp_le_one_iff.mpr (by linarith)))
-    · rw [exp_le_exp]
-      linarith [hd_mul hH D,u.nonneg]
-  have hv (k : ℕ) (hk : k < 2*D) : tcoeff (gap p q D) p.z k = 0 := by
-    ext a b
-    rw [tcoeff_apply h.analytic]
-    exact principal hA p q.z D a b k hk
+    refine ⟨ha.sub (analytic_bar ..), (norm_sub_le ..).trans ((add_le_add hb ((norm_bar D ?_).trans
+      (exp_le_exp.mpr (by linarith [hd_mul hH D,u.nonneg])))).trans double)⟩
+    exact (dist_triangle z p.z q.z).trans ((add_le_add (hz.trans (exp_le_exp.mpr (by linarith)))
+      (dist_comm p.z q.z ▸ hq')).trans (double.trans (exp_le_one_iff.mpr (by linarith))))
+  have hv (k : ℕ) (hk : k < 2*D) : tcoeff (gap p q D) p.z k = 0 :=
+    Matrix.ext fun a b => (tcoeff_apply h.analytic k a b).trans (principal hA p q.z D a b k hk)
   have h2 : Disk q.z (1000*H) (B+2 - 1500*H*D) (gap p q D) := by
     intro z hz
     rw [← neg_mul] at hz
     have dz : dist z p.z ≤ exp (-(999*H)) := (dist_triangle ..).trans
       ((add_le_add hz hq).trans (double.trans (exp_le_exp.mpr (by linarith))))
     refine ⟨(h z (dz.trans (exp_le_exp.mpr (by linarith)))).1,
-      (h.high (by linarith) dz _ hv).trans ?_⟩
-    rw [exp_le_exp]
+      (h.high (by linarith) dz _ hv).trans (exp_le_exp.mpr ?_)⟩
     push_cast
     linarith [hd_mul hH D]
-  refine (rows_disk (by linarith) h2 (coeff_gap (hp.seg hq') he D)).trans ?_
-  rw [exp_le_exp]
-  linarith [hd_mul hH D]
+  exact (rows_disk (by linarith) h2 (coeff_gap (hp.seg hq') he D)).trans
+    (exp_le_exp.mpr (by linarith [hd_mul hH D]))
 
 end Build
 open Build

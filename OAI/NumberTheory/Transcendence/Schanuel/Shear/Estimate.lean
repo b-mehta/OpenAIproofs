@@ -41,33 +41,23 @@ private lemma sampleBound (mp : ExteriorCost.MidpointBound) : SampleBound := by
   obtain ⟨d,hd,rfl⟩ := r.half_coupling c h
   let c₀ := p.σ.symm d
   let z₀ := p.σ.symm ↑(exp r.decayExponent)
-  let g := r.shearPacket c₀ z₀
-  let f := g.galois p.σ
-  have mat : f.mat = (r.shearPacket d (exp r.decayExponent)).mat := by
-    apply Matrix.ext
-    rintro x ⟨y,b⟩
-    exact (r.map_shearPacket p.σ c₀ z₀ x y b).trans
+  let f := (r.shearPacket c₀ z₀).galois p.σ
+  have mat : f.mat = (r.shearPacket d (exp r.decayExponent)).mat :=
+    Matrix.ext fun x ⟨y,b⟩ => (r.map_shearPacket p.σ c₀ z₀ x y b).trans
       (congrArg₂ (fun c z => (r.shearPacket c z).mat x (y,b))
         (AlgEquiv.apply_symm_apply p.σ _) (AlgEquiv.apply_symm_apply p.σ _))
-  let F := f.thaw r.t r.col
   have push : r.shearPacket (r.echo * d) (exp (-r.s/r.t)) =
-      F.push (dial r) (dial_surj r) := by
-    have matrix : (r.shearPacket (r.echo * d) (exp (-r.s/r.t))).mat = dial r * F.mat := by
-      apply Matrix.ext
-      rintro x ⟨y,b⟩
-      rw [r.weightSum_shearPacket, Tune.weightSum, dial, keys, Matrix.diagonal_mul, Gen.thaw_mat, mat,
-        add_div, exp_add, Complex.ofReal_mul]
-      ring
-    exact Gen.mk.injEq .. |>.mpr ⟨rfl, heq_of_eq matrix⟩
-  rw [push, Gen.vol_push]
-  have hu := g.sample_upper ht (r.col_score c₀ z₀) p r.side
-  have hl := r.switch_bound mp ht hc c₀ z₀
-  have hd' : r.t * Spectrum.depth f.mat / Fintype.card (PairWord r.n) ≤ 3*r.tail := by
-    rw [mat]
-    exact r.surcharge d hd
-  dsimp only
-  rw [dial_det]
-  linarith
+      (f.thaw r.t r.col).push (dial r) (dial_surj r) := by
+    refine Gen.mk.injEq .. |>.mpr ⟨rfl, heq_of_eq (Matrix.ext fun x ⟨y,b⟩ => ?_)⟩
+    change (r.shearPacket (r.echo * d) (exp (-r.s/r.t))).mat x (y,b) = _
+    rw [r.weightSum_shearPacket, Tune.weightSum, dial, keys, Matrix.diagonal_mul, Gen.thaw_mat,
+      mat, add_div, exp_add, Complex.ofReal_mul]
+    ring
+  have hd' : r.t * Spectrum.depth f.mat / Fintype.card (PairWord r.n) ≤ 3*r.tail :=
+    mat ▸ r.surcharge d hd
+  rw [push, Gen.vol_push, dial_det]
+  linarith [(r.shearPacket c₀ z₀).sample_upper ht (r.col_score c₀ z₀) p r.side,
+    r.switch_bound mp ht hc c₀ z₀]
 
 end Shear
 

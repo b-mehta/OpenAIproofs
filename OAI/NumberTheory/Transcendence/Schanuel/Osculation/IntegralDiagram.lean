@@ -104,10 +104,8 @@ private theorem exists_integralDiagram {S : Type} [Fintype S]
     Var := J
     Slot := S ⊕ R
     mark := (s₀,fun _ => false)
-    M := of fun t k => Sum.elim
-      (fun s => if k = (s,t.2) then 1 else 0)
+    M := of fun t k => t.1.elim (fun s => if k = (s,t.2) then 1 else 0)
       (fun r : R => if t.2 = (fun _ => true) then r.val k else 0)
-      t.1
     split := fun (s,u) => ⟨(.inl s,u), fun _ => rfl⟩
     screen := Sum.elim screen (fun _ => ⟨0,0,none⟩)
     good := Sum.rec good (fun _ _ => by simp)
@@ -115,29 +113,18 @@ private theorem exists_integralDiagram {S : Type} [Fintype S]
     low := ?_ }⟩
   · rintro (s|r) u
     · simp [ite_smul,v,J]
-    have h : ∑ j, r.val j • v j = 0 :=
-      show r.val ∈ (Fintype.linearCombination ℤ v).ker from rel ▸ Submodule.subset_span r.property
-    by_cases hu : u = (fun _ => true)
-    · simpa [hu, PathTest.input,cubeInput] using h
-    · simp [hu,PathTest.input,cubeInput]
+    have h : ∑ j, r.val j • v j = 0 := (rel ▸ Submodule.subset_span r.property :
+      r.val ∈ (Fintype.linearCombination ℤ v).ker)
+    by_cases hu : u = (fun _ => true) <;> simp [hu, PathTest.input, cubeInput, -zsmul_eq_mul, h]
   · intro w accept
-    have compat : (Fintype.linearCombination ℤ v).ker ≤ (Fintype.linearCombination ℤ w).ker := by
-      rw [← rel, Submodule.span_le]
-      intro r hr
-      show ∑ j, r j • w j = 0
+    obtain ⟨T,hT⟩ := match_rows v w <| rel ▸ Submodule.span_le.2 fun r hr => by
       have h := accept (.inr ⟨r,hr⟩)
       simp only [Sum.elim_inr,PathTest.accept,of_apply] at h
-      rw [Finset.sum_eq_single (fun _ => true)] at h
-      · simpa [cubeRow] using h
-      · intro u _ ne; simp [ne]
-      · simp
-    obtain ⟨T,hT⟩ := match_rows v w compat
+      rw [Finset.sum_eq_single (fun _ => true) (fun u _ ne => by simp [ne]) (by simp)] at h
+      simpa [cubeRow, Fintype.linearCombination_apply] using h
     rw [← hT,base]
-    apply force
-    intro s
-    have eq : T ∘ (screen s).input = fun u => w (s,u) :=
-      funext fun u => hT (s,u)
-    rw [PathTest.pass, eq]
+    refine force T fun s => ?_
+    rw [PathTest.pass, (funext fun u => hT (s, u) : T ∘ (screen s).input = _)]
     simpa [ite_smul,J] using accept (.inl s)
 
 theorem FiniteTests.exists_diagram (h : FiniteTests m H deg e target) :

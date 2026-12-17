@@ -174,33 +174,25 @@ public theorem le_shell_of_le_probe
     s ≤ t + k * ∫ X in ρ ⁻¹' Icc 1 q, max 0 (⟪v, X⟫_ℝ - g X) ∂μ := by
   obtain ⟨A, hA, hAv⟩ := exists_bound hρ ρ.continuous hp v
   let M : ℝ := A * q + 1
-  have hM : 0 ≤ M := by unfold M; positivity
-  have hb (X) (hX : ρ X ∈ Icc 1 (q : ℝ)) : ⟪v, X⟫_ℝ ≤ M - 1 := by
-    rw [show M - 1 = A * q from add_sub_cancel_right ..]
-    exact (hAv X).trans (mul_le_mul_of_nonneg_left hX.2 hA.le)
+  have hM : 0 ≤ M := by positivity
+  have hb (X) (hX : ρ X ∈ Icc 1 (q : ℝ)) : ⟪v, X⟫_ℝ ≤ M - 1 :=
+    (hAv X).trans ((mul_le_mul_of_nonneg_left hX.2 hA.le).trans_eq (add_sub_cancel_right _ _).symm)
   let d := 0 ⊔ ((PL.const 1 - ρ) ⊔ (ρ - PL.const q))
   let f (n : ℕ) : PL := 0 ⊔ ((PL.const M - (2 * M + n) • d) ⊓ Pair.pl ⟨v, 1 / (n + 1)⟩)
   have hf (n : ℕ) (X) : f n X = tapered q M n ⟪v, X⟫_ℝ (ρ X) := rfl
   -- Tapered deficit converges; plug in the strict-cover hypothesis termwise.
-  have h0 : ρ 0 = 0 := by simpa using hρ 0 le_rfl 0
-  have hsmall : ρ ⁻¹' Iic (1 / 2) ∈ 𝓝 (0 : Plane) :=
-    ρ.continuous.continuousAt (Iic_mem_nhds (by rw [h0]; norm_num))
-  have hfinite : μ (ρ ⁻¹' Ioi (1 / 2)) < ⊤ := by
-    rw [← compl_Iic, preimage_compl]
-    exact hμ _ hsmall
-  have ht := tendsto_deficit v ρ.continuous.measurable hM hb hgn hg hfinite (fun n => f n)
-    (fun n => (f n).continuous.measurable) hf
+  have hsmall : ρ ⁻¹' Iic (1 / 2) ∈ 𝓝 (0 : Plane) := ρ.continuous.continuousAt
+    (Iic_mem_nhds (by norm_num [show ρ 0 = 0 by simpa using hρ 0 le_rfl 0]))
+  have ht := tendsto_deficit v ρ.continuous.measurable hM hb hgn hg
+    (by simpa [← preimage_compl] using hμ _ hsmall) _ (fun n => (f n).continuous.measurable) hf
   refine ge_of_tendsto' ((ht.const_mul k).const_add t) fun n => ?_
   apply H (f n) le_sup_left _ _ (1 / (n + 1)) (by positivity) A hA
   · intro X hX
-    have hl : 1 ≤ ρ X := le_of_mul_le_mul_left (by simpa using hX.le.trans (hAv X)) hA
-    obtain ⟨i, hi⟩ := exists_on_shell hρ hq X hl
-    refine ⟨i, ?_⟩
-    rw [le_sub_iff_add_le, hf, tapered_inside _ hi (hb _ hi)]
-    exact le_max_right ..
-  · filter_upwards [hsmall] with X hX
-    rw [hf]
-    exact tapered_small hM _ hX
+    obtain ⟨i, hi⟩ := exists_on_shell hρ hq X
+      (le_of_mul_le_mul_left (by simpa using hX.le.trans (hAv X)) hA)
+    exact ⟨i, le_sub_iff_add_le.mpr
+      ((le_max_right ..).trans_eq (tapered_inside _ hi (hb _ hi)).symm)⟩
+  · filter_upwards [hsmall] with X hX using tapered_small hM _ hX
   · exact ⟨M, fun X => (hf n X).le.trans (tapered_le hM ..)⟩
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Probes

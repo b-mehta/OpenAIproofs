@@ -22,38 +22,28 @@ theorem H_int (μ : Law Ω) (f : Ω → ℤ) {t : ℝ} (ht : 0 < t) :
     μ.H f ≤ log (1 + 2 / (exp t - 1)) + t * μ.avg (fun x => |(f x : ℝ)|) := by
   let q (i : ℤ) := exp (-t * |(i : ℝ)|)
   let c := 1 + 2 / (exp t - 1)
-  have ht' : 1 < exp t := one_lt_exp_iff.mpr ht
-  have hden : 0 < exp t - 1 := sub_pos.mpr ht'
-  have hc : 0 < c := by dsimp [c]; positivity
-  have hm : exp (-t) < 1 := exp_lt_one_iff.mpr (by linarith)
+  have hden : 0 < exp t - 1 := sub_pos.mpr (one_lt_exp_iff.mpr ht)
+  have hc : 0 < c := add_pos one_pos (div_pos two_pos hden)
   have hq : HasSum q c := by
-    have h := hasSum_geometric_of_lt_one (exp_pos _).le hm
+    have h := hasSum_geometric_of_lt_one (exp_pos _).le (exp_lt_one_iff.mpr (neg_lt_zero.mpr ht))
     convert h.int_rec (h.mul_right (exp (-t))) using 1
     · ext (n | n)
       · simp [q, mul_comm (-t), ← exp_nat_mul]
-      · change q (-(n.succ : ℤ)) = exp (-t) ^ n * exp (-t)
-        rw [← pow_succ]
-        unfold q
-        rw [Int.cast_neg, Int.cast_natCast, abs_neg, abs_of_nonneg (by positivity),
-          mul_comm, exp_nat_mul]
-    · dsimp [c]
-      rw [exp_neg]
+      · simp only [q, Int.cast_negSucc, abs_neg, Nat.cast_succ, ← exp_nat_mul, ← exp_add,
+          abs_of_pos (Nat.cast_add_one_pos (α := ℝ) n)]
+        ring_nf
+    · simp only [c, exp_neg]
       field_simp
       ring
   have b := (μ.map f).gibbs (fun i => q i / c) (fun i _ => div_pos (exp_pos _) hc) (by
     simp only [div_eq_mul_inv]
     rw [← Finset.sum_mul, ← div_eq_mul_inv, div_le_one hc]
     exact (hq.summable.sum_le_tsum _ fun i _ => (exp_pos _).le).trans_eq hq.tsum_eq)
-  rw [Law.avg_map] at b
   refine b.trans_eq ?_
-  calc
-    _ = μ.avg (fun x => log c + t * |(f x : ℝ)|) := by
-      apply Law.avg_congr
-      intro x _
-      unfold q
-      rw [log_div (exp_pos _).ne' hc.ne', log_exp]
-      ring
-    _ = _ := by rw [Law.avg_add, Law.avg_const, Law.avg_const_mul]
+  rw [Law.avg_map, ← Law.avg_const μ (log c), ← Law.avg_const_mul, ← Law.avg_add]
+  refine Law.avg_congr fun x _ => ?_
+  simp only [q, log_div (exp_pos _).ne' hc.ne', log_exp]
+  ring
 
 theorem H_int_scale (μ : Law Ω) (f : Ω → ℤ) {R : ℝ} (hR : 1 ≤ R) :
     μ.H f ≤ log R + 2 + μ.avg (fun x => |(f x : ℝ)|) / R := by

@@ -322,32 +322,23 @@ private theorem reach_aux (ht : 0 ≤ t) (hh : h ≤ 0)
     (diagonal_bound ht hb) _ _ _ hga hgb
   let φ (o : (plan B U).Msg) (x : B.RailA) (y : B.RailB) :=
     b y (e.symm o) * a x (e.symm o)
-  have profile : normProfile t φ := by
-    intro o x y
-    dsimp [φ]
-    rw [ norm_mul, ha, hb, Equiv.apply_symm_apply, mul_add, Real.exp_add, mul_comm]
+  have profile : normProfile t φ := fun o x y => by
+    simp only [φ, norm_mul, ha, hb, Equiv.apply_symm_apply, mul_add, Real.exp_add, mul_comm]
   refine ⟨A, C, ra, rc, center t, center t, endpoint t φ,
-    g₀.inv.submatrix id e.symm, g₂.mat.submatrix e.symm id, ?_⟩
-  intro o o' x x' y y' k l hx hy
-  have herr' := err x y (e.symm o') (e.symm o)
-  have entry :
-      (diagonal (b y) * diagonal (a x)) (e.symm o') (e.symm o) =
-        if o = o' then φ o' x y else 0 := by
+    g₀.inv.submatrix id e.symm, g₂.mat.submatrix e.symm id,
+    fun o o' x x' y y' k l hx hy => ?_⟩
+  have entry : (diagonal (b y) * diagonal (a x)) (e.symm o') (e.symm o) =
+      if o = o' then φ o' x y else 0 := by
     rw [diagonal_mul_diagonal, diagonal_apply]
     split
-    · rename_i he
-      rw [ite_eq_left (e.symm.injective he).symm]
-    · rename_i he
-      rw [ite_eq_right (fun hc => he (congrArg _ hc.symm))]
-  rw [Matrix.sub_apply, entry] at herr'
-  have bound := norm_add_le_exp
-    (norm_mul_le_exp (prefactor_le ht profile k l o' x' y') herr')
+    · rw [ite_eq_left (e.symm.injective ‹_›).symm]
+    · rw [ite_eq_right fun hc => ‹¬_› (congrArg _ hc.symm)]
+  have bound := norm_add_le_exp (norm_mul_le_exp (prefactor_le ht profile k l o' x' y')
+    (by simpa only [Matrix.sub_apply, entry] using err x y (e.symm o') (e.symm o)))
     (decoder ht profile k l o o' _ _ _ _ hx hy)
   rw [mul_sub, ← add_sub_assoc, sub_add_cancel] at bound
-  have hfinal := bound.trans (Real.exp_le_exp.mpr (show _ ≤ H by
-    rw [← max_add_add_right]
-    exact max_le herr hprec))
-  exact retarget hfinal
+  exact retarget (bound.trans (Real.exp_le_exp.mpr
+    ((max_add_add_right _ _ _).symm.trans_le (max_le herr hprec))))
 
 end Reach
 

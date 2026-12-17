@@ -96,32 +96,23 @@ theorem branch (l : Tangent p p.psi) (hik : i + 1 ≤ p.k) (hh : h + 1 ≤ 4 * p
     (hU : U = p.Kin ∨ U = p.Kdown) {g : Branch p n E (ZMod q)}
     (hg : g.Valid V s.walls U x y) (dx : Derived s 1 h x) (dy : Derived s i h y) :
     l.Cong (i + 1) (l.rep D (i + 1) (g.out (i + 1))) (l.rep D 1 x * l.rep D i y) := by
-  have hcom : p.Kcom ≤ U := by
-    rcases hU with rfl | rfl
-    · exact p.Kcom_le_Kin
-    · exact p.Kcom_le_Kdown
+  have hcom : p.Kcom ≤ U := hU.elim (· ▸ p.Kcom_le_Kin) (· ▸ p.Kcom_le_Kdown)
   have rx := t.ready dx (by omega) (by omega)
   have ry := t.ready dy (by omega) (by omega)
-  have rout := t.ready (hg.derived_out hcom dx dy) hik hh
   have rb b := t.ready (hg.derived_x hcom dx b) rx.le (by omega)
   have rc c := t.ready (hg.derived_y dy c) ry.le (by omega)
   have rw' b c w (hw : w ∈ retained (i + 1) b c) :=
     t.ready (hg.derived_w hcom dx dy (mem_retained.mp hw)) hik hh
   -- Expand both factors into packet representatives.
-  have mx : l.Cong 1 (l.rep D 1 x) (∑ b, l.rep D 1 (g.x b)) := by
-    apply rx.cong
-    rw [← hg.sum_x]
-    exact Models.sum fun b _ => (rb b).models l
-  have my : l.Cong i (l.rep D i y) (∑ c, l.rep D i (g.y c)) := by
-    apply ry.cong
-    rw [← hg.sum_y]
-    exact Models.sum fun c _ => (rc c).models l
+  have mx : l.Cong 1 (l.rep D 1 x) (∑ b, l.rep D 1 (g.x b)) :=
+    rx.cong (hg.sum_x ▸ Models.sum fun b _ => (rb b).models l)
+  have my : l.Cong i (l.rep D i y) (∑ c, l.rep D i (g.y c)) :=
+    ry.cong (hg.sum_y ▸ Models.sum fun c _ => (rc c).models l)
   -- Expand the output similarly, and compare at each pair of bins.
-  refine (rout.cong (Models.sum fun b _ =>
+  refine ((t.ready (hg.derived_out hcom dx dy) hik hh).cong (Models.sum fun b _ =>
     Models.sum fun c _ => Models.sum fun w hw => (rw' b c w hw).models l)).trans ?_
   have hm := mx.mul my
-  rw [add_comm 1 i] at hm
-  simp_rw [Finset.sum_mul, Finset.mul_sum] at hm
+  simp_rw [add_comm 1 i, Finset.sum_mul, Finset.mul_sum] at hm
   refine (Cong.sum fun b _ => Cong.sum fun c _ => ?_).trans hm.symm
   exact multiply hik (rb b) (rc c)
     (t.wall_off (hg.held_x b)) (t.wall_off (hg.held_y c))
@@ -147,35 +138,26 @@ theorem fork (l : Tangent p p.psi) (hr : Run s u a i v)
   have dinv := hr.derived.perm s.hctrl_inv
   have da := hr.derived_a.mono (show 1 ≤ 3 * i + 1 by omega)
   have dv := hr.derived.mono (Nat.le_succ _)
-  have rY := t.ready dY p.k_pos (by omega)
   have rb := t.ready s.derived_b p.k_pos (by omega)
-  have ra := t.ready da p.k_pos (by omega)
   have rv := t.ready_v hr (by omega)
-  have rinv := t.ready dinv rv.le (by omega)
   -- First branch, after permutation, represents b times v.
   have df := hf.fst.derived_out p.Kcom_le_Kin dY dinv
-  have rf := t.ready df hik (by omega)
   have rp := t.ready (df.perm s.hctrl) hik (by omega)
   have first : l.Cong (i + 1) (l.rep D (i + 1) (scramble s.ctrl (f.fst.out (i + 1))))
       (l.rep D 1 s.b * l.rep D i v) := by
-    refine (rf.action l rp t.permWall).trans ?_
-    have br := t.branch l hik (by omega) (.inl rfl) hf.fst dY dinv
-    refine (br.action t.permWall).trans ?_
+    refine ((t.ready df hik (by omega)).action l rp t.permWall).trans ?_
+    refine ((t.branch l hik (by omega) (.inl rfl) hf.fst dY dinv).action t.permWall).trans ?_
     rw [map_mul, add_comm i 1]
-    refine (rY.action l rb t.permWall).symm.mul ?_
+    refine ((t.ready dY p.k_pos (by omega)).action l rb t.permWall).symm.mul ?_
     simpa only [act_inv, RingEquiv.apply_symm_apply] using
-      (rv.action l rinv t.permWall.inv).action t.permWall
+      (rv.action l (t.ready dinv rv.le (by omega)) t.permWall.inv).action t.permWall
   -- Second branch represents a times v. Combine.
   have rs := t.ready (hf.snd.derived_out p.Kcom_le_Kdown da dv) hik (by omega)
-  have second := t.branch l hik (by omega) (.inr rfl) hf.snd da dv
-  have rr := t.ready (hr.derived_raw hf) hik (by omega)
-  refine (rr.cong ((rp.models l).sub (rs.models l))).trans ((first.sub second).trans ?_)
+  refine ((t.ready (hr.derived_raw hf) hik (by omega)).cong ((rp.models l).sub (rs.models l))).trans
+    ((first.sub (t.branch l hik (by omega) (.inr rfl) hf.snd da dv)).trans ?_)
   rw [← sub_mul, add_comm i 1]
-  refine Cong.mul ?_ (rv.tight l).reflCong
-  apply Cong.symm
-  apply (t.ready_u hr).cong
-  rw [← show s.b - a = u by rw [← hr.initial.add_eq, add_sub_cancel_right]]
-  exact (rb.models l).sub (ra.models l)
+  refine Cong.mul ((t.ready_u hr).cong ?_).symm (rv.tight l).reflCong
+  simpa [← hr.initial.add_eq] using (rb.models l).sub ((t.ready da p.k_pos (by omega)).models l)
 
 /-- The gap split of an already upper-localized result preserves it
 modulo the ideal: possible shallowness of the difference would have to

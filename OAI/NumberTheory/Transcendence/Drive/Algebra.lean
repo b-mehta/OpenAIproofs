@@ -358,35 +358,17 @@ lemma closure_of_block
     let _ : ∀ b, Fintype (d b) := Bool.rec fι fJ
     let f : (Σ b, d b) ≃ ι ⊕ J := (Equiv.sumEquivSigmaBool ..).symm
     let X : ∀ b, Vertex K (d b) := Bool.rec V W
-    have he : V.sum W = Vertex.block f X := by
-      apply Vertex.ext
-      · apply Units.ext
-        apply Matrix.ext
-        rintro (i|i) (j|j) <;> rfl
-      · apply MonoidHom.ext
-        intro σ
-        apply Units.ext
-        apply Matrix.ext
-        rintro (i|i) (j|j) <;> rfl
-    rw [he]
-    exact h f X (by rintro (_|_); exact hv; exact hw)
+    have he : V.sum W = Vertex.block f X :=
+      Vertex.ext (Units.ext (Matrix.ext <| by rintro (i|i) (j|j) <;> rfl))
+        (MonoidHom.ext fun σ => Units.ext (Matrix.ext <| by rintro (i|i) (j|j) <;> rfl))
+    exact he ▸ h f X fun | false => hv | true => hw
   · intro Q K ι J _ _ _ _ V hv e
     let f : (Σ _ : Unit, ι) ≃ J :=
       (Equiv.sigmaEquivProd Unit ι).trans ((Equiv.uniqueProd ι Unit).trans e)
-    have he : V.reindex e = Vertex.block f (fun _ => V) := by
-      apply Vertex.ext
-      · apply Units.ext
-        apply Matrix.ext
-        intro i j
-        rfl
-      · apply MonoidHom.ext
-        intro σ
-        apply Units.ext
-        apply Matrix.ext
-        intro i j
-        rfl
-    rw [he]
-    exact h f _ (fun _ => hv)
+    have he : V.reindex e = Vertex.block f (fun _ => V) :=
+      Vertex.ext (Units.ext (Matrix.ext fun _ _ => rfl))
+        (MonoidHom.ext fun σ => Units.ext (Matrix.ext fun _ _ => rfl))
+    exact he ▸ h f _ (fun _ => hv)
 
 end Drive
 end OAI.NumberTheory.Transcendence

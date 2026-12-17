@@ -33,31 +33,21 @@ theorem continuous_choice {B Z : Type*}
     ∃ f : C(B,Z), ∀ b, f b ∈ U b := by
   let upgrade (s : Set B) := ∀ f : C(B,Z), ∃ g : C(B,Z),
     ∀ b, b ∈ s ∨ f b ∈ U b → g b ∈ U b
-  suffices h : upgrade Set.univ by
-    obtain ⟨f,hf⟩ := h (ContinuousMap.const _ (Classical.ofNonempty : Z))
-    exact ⟨f, fun b => hf b (.inl trivial)⟩
+  suffices h : upgrade Set.univ from
+    (h (.const _ (Classical.ofNonempty : Z))).imp fun f hf b => hf b (.inl trivial)
   refine isCompact_univ.induction_on (p := upgrade) ?_ ?_ ?_ ?_
   · exact fun f => ⟨f, fun _ h => h.resolve_left id⟩
-  · intro s t h ht f
-    obtain ⟨g,hg⟩ := ht f
-    exact ⟨g,fun b hb => hg b (hb.imp_left fun hb => h hb)⟩
-  · intro s t hs ht f
-    obtain ⟨g,hg⟩ := hs f
-    obtain ⟨k,hk⟩ := ht g
-    refine ⟨k, fun b hb => hk b ?_⟩
-    rcases hb with (h|h)|h
-    · exact .inr (hg b (.inl h))
-    · exact .inl h
-    · exact .inr (hg b (.inr h))
+  · exact fun s t h ht f => (ht f).imp fun g hg b hb => hg b (hb.imp_left (h ·))
+  · exact fun s t hs ht f => (hs f).elim fun g hg => (ht g).imp fun k hk b hb =>
+      hk b (by grind [Set.mem_union])
   · intro b _
     obtain ⟨z,hz⟩ := hn b
     obtain ⟨k,hk,ck,sk⟩ := exists_mem_nhds_isClosed_subset ((ho z).mem_nhds hz)
     obtain ⟨u,hu,hu',bd⟩ := exists_continuous_zero_one_of_isClosed
       (ho z).isClosed_compl ck (Set.disjoint_left.mpr (fun _ ha hb => ha (sk hb)))
     let t (b : B) : I := ⟨u b,bd b⟩
-    have tc : Continuous t := u.continuous.subtype_mk _
-    refine ⟨k,by simpa using hk, fun f =>
-      ⟨⟨_,continuous_chord f.continuous (continuous_const (y := z)) tc⟩,fun c hc => ?_⟩⟩
+    refine ⟨k, by simpa using hk, fun f => ⟨⟨_, continuous_chord f.continuous
+      (continuous_const (y := z)) (u.continuous.subtype_mk bd)⟩, fun c hc => ?_⟩⟩
     change chord (f c) z (t c) ∈ U c
     rcases hc with h | h
     · rw [show t c = 1 from Subtype.ext (hu' h),chord_one]
@@ -132,33 +122,24 @@ theorem jump_center
     (u : C(Circle,X)) (v : C(Circle,Y)) :
     jump hf hg (wCenter u) (wCenter v) ≤ ∫ a, jump hf hg (u a) (v a) ∂circleMeasure := by
   let d (a : Circle) := jump hf hg (u a) (v a)
-  have dc : Continuous d := (continuous_jump hf hg).comp
-    (u.continuous.prodMk v.continuous)
-  apply le_of_forall_pos_le_add
-  intro ε he
+  have dc : Continuous d := (continuous_jump hf hg).comp (u.continuous.prodMk v.continuous)
+  refine le_of_forall_pos_le_add fun ε he => ?_
   let U (a : Circle) := {z | cost f g (u a) (v a) z < d a + ε}
-  have c (a : Circle) : Geoconvex (U a) := by
-    intro z hz z' hz' t
+  have c (a : Circle) : Geoconvex (U a) := fun z hz z' hz' t => by
     simp only [U, Set.mem_ofPred_eq] at hz hz' ⊢
     rw [← chord_same (u a) t, ← chord_same (v a) t]
-    apply (cost_chord hf hg ..).trans_lt
-    rcases le_total (cost f g (u a) (v a) z) (cost f g (u a) (v a) z') with h|h
-    · apply lt_of_le_of_lt _ hz'
-      nlinarith [t.property.2]
-    · apply lt_of_le_of_lt _ hz
-      nlinarith [t.property.1]
-  obtain ⟨w,hw⟩ := continuous_choice U (fun _ => approxJump hf hg _ _ he) c
+    refine (cost_chord hf hg ..).trans_lt ?_
+    rcases le_total (cost f g (u a) (v a) z) (cost f g (u a) (v a) z') with h | h <;>
+      nlinarith [t.property.1, t.property.2]
+  obtain ⟨w, hw⟩ := continuous_choice U (fun _ => approxJump hf hg _ _ he) c
     (fun _ => isOpen_lt ((u.continuous.dist continuous_const).add
       (v.continuous.dist continuous_const)) (dc.add continuous_const))
-  obtain ⟨z,hz,hz'⟩ := wc w
+  obtain ⟨z, hz, hz'⟩ := wc w
   apply (jump_le hf hg _ _ z).trans
-  rw [cost,hz,hz']
+  rw [cost, hz, hz']
   apply (add_le_add (dist_wCenter_le ..) (dist_wCenter_le ..)).trans
   have iu := loop_integrable (u.continuous.dist (hf.continuous.comp w.continuous))
   have iv := loop_integrable (v.continuous.dist (hg.continuous.comp w.continuous))
-  refine Eq.le (integral_add iu iv).symm |>.trans ?_
-  refine (integral_mono (iu.add iv) (loop_integrable (dc.add (continuous_const (y := ε))))
-    (fun a => le_of_lt (hw a))).trans ?_
-  simp only [Pi.add_apply]
-  rw [integral_add (loop_integrable dc) (integrable_const _)]
-  simp [d]
+  refine (integral_add iu iv).symm.le.trans ((integral_mono (iu.add iv)
+    (loop_integrable (dc.add continuous_const)) (fun a => (hw a).le)).trans ?_)
+  simp [d, integral_add (loop_integrable dc) (integrable_const _)]

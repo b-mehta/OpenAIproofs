@@ -103,36 +103,26 @@ lemma densityOne (hd : 0 < d) (hw : PrimeAnalytic w r d) :
   have pp (p : Nat.Primes) : (0 : ℝ) < p.val := Nat.cast_pos.mpr p.prop.pos
   have lp (p : Nat.Primes) : 0 < log p.val := log_pos (by exact_mod_cast p.prop.one_lt)
   let m (p : Nat.Primes) := p.val * (d * w p) / log p.val
-  have eq (p : Nat.Primes) : m p * log p.val = p.val * (d * w p) :=
-    div_mul_cancel₀ _ (lp p).ne'
+  have eq (p : Nat.Primes) : m p * log p.val = p.val * (d * w p) := div_mul_cancel₀ _ (lp p).ne'
   have nn (p : Nat.Primes) : 0 ≤ d * w p := mul_nonneg dp.le (hw.nonneg _)
-  have hm : Tauberian.Weight m d := by
-    refine ⟨fun p ↦ div_nonneg (mul_nonneg (pp p).le (nn p)) (lp p).le,
-      fun p ↦ (div_le_iff₀ (lp p)).mpr ?_, dp.le⟩
-    rw [mul_left_comm]
-    exact mul_le_mul_of_nonneg_left ((le_div_iff₀' (pp p)).mp (hw.le p)) dp.le
-  apply DensityOne.of_boundary nn hm (fun p ↦ (eq p).symm)
+  apply DensityOne.of_boundary nn ⟨fun p ↦ div_nonneg (mul_nonneg (pp p).le (nn p)) (lp p).le,
+    fun p ↦ (div_le_iff₀ (lp p)).mpr <| mul_left_comm (p.val : ℝ) d (w p) ▸
+      mul_le_mul_of_nonneg_left ((le_div_iff₀' (pp p)).mp (hw.le p)) dp.le, dp.le⟩
+    (fun p ↦ (eq p).symm)
   obtain ⟨F, hF, hsum⟩ := hw.hasResidues
-  have r1 : r 1 = 1 / d := (hw.boundary 1 rfl).trans (ite_eq_left rfl)
   refine ⟨fun z ↦ d * (F z - r 1 / (z - 1)), fun z hz ↦ ?_, fun z hz ↦ ?_⟩
-  · change 1 ≤ z.re at hz
-    have h := (hF z ((by norm_num : (1 : ℝ) / 2 < 1).trans_le hz)).continuousAt
-    apply ContinuousAt.continuousWithinAt
-    apply ContinuousAt.const_mul
+  · have h := (hF z ((by norm_num : (1 : ℝ) / 2 < 1).trans_le hz)).continuousAt
+    refine ContinuousAt.continuousWithinAt (.const_mul ?_ _)
     by_cases e : z = 1
-    · subst z; exact h
-    have rz : r z = 0 := by
-      rcases hz.eq_or_lt with hz | hz
-      · exact (hw.boundary z hz.symm).trans (ite_eq_right e)
-      exact (hsum z hz).1
-    simp only [rz, zero_div, sub_zero] at h
-    exact h.sub (continuousAt_const.div (continuousAt_id.sub continuousAt_const)
-      (sub_ne_zero.mpr e))
-  · have hdz : (d : ℂ) ≠ 0 := by exact_mod_cast hd.ne'
-    dsimp only
-    rw [mul_sub, ← mul_div_assoc, r1, mul_one_div_cancel hdz, sub_add_cancel]
-    apply ((hsum z hz).2.mul_left (d : ℂ)).congr_fun
-    intro p
+    · exact e ▸ h
+    have rz : r z = 0 := hz.eq_or_lt.elim
+      (fun hz => (hw.boundary z hz.symm).trans (ite_eq_right e)) fun hz => (hsum z hz).1
+    exact (show ContinuousAt F z by simpa only [rz, zero_div, sub_zero] using h).sub
+      (continuousAt_const.div (continuousAt_id.sub continuousAt_const) (sub_ne_zero.mpr e))
+  · dsimp only
+    rw [mul_sub, ← mul_div_assoc, (hw.boundary 1 rfl).trans (ite_eq_left rfl),
+      mul_one_div_cancel (Nat.cast_ne_zero.mpr hd.ne'), sub_add_cancel]
+    refine ((hsum z hz).2.mul_left (d : ℂ)).congr_fun fun p => ?_
     rw [eq, sub_eq_add_neg, add_mul, one_mul, Complex.exp_add, ← Complex.ofReal_exp,
       exp_log (pp p), Complex.ofReal_mul, Complex.ofReal_mul, Complex.ofReal_natCast d]
     ring
@@ -161,40 +151,30 @@ lemma band (hd : 0 < d) (hw : PrimeAnalytic w r d) (B : Band)
     {c : ℝ} (hc : c < B.logLength / d) :
     ∀ᶠ s in 𝓝[>] (0 : ℝ), c ≤ B.weight s w := by
   have dp : (0 : ℝ) < d := Nat.cast_pos.mpr hd
-  obtain ⟨t, ht, hct⟩ : ∃ t : ℝ, t < 1 ∧ d * c < t * B.logLength := by
-    have hlim : Tendsto (fun t ↦ t * B.logLength) (𝓝[<] 1) (𝓝 B.logLength) := by
-      simpa using (tendsto_nhdsWithin_of_tendsto_nhds
-        (show Tendsto id (𝓝 (1 : ℝ)) _ from tendsto_id) (s := Set.Iio 1)).mul_const B.logLength
-    exact (eventually_mem_nhdsWithin.and
-      (hlim.eventually (lt_mem_nhds ((lt_div_iff₀' dp).mp hc)))).exists
-  have dens := densityOne hd hw
+  obtain ⟨t, ht, hct⟩ := ((eventually_mem_nhdsWithin (a := (1 : ℝ)) (s := Set.Iio 1)).and
+    ((((continuous_mul_const B.logLength).tendsto' 1 _ (one_mul _)).mono_left
+      nhdsWithin_le_nhds).eventually (lt_mem_nhds ((lt_div_iff₀' dp).mp hc)))).exists
   filter_upwards [self_mem_nhdsWithin, (eventually_all_finset B.intervals).mpr
-    fun i hi ↦ dens.interval (B.pos i hi) (B.lt i hi) ht] with s hs h
+    fun i hi ↦ (densityOne hd hw).interval (B.pos i hi) (B.lt i hi) ht] with s hs h
   let U (i : ℝ × ℝ) := segment s i.2 \ segment s i.1
-  have mem {i} {p} (hp : p ∈ U i) :
-      s * p.val ∈ Set.Ioc i.1 i.2 :=
+  have mem {i} {p} (hp : p ∈ U i) : s * p.val ∈ Set.Ioc i.1 i.2 :=
     ⟨lt_of_not_ge (fun h ↦ (Finset.mem_sdiff.mp hp).2 ((mem_segment hs).mpr h)),
       (mem_segment hs).mp (Finset.mem_sdiff.mp hp).1⟩
-  have disj : (B.intervals : Set _).PairwiseDisjoint U := by
-    intro i hi j hj hij
-    refine Finset.disjoint_left.mpr fun p hpi hpj ↦ ?_
-    rcases B.separated i hi j hj hij with h | h
-    · exact (mem hpj).1.not_ge ((mem hpi).2.trans h)
-    · exact (mem hpi).1.not_ge ((mem hpj).2.trans h)
+  have disj : (B.intervals : Set _).PairwiseDisjoint U := fun i hi j hj hij ↦
+    Finset.disjoint_left.mpr fun p hpi hpj ↦ (B.separated i hi j hj hij).elim
+      (fun h ↦ (mem hpj).1.not_ge ((mem hpi).2.trans h))
+      fun h ↦ (mem hpi).1.not_ge ((mem hpj).2.trans h)
   apply (mul_le_mul_iff_right₀ dp).mp
   calc
-    d * c ≤ t * B.logLength := hct.le
-    _ ≤ ∑ p ∈ B.intervals.biUnion U, d * w p := by
+    d * c ≤ ∑ p ∈ B.intervals.biUnion U, d * w p := hct.le.trans <| by
       rw [Band.logLength, Finset.mul_sum, Finset.sum_biUnion disj]
-      refine Finset.sum_le_sum fun i hi ↦ ?_
-      dsimp only [U]
-      rw [Finset.sum_sdiff_eq_sub (segment_mono hs (B.lt i hi).le)]
-      exact h i hi
+      exact Finset.sum_le_sum fun i hi ↦
+        (h i hi).trans_eq (Finset.sum_sdiff_eq_sub (segment_mono hs (B.lt i hi).le)).symm
     _ ≤ d * B.weight s w := by
       rw [Band.weight, Finset.mul_sum]
-      refine Finset.sum_le_sum_of_subset_of_nonneg (fun p hp ↦ ?_) (fun p _ _ ↦ dens.nn p)
-      obtain ⟨i, hi, hp⟩ := Finset.mem_biUnion.mp hp
-      exact B.mem_primes.mpr (B.interval_subset hi (Set.Ioc_subset_Icc_self (mem hp)))
+      exact Finset.sum_le_sum_of_subset_of_nonneg (fun p hp ↦ (Finset.mem_biUnion.mp hp).elim
+        fun i ⟨hi, hp⟩ ↦ B.mem_primes.mpr (B.interval_subset hi (Set.Ioc_subset_Icc_self (mem hp))))
+        fun p _ _ ↦ (densityOne hd hw).nn p
 
 end ChebAux
 

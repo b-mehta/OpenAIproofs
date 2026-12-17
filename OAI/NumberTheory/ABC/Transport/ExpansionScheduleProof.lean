@@ -223,44 +223,32 @@ private lemma funded {a X Y w : ℝ}
   have ds : 0 < strip s L := Real.exp_pos _
   have dx : 0 < strip s X := Real.exp_pos _
   have wp : 0 < w := hw.symm ▸ Real.sqrt_pos.2 (by positivity)
-  have wu : w ≤ 1 := by rw [hw, Real.sqrt_le_one]; exact (div_le_one ys).mpr hY
+  have wu : w ≤ 1 := hw ▸ Real.sqrt_le_one.mpr ((div_le_one ys).mpr hY)
   have hs := H.s_pos
   have hσ : strip s X ≤ σ := le_add_of_nonneg_right (by positivity)
   have sp := dx.trans_le hσ
-  have σu : σ ≤ 2 * strip s L := by
-    rw [two_mul]
-    refine add_le_add ?_ (mul_le_of_le_one_right ds.le wu)
-    unfold strip
-    gcongr
+  have σu : σ ≤ 2 * strip s L := two_mul (strip s L) ▸ add_le_add (Real.exp_le_exp.mpr
+    (div_le_div_of_nonneg_right (neg_le_neg hX) (by positivity))) (mul_le_of_le_one_right ds.le wu)
 
-  refine ⟨?_, sp, H.sigma_small apos ha σu, ?_, H.offsets hX hσ, ?_, ?_⟩
-  · exact (pow_le_pow_left₀ hs.le H.bound 4).trans
-      ((pow_le_pow_right₀ H.R_one (show 4 ≤ 8 by decide)).trans (H.initial.trans hX))
-  · have ov : 2 ≤ overhead s L := by
-      have := H.overhead_bound (show 0 ≤ 4 by decide)
-      norm_num at this
-      linarith
-    refine σu.trans ?_
-    rw [mul_comm]
-    exact (mul_le_mul_of_nonneg_left ov ds.le).trans H.strip_suppresses
-  · intro N q m ν hN hcap hq hm hν hnodes hsamples
-    -- The square-root term in σ pays enough even when X is huge.
-    have rat : X / σ ≤ Y / strip s L * w := by
-      rw [div_mul_eq_mul_div, div_le_div_iff₀ sp ds]
-      have ws : w^2 = X / Y := hw.symm ▸ Real.sq_sqrt (by positivity)
-      have eq : Y * w^2 = X := by rw [ws]; field_simp
-      calc
-        X * strip s L = Y * w * (strip s L * w) := by linear_combination -strip s L * eq
-        _ ≤ Y * w * σ := mul_le_mul_of_nonneg_left (le_add_of_nonneg_left dx.le) (by positivity)
-    have op : 0 < overhead s L := Real.exp_pos _
-    have cap := hcap.trans H.word_bound
-    calc
-      _ ≤ N * (overhead s L * q * (X / σ)) :=
-        mul_le_mul_of_nonneg_left (H.charge_le hX hσ hq hm hν hnodes hsamples) hN
-      _ ≤ overhead s L * (overhead s L * q * (Y / strip s L * w)) := by gcongr
-      _ = _ := by ring
-  · intro N _ hcap
-    exact H.leakage apos ha hσ hcap
+  refine ⟨(pow_le_pow_left₀ hs.le H.bound 4).trans ((pow_le_pow_right₀ H.R_one (by norm_num)).trans
+    (H.initial.trans hX)), sp, H.sigma_small apos ha σu, ?_, H.offsets hX hσ,
+    fun {N q m ν} hN hcap hq hm hν hnodes hsamples => ?_, fun _ hcap => H.leakage apos ha hσ hcap⟩
+  · refine σu.trans ((mul_comm _ _).trans_le ((mul_le_mul_of_nonneg_left ?_ ds.le).trans
+      H.strip_suppresses))
+    exact (H.overhead_bound (k := 0) (by decide)).trans' (by norm_num)
+  -- The square-root term in σ pays enough even when X is huge.
+  have rat : X / σ ≤ Y / strip s L * w := by
+    rw [div_mul_eq_mul_div, div_le_div_iff₀ sp ds]
+    have eq : Y * w ^ 2 = X := by rw [hw, Real.sq_sqrt (by positivity), mul_div_cancel₀ _ ys.ne']
+    rw [show X * strip s L = Y * w * (strip s L * w) by linear_combination -strip s L * eq]
+    exact mul_le_mul_of_nonneg_left (le_add_of_nonneg_left dx.le) (by positivity)
+  have op : 0 < overhead s L := Real.exp_pos _
+  have cap := hcap.trans H.word_bound
+  calc
+    _ ≤ N * (overhead s L * q * (X / σ)) :=
+      mul_le_mul_of_nonneg_left (H.charge_le hX hσ hq hm hν hnodes hsamples) hN
+    _ ≤ overhead s L * (overhead s L * q * (Y / strip s L * w)) := by gcongr
+    _ = _ := by ring
 
 /- Summing over scales: strip errors decay by a factor of 2, and
 the square-root terms grow geometrically with last term 1. -/
@@ -343,32 +331,23 @@ private lemma schedule {a : ℝ} (apos : 0 < a) (ha : 1 / a ≤ R) (j : ℕ) :
   let σ (i : ℕ) := strip s (level s L i) + strip s L * w i
   have yp : 0 < Y := H.L_pos.trans_le (H.le_level j)
   have dp : 0 < strip s L := Real.exp_pos _
-  have wo : (∑ i ∈ Finset.range j, w i) + 2 ≤ overhead s L := by
-    refine le_trans ?_ (H.overhead_bound (show 1 ≤ 4 by decide))
-    rw [pow_one]
-    have hw : (∑ i ∈ Finset.range j, w i) ≤ 32*s := H.sum_sqrt j
-    linarith [H.s_one]
-  refine ⟨σ, fun i => overhead s L ^ 2 * (Y / strip s L) * w i,
-    fun i => overhead s L ^ 2 * σ i, ?_, ?_, ?_, ?_⟩
-  · exact fun _ _ => le_add_of_nonneg_left (Real.exp_pos _).le
-  · intro i hi
-    exact H.funded apos ha (H.le_level i) (H.level_mono hi.le) rfl
+  have wo : (∑ i ∈ Finset.range j, w i) + 2 ≤ overhead s L :=
+    (H.overhead_bound (k := 1) (by decide)).trans' (by
+      linarith [show (∑ i ∈ Finset.range j, w i) ≤ 32 * s from H.sum_sqrt j, H.s_one])
+  refine ⟨σ, fun i => overhead s L ^ 2 * (Y / strip s L) * w i, fun i => overhead s L ^ 2 * σ i,
+    fun _ _ => le_add_of_nonneg_left (Real.exp_pos _).le,
+    fun i hi => H.funded apos ha (H.le_level i) (H.level_mono hi.le) rfl, ?_, ?_⟩
   · rw [← Finset.mul_sum]
     calc
-      _ ≤ overhead s L ^ 2 * (Y / strip s L) * overhead s L := by
-        gcongr; linarith
+      _ ≤ overhead s L ^ 2 * (Y / strip s L) * overhead s L :=
+        mul_le_mul_of_nonneg_left (by linarith) (by positivity)
       _ = Y * (overhead s L ^ 3 / strip s L) := by ring
       _ ≤ Y * exp L := mul_le_mul_of_nonneg_left H.charge_budget yp.le
   · rw [← Finset.mul_sum]
     have hσ : (∑ i ∈ Finset.range j, σ i) ≤ overhead s L * strip s L := by
       unfold σ
       rw [Finset.sum_add_distrib, ← Finset.mul_sum]
-      calc
-        _ ≤ 2 * strip s L + strip s L * ∑ i ∈ Finset.range j, w i := by
-          gcongr
-          exact H.sum_strip j
-        _ = ((∑ i ∈ Finset.range j, w i) + 2) * strip s L := by ring
-        _ ≤ _ := mul_le_mul_of_nonneg_right wo dp.le
+      linarith [H.sum_strip j, mul_le_mul_of_nonneg_right wo dp.le]
     refine le_trans ?_ H.leak_budget
     rw [pow_succ _ 2, mul_assoc]
     exact mul_le_mul_of_nonneg_left hσ (sq_nonneg _)

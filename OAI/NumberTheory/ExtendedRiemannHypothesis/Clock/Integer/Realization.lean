@@ -129,40 +129,30 @@ public theorem realization (hsplit : Fan.SplittingThm) (K : Type) [Field K] [Num
       Can S p.tol fun T f (r : T.E → 𝓞 K) =>
         (∀ i, WidthLE (r i) (((p.d : ℝ) - p.m) * η + p.m * (p.B : ℝ) ^ 200)) ∧
         Trace (fun c => T.center.HoldsOn (wall c)) (fun l => letters l ∘ f) (y ∘ f) e ends r := by
-  obtain ⟨C, hC⟩ := hsplit K
-  obtain ⟨B₀, hB₀⟩ := exists_nat_ge C
-  refine ⟨B₀, ?_⟩
-  intro p hp n fan hcard t e he ends η hη hη' S letters y hl hy
+  obtain ⟨B₀, hB₀⟩ := exists_nat_ge (hsplit K).choose
+  refine ⟨B₀, fun p hp {n} fan hcard {t e} he ends {η} hη hη' S letters y hl hy => ?_⟩
   -- Fix walls and specialize the fan lemma to split from the origin.
   have hCQ := (hB₀.trans (Nat.cast_le.mpr hp)).trans (base_le_Q p)
-  have hn : n ≤ Fintype.card (Bin n) := by simp
-  obtain ⟨wall, hwall, hw⟩ := (hC _ hCQ).split fan
-    ((Nat.cast_le.mpr hn).trans (hcard.trans (cells_le_Q p)))
+  obtain ⟨wall, hwall, hw⟩ := ((hsplit K).choose_spec _ hCQ).split fan
+    ((Nat.cast_le.mpr (by simp : n ≤ Fintype.card (Bin n))).trans (hcard.trans (cells_le_Q p)))
   refine ⟨wall, fun c P h => ?_, ?_⟩
   · exact le_trans (mul_le_mul_of_nonneg_right (walls_le_Q p) (norm_nonneg _)) (hwall c P h)
   have canSplit : CanSplit (R := 𝓞 K) p (fun T c => T.center.HoldsOn (wall c)) := by
     intro T z h hlo hhi hz
-    have hcan := hw T ⊥ z hlo hhi hz (by
-      rintro _ rfl
-      exact T.view.holds_zero _)
-    simp only [bot_sup_eq] at hcan
-    refine hcan.weaken ?_
-    rintro U g v ⟨hs, hv, hvw⟩
-    exact ⟨hvw, ⟨by funext i; rw [Finset.sum_apply]; exact hs i, hv⟩⟩
+    simpa only [bot_sup_eq] using (hw T ⊥ z hlo hhi hz fun _ (h : _ = _) =>
+      h ▸ T.view.holds_zero _).weaken fun U g v ⟨hs, hv, hvw⟩ =>
+        ⟨hvw, funext fun i => (Finset.sum_apply _ _ _).trans (hs i),
+          by simpa only [bot_sup_eq] using hv⟩
   -- Split anchor, run, sum end cells.
-  refine (canSplit S y (Nat.cast_nonneg _) (base_le_Q p) hy).bind _ (birth p he.leaves) ?_
-  intro T f x hx
+  refine (canSplit S y (Nat.cast_nonneg _) (base_le_Q p) hy).bind _ (birth p he.leaves)
+    fun T f x hx => ?_
   have hwidth := width_with_charge p hη he
-  have hbudget := le_trans (le_add_of_nonneg_right (by positivity))
-    (hwidth.trans (width_le_Q p hη hη'))
-  have hrun := canRun canSplit hη e
-    (add_nonneg (Nat.cast_nonneg _) (overhead_nonneg p)) hbudget T (fun l => letters l ∘ f) x
-    (fun _ _ => hl _ _) (hx T (.id T)).1
-  refine hrun.map (fun _ z => ∑ c ∈ ends, z c) ?_
-  rintro U g z ⟨hz, hzrun⟩
-  refine ⟨fun i => ?_, _, _, (hx U g).2, hzrun, by funext i; rw [Finset.sum_apply]⟩
-  have hends : ends.card ≤ exp ((p.B : ℝ) ^ 4) :=
-    (Nat.cast_le.mpr (Finset.card_le_univ ends)).trans hcard
-  exact (WidthLE.sum_of_card (fun c _ => hz i c) hends).mono hwidth
+  have hrun := canRun canSplit hη e (add_nonneg (Nat.cast_nonneg _) (overhead_nonneg p))
+    (le_trans (le_add_of_nonneg_right (by positivity)) (hwidth.trans (width_le_Q p hη hη'))) T
+    (fun l => letters l ∘ f) x (fun _ _ => hl _ _) (hx T (.id T)).1
+  refine hrun.map (fun _ z => ∑ c ∈ ends, z c) fun U g z ⟨hz, hzrun⟩ =>
+    ⟨fun i => (WidthLE.sum_of_card (fun c _ => hz i c) ((Nat.cast_le.mpr
+      (Finset.card_le_univ ends)).trans hcard)).mono hwidth, _, _, (hx U g).2, hzrun,
+      funext fun i => (Finset.sum_apply i ends (Function.swap z)).symm⟩
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.Clock

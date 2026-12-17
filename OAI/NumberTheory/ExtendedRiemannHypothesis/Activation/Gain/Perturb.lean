@@ -74,15 +74,9 @@ private lemma realize {η : ℝ} {b : Bend} {θ}
   let lift (l : Line) (i : b.I) : Line :=
     ⟨l.a + b.slope i, l.b + (b.intercept i + θ i)⟩
   have heval (l : Line) (i) (s) : lift l i s = l s + b.piece θ i s := by
-    simp only [lift, Line.apply, Bend.piece]
-    ring
-  have neg (j) (i) : (lift (t.branch j) i).a < 0 :=
-    (add_lt_add_right (h.slope_mem i).2 _).trans_le (htail j)
-  have lt (l : Line) (i) (hl : l.b < t.row.b) : (lift l i).b < (lift t.row b.main).b := by
-    apply add_lt_add_of_lt_of_le hl
-    rcases eq_or_ne i b.main with rfl | hi
-    · exact le_rfl
-    · exact (h.top i hi).le
+    simp only [lift, Line.apply, Bend.piece, add_mul, add_add_add_comm]
+  have lt (l : Line) (i) (hl : l.b < t.row.b) : (lift l i).b < (lift t.row b.main).b :=
+    add_lt_add_of_lt_of_le hl ((eq_or_ne i b.main).elim (fun e => e ▸ le_rfl) (h.top i · |>.le))
   let t' : Tent := {
     I := t.I × b.I
     J := {j : Option t.J × b.I // j ≠ (none, b.main)}
@@ -90,39 +84,28 @@ private lemma realize {η : ℝ} {b : Bend} {θ}
     row := lift t.row b.main
     side := fun ⟨⟨j, k⟩, _⟩ => lift (t.branch j) k
     head_pos := fun ⟨i, k⟩ => add_pos (t.head_pos i) (h.slope_mem k).1
-    row_neg := neg none _
-    side_neg := fun ⟨⟨_, _⟩, _⟩ => neg _ _
-    head_neg := fun ⟨i, k⟩ =>
-      (add_lt_add_right (h.intercept_mem k).2 _).trans_le (hhead i)
+    row_neg := (add_lt_add_right (h.slope_mem _).2 _).trans_le (htail none)
+    side_neg := fun ⟨⟨j, _⟩, _⟩ => (add_lt_add_right (h.slope_mem _).2 _).trans_le (htail j)
+    head_neg := fun ⟨i, k⟩ => (add_lt_add_right (h.intercept_mem k).2 _).trans_le (hhead i)
     head_lt := fun ⟨i, k⟩ => lt _ k (t.head_lt i)
-    side_lt := by
-      rintro ⟨⟨j, k⟩, hne⟩
-      cases j with
-      | none =>
-        exact add_lt_add_right (h.top _ (fun he => hne (Prod.ext rfl he))) _
-      | some j => exact lt _ k (t.side_lt j)
+    side_lt := fun ⟨⟨j, k⟩, hne⟩ => match j with
+      | none => add_lt_add_right (h.top _ (fun he => hne (Prod.ext rfl he))) _
+      | some j => lt _ k (t.side_lt j)
   }
   refine ⟨t', fun s => ?_⟩
   obtain ⟨k, hk⟩ := b.exists_active θ s
   have upper (l : Line) (j) (v) (hl : l s ≤ v) : lift l j s ≤ v + b.value θ s :=
     (heval _ _ _).trans_le (add_le_add hl (b.piece_le_value _ _ _))
-  have hf : t'.f s = _ := le_antisymm
-    (t'.f_le.mpr fun ⟨i, _⟩ => upper _ _ _ (t.head_le s i)) (by
-      rw [hk, ← le_sub_iff_add_le]
-      refine t.f_le.mpr fun i => ?_
-      rw [le_sub_iff_add_le, ← heval]
-      exact t'.head_le s (i, k))
+  have hf : t'.f s = _ := le_antisymm (t'.f_le.mpr fun ⟨i, _⟩ => upper _ _ _ (t.head_le s i))
+    (hk ▸ le_sub_iff_add_le.mp (t.f_le.mpr fun i =>
+      le_sub_iff_add_le.mpr ((heval _ _ _).symm.trans_le (t'.head_le s (i, k)))))
   have hg : t'.g s = _ := le_antisymm
     (t'.g_le.mpr ⟨upper _ _ _ (t.row_le s), fun ⟨⟨j, k⟩, _⟩ =>
       upper (t.branch j) k _ (Finset.le_sup' (fun j => t.branch j s) (Finset.mem_univ j))⟩)
-    (by
-      rw [hk, ← le_sub_iff_add_le]
-      apply Finset.sup'_le
-      intro j _
-      rw [le_sub_iff_add_le, ← heval]
-      by_cases e : (j, k) = (none, b.main)
-      · cases e; exact t'.row_le _
-      exact t'.side_le s ⟨(j, k), e⟩)
+    (hk ▸ le_sub_iff_add_le.mp (Finset.sup'_le _ _ fun j _ => le_sub_iff_add_le.mpr <|
+      (heval _ _ _).symm.trans_le <| by
+        obtain ⟨rfl, rfl⟩ | e := em (j = none ∧ k = b.main)
+        exacts [t'.row_le _, t'.side_le s ⟨(j, k), fun h => e (Prod.mk.inj h)⟩]))
   exact ⟨hf, hg, by simp [Tent.W, hf, hg, min_add_add_right]⟩
 
 /-- Supply all knob perturbations simultaneously. -/

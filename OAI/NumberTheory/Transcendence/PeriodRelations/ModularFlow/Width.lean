@@ -372,29 +372,20 @@ lemma more_support (f) (t) :
   rw [←e, Sweep.X_eq]
 
   by_cases hr : x ∈ T.core H R
-  · apply (sub_nonpos.mpr (le_support hr _)).trans
-    refine add_nonneg ?_ tail
-    split
-    · exact le_rfl
-    exact sub_nonneg.mpr (fx.2.trans (mul_le_mul_of_nonneg_left (T.h_lower t) rp))
+  · exact (sub_nonpos.mpr (le_support hr _)).trans (add_nonneg (ite_nonneg le_rfl
+      (sub_nonneg.mpr (fx.2.trans (mul_le_mul_of_nonneg_left (T.h_lower t) rp)))) tail)
   obtain ⟨v, _, rfl⟩ := Finset.mem_image.mp ((Finset.mem_union.mp hx).resolve_left hr)
-  have np : ¬ T.pivot (T.label v) f.1 := by
-    intro h
-    rw [echo, ite_eq_left h] at hr
-    exact hr (T.mem_core H R v)
+  have np : ¬ T.pivot (T.label v) f.1 := fun h => hr (by simpa [echo, h] using T.mem_core H R v)
   rw [echo, ite_eq_right np, inner_sub_left, real_inner_smul_left,
     core, ring_support T (mul_nonneg rp hp)]
-  have hv := mul_le_mul_of_nonneg_left (T.pole_le v t)
-    (mul_nonneg rp (add_nonneg hp zero_le_one))
-  split
-  next p =>
-    rcases lt_or_ge (H * (T.h t - ⟪T.pole v, dir t⟫)) (T.h t + T.radius) with lt|ge
-    · rw [residual, Set.indicator_of_mem (show t ∈ T.bad H from ⟨v, _, p, np, lt⟩)]
+  have hv := mul_le_mul_of_nonneg_left (T.pole_le v t) (mul_nonneg rp (add_nonneg hp zero_le_one))
+  split_ifs with p
+  · rcases lt_or_ge (H * (T.h t - ⟪T.pole v, dir t⟫)) (T.h t + T.radius) with lt|ge
+    · rw [residual, Set.indicator_of_mem (⟨v, _, p, np, lt⟩ : t ∈ T.bad H)]
       linarith only [hv, fx.1]
-    · linarith only [tail, fx.1,
-        mul_le_mul_of_nonneg_left ge rp,
+    · linarith only [tail, fx.1, mul_le_mul_of_nonneg_left ge rp,
         mul_le_mul_of_nonneg_left (T.pole_le v t) rp]
-  linarith only [hv, tail]
+  · linarith only [hv, tail]
 
 def charge (f : T.Face R) (t : ℝ) :=
   bits (T.D f.1) * (support (T.more H R f) (dir t) - support (T.core H R) (dir t))

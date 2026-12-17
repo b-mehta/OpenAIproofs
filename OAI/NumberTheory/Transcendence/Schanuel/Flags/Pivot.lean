@@ -47,46 +47,19 @@ lemma clear
       (∀ i, (B * U.val) i j = B i j) ∧
       (∀ k ∉ s, k ≠ j → (B * U.val) p k = 0) ∧
       (∀ i ∈ s, ∀ k, U.val i k = if i = k then 1 else 0) := by
-  have aux (k : n) :
-      ∃ a, (k ∈ s → a = 0) ∧ (k = j → a = 0) ∧
-        (k ∉ s → k ≠ j → B p k = B p j * a) := by
-    by_cases hk : k ∈ s
-    · exact ⟨0, fun _ => rfl, fun _ => rfl, fun h => (h hk).elim⟩
-    by_cases h : k = j
-    · exact ⟨0, fun _ => rfl, fun _ => rfl, fun _ g => (g h).elim⟩
-    obtain ⟨a, ha⟩ := hd k hk
-    exact ⟨a, fun g => (hk g).elim, fun g => (h g).elim, fun _ _ => ha⟩
-  choose a zero zero' mul using aux
-  let T : Matrix n n R := of fun i k => if i = j then a k else 0
-  have sq : T * T = 0 := by
-    ext i k
-    rw [Matrix.mul_apply, Matrix.zero_apply]
-    apply Finset.sum_eq_zero
-    intro l _
-    by_cases h : l = j
-    · simp [T, zero' l h]
-    · simp [T, h]
-  let U : GL n R := ⟨1 - T, 1 + T,
-    by rw [Matrix.sub_mul, Matrix.one_mul, Matrix.mul_add,
-         Matrix.mul_one, sq, add_zero, add_sub_cancel_right],
-    by rw [Matrix.mul_sub, Matrix.mul_one, Matrix.add_mul,
-         Matrix.one_mul, sq, add_zero, add_sub_cancel_right]⟩
-  have act (i : m) (k : n) :
-      (B * U.val) i k = B i k - B i j * a k := by
-    rw [show U.val = 1 - T from rfl, Matrix.mul_sub, Matrix.mul_one,
-      Matrix.sub_apply, Matrix.mul_apply]
-    simp [T]
-  refine ⟨U, ?_, ?_, ?_, ?_⟩
-  · intro k hk i
-    rw [act, zero k hk, mul_zero, sub_zero]
-  · intro i
-    rw [act, zero' j rfl, mul_zero, sub_zero]
-  · intro k hk hj
-    rw [act, ← mul k hk hj, sub_self]
-  · intro i hi k
-    have h : i ≠ j := by rintro rfl; contradiction
-    rw [show U.val = 1 - T from rfl]
-    simp [T, h, Matrix.one_apply]
+  choose a ha using hd
+  let T : Matrix n n R :=
+    of fun i k => if i = j then (if h : k ≠ j ∧ k ∉ s then a k h.2 else 0) else 0
+  have sq : T * T = 0 := Matrix.ext fun _ _ => Finset.sum_eq_zero fun l _ => by
+    by_cases h : l = j <;> simp [T, h]
+  let U := (IsNilpotent.isUnit_one_sub ⟨2, (pow_two T).trans sq⟩).unit
+  have act (i : m) (k : n) : (B * U.val) i k = B i k - B i j * T j k := by
+    simp [U, mul_sub, Finset.sum_sub_distrib, Matrix.one_apply, Matrix.mul_apply, T]
+  refine ⟨U, fun k hk i => ?_, fun i => ?_, fun k hk hkj => ?_, fun i hi k => ?_⟩
+  · simp [act, T, hk]
+  · simp [act, T]
+  · simp [act, T, hk, hkj, ← ha k hk]
+  · simp [U, T, Matrix.one_apply, ne_of_mem_of_not_mem hi hj]
 
 variable {s : Finset n} {B : Matrix m n R}
 
@@ -138,52 +111,34 @@ lemma addPivot [IsDomain R]
   refine ⟨Function.update e j (d p), (B p j • L).updateRow j (P p),
     B p j * c, mul_ne_zero pivot ok.ne, ?_, ?_, ?_, ?_⟩
   · intro i k hk h
-    by_cases hkj : k = j
-    · subst k
-      rw [Function.update_self] at h
-      exact low i h
-    rw [Function.update_of_ne hkj] at h
-    exact ok.forward ((Finset.mem_insert.mp hk).resolve_left hkj) h
+    rcases Finset.mem_insert.mp hk with rfl | hk
+    · exact low i (by simpa using h)
+    · exact ok.forward hk (by rwa [Function.update_of_ne (ne_of_mem_of_not_mem hk hj)] at h)
   · intro k i h
     by_cases hk : k = j
     · subst k
-      rw [updateRow_self]
-      rw [Function.update_self] at h
-      have hpi : p ≠ i := by rintro rfl; exact lt_irrefl _ h
-      have hp : (B * L) p i = 0 := by
-        rw [Matrix.mul_apply]
-        apply Finset.sum_eq_zero
-        intro k _
-        by_cases hk : k ∈ s
-        · rcases lt_or_ge (key (d p)) (key (e k)) with h' | h'
-          · rw [ok.forward hk h', zero_mul]
-          · rw [ok.backward (lt_of_le_of_lt h' h), mul_zero]
-        rw [ok.pending hk, mul_zero]
-      simp [P, hpi, hp]
-    rw [Function.update_of_ne hk] at h
-    rw [updateRow_ne hk, Matrix.smul_apply, ok.backward h, smul_zero]
+      have hp : (B * L) p i = 0 := Finset.sum_eq_zero fun k _ =>
+        if hk : k ∈ s then (lt_or_ge (key (d p)) (key (e k))).elim
+          (fun h' => by simp [ok.forward hk h'])
+          (fun h' => by simp [ok.backward (h'.trans_lt (by simpa using h))])
+        else by simp [ok.pending hk]
+      simp [P, hp, one_apply_ne (fun e : p = i => by simp [e] at h)]
+    simp_all [ok.backward]
   · intro k i hk
-    obtain ⟨hkj, hk'⟩ := not_or.mp (mt Finset.mem_insert.mpr hk)
-    rw [updateRow_ne hkj, Matrix.smul_apply, ok.pending hk', smul_zero]
+    simp_all [ok.pending]
   · rw [updateRow_mul, Matrix.smul_mul, ok.split]
     ext k l
     by_cases hk : k = j
     · subst k
       rw [updateRow_self]
       change (P * B) p l = _
-      dsimp only [P]
-      rw [Matrix.sub_mul, Matrix.smul_mul, Matrix.one_mul, Matrix.mul_assoc,
-        ok.split, Matrix.sub_apply, Matrix.smul_apply, mul_diagonal,
-        smul_eq_mul, diagonal_apply]
-      by_cases hl : j = l
-      · subst l
-        simp [hj, mul_comm]
-      rw [ite_eq_right hl]
-      by_cases hls : l ∈ s
-      · rw [ite_eq_left hls, mul_comm, sub_self]
-      rw [cleared l hls (Ne.symm hl), mul_zero, zero_mul, sub_self]
-    rw [updateRow_ne hk, Matrix.smul_apply, diagonal_apply, diagonal_apply]
-    simp [hk]
+      simp only [P, Matrix.sub_mul, Matrix.smul_mul, Matrix.one_mul, Matrix.mul_assoc, ok.split]
+      by_cases hl : l ∈ s
+      · simp [hl, mul_comm, (ne_of_mem_of_not_mem hl hj).symm]
+      obtain rfl | hjl := eq_or_ne j l
+      · simp [hl, mul_comm]
+      simp [hl, hjl, cleared l hl hjl.symm]
+    simp [hk, diagonal_apply]
 
 variable [IsDomain R]
 
@@ -219,35 +174,20 @@ lemma mono (total : ∀ x y : R, x ∣ y ∨ y ∣ x)
   classical
   let P (s : Finset n) : Prop := ∃ U : GL n R, ∃ e L c,
     Done d key s (B * U.val) e L c
-  have init : P ∅ := by
-    refine ⟨1, 0, 0, 1, one_ne_zero, ?_, ?_, ?_, ?_⟩
-    · simp
-    · intro j i h; rfl
-    · intro j i h; rfl
-    · simp
-  obtain ⟨s, hs, hmax⟩ := Finset.exists_max_image
-    (Finset.univ.filter P) Finset.card
-    ⟨∅, Finset.mem_filter.mpr ⟨Finset.mem_univ _, init⟩⟩
+  obtain ⟨s, hs, hmax⟩ := Finset.exists_max_image (Finset.univ.filter P) Finset.card
+    ⟨∅, by simpa [P] using ⟨1, 0, 0, 1, one_ne_zero, by simp, fun _ => rfl, fun _ => rfl, by simp⟩⟩
   obtain ⟨_, U, e, L, c, ok⟩ := Finset.mem_filter.mp hs
-  have all (j : n) : j ∈ s := by
-    by_contra hj
+  have all (j : n) : j ∈ s := by_contra fun hj => by
     obtain ⟨Q, hQ⟩ := mono
-    have hQ' : ((U⁻¹).val * Q) * (B * U.val) = 1 := by
-      rw [Matrix.mul_assoc, ← Matrix.mul_assoc Q, hQ, Matrix.one_mul, Units.inv_mul]
-    obtain ⟨k, hk, V, e', L', c', ok'⟩ := step total ok ⟨_, hQ'⟩ ⟨j, hj⟩
+    obtain ⟨k, hk, V, e', L', c', ok'⟩ := step total ok ⟨(U⁻¹).val * Q, by
+      rw [Matrix.mul_assoc, ← Matrix.mul_assoc Q, hQ, Matrix.one_mul, Units.inv_mul]⟩ ⟨j, hj⟩
     rw [Matrix.mul_assoc] at ok'
-    have hp : P (insert k s) := ⟨U * V, e', L', c', ok'⟩
-    have := hmax _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hp⟩)
-    rw [Finset.card_insert_of_notMem hk] at this
-    exact Nat.not_succ_le_self _ this
-  refine ⟨U, e, ?_, c, ok.ne, L, ?_, ?_⟩
-  · intro i j h
-    exact ok.forward (all j) (sub_neg.mp h)
-  · intro i j h
-    exact ok.backward (sub_neg.mp h)
-  rw [ok.split]
+    simpa [Finset.card_insert_of_notMem hk] using
+      hmax _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _, U * V, e', L', c', ok'⟩)
+  refine ⟨U, e, fun i j h => ok.forward (all j) (sub_neg.mp h), c, ok.ne, L,
+    fun i j h => ok.backward (sub_neg.mp h), ?_⟩
   ext i j
-  simp [diagonal_apply, all, Matrix.one_apply]
+  simp [ok.split, diagonal_apply, all, Matrix.one_apply]
 
 end Pivot
 

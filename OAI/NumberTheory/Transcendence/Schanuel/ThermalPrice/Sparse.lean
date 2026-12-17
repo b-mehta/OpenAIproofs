@@ -51,38 +51,24 @@ lemma sparse [Finite X] [Nonempty X] [Finite Y] [Nonempty Y] {x : X → K} {y : 
   obtain ⟨f,lf,ef⟩ := extend_local (fun i j a => (hl i j a).mp)
   obtain ⟨g,lg,eg⟩ := extend_local (fun i j a => (hl i j a).mpr)
   let z (j : X × Y) := if ∃ i, (p i, q i) = j then x j.1 else 0
-  have ex : x = z ∘ (fun j => (j,f j)) := by
-    funext j
+  have ex : x = z ∘ (fun j => (j,f j)) := funext fun j => by
     dsimp [z]
-    split
+    split_ifs with c
     · rfl
-    · rename_i n
-      by_contra h
-      obtain ⟨i,rfl⟩ := hx j h
-      exact n ⟨i,by rw [ef]⟩
-  have ey : y = z ∘ (fun j => (g j,j)) := by
-    funext j
+    · exact by_contra fun h => c ((hx j h).elim fun i e => ⟨i, by rw [← e, ef]⟩)
+  have ey : y = z ∘ (fun j => (g j,j)) := funext fun j => by
     dsimp [z]
-    split
-    · rename_i h
-      obtain ⟨i,h⟩ := h
+    split_ifs with c
+    · obtain ⟨i,h⟩ := c
       obtain rfl : q i = j := congrArg Prod.snd h
       rw [eg,he]
-    · rename_i n
-      by_contra h
-      obtain ⟨i,rfl⟩ := hy j h
-      exact n ⟨i,by rw [eg]⟩
+    · exact by_contra fun h => c ((hy j h).elim fun i e => ⟨i, by rw [← e, eg]⟩)
   rw [ex,ey]
   trans P.ρ (LX.prod LY) z
-  · refine P.embed (LX.local_id.prod lf) (fun _ _ e => congrArg Prod.fst e) z
-      (fun j n => ite_eq_right ?_)
-    rintro ⟨i,rfl⟩
-    exact n ⟨p i,Prod.ext rfl (ef _)⟩
-  · symm
-    refine P.embed (lg.prod LY.local_id) (fun _ _ e => congrArg Prod.snd e) z
-      (fun j n => ite_eq_right ?_)
-    rintro ⟨i,rfl⟩
-    exact n ⟨q i,Prod.ext (eg _) rfl⟩
+  · exact P.embed (LX.local_id.prod lf) (fun _ _ e => congrArg Prod.fst e) z
+      fun j n => ite_eq_right fun ⟨i, e⟩ => n ⟨p i, e ▸ Prod.ext rfl (ef _)⟩
+  · exact (P.embed (lg.prod LY.local_id) (fun _ _ e => congrArg Prod.snd e) z
+      fun j n => ite_eq_right fun ⟨i, e⟩ => n ⟨q i, e ▸ Prod.ext (eg _) rfl⟩).symm
 
 end LocalPrice
 end OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice

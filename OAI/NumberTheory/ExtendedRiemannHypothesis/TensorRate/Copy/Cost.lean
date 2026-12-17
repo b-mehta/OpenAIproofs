@@ -57,47 +57,32 @@ lemma many [Infinite K] [Finite X] [Fintype A] [Fintype B] [Nonempty A]
     p (lot M y) ≤ p (lot L t) + (p.width (Sum.elim a b) - p.width a)*bits J := by
   intro M y
   by_cases hy : lot M y = 0
-  · simp only [hy, Price.zero]
-    refine add_nonneg (p.nonneg _) (mul_nonneg (sub_nonneg.mpr <| p.width_mono ?_)
-      (bits_nonneg _))
-    rintro _ ⟨i,rfl⟩
-    exact ⟨Sum.inl i, rfl⟩
-  choose r hr er using fun i => extract L (a i) (fun x k => t x ≠ 0 ∧ j x = k)
-    (by rintro x z _ _ ⟨hx,rfl⟩ ⟨hz,rfl⟩; exact read i x z hx hz)
-  apply homogenize (p.width (Sum.elim a b)*bits J)
-  intro ε hε
+  · simpa [hy] using add_nonneg (p.nonneg _) (mul_nonneg (sub_nonneg.mpr <| p.width_mono
+      (Set.range_comp_subset_range Sum.inl (Sum.elim a b))) (bits_nonneg _))
+  choose r hr er using fun i => extract L (a i) (fun x k => t x ≠ 0 ∧ j x = k) <| by
+    rintro x z _ _ ⟨hx,rfl⟩ ⟨hz,rfl⟩
+    exact read i x z hx hz
+  refine homogenize (p.width (Sum.elim a b)*bits J) fun ε hε ↦ ?_
   obtain ⟨c,hc⟩ := masks K a b hε
   refine ⟨p.width (Sum.elim a b)*c, fun n => ?_⟩
   obtain ⟨P,chk,hP⟩ := hc (Fin n → J)
-  have bill := Fits.mul ((fits_self p (lot L t)).pow n) (hP p)
-  let catalyst := (Raw.label K a (Fin n → J)).obj
   have get : (((lot L t)^n) *
       lot (sites a b _) (fun z => if P z then (1:K) else 0)).Res
-      ((lot M y)^n * catalyst) := by
+      ((lot M y)^n * (Raw.label K a (Fin n → J)).obj) := by
     change Obj.Res _ (_ * lot (Layout.shared a _) (shared A (Fin n → J) K))
     rw [← lot_power, ← lot_power, ← lot_prod, ← lot_prod]
     apply res_pull (f := fun z => ((fun d => (z.1 d).1),
       (fun i d => r i (z.1 d).1), (fun k d => (z.1 d).2 k), z.2))
-    · intro s x x' h
-      refine ⟨fun d => (h.1 d).1, ?_, ?_, h.2⟩
-      · rintro i rfl
-        exact funext fun d => hr i _ _ (h.1 d).1
-      exact fun k e => funext fun d => (h.1 d).2 k e
+    · exact fun s x x' h ↦ ⟨fun d ↦ (h.1 d).1, fun i e ↦ funext fun d ↦ hr i _ _ (e ▸ (h.1 d).1),
+        fun k e ↦ funext fun d ↦ (h.1 d).2 k e, h.2⟩
     · rintro ⟨z,u⟩
-      simp only [tmul_apply, tpow_apply]
       by_cases nz : ∀ d, t (z d).1 ≠ 0
-      · simp only [er _ _ _ ⟨nz _,rfl⟩, chk, shared, y]
-        simp [Finset.prod_ite_zero, funext_iff, forall_comm (α := B) (β := Fin n)]
-        rw [← ite_and]
-        congr 1
-        exact propext and_comm
-      · obtain ⟨d,hd⟩ := not_forall.mp nz
-        have h := not_ne_iff.mp hd
-        have h' : y (z d) = 0 := by simp [y,h]
-        rw [Finset.prod_eq_zero (Finset.mem_univ d) h',
-          Finset.prod_eq_zero (Finset.mem_univ d) h, zero_mul, zero_mul]
-  have pay := ((bill.res get).cancel (Raw.label_ne _ _ _)) (pow_ne_zero _ hy)
-  dsimp only [catalyst] at pay
+      · simp [tmul_apply, tpow_apply, er _ _ _ ⟨nz _,rfl⟩, chk, shared, y, Finset.prod_ite_zero,
+          funext_iff, forall_comm (α := B) (β := Fin n), ← ite_and, and_comm]
+      · obtain ⟨d,hd⟩ := not_forall_not.mp nz
+        simp [tmul_apply, tpow_apply, Finset.prod_eq_zero (Finset.mem_univ d), y, hd]
+  have pay := ((Fits.mul ((fits_self p (lot L t)).pow n) (hP p)).res get).cancel
+    (Raw.label_ne _ _ _) (pow_ne_zero _ hy)
   rw [p.pow, p.label, bits_fun, Nat.card_fin] at pay
   linarith only [pay]
 

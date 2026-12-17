@@ -167,41 +167,31 @@ lemma lift_stationary {f : X → Y} {s : Set Y} (hc : Continuous f)
     ∃ H : C(I × X, X), (∀ x, H (0, x) = x) ∧ (∀ t x, f (H (t, x)) = h (t, x)) ∧
       ∀ t x, f x ∉ s → H (t, x) = x := by
   classical
-  let u := f ⁻¹' s
   have c := hf.isCoveringMap_restrictPreimage s
-  let a : C(I × u, s) :=
-    ⟨_, (h.continuous.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).subtype_mk
-      (fun p => hm _ _ p.2.property)⟩
-  let b : C(I × u, u) := c.liftHomotopy a (.id _) (fun x => Subtype.ext (h0 x))
+  let b : C(I × f ⁻¹' s, f ⁻¹' s) := c.liftHomotopy ⟨_, (h.continuous.comp
+    (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).subtype_mk
+      (fun p => hm _ _ p.2.property)⟩ (.id _) (fun x => Subtype.ext (h0 x))
   have b0 x : b (0, x) = x := c.liftHomotopy_zero ..
   have bl t x : f (b (t, x)) = h (t, x.val) :=
-    congrArg Subtype.val (congrFun (c.liftHomotopy_lifts a (.id _) _) _)
-  have fix t (x : u) (hx : ∀ t, h (t, x.val) = f x.val) : b (t, x) = x :=
-    (c.const_of_comp (g := fun t => b (t, x))
-      (b.continuous.comp (continuous_id.prodMk continuous_const))
-      (fun _ _ => Subtype.ext (by simp only [restrictPreimage_coe, bl, hx])) t 0).trans (b0 x)
+    congrArg Subtype.val (congrFun (c.liftHomotopy_lifts _ (.id _) _) _)
   let H (p : I × X) := if hp : f p.2 ∈ s then (b (p.1, ⟨p.2, hp⟩)).val else p.2
   have cont : Continuous H := by
-    rw [continuous_iff_continuousAt]
-    rintro ⟨t, x⟩
+    refine continuous_iff_continuousAt.mpr fun ⟨t, x⟩ ↦ ?_
     by_cases hx : f x ∈ s
-    · have e : H ∘ Prod.map id Subtype.val = Subtype.val ∘ b := by
-        funext p; exact dite_eq_left p.2.property
-      exact (IsOpenEmbedding.id.prodMap (hs.preimage hc).isOpenEmbedding_subtypeVal).continuousAt_iff.mp
-        (show ContinuousAt (H ∘ Prod.map id Subtype.val) (t, (⟨x, hx⟩ : u)) from
-          e.symm ▸ (continuous_subtype_val.comp b.continuous).continuousAt)
-    · apply continuous_snd.continuousAt.congr
+    · exact (IsOpenEmbedding.id.prodMap (hs.preimage hc).isOpenEmbedding_subtypeVal
+        ).continuousAt_iff.mp ((continuous_subtype_val.comp b.continuous).continuousAt.congr
+          (g := H ∘ Prod.map id Subtype.val) (x := (t, ⟨x, hx⟩))
+            (.of_forall fun p ↦ by simp [H, Set.mem_preimage.mp p.2.2]))
+    · refine continuous_snd.continuousAt.congr ?_
       filter_upwards [continuous_snd.continuousAt.eventually (hid x hx)] with p hp
-      unfold H
-      split
-      · rw [fix _ _ hp]
-      · rfl
-  refine ⟨⟨H, cont⟩, ?_, ?_, fun t x hx => dite_eq_right hx⟩
-  · intro x; simp [H, b0]
-  · intro t x
-    by_cases hx : f x ∈ s
-    · exact (congrArg f (dite_eq_left hx)).trans (bl t _)
-    · exact (congrArg f (dite_eq_right hx)).trans ((hid x hx).self_of_nhds t).symm
+      simpa [H] using fun (h' : f p.2 ∈ s) ↦ (congrArg Subtype.val ((c.const_of_comp
+        (g := fun t => b (t, ⟨p.2, h'⟩)) (b.continuous.comp (continuous_id.prodMk continuous_const))
+        (fun _ _ => Subtype.ext (by simp only [restrictPreimage_coe, bl, hp])) p.1 0).trans
+          (b0 _))).symm
+  refine ⟨⟨H, cont⟩, fun x ↦ by simp [H, b0], fun t x ↦ ?_, fun t x hx => dite_eq_right hx⟩
+  by_cases hx : f x ∈ s
+  · exact (congrArg f (dite_eq_left hx)).trans (bl t _)
+  · exact (congrArg f (dite_eq_right hx)).trans ((hid x hx).self_of_nhds t).symm
 
 /-- Can shrink into any neighborhood of a, through maps stationary
 near a and preserving its complement. -/
@@ -247,40 +237,27 @@ lemma shrinks_convex {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {s : Set V} (hs : Convex ℝ s) (a : s) : ShrinksTo a := by
   intro W hW
   obtain ⟨ε, he, sub⟩ := Metric.nhds_basis_closedBall.mem_iff.mp hW
-  let r (x : s) := ε / max ε (dist x a)
-  have d x : 0 < max ε (dist x a) := he.trans_le (le_max_left ..)
-  have rp x : 0 < r x := div_pos he (d x)
-  have ru x : r x ≤ 1 := (div_le_one (d x)).mpr (le_max_left ..)
-  let k (p : I × s) := 1 - p.1 * (1 - r p.2)
-  have kp p : 0 < k p := by
-    have q := mul_le_of_le_one_left (sub_nonneg.mpr (ru p.2)) p.1.property.2
-    unfold k
-    linarith [rp p.2]
-  have ku p : k p ≤ 1 := sub_le_self _ (mul_nonneg p.1.property.1 (sub_nonneg.mpr (ru p.2)))
-  let h : C(I × s, s) := by
-    have rc : Continuous r := continuous_const.div
-      (continuous_const.max (continuous_id.dist continuous_const)) (fun x => (d x).ne')
-    have kc : Continuous k := by unfold k; fun_prop
-    exact ⟨fun p => ⟨(1-k p) • a.val + k p • p.2.val,
-      hs a.property p.2.property (sub_nonneg.mpr (ku p)) (kp p).le (sub_add_cancel ..)⟩,
-      by fun_prop⟩
+  have d (x : s) : 0 < max ε (dist x a) := he.trans_le (le_max_left ..)
+  let k (p : I × s) := 1 - p.1 * (1 - ε / max ε (dist p.2 a))
+  have kp (p : I × s) : 0 < k p ∧ k p ≤ 1 := by
+    have := (div_le_one (d p.2)).mpr (le_max_left ..)
+    have := div_pos he (d p.2)
+    constructor <;> nlinarith [p.1.2.1, p.1.2.2]
+  have kc : Continuous k := continuous_const.sub (continuous_subtype_val.comp continuous_fst |>.mul
+    (continuous_const.sub (continuous_const.div (continuous_const.max
+      ((continuous_subtype_val.comp continuous_snd).dist continuous_const)) fun p ↦ (d p.2).ne')))
+  let h : C(I × s, s) := ⟨fun p ↦ ⟨AffineMap.lineMap a.1 p.2.1 (k p),
+    hs.lineMap_mem a.2 p.2.2 ⟨(kp p).1.le, (kp p).2⟩⟩, by fun_prop⟩
   have dist_eq t y : dist (h (t, y)) a = k (t, y) * dist y a := by
-    rw [Subtype.dist_eq, Subtype.dist_eq, dist_eq_norm, dist_eq_norm]
-    have e : (h (t, y)).val - a.val = k (t, y) • (y.val - a.val) := by
-      simp [h, sub_smul, smul_sub]
-      abel
-    rw [e, norm_smul, Real.norm_of_nonneg (kp _).le]
-  refine ⟨h, fun y => Subtype.ext (by simp [h, k]), ?_, ?_, ?_⟩
-  · intro y
-    apply sub
-    rw [Metric.mem_closedBall, dist_eq, show k (1, y) = r y by simp [k]]
-    rw [show r y = ε / _ from rfl, div_mul_eq_mul_div, div_le_iff₀ (d y)]
-    exact mul_le_mul_of_nonneg_left (le_max_right ..) he.le
+    simp [h, Subtype.dist_eq, dist_lineMap_left, abs_of_pos (kp _).1, dist_comm]
+  refine ⟨h, fun y ↦ Subtype.ext (by simp [h, k]), fun y ↦ sub ?_, ?_, fun y ne t ↦ ?_⟩
+  · rw [Metric.mem_closedBall, dist_eq]
+    simpa [k, div_mul_eq_mul_div, mul_div_assoc] using
+      mul_le_of_le_one_right he.le (div_le_one_of_le₀ (le_max_right ε (dist y a)) (d y).le)
   · filter_upwards [Metric.closedBall_mem_nhds a he] with y hy t
-    exact Subtype.ext (by simp [h, k, r, max_eq_left (Metric.mem_closedBall.mp hy), he.ne'])
-  · intro y ne t
-    rw [← dist_pos, dist_eq]
-    exact mul_pos (kp _) (dist_pos.mpr ne)
+    exact Subtype.ext (by simp [h, k, max_eq_left (Metric.mem_closedBall.mp hy), he.ne'])
+  · rw [← dist_pos, dist_eq]
+    exact mul_pos (kp _).1 (dist_pos.mpr ne)
 
 lemma Parts.ramified_convex [StronglyLocallyContractibleSpace X] [T2Space X]
     {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]

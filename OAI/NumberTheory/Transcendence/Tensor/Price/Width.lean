@@ -278,38 +278,28 @@ theorem semiPerim_nonneg (f : Fin (n+1) → S) : 0 ≤ semiPerim f :=
 
 open SharingCycle in
 theorem width_polygon (f : Fin (n+1) → S) : Width (Set.range f) (semiPerim f) := by
-  refine width_range (semiPerim_nonneg f) ?_
-  intro X _
+  refine width_range (semiPerim_nonneg f) fun X _ => ?_
   rcases isEmpty_or_nonempty X with he|hne
   · exact (TP.zero _ _).congr (fun x => isEmptyElim (x 0))
-  refine TP.of_forall_lt ?_
-  intro p hp
-  let d := path f * bits (Fin (n+2))
+  refine TP.of_forall_lt fun p hp => ?_
   let e := p - semiPerim f * bits X
   have he : 0 < e := sub_pos.mpr hp
-  obtain ⟨k,hk⟩ := exists_nat_gt (max (d/(2*e)) 0)
-  have hk0 : 0 < k := Nat.cast_pos.mp (lt_of_le_of_lt (le_max_right _ _) hk)
-  have hd : d ≤ k*(2*e) := (div_le_iff₀ (by positivity : 0 < 2*e)).mp
-    ((le_max_left (d/(2*e)) _).trans hk.le)
+  obtain ⟨k,hk⟩ := exists_nat_gt (max (path f * bits (Fin (n+2)) / (2*e)) 0)
+  have hd : path f * bits (Fin (n+2)) ≤ k*(2*e) := (div_le_iff₀ (by positivity : 0 < 2*e)).mp
+    ((le_max_left _ _).trans hk.le)
 
   let q := Nat.card (Fin k → X)
   have hbits : bits (Fin q) = k * bits X := by
     rw [← bits_congr (Finite.equivFin (Fin k → X)), bits_fun, Nat.card_fin]
-  have htrack : bits (Track n q) = bits (Fin (n+2)) + k * bits X := by
-    have hq : 0 < q := Nat.card_pos
-    have : NeZero q := ⟨hq.ne'⟩
-    exact (bits_congr (finProdFinEquiv.symm)).trans
-      ((bits_prod _ _).trans (by rw [hbits]))
+  have : NeZero q := ⟨Nat.card_pos.ne'⟩
 
-  refine TP.shared_of_block (m:=k+k) (by omega) ?_
-  have eq : Nat.card (Fin (k+k) → X) = Nat.card (Label q) := by
-    simp [Label, q, Nat.card_fun, pow_add]
-  obtain ⟨g⟩ := Finite.card_eq.mp eq
+  refine TP.shared_of_block (m:=k+k) (Nat.add_pos_left
+    (Nat.cast_pos.mp ((le_max_right _ _).trans_lt hk)) _) ?_
+  obtain ⟨g⟩ := Finite.card_eq.mp (show Nat.card (Fin (k+k) → X) = Nat.card (Label q) by
+    simp [Label, q, Nat.card_fun, pow_add])
   refine ((price f).shared_of_injective g.toEmbedding).mono ?_
-  rw [hbits,htrack]
-  push_cast
-  unfold d e semiPerim path at hd
-  unfold path
+  simp only [hbits, (bits_congr finProdFinEquiv.symm).trans (bits_prod _ _), Nat.cast_add, e,
+    semiPerim, path] at hd ⊢
   linarith only [hd]
 
 /-- A finite set of sites has a sharing cost. -/

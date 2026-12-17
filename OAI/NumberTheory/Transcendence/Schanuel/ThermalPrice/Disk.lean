@@ -84,35 +84,26 @@ theorem le_of_frontier (L : Layout Plane X)
     {b} (h : ∀ z ∈ frontier S, P.ρ L (f z) ≤ b)
     {z} (hz : z ∈ closure S) :
     P.ρ L (f z) ≤ b := by
-  obtain ⟨w,hw,_⟩ := Complex.exists_mem_frontier_isMaxOn_norm hS
-    (closure_nonempty_iff.mp ⟨z,hz⟩) hf
-  have hb := (P.nonneg ..).trans (h w hw)
-  let s := insert 0 L.finite_supp.toFinset
-  have hc := add_nonneg (PeriodRelations.TensorCost.width_nonneg s) P.tpos.le
-  refine Profile.le_of_slow X hb (show 0 ≤ (width s + t) * 3 by positivity) fun n => ?_
+  have hb := (P.nonneg ..).trans (h _ (Complex.exists_mem_frontier_isMaxOn_norm hS
+    (closure_nonempty_iff.mp ⟨z,hz⟩) hf).choose_spec.1)
+  have hc : 0 ≤ (width (insert 0 L.finite_supp.toFinset) + t) * 3 :=
+    mul_nonneg (add_nonneg (PeriodRelations.TensorCost.width_nonneg _) P.tpos.le) (by norm_num)
+  refine Profile.le_of_slow X hb hc fun n => ?_
   by_cases h0 : n = 0
-  · subst n
-    simpa using Real.one_le_rpow (by norm_num : (1:ℝ) ≤ 2)
-      (mul_nonneg (mul_nonneg hc (by norm_num : (0:ℝ) ≤ 3)) (bits_nonneg (X → Fin 1)))
+  · simpa [h0] using Real.one_le_rpow (by norm_num : (1:ℝ) ≤ 2) (mul_nonneg hc (bits_nonneg _))
   let g (w : ℂ) (a : X → Fin (n+1)) := ∏ i, f w i ^ (a i).val
   have hg : DiffContOnCl ℂ g S := by
-    have := hf.1; have := hf.2; unfold g
+    have ⟨_, _⟩ := hf
     constructor <;> fun_prop
-  have eq (w) : g w ∘ (@wordType X n) = tpow (f w) n := by
-    ext x
-    simp only [Function.comp_apply, g, tpow, tpi]
-    rw [← Fintype.prod_fiberwise x (fun i => f w (x i))]
-    refine Finset.prod_congr rfl fun j _ => ?_
-    simp [show ∀ i : {i // x i = j}, x i.val = j from fun i => i.property,
-      wordType, Nat.card_eq_fintype_card]
+  have eq (w) : g w ∘ (@wordType X n) = tpow (f w) n := funext fun x => by
+    rw [Function.comp_apply, tpow, tpi, ← Fintype.prod_fiberwise x (fun i => f w (x i))]
+    exact Finset.prod_congr rfl fun j _ => by simp [g, wordType, Nat.card_eq_fintype_card,
+      show ∀ i : {i // x i = j}, x i.val = j from fun i => i.property]
   rw [← P.pow, ← eq]
-  refine P.hull_le _ ?_ (by simp [s]) ((L.supp_pow n).trans (by simp [s]))
-    (pow_nonneg hb n) ?_ (hull hS hg hz)
-  · rw [Fintype.card_fun, Fintype.card_fin]
-    exact (show 2 ≤ n+1 by omega).trans (Nat.le_self_pow Fintype.card_pos.ne' _)
-  · rintro _ ⟨w,hw,rfl⟩
-    rw [eq, P.pow]
-    exact pow_le_pow_left₀ (P.nonneg ..) (h w hw) n
+  refine P.hull_le _ ?_ (by simp) ((L.supp_pow n).trans (by simp))
+    (pow_nonneg hb n) (Set.forall_mem_image.2 fun w hw => ?_) (hull hS hg hz)
+  · simpa using (show 2 ≤ n+1 by omega).trans (Nat.le_self_pow Fintype.card_pos.ne' _)
+  simpa only [eq, P.pow] using pow_le_pow_left₀ (P.nonneg ..) (h w hw) n
 
 theorem disk (L : Layout Plane X) {c : ℂ} {r : ℝ} (hr : 0 < r) {f : ℂ → X → ℂ}
     (hf : DiffContOnCl ℂ f (Metric.ball c r))

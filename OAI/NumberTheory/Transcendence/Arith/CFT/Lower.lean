@@ -366,12 +366,9 @@ public lemma lower_of_local
     (ck : ∃ s : Set Nat.Primes, s.Finite ∧ Idele.Clears K s)
     (cl : ∃ s : Set Nat.Primes, s.Finite ∧ Idele.Clears L s) :
     NormBoundAt K L := by
-  obtain ⟨k,hfk,hck⟩ := ck
-  obtain ⟨l,hfl,hcl⟩ := cl
-  let r := {w : FinPlace L | w.relE (algebraMap K L) ≠ 1}
-  have hr : r.Finite := FinPlace.eventually_relE _
-  let s := k ∪ l ∪ FinPlace.resPrime '' r
-  have hs := (hfk.union hfl).union (hr.image FinPlace.resPrime)
+  obtain ⟨⟨k, hfk, hck⟩, l, hfl, hcl⟩ := And.intro ck cl
+  let s := k ∪ l ∪ FinPlace.resPrime '' {w : FinPlace L | w.relE (algebraMap K L) ≠ 1}
+  have hs : s.Finite := (hfk.union hfl).union ((FinPlace.eventually_relE _).image FinPlace.resPrime)
   have he (w : FinPlace L) (hw : w.resPrime ∉ s) : w.relE (algebraMap K L) = 1 :=
     by_contra fun h ↦ hw (.inr ⟨w,h,rfl⟩)
   let z (v) : Above (algebraMap K L) v := Classical.ofNonempty
@@ -379,25 +376,19 @@ public lemma lower_of_local
   have hu : (Idele.normMap (algebraMap K L)).range = Idele.box U := by
     ext x
     rw [mem_norm_id, Idele.mem_box]
-    refine ⟨fun h v ↦ h _ _ (z v).property, fun h v w hv ↦ ?_⟩
-    rw [range_normMap_eq hv (z v).property]
-    exact h v
+    exact ⟨fun h v ↦ h _ _ (z v).property,
+      fun h v w hv ↦ (range_normMap_eq hv (z v).property).symm ▸ h v⟩
   have ho (v) (hv : v ∉ places K s) : v.subgroup ≤ U v := by
     obtain (_|v) := v
     · exact (hv trivial).elim
     unfold U
     obtain ⟨w,hw⟩ := FinPlace.comap_surjective (algebraMap K L) v
     rw [range_normMap_eq (z (fin v)).property (FinPlace.over hw)]
-    refine units_unram _ _ _ (he w ?_)
-    rw [← FinPlace.resPrime_comap (algebraMap K L), hw]
-    exact hv
-  refine ⟨?_, mem_norm_id, ?_, index_local⟩
-  · rw [hu]
-    exact Idele.isOpen_box (fun v ↦ open_local _ _ _)
-      ((places_finite hs).eventually_cofinite_notMem.mono ho)
-  intro _
-  exact global_index hs (hck.mono (fun _ h ↦ .inl (.inl h)))
-    (hcl.mono (fun _ h ↦ .inl (.inr h))) he z U hu (fun v ↦ index_local _ _ _) ho
+    exact units_unram _ _ _ (he w (by rwa [← FinPlace.resPrime_comap (algebraMap K L), hw]))
+  exact ⟨hu ▸ Idele.isOpen_box (fun v ↦ open_local _ _ _)
+      ((places_finite hs).eventually_cofinite_notMem.mono ho), mem_norm_id,
+    global_index hs (hck.mono (fun _ h ↦ .inl (.inl h)))
+      (hcl.mono (fun _ h ↦ .inl (.inr h))) he z U hu (fun v ↦ index_local _ _ _) ho, index_local⟩
 
 
 public theorem NormBound.assemblyStep : NormBound := by
