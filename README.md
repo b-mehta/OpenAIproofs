@@ -34,6 +34,31 @@ nothing from openai/math.
 axioms, in the format the
 [comparator](https://github.com/leanprover/comparator) tool reads.
 
+## Compared with the original release
+
+Building each target from scratch, with Mathlib prebuilt, against the same target in
+openai/math. Wall and CPU are seconds, peak is GiB, lines are the project `.lean` lines in
+the import closure of the target's solution and challenge modules.
+
+| target | wall: original / here | CPU: original / here | peak: original / here | lines: original / here |
+|---|--:|--:|--:|--:|
+| EffectiveABC | 98 / 89 | 2164 / 1524 (1.42x) | 9.6 / 7.6 | 117428 / 107825 |
+| ExtendedRiemannHypothesis | 320 / 156 | 4764 / 3184 (1.50x) | 13.6 / 9.9 | 199900 / 170753 |
+| Schanuel | out of memory at 90 GiB / 212 | not finished / 5885 | over 90 / 11.3 | 1409441 / 347749 |
+| EffectiveVojta | 407 / 131 | 6193 / 3186 (1.94x) | 18.8 / 8.9 | 298996 / 196310 |
+| Beal | 391 / 295 | 4409 / 3184 (1.38x) | 15.6 / 14.1 | 176207 / 174314 |
+| FermatLastTheorem | 370 / 301 | 4341 / 3182 (1.36x) | 15.8 / 13.7 | 176243 / 174350 |
+| all six together | not buildable (Schanuel) / 634 | not buildable / 12914 | not buildable / 20.4 | 1717118 / 663075 |
+
+The whole upstream library is 211584 modules and about 37.8 million lines; this repository is
+3984 modules and 661692 lines.
+
+Measured on one machine with 32 logical CPUs and 123 GB of RAM. Original: openai/math on
+Lean 4.34.1, commit `0a7d702ba` for the first four targets and `d8a83e95f` for Beal and
+FermatLastTheorem. Here: Lean 4.36.0, times measured at `7c29c9e8`, lines counted at the
+current commit. The machine was shared during the runs here, which inflates their wall times;
+CPU time and peak memory are the steadier comparison. Means of 2 to 5 runs.
+
 ## Building
 
 ```sh
