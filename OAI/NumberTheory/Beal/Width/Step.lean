@@ -18,10 +18,6 @@ public import OAI.NumberTheory.Beal.ScaledModel
 public import OAI.NumberTheory.Beal.ScaledModel.Series
 import OAI.NumberTheory.Beal.SectorTap.Interpolation
 public import OAI.NumberTheory.Beal.Segre.Coefficients
-public import OAI.NumberTheory.Beal.Width.Algebra
-public import OAI.NumberTheory.Beal.Width.Low
-import OAI.NumberTheory.Beal.Width.Prefixes
-public import OAI.NumberTheory.Beal.Width.Setup
 public import OAI.NumberTheory.Beal.Width.Shape
 public import OAI.NumberTheory.Beal.WindowPrice.Test
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs

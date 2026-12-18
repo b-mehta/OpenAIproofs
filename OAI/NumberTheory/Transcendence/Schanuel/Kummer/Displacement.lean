@@ -1,5 +1,7 @@
 module
 
+public import OAI.NumberTheory.Transcendence.Torsion.ZHat
+public import OAI.NumberTheory.Transcendence.Shared.ModCyc
 public import OAI.NumberTheory.Transcendence.Torsion.Tate
 
 /-!

@@ -4,6 +4,7 @@ public import OAI.NumberTheory.ABC.Effective.Line.DerivativeBound
 public import OAI.NumberTheory.ABC.Effective.Line.ValuationBounds
 import OAI.NumberTheory.ABC.Effective.Line.GaussDerivation
 import OAI.NumberTheory.ABC.Witt.WeightsBasic
+public import OAI.NumberTheory.ABC.Polar.Retraction
 
 namespace OAI.NumberTheory.ABC.Effective.Line
 
@@ -17,7 +18,7 @@ variable {t : Γ}
 
 private noncomputable def data [CharP K p] (M : ℕ)
     (v : LogValuation (WP σ s K) Γ) (hv : BaseGeneric v) (ht : 0 ≤ t)
-    (hX : ∀ i, v (X i) ≤ ↑(wtNat p i • t)) :
+    (hX : ∀ i, v (X i) ≤ ↑(Polar.genWeight p i • t)) :
     Valued.Data σ s M p K Γ where
   t := ↑t
   nonneg := by exact_mod_cast ht

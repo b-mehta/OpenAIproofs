@@ -1,7 +1,8 @@
 module
 
-public import OAI.Analysis.Harmonic.ThreeCircles
+public import OAI.Analysis.Harmonic.Poisson
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
+public import OAI.Analysis.Harmonic.ThreeCircles
 
 /-!
 # Composition

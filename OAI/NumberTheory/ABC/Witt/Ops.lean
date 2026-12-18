@@ -62,7 +62,7 @@ private def rees (w : τ → ℝ) :
 
 variable [Fact p.Prime]
 
-private theorem mem_witt_subring {A : Type*} [CommRing A] (S : Subring A) (z : W p s A) :
+public theorem mem_witt_subring {A : Type*} [CommRing A] (S : Subring A) (z : W p s A) :
     z ∈ (W.map S.subtype).range ↔ ∀ j, z.slot j ∈ S := by
   constructor
   · rintro ⟨x,rfl⟩ j; exact (x.slot j).property

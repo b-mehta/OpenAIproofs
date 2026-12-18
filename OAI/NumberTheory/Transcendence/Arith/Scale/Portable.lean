@@ -1,9 +1,12 @@
 module
 
+public import OAI.NumberTheory.Transcendence.Shared.ExpScale
+public import OAI.NumberTheory.Transcendence.Arith.AlgHeight.Defs
+import OAI.NumberTheory.Transcendence.Arith.AlgHeight.Operations
 public import OAI.NumberTheory.Transcendence.Arith.Scale.Basic
-public import OAI.NumberTheory.Transcendence.Shared.HeightScale
 import OAI.NumberTheory.Transcendence.Arith.Galois
 import OAI.NumberTheory.Transcendence.Arith.AlgHeight.Basic
+public import OAI.NumberTheory.Transcendence.Shared.HeightScale
 
 /-!
 # Light sequences with bounded algebraic degree

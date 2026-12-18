@@ -3,18 +3,16 @@ module
 public import OAI.NumberTheory.ABC.Effective.Statement
 public import OAI.NumberTheory.ABC.Effective.Rational.Case
 import OAI.NumberTheory.ABC.Rational.Deduction
+public import OAI.Analysis.RealBounds
 
 noncomputable section
 namespace OAI.NumberTheory.ABC.Effective.Rational
 
 open Real ABC.Rational
 
-private lemma half_log : 1 / 2 ≤ log 2 := by
-  linarith only [one_sub_inv_le_log_of_pos (show (0 : ℝ) < 2 by norm_num)]
-
 private lemma log_pow2 (n : ℕ) : (n : ℝ) / 2 ≤ log ((2 ^ n : ℕ) : ℝ) := by
   rw [Nat.cast_pow, Nat.cast_ofNat, log_pow]
-  simpa only [mul_one_div] using mul_le_mul_of_nonneg_left half_log (Nat.cast_nonneg n)
+  simpa only [mul_one_div] using mul_le_mul_of_nonneg_left OAI.Analysis.half_le_log_two (Nat.cast_nonneg n)
 
 private lemma length {η : ℝ} (hη : 0 < η) (hη' : η ≤ 1) :
     ∃ s : ℕ, 10 ^ 10 ≤ s ∧ 40 ≤ η / 100 * log s ∧ s ^ 7 ≤ wittLength η := by

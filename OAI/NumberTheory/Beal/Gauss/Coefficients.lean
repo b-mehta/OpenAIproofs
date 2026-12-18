@@ -7,7 +7,6 @@ import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Sum
 import OAI.NumberTheory.Transcendence.Shared.MvPolynomial.Support
 public import OAI.NumberTheory.Beal.Cone.PriceModel
 public import OAI.NumberTheory.Beal.Gauss.Lift
-public import OAI.NumberTheory.Beal.Gauss.Monomial
 public import OAI.NumberTheory.Beal.Gauss.PriceAt
 public import OAI.NumberTheory.Beal.Gauss.System
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Basic

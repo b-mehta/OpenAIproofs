@@ -12,8 +12,8 @@ public import OAI.NumberTheory.Beal.Rate.Pair
 public meta import OAI.NumberTheory.Beal.Rate.Pair
 public meta import Lean.Elab.Tactic.ElabTerm
 public import OAI.NumberTheory.Beal.Rate
-public import OAI.NumberTheory.Beal.Rate.Ladder
 public import OAI.NumberTheory.Beal.Rate.Upper
+public import OAI.Algebra.RealCast
 
 /-!
 # Rates tactic
@@ -457,26 +457,26 @@ private def Config.hint (cfg : Config) (h : Hint) : Build Unit := do
   match h.c.rel with
   | .eq =>
     let heq := match ty with
-      | .nat => ap ``Helper.nToEq #[x, y, h.pr]
+      | .nat => ap ``OAI.Algebra.RealCast.natEq #[x, y, h.pr]
       | .real => h.pr
     let args := #[rx.real, ry.real, heq]
-    propagateLe cfg.s rx ry (ap ``Helper.eqToLe args)
-    propagateLe cfg.s ry rx (ap ``Helper.eqToGe args)
+    propagateLe cfg.s rx ry (ap ``OAI.Algebra.RealCast.eqLe args)
+    propagateLe cfg.s ry rx (ap ``OAI.Algebra.RealCast.eqGe args)
   | .le =>
     let hle := match ty with
-      | .nat => ap ``Helper.nToLe #[x, y, h.pr]
+      | .nat => ap ``OAI.Algebra.RealCast.natLe #[x, y, h.pr]
       | .real => h.pr
     propagateLe cfg.s rx ry hle
   | .lt =>
     match ty with
     | .real =>
-      propagateLe cfg.s rx ry (ap ``Helper.toLe #[x, y, h.pr])
+      propagateLe cfg.s rx ry (ap ``OAI.Algebra.RealCast.weaken #[x, y, h.pr])
     | .nat =>
       let hle := ap ``Nat.le_of_lt #[x, y, h.pr]
-      propagateLe cfg.s rx ry (ap ``Helper.nToLe #[x, y, hle])
+      propagateLe cfg.s rx ry (ap ``OAI.Algebra.RealCast.natLe #[x, y, hle])
       let sx := ap ``Nat.succ #[x]
       let rsx ← parse sx
-      propagateLe cfg.s rsx ry (ap ``Helper.nToLe #[sx, y, h.pr])
+      propagateLe cfg.s rsx ry (ap ``OAI.Algebra.RealCast.natLe #[sx, y, h.pr])
 
 private def update (s : Expr) (step : Rule) (changed : Bool) (t : Table) : Bool × Table :=
   let a := t[step.out.idx]!
@@ -501,13 +501,13 @@ private def finish (s : Expr) (ty : Ty) (rel : Rel) (x y : Ref)
     | .le => prove x y false
     | .lt => prove x y true
     | .eq =>
-      some (ap ``Helper.eqOfLe #[x.real, y.real, ← prove x y false, ← prove y x false])
+      some (ap ``OAI.Algebra.RealCast.antisymm #[x.real, y.real, ← prove x y false, ← prove y x false])
   if ty == .real then
     some pr
   else
     let nm := match rel with
-      | .le => ``Helper.nOfLe
-      | .lt => ``Helper.nOfLt
+      | .le => ``OAI.Algebra.RealCast.natOfLe
+      | .lt => ``OAI.Algebra.RealCast.natOfLt
       | .eq => ``Helper.nOfEq
     some (ap nm #[x.x, y.x, pr])
 

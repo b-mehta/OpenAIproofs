@@ -6,7 +6,6 @@ import OAI.NumberTheory.Beal.Jets.FontaineDual
 import OAI.NumberTheory.Beal.Jets.PrismSeparation
 import OAI.NumberTheory.Beal.Jets.FontaineBase
 public import OAI.NumberTheory.Beal.Jets.Prism
-import OAI.NumberTheory.Beal.Jets.PrismTensor
 
 noncomputable section
 set_option autoImplicit false

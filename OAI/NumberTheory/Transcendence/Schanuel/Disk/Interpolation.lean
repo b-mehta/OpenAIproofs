@@ -1,12 +1,18 @@
 module
 
-public import OAI.NumberTheory.Transcendence.Schanuel.Disk.HolomorphicFamilies
+public import OAI.NumberTheory.Transcendence.Schanuel.Disk.Maximum
+public import OAI.Analysis.Harmonic.CircleMeasure
+import Mathlib.Analysis.SumIntegralComparisons
+public import OAI.Analysis.Harmonic.Poisson
+public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.PushPull
+public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.TensorMaps
+public import OAI.NumberTheory.Transcendence.Shared.AnalyticMatrix
 public import OAI.NumberTheory.Transcendence.Schanuel.Disk.System
 public import OAI.NumberTheory.Transcendence.Schanuel.Window.Support
 import OAI.NumberTheory.Transcendence.Schanuel.Window.Average
 import OAI.NumberTheory.Transcendence.Schanuel.Circuit.Retraction
-import OAI.Analysis.Harmonic.Composition
 public import OAI.Analysis.Harmonic.Composition
+public import OAI.NumberTheory.Transcendence.Schanuel.Disk.HolomorphicFamilies
 
 /-!
 # Disk interpolation for Schanuel

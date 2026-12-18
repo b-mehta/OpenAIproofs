@@ -10,7 +10,6 @@ import OAI.NumberTheory.Beal.Pair.Height
 import OAI.NumberTheory.Beal.Pair.Fifth
 import OAI.NumberTheory.Beal.Pair.Rectangles
 import Mathlib.NumberTheory.FLT.Four
-import OAI.NumberTheory.Beal.Pair.Ranges
 import OAI.NumberTheory.Beal.Pair.SieveProof
 public import OAI.NumberTheory.Beal.PrimitiveSum
 

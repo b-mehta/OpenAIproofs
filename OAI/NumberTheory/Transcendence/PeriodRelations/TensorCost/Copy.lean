@@ -102,7 +102,7 @@ lemma cost_cut (e : Sep L S t z) (ht : Cost v L t c)
   obtain ⟨f, hf, he⟩ := e
   have := hn.to_subtype
   let g (p : X × (S → AddChar (ZMod N) ℂ)) := ∏ i, p.2 i (f i p.1)
-  have hg : (L.prod (broadcast S _)).Pure g := by
+  have hg : (L.prod (OAI.NumberTheory.Transcendence.Tensor.broadcast S _)).Pure g := by
     refine Layout.pure_prod fun i _ => Layout.At.pure (s := i.val) (fun p q h => ?_)
     rw [h.2 i rfl, hf i _ _ h.1]
   rw [show Real.logb 2 N = bits (AddChar (ZMod N) ℂ) by
@@ -291,7 +291,7 @@ lemma encode {A : Type} [Finite A] (R : Set A) (h n : ℕ) (hh : R.ncard ≤ h) 
 lemma copy {A : Type} [Finite A] [Nonempty A] (hv : v.Good) (ht : Cost v L t c)
     {f : X → A} (hS : S.Nonempty) (hr : readable L t f S)
     {h : ℕ} (hh : (f '' Function.support t).ncard ≤ h) (T : Finset Plane) :
-    Cost v (L.prod (broadcast T A)) (extended t f T)
+    Cost v (L.prod (OAI.NumberTheory.Transcendence.Tensor.broadcast T A)) (extended t f T)
       (c + (v.overhead (S ∪ T) - v.overhead S) * Real.logb 2 h) := by
   let R := f '' Function.support t
   rcases R.eq_empty_or_nonempty with he|hne
@@ -314,7 +314,7 @@ lemma copy {A : Type} [Finite A] [Nonempty A] (hv : v.Good) (ht : Cost v L t c)
   apply (Cost.payback S (Fin (h^n))).mp
   obtain ⟨p, hp', heq⟩ := encode R h n hh
   let Z := (Fin n → X × (T → A)) × (S → Fin (h^n))
-  let M := ((L.prod (broadcast T A)).pow n).prod (broadcast S (Fin (h^n)))
+  let M := ((L.prod (OAI.NumberTheory.Transcendence.Tensor.broadcast T A)).pow n).prod (OAI.NumberTheory.Transcendence.Tensor.broadcast S (Fin (h^n)))
   let a (x : Z) i := (x.1 i).1
   have ha : M.Local (L.pow n) a := fun _ _ _ e i => (e.1 i).1
   let f' (x : Z) := p (fun i => f (a x i))

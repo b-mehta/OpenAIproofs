@@ -1,6 +1,7 @@
 module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.MovingFlags.Weights
+public import OAI.Analysis.RealBounds
 
 /-!
 # Weight shift sizes
@@ -34,8 +35,6 @@ lemma radius_add (R w : ℕ) (k : ℝ) :
 lemma radius_mono {R R' : ℕ} (h : R ≤ R') (k : ℝ) :
     radius R k ≤ radius R' k := Nat.mul_le_mul_left _ h
 
-private lemma L : 0 < Real.log 2 := Real.log_pos (by norm_num)
-
 lemma tick_tendsto :
     Tendsto (fun k => tick k * Real.log 2 / Real.log k) atTop (𝓝 1) := by
   let f (k : ℝ) := Real.log k + Real.log (Real.log k)
@@ -43,7 +42,7 @@ lemma tick_tendsto :
     Real.tendsto_log_atTop.atTop_add_atTop
       (Real.tendsto_log_atTop.comp Real.tendsto_log_atTop)
   have ht : Tendsto (fun k => tick k / (f k / Real.log 2)) atTop (𝓝 1) :=
-    tendsto_nat_ceil_div_atTop.comp (hf.atTop_div_const L)
+    tendsto_nat_ceil_div_atTop.comp (hf.atTop_div_const OAI.Analysis.zero_lt_log_two)
   have hu : Tendsto (fun k => f k / Real.log k) atTop (𝓝 1) := by
     refine Tendsto.congr' ?_ (show Tendsto (fun k =>
       1 + Real.log (Real.log k) / Real.log k) _ (𝓝 1) from ?_)
@@ -78,7 +77,7 @@ lemma power_lower (c : ℝ) : ∀ᶠ k in atTop, c * k ≤ (2 : ℝ) ^ tick k :=
   have hk₀ : 0 < k := one_pos.trans hk
   refine (mul_le_mul_of_nonneg_right hk' hk₀.le).trans ?_
   rw [mul_comm, ← Real.log_le_log_iff (mul_pos hk₀ (Real.log_pos hk)) (by positivity),
-    Real.log_mul hk₀.ne' (Real.log_pos hk).ne', Real.log_pow, ← div_le_iff₀ L]
+    Real.log_mul hk₀.ne' (Real.log_pos hk).ne', Real.log_pow, ← div_le_iff₀ OAI.Analysis.zero_lt_log_two]
   exact Nat.le_ceil _
 
 lemma power_tendsto : Tendsto (fun k => (2 : ℝ) ^ tick k) atTop atTop := by
@@ -154,17 +153,17 @@ lemma radius_lower (c : ℝ) :
   filter_upwards [(radius_tendsto R).eventually (le_mem_nhds hR),
     eventually_gt_atTop (1 : ℝ)] with k hk hk'
   rw [Nat.ceil_le]
-  apply le_of_mul_le_mul_right _ L
+  apply le_of_mul_le_mul_right _ OAI.Analysis.zero_lt_log_two
   rw [mul_right_comm]
   exact (le_div_iff₀ (Real.log_pos hk')).mp hk
 
 lemma band_upper (R : ℕ) : ∀ᶠ k in atTop, (band R k : ℝ) ≤ k := by
   have h := (band_tendsto R).mul Real.isLittleO_log_id_atTop.tendsto_div_nhds_zero
   rw [mul_zero] at h
-  filter_upwards [h.eventually (ge_mem_nhds L), eventually_gt_atTop (1 : ℝ)] with k hk hk'
+  filter_upwards [h.eventually (ge_mem_nhds OAI.Analysis.zero_lt_log_two), eventually_gt_atTop (1 : ℝ)] with k hk hk'
   rw [← mul_div_assoc, div_mul_cancel₀ _ (Real.log_pos hk').ne',
     div_le_iff₀ (show 0 < id k from one_pos.trans hk'), mul_comm (Real.log 2)] at hk
-  exact le_of_mul_le_mul_right hk L
+  exact le_of_mul_le_mul_right hk OAI.Analysis.zero_lt_log_two
 
 lemma start_ratio (R v w : ℕ) (K : LogScale u) (N : ι → ℕ) :
     seqGerm u (fun i =>

@@ -4,12 +4,9 @@ public import OAI.NumberTheory.Beal.Cone.Costs
 public import OAI.NumberTheory.Beal.Degree.Power
 public import OAI.NumberTheory.Beal.Bose.Cost
 public import OAI.NumberTheory.Beal.Cone.AtSite
-public import OAI.NumberTheory.Beal.Cone.Body
 public import OAI.NumberTheory.Beal.Cone.Leg
 public import OAI.NumberTheory.Beal.Cone.Price
 public import OAI.NumberTheory.Beal.Cone.PriceModel
-public import OAI.NumberTheory.Beal.Cone.Separation
-public import OAI.NumberTheory.Beal.Cone.Tap
 public import OAI.NumberTheory.Transcendence.Tensor.Price
 
 public section

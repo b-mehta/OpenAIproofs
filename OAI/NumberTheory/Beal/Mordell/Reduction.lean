@@ -2,7 +2,6 @@ module
 
 public import OAI.NumberTheory.Beal.Mordell.Equations
 import Mathlib.NumberTheory.Modular
-public import OAI.NumberTheory.Beal.Mordell.Cubic
 
 /-!
 # Reduction of binary cubic forms

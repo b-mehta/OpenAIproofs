@@ -12,8 +12,8 @@ namespace OAI.NumberTheory.Transcendence.Tensor.WireGeometry
 open Filter Topology
 
 abbrev W (X : Type) := wire X ℂ
-abbrev wl {S : Type} := @Layout.wire S
-abbrev Quad (X Y : Type) := (X × X) × (Y × Y)
+public abbrev wl {S : Type} := @Layout.wire S
+public abbrev Quad (X Y : Type) := (X × X) × (Y × Y)
 def rev {X Y : Type} (q : Quad X Y) : Quad X Y := (q.1, q.2.swap)
 
 variable {X Y R R' : Type}
@@ -65,7 +65,7 @@ theorem shifted (t u δ : ℝ) (ht : 0 < t) (hu : 0 < u)
     by_cases he : a = b <;> by_cases he' : i = j <;>
       simpa [W, wire, Cut.eval, rev, Factors.entry, he, he'] using congrArg (Int.cast : ℤ → ℂ) (hF i j a b).symm
 
-theorem nonempty_of_bits_eq {x : ℝ} {n : ℕ} (hn : 0 < n) (hx : 0 < x)
+public theorem nonempty_of_bits_eq {x : ℝ} {n : ℕ} (hn : 0 < n) (hx : 0 < x)
     (he : bits X = x * n) : Nonempty X := by
   by_contra! he'
   rw [bits_subsingleton] at he

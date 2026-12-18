@@ -2,18 +2,14 @@ module
 public import OAI.NumberTheory.Beal.Cone.Back
 import OAI.NumberTheory.Beal.Cone.Convexity
 import OAI.NumberTheory.Beal.Cone.Slide
-public import OAI.NumberTheory.Beal.Cone.Body
+public import OAI.NumberTheory.Beal.Cone.AtSite
 import OAI.NumberTheory.Beal.Cone.Costs
 public import OAI.NumberTheory.Beal.Cone.Environment
-public import OAI.NumberTheory.Beal.Cone.Frame
 public import OAI.NumberTheory.Beal.Cone.Geometry
 public import OAI.NumberTheory.Beal.Cone.Ordinary
 public import OAI.NumberTheory.Beal.Cone.Price
 public import OAI.NumberTheory.Beal.Cone.PriceModel
-public import OAI.NumberTheory.Beal.Cone.Rear
 public import OAI.NumberTheory.Beal.Cone.Sector
-public import OAI.NumberTheory.Beal.Cone.Separation
-public import OAI.NumberTheory.Beal.Cone.Tap
 public import OAI.NumberTheory.Transcendence.Tensor.Flat.Defs
 public import OAI.NumberTheory.Transcendence.Tensor.Price
 

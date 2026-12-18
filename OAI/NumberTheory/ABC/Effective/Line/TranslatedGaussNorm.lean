@@ -5,6 +5,7 @@ public import OAI.RingTheory.LogValuation.Gauss
 import OAI.NumberTheory.ABC.Witt.Determinant
 import OAI.NumberTheory.ABC.Effective.Line.Tangent
 import OAI.NumberTheory.ABC.Witt.TranslateBounds
+public import OAI.NumberTheory.ABC.Polar.Retraction
 
 @[expose] public section
 noncomputable section
@@ -16,18 +17,15 @@ open ABC.Witt ABC.Zero OAI.RingTheory MvPolynomial
 variable {σ K Γ : Type*} [Field K] [AddCommGroup Γ] [LinearOrder Γ] [IsOrderedAddMonoid Γ]
 variable {s : ℕ} (p : ℕ)
 
-/-- Integral version of `wt`. -/
-def wtNat (i : σ × Fin s) : ℕ := p ^ i.2.val
-
 lemma cast_weight_wtNat (m : σ × Fin s →₀ ℕ) :
-    (Finsupp.weight (wtNat p) m : ℝ) = Finsupp.weight (wt p) m := by
+    (Finsupp.weight (Polar.genWeight p) m : ℝ) = Finsupp.weight (wt p) m := by
   unfold wt
-  simp [← ABC.Witt.weight_natCast, wtNat]
+  simp [← ABC.Witt.weight_natCast, Polar.genWeight]
 
 /-- Log radius for each increment variable: `-p^j b` for slot `j`, enlarged to zero
 from slot `n` on. -/
 def radius (b : Γ) (n : ℕ) (i : σ × Fin s) : Γ :=
-  if i.2.val < n then wtNat p i • (-b) else 0
+  if i.2.val < n then Polar.genWeight p i • (-b) else 0
 
 lemma radius_nonpos {b : Γ} (hb : 0 ≤ b) (n : ℕ) (i : σ × Fin s) :
     radius p b n i ≤ 0 := by
@@ -43,13 +41,13 @@ lemma weight_radius_nonpos {b : Γ} (hb : 0 ≤ b) (n : ℕ) (m : σ × Fin s �
 
 omit [LinearOrder Γ] [IsOrderedAddMonoid Γ] in
 lemma weight_wtNat_smul (t : Γ) (m : σ × Fin s →₀ ℕ) :
-    Finsupp.weight (fun i => wtNat p i • t) m = Finsupp.weight (wtNat p) m • t := by
+    Finsupp.weight (fun i => Polar.genWeight p i • t) m = Finsupp.weight (Polar.genWeight p) m • t := by
   simp [Finsupp.weight_apply, Finsupp.sum, Finset.sum_smul, mul_smul]
 
 omit [LinearOrder Γ] [IsOrderedAddMonoid Γ] in
 lemma weight_radius (b : Γ) (m : σ × Fin s →₀ ℕ) :
-    Finsupp.weight (radius p b s) m = -(Finsupp.weight (wtNat p) m • b) := by
-  have he : radius (σ := σ) p b s = fun i : σ × Fin s => wtNat p i • (-b) := by
+    Finsupp.weight (radius p b s) m = -(Finsupp.weight (Polar.genWeight p) m • b) := by
+  have he : radius (σ := σ) p b s = fun i : σ × Fin s => Polar.genWeight p i • (-b) := by
     ext i
     rw [radius, ite_eq_left i.2.isLt]
   rw [he, weight_wtNat_smul, smul_neg]
@@ -164,9 +162,9 @@ lemma trivial_mvGauss_le (hv : BaseGeneric v) {w : σ × Fin s → Γ} {c : With
 
 omit [Fact p.Prime] in
 lemma val_le_of_degree (hv : BaseGeneric v) {t : Γ} (ht : 0 ≤ t)
-    (hX : ∀ i, v (X i) ≤ ↑(wtNat p i • t)) {f : WP σ s K} {d : ℕ}
+    (hX : ∀ i, v (X i) ≤ ↑(Polar.genWeight p i • t)) {f : WP σ s K} {d : ℕ}
     (hf : Deg (wt p) d f) : v f ≤ ↑(d • t) := by
-  have h : v ≤ (v.comap C).mvGauss (fun i => wtNat p i • t) :=
+  have h : v ≤ (v.comap C).mvGauss (fun i => Polar.genWeight p i • t) :=
     (LogValuation.le_mvGauss_iff _ _).mpr ⟨le_rfl, hX⟩
   refine (h f).trans (trivial_mvGauss_le v hv ?_)
   intro m hm
@@ -176,7 +174,7 @@ lemma val_le_of_degree (hv : BaseGeneric v) {t : Γ} (ht : 0 ≤ t)
   exact hf m hm
 
 lemma μ_le_of_degree (hv : BaseGeneric v) (hb : 0 ≤ b) {t : Γ} (ht : 0 ≤ t)
-    (hX : ∀ i, v (X i) ≤ ↑(wtNat p i • t)) {f : WP σ s K} {d : ℕ}
+    (hX : ∀ i, v (X i) ≤ ↑(Polar.genWeight p i • t)) {f : WP σ s K} {d : ℕ}
     (hf : Deg (wt p) d f) (n : ℕ) : μ p v b n f ≤ ↑(d • t) :=
   μ_le p v b hb fun m => val_le_of_degree p v hv ht hX (degree_invDeriv p hf m)
 

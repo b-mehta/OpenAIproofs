@@ -27,20 +27,6 @@ lemma width_shift (s : Finset Plane) (z : Plane) :
   ext
   simp only [Finset.mem_add, Finset.mem_singleton, Finset.mem_image, exists_eq_left]
 
-open Cap MeasureTheory in
-lemma width_scale (s : Finset Plane) {g : ℝ} (hg : 0 ≤ g) :
-    width (s.image (g • ·)) = g * width s := by
-  rcases s.eq_empty_or_nonempty with rfl|hs
-  · simp [PeriodRelations.TensorCost.width_empty]
-  rw [width_eq, width_eq, mul_left_comm g, ← integral_const_mul g]
-  congr 1
-  apply integral_congr_ae
-  refine .of_forall fun x => ?_
-  change support _ x = g * support s x
-  rw [support, support, dite_eq_left hs, dite_eq_left (hs.image _), Finset.sup'_image,
-    Finset.mul₀_sup' hg]
-  simp [real_inner_smul_left]
-
 namespace Thermal
 variable {t u g : ℝ}
 
@@ -94,7 +80,7 @@ def translate (P : Thermal t) (z : Plane) : Thermal t :=
 def dilate (P : Thermal t) (hg : 0 < g) (hu : u = g * t) : Thermal u :=
   P.resize hg hu (g⁻¹ • ·)
     (fun a b => by rw [dist_smul₀, Real.norm_of_nonneg (inv_pos.mpr hg).le])
-    (fun s => width_scale s (inv_pos.mpr hg).le)
+    (fun s => Tensor.Flat.width_image_smul s (inv_pos.mpr hg).le)
 
 variable {X : Type} [Finite X] [Nonempty X]
 

@@ -86,4 +86,8 @@ structure Width (A : Set S) (w : ℝ) : Prop where
     (X : Type) [Finite X] :
     TP (Layout.shared f X) (shared I X ℂ) (w * bits X)
 
+/-- Leg layout for an agreement tensor. -/
+abbrev broadcast (S : Finset Plane) (A : Type) :=
+  Layout.shared (fun x : S => (x : Plane)) A
+
 end OAI.NumberTheory.Transcendence.Tensor

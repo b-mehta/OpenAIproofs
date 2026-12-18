@@ -5,6 +5,7 @@ import Mathlib.Analysis.Normed.Module.Normalize
 import Mathlib.MeasureTheory.Integral.Gamma
 import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.Topology.ContinuousMap.Compact
+import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Geometry.Axis
 
 noncomputable section
 
@@ -51,9 +52,6 @@ lemma width_inc_eq {A : Finset Plane} (hA : A.Nonempty) (S : Finset Plane) (v : 
     rw [eq]
   · rw [max_eq_right (sub_nonpos.mpr hge), max_eq_right (sub_nonpos.mpr (hge.trans hle))]
 
-lemma inner_plane (u v : Plane) : ⟪u, v⟫ = u 0 * v 0 + u 1 * v 1 := by
-  simp [PiLp.inner_apply, Fin.sum_univ_two, mul_comm]
-
 lemma cone {a u : Plane} {δ ε s : ℝ} (hδ : 0 < δ) (hs : |s| = 1)
     (hl : ⟪u, a⟫ < ⟪u, a + δ • !₂[s, ε]⟫)
     (hr : ⟪u, a + δ • !₂[2 * s, (0 : ℝ)]⟫ < ⟪u, a + δ • !₂[s, ε]⟫) :
@@ -62,7 +60,7 @@ lemma cone {a u : Plane} {δ ε s : ℝ} (hδ : 0 < δ) (hs : |s| = 1)
   rw [inner_add_right, real_inner_smul_right, inner_add_right, real_inner_smul_right,
     add_lt_add_iff_left, mul_lt_mul_iff_right₀ hδ] at hr
   replace hl := pos_of_mul_pos_right hl hδ.le
-  simp [inner_plane] at hl hr
+  simp [plane_inner] at hl hr
   rw [← mul_one |u 0|, ← hs, ← abs_mul, abs_lt]
   constructor <;> linarith
 
@@ -82,7 +80,7 @@ lemma dominate {S : Finset Plane} (hS : Controls S) (a : Plane) (ha : 0 < a 1) :
         gcongr
         exact (hM ⟨x, hx, rfl⟩).trans (le_add_of_nonneg_right zero_le_one)
       _ ≤ _ := hu.le
-  rw [inner_plane, inner_plane]
+  rw [plane_inner, plane_inner]
   linear_combination h + u 1 * hS.lower x hx
 
 /-- Cone increment equality on the pair `a,b`. -/

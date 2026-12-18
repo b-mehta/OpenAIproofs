@@ -1,12 +1,19 @@
 module
 
-public import OAI.NumberTheory.Transcendence.MumfordTate.L.Space
+public import OAI.NumberTheory.Transcendence.Curves.Cover.Defs
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.Data.Matrix.Block
+public import Mathlib.RingTheory.PowerSeries.Basic
+public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.FieldTheory.Separable
+public import OAI.NumberTheory.Transcendence.Curves.Punctured
 public import OAI.NumberTheory.Transcendence.MumfordTate.M.RHRadial
 public import Mathlib.Analysis.Meromorphic.Basic
 import Mathlib.Algebra.Polynomial.Lifts
 import Mathlib.Algebra.Polynomial.Taylor
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.Complex.Liouville
+public import OAI.NumberTheory.Transcendence.MumfordTate.L.Space
 
 /-!
 # A ring of multivalued functions

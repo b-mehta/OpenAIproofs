@@ -1,7 +1,9 @@
 module
 
-public import OAI.NumberTheory.Transcendence.Shared.HullInverse
+public import OAI.NumberTheory.Transcendence.Shared.HullApprox
+public import Mathlib.Analysis.SpecificLimits.Normed
 public import OAI.NumberTheory.Transcendence.Curves.Localization.Defs
+public import OAI.NumberTheory.Transcendence.Shared.HullInverse
 
 @[expose] public section
 

@@ -5,7 +5,6 @@ import OAI.NumberTheory.Beal.Edwards.Verify
 import OAI.NumberTheory.Beal.Pair.SieveProof
 import Mathlib.Tactic.Ring
 public import OAI.NumberTheory.Beal.Edwards.Form
-import OAI.NumberTheory.Beal.Edwards.Search
 import OAI.NumberTheory.Beal.IntegerDifference
 import OAI.NumberTheory.Beal.Pair.Sieve
 

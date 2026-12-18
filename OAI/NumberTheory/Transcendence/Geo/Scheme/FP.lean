@@ -49,17 +49,12 @@ instance (f : X ⟶ Z) (g : Y ⟶ Z) [IsFP g] : IsFP (pullback.fst f g) where
 
 instance (f : X ⟶ Z) (g : Y ⟶ Z) [IsFP f] : IsFP (pullback.snd f g) where
 
-lemma lfp_of_comp (f : X ⟶ Y) (g : Y ⟶ Z)
-    [LocallyOfFinitePresentation (f ≫ g)] [LocallyOfFiniteType g] :
-    LocallyOfFinitePresentation f :=
-  LocallyOfFinitePresentation.of_comp f g
-
 lemma of_comp (f : X ⟶ Y) (g : Y ⟶ Z) [IsFP (f ≫ g)]
     [QuasiSeparated g] [LocallyOfFiniteType g] :
     IsFP f where
   toQuasiCompact := QuasiCompact.of_comp f g
   toQuasiSeparated := QuasiSeparated.of_comp f g
-  toLocallyOfFinitePresentation := lfp_of_comp f g
+  toLocallyOfFinitePresentation := LocallyOfFinitePresentation.of_comp f g
 
 end IsFP
 

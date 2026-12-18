@@ -1,8 +1,10 @@
 module
 
+import Mathlib.Algebra.Algebra.Hom.Rat
+public import OAI.NumberTheory.Transcendence.Arith.Adelic.Defs
 public import OAI.NumberTheory.Transcendence.Arith.AlgHeight.Degree
-public import OAI.NumberTheory.Transcendence.Arith.Adelic.Basic
 import OAI.NumberTheory.Transcendence.Arith.Place.Product
+public import OAI.NumberTheory.Transcendence.Arith.Adelic.Basic
 
 /-!
 # Local estimates and the product formula for embeddings

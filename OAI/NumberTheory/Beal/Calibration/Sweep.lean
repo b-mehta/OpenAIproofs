@@ -7,7 +7,6 @@ public import OAI.NumberTheory.Beal.JetBounds.JetLaws
 import OAI.NumberTheory.Beal.Calibration.SweepTag
 import OAI.NumberTheory.Beal.Calibration.SweepNoise
 import OAI.NumberTheory.Beal.SectorTap.Sweep
-import OAI.NumberTheory.Beal.Calibration.SweepReduction
 public import OAI.NumberTheory.Beal.Cone.Environment
 public import OAI.NumberTheory.Beal.Rate
 public import OAI.NumberTheory.Beal.WindowPrice.TestPrice

@@ -4,8 +4,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Sector.Law
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Sector.Product
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Sector.Presentation
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Sector.Diagonal
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Sector.Comparison
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Sector.Kernel
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Sector.Placement
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Sector.Wire
 

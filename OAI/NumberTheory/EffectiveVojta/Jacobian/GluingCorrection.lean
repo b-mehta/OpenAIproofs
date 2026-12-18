@@ -7,6 +7,7 @@ import OAI.NumberTheory.EffectiveVojta.Jacobian.TargetSplitting
 import OAI.NumberTheory.ABC.Witt.Expand
 import OAI.NumberTheory.ABC.Witt.JetBasic
 import OAI.NumberTheory.Transcendence.Arith.Scl
+public import OAI.Algebra.ZModCast
 
 /-!
 # Correction of jet discrepancies
@@ -238,7 +239,7 @@ public theorem nonempty_jetAgreement (g : Scale B K H) (a : Augmented B K H) : N
     have ne : x none ≠ 0 := by
       rw [← a.decode_none x, hx]
       exact_mod_cast a.base_pos.ne'
-    refine ((a.jets _ good).and_eventually (eventually_cast_ne ne)).mono ?_
+    refine ((a.jets _ good).and_eventually (OAI.Algebra.eventually_intCast_ne_zero ne)).mono ?_
     rintro p ⟨⟨inst, discrepancy⟩, hp⟩
     exact ⟨inst, a.correct g hx hp F discrepancy⟩
 

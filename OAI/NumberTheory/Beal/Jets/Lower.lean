@@ -11,17 +11,10 @@ public import OAI.NumberTheory.Beal.Band
 public import OAI.NumberTheory.Beal.Cone.Environment
 public import OAI.NumberTheory.Beal.Cone.Sector
 public import OAI.NumberTheory.Beal.Cut
-public import OAI.NumberTheory.Beal.JetBounds.BoundedProbes
 public import OAI.NumberTheory.Beal.JetBounds.Frame
 import OAI.NumberTheory.Beal.JetBounds.Strip
-import OAI.NumberTheory.Beal.Jets.Base
-import OAI.NumberTheory.Beal.Jets.BuildProfile
 import OAI.NumberTheory.Beal.Jets.LateGhost
-import OAI.NumberTheory.Beal.Jets.Over
-import OAI.NumberTheory.Beal.Jets.Place
 public import OAI.NumberTheory.Beal.Jets.Prism
-import OAI.NumberTheory.Beal.Jets.Project
-import OAI.NumberTheory.Beal.Jets.StageRings
 import OAI.NumberTheory.Beal.Jets.Tap
 public import OAI.NumberTheory.Beal.LocalModel
 public import OAI.NumberTheory.Beal.ProbeCalculus.Definitions

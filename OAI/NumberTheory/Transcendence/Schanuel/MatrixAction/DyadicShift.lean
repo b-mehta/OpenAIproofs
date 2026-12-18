@@ -1,8 +1,11 @@
 module
 
+public import OAI.NumberTheory.Transcendence.Schanuel.ComplexGL.Fourier
+public import OAI.NumberTheory.Transcendence.Schanuel.Register.Digits
+public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 public import OAI.NumberTheory.Transcendence.Schanuel.MatrixAction.PhaseCost
-public import OAI.NumberTheory.Transcendence.Schanuel.DigitPhase.Digits
 public import OAI.NumberTheory.Transcendence.Schanuel.StateSpace.Laws
+public import OAI.NumberTheory.Transcendence.Schanuel.DigitPhase.Digits
 
 /-!
 # Digit tick

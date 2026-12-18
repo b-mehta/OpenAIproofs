@@ -1,19 +1,176 @@
 module
 
-public import OAI.NumberTheory.Beal.Sensor.TapList
-public import OAI.NumberTheory.Beal.Sensor.Parts
+public import OAI.NumberTheory.Beal.Cut
+public import OAI.NumberTheory.Beal.ProbeCalculus.Sector
+public import OAI.NumberTheory.Beal.Cone.Sector
+public import OAI.NumberTheory.Beal.Sensor.Multiplexing
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.Defs
+import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.Basic
+public import OAI.NumberTheory.Transcendence.Tensor.Price
 public import OAI.NumberTheory.Beal.PowerPrice.PowerSensors
 public import OAI.NumberTheory.Beal.Bose.SeedBasic
 public import OAI.NumberTheory.Beal.Band
 public import OAI.NumberTheory.Beal.Cone.Environment
-public import OAI.NumberTheory.Beal.Cone.Sector
-public import OAI.NumberTheory.Beal.Cut
-public import OAI.NumberTheory.Beal.ProbeCalculus.Sector
-public import OAI.NumberTheory.Beal.Sensor.Multiplexing
 public import OAI.NumberTheory.Beal.Sensor.Slots
 public import OAI.NumberTheory.Beal.WindowPrice.Test
-public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.Defs
-public import OAI.NumberTheory.Transcendence.Tensor.Price
+
+section
+-- merged from OAI.NumberTheory.Beal.Sensor.Parts
+
+/-!
+# Partition associated to a cut
+
+For reading on the subsector `J` of `I`, use the partition containing
+`J` and the (up to two) complementary pieces.
+
+-/
+
+@[expose] public section
+noncomputable section
+
+set_option autoImplicit false
+
+open scoped Classical
+
+namespace OAI.NumberTheory.Beal.Cut
+
+open Cone
+
+def cell (a b : ℝ) : Finset Sector :=
+  if h : a < b then {⟨a,b,h⟩} else ∅
+
+def parts (c : Cut) : Finset Sector :=
+  insert c.J (cell c.I.lo c.J.lo ∪ cell c.J.hi c.I.hi)
+
+theorem mem_cell {S : Sector} {a b : ℝ} :
+    S ∈ cell a b ↔ S.lo = a ∧ S.hi = b := by
+  unfold cell
+  split
+  · simp [Sector.ext_iff]
+  · simp only [Finset.notMem_empty, false_iff]
+    rintro ⟨rfl, rfl⟩
+    exact ‹¬_› S.lt
+
+variable (c : Cut)
+
+theorem mem_parts_iff {S : Sector} : S ∈ c.parts ↔
+    S = c.J ∨ S.lo = c.I.lo ∧ S.hi = c.J.lo ∨ S.lo = c.J.hi ∧ S.hi = c.I.hi := by
+  simp only [parts, Finset.mem_insert, Finset.mem_union, mem_cell]
+
+theorem mem_parts : c.J ∈ c.parts := (c.mem_parts_iff).mpr (.inl rfl)
+
+theorem partition_parts : c.I.Partition c.parts := by
+  obtain ⟨hl, hr⟩ := Sector.le_iff.mp c.le
+  have hm := c.J.lt
+  constructor
+  · intro J hJ
+    rw [c.mem_parts_iff] at hJ
+    rw [Sector.le_iff]
+    rcases hJ with rfl|⟨h,h'⟩|⟨h,h'⟩
+    · exact ⟨hl,hr⟩
+    · rw [h,h']; exact ⟨le_rfl,hm.le.trans hr⟩
+    · rw [h,h']; exact ⟨hl.trans hm.le,le_rfl⟩
+  · intro J hJ K hK hne
+    rw [c.mem_parts_iff] at hJ hK
+    unfold Sector.Apart
+    rcases hJ with rfl|⟨h,h'⟩|⟨h,h'⟩ <;> rcases hK with rfl|⟨g,g'⟩|⟨g,g'⟩
+    · exact (hne rfl).elim
+    · exact .inr g'.le
+    · exact .inl g.ge
+    · exact .inl h'.le
+    · exact (hne (Sector.ext (h.trans g.symm) (h'.trans g'.symm))).elim
+    · exact .inl (h'.le.trans (hm.le.trans g.ge))
+    · exact .inr h.ge
+    · exact .inr (g'.le.trans (hm.le.trans h.ge))
+    · exact (hne (Sector.ext (h.trans g.symm) (h'.trans g'.symm))).elim
+  · rintro r ⟨hrl, hrr⟩
+    rcases lt_or_ge r c.J.lo with h|h
+    · exact ⟨⟨_, _, hrl.trans_lt h⟩,
+        c.mem_parts_iff.mpr (.inr (.inl ⟨rfl,rfl⟩)), hrl, h.le⟩
+    rcases lt_or_ge c.J.hi r with g|g
+    · exact ⟨⟨_, _, g.trans_le hrr⟩,
+        c.mem_parts_iff.mpr (.inr (.inr ⟨rfl,rfl⟩)), g.le, hrr⟩
+    · exact ⟨_, c.mem_parts, h, g⟩
+
+theorem cell_card_le (a b : ℝ) : (cell a b).card ≤ 1 := by
+  unfold cell
+  split <;> simp
+
+theorem card_parts_le_three : c.parts.card ≤ 3 :=
+  (Finset.card_insert_le ..).trans <| Nat.succ_le_succ <|
+    (Finset.card_union_le ..).trans <| Nat.add_le_add (cell_card_le ..) (cell_card_le ..)
+
+theorem parts_self (h : c.J = c.I) : c.parts = {c.I} := by
+  simp [parts, h, cell]
+
+end OAI.NumberTheory.Beal.Cut
+end
+end
+
+end
+
+section
+-- merged from OAI.NumberTheory.Beal.Sensor.TapList
+
+/-! Bare vertical taps as views. -/
+
+@[expose] public section
+noncomputable section
+
+set_option autoImplicit false
+
+namespace OAI.NumberTheory.Beal.WindowPrice.TapList
+
+open Cone OAI.NumberTheory.ExtendedRiemannHypothesis
+
+variable {X Y Z : Type}
+
+def pull (f : Y → X) : TapList X →+ TapList Y :=
+  Multiset.mapAddMonoidHom fun t => { t with f := t.f ∘ f }
+
+@[simp] theorem pull_ask (f : Y → X) (g : X → Z) (h : ℝ) :
+    (ask g h).pull f = ask (g ∘ f) h := by simp [pull, ask]
+
+def shift (a : ℝ) : TapList X →+ TapList X :=
+  Multiset.mapAddMonoidHom fun t => { t with h := t.h + a }
+
+@[simp] theorem shift_ask (a : ℝ) (f : X → Y) (h : ℝ) :
+    (ask f h).shift a = ask f (h+a) := by simp [shift, ask]
+
+/-- Raise all taps by a constant, and include a full tap at that height. -/
+def raise (t : TapList X) (a : ℝ) : TapList X := ask id a + t.shift a
+
+theorem scale_shift (t : TapList X) (a g : ℝ) :
+    (t.shift a).scale g = (t.scale g).shift (g*a) := by
+  induction t using induct <;> simp_all [mul_add]
+
+theorem scale_raise (t : TapList X) (a g : ℝ) :
+    (t.raise a).scale g = (t.scale g).raise (g*a) := by simp [raise, scale_shift]
+
+theorem scale_pull (t : TapList X) (f : Y → X) (g : ℝ) :
+    (t.pull f).scale g = (t.scale g).pull f := by
+  induction t using induct <;> simp_all
+
+def view (t : TapList X) : View Plane X :=
+  (t.map fun b => View.copy (up b.h) b.f).sup
+
+@[simp] theorem view_zero : (0 : TapList X).view = ⊥ := by simp [view]
+
+@[simp] theorem view_add (s t : TapList X) :
+    (s+t).view = s.view ⊔ t.view := by simp [view]
+
+@[simp] theorem view_ask (f : X → Y) (h : ℝ) :
+    (ask f h).view = View.copy (up h) f := by simp [view, ask]
+
+theorem view_scale (t : TapList X) (g : ℝ) :
+    (t.scale g).view = t.view.map (g • ·) := by
+  induction t using induct <;> simp_all [View.map_sup, View.map_copy, up_mul]
+
+end OAI.NumberTheory.Beal.WindowPrice.TapList
+end
+end
+
+end
 
 /-!
 # Sending the multiplexed windows

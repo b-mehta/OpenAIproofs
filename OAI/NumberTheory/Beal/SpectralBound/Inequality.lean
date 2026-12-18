@@ -23,6 +23,7 @@ import OAI.NumberTheory.Beal.JetBounds.JetLaws
 import OAI.NumberTheory.Beal.Profile.Rules
 import OAI.NumberTheory.Beal.SpectralBound.Comparison
 import OAI.NumberTheory.Beal.WindowPrice.System
+public import OAI.NumberTheory.Beal.Bose.Universality
 
 set_option autoImplicit false
 namespace OAI.NumberTheory.Beal.Spectral
@@ -31,7 +32,7 @@ public theorem inequality : SpectralInequality := by
   intro K _ _ _ _ s
   have := Cone.costs
   have := bose
-  have := univBose
+  have := LocalModel.BoseImpl.universality
   have := profiles
   have := Degree.penaltyTheory
   obtain ⟨P⟩ := WindowPrice.from_inputs Gauss.existence WindowPrice.sensorFormula K

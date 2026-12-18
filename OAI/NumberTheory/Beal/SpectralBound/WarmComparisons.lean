@@ -26,15 +26,11 @@ public import OAI.NumberTheory.Beal.ScaledModel.Series
 public import OAI.NumberTheory.Beal.SectorTap.Definitions
 public import OAI.NumberTheory.Beal.Spectral
 import OAI.NumberTheory.Beal.SpectralBound.Discriminant
-public import OAI.NumberTheory.Beal.SpectralBound.MarkerError
-public import OAI.NumberTheory.Beal.SpectralBound.PrimeErrors
 import OAI.NumberTheory.Beal.SpectralBound.Setup
-public import OAI.NumberTheory.Beal.SpectralBound.Test
 public import OAI.NumberTheory.Beal.WindowPrice.Read
 public import OAI.NumberTheory.Beal.WindowPrice.System
 public import OAI.NumberTheory.Beal.WindowPrice.Test
 public import OAI.NumberTheory.Beal.WindowPrice.TestPrice
-public import OAI.NumberTheory.Beal.WindowPrice.Transfer
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 
 noncomputable section

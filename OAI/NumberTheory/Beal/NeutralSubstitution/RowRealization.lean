@@ -5,7 +5,6 @@ public import OAI.NumberTheory.Beal.ScaledModel.ProfileClosure
 public import OAI.NumberTheory.Beal.Band
 public import OAI.NumberTheory.Beal.Cut
 public import OAI.NumberTheory.Beal.NeutralSubstitution.LocalBoxes
-public import OAI.NumberTheory.Beal.NeutralSubstitution.Minkowski
 public import OAI.NumberTheory.Beal.ProbeCalculus.Definitions
 public import OAI.NumberTheory.Beal.Profile.Band
 public import OAI.NumberTheory.Beal.Profile.Radial

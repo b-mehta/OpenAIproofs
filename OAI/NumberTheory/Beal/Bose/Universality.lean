@@ -8,27 +8,20 @@ import OAI.NumberTheory.Beal.Gauss.LocalModel
 import OAI.NumberTheory.Beal.Gauss.Scale
 public import OAI.NumberTheory.Beal.Asymptotic
 public import OAI.NumberTheory.Beal.Bose
-import OAI.NumberTheory.Beal.Bose.Angular
-import OAI.NumberTheory.Beal.Bose.Conservation
 public import OAI.NumberTheory.Beal.Bose.Cost
-import OAI.NumberTheory.Beal.Bose.Floor
-import OAI.NumberTheory.Beal.Bose.Laws
 public import OAI.NumberTheory.Beal.Bose.Query
 import OAI.NumberTheory.Beal.Bose.RadialBounds
 public import OAI.NumberTheory.Beal.Bose.SeedBasic
 public import OAI.NumberTheory.Beal.Cone.AtSite
-public import OAI.NumberTheory.Beal.Cone.Body
 public import OAI.NumberTheory.Beal.Cone.Environment
 public import OAI.NumberTheory.Beal.Cone.Leg
 public import OAI.NumberTheory.Beal.Cone.Price
 public import OAI.NumberTheory.Beal.Cone.PriceModel
 public import OAI.NumberTheory.Beal.Cone.Sector
-public import OAI.NumberTheory.Beal.Cone.Tap
 public import OAI.NumberTheory.Beal.Degree.Power
 public import OAI.NumberTheory.Beal.Gauss.Integral
 public import OAI.NumberTheory.Beal.Gauss.PriceAt
 public import OAI.NumberTheory.Beal.Gauss.System
-public import OAI.NumberTheory.Beal.Gauss.Trial
 public import OAI.NumberTheory.Beal.Gauss.Valid
 import OAI.NumberTheory.Beal.Gauss.Zoom
 public import OAI.NumberTheory.Beal.LocalModel

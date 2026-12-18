@@ -4,15 +4,13 @@ public import OAI.NumberTheory.Beal.ProbeCalculus.Validity
 import all OAI.NumberTheory.Beal.ProbeCalculus.Definitions
 public import OAI.NumberTheory.Beal.Asymptotic
 import OAI.NumberTheory.Beal.Cone
-public import OAI.NumberTheory.Beal.Cone.Body
+public import OAI.NumberTheory.Beal.Cone.AtSite
 public import OAI.NumberTheory.Beal.Cone.Environment
 public import OAI.NumberTheory.Beal.Cone.Price
 public import OAI.NumberTheory.Beal.Cone.Sector
-public import OAI.NumberTheory.Beal.Cone.Tap
 import OAI.NumberTheory.Beal.ProbeCalculus.ProbeElementary
 import OAI.NumberTheory.Beal.ProbeCalculus.ProbeTap
 import OAI.NumberTheory.Beal.ProbeCalculus.ReadBridge
-import OAI.NumberTheory.Beal.ProbeCalculus.ReadRealization
 import OAI.NumberTheory.Beal.ProbeCalculus.ReadTap
 public import OAI.NumberTheory.Beal.ProbeCalculus.Series
 public import OAI.NumberTheory.Transcendence.Tensor.Price

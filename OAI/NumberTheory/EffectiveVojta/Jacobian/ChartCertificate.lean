@@ -5,7 +5,7 @@ import all OAI.NumberTheory.Vojta.Geometry.WittTransition.RationalChart
 import OAI.NumberTheory.Vojta.Geometry.WittTransition.ImplicitCoordinates
 import OAI.NumberTheory.EffectiveVojta.Jacobian.WittLengthThreshold
 import OAI.NumberTheory.EffectiveVojta.Jacobian.ChartComplexity
-import OAI.NumberTheory.Vojta.Geometry.WittTransition.UniversalIdentity
+import OAI.NumberTheory.Vojta.Geometry.WittTransition.RationalChart
 import OAI.NumberTheory.Transcendence.Arith.Scl
 
 /-!

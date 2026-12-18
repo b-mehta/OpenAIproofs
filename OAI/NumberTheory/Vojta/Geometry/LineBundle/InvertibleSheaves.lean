@@ -18,6 +18,7 @@ public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
 public import Mathlib.AlgebraicGeometry.QuasiAffine
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import OAI.NumberTheory.Transcendence.Geo.ModSh.Exterior
+public import OAI.NumberTheory.Vojta.Geometry.Comparison.LineBundles
 
 /-!
 # Realizing `X.Line` as mathlib invertible sheaves
@@ -44,10 +45,7 @@ namespace OAI.NumberTheory.Vojta.Geometry.Line
 
 variable {X Y : Scheme.{0}}
 
-/-- Realization in mathlib sheaves of modules. -/
-def realize (L : X.Line) : X.Modules := X.modFunctor.obj L.toMod
-
-lemma isomorphic_iff {L M : X.Line} : L.Isomorphic M ↔ Nonempty (realize L ≅ realize M) := by
+lemma isomorphic_iff {L M : X.Line} : L.Isomorphic M ↔ Nonempty (Bridge.sheaf L ≅ Bridge.sheaf M) := by
   rw [LineBundle.isomorphic_iff_equiv]
   constructor
   · rintro ⟨e⟩
@@ -74,7 +72,7 @@ private lemma freeOn_iff {M : ModSh.{0, 0, 0} X.𝒪} {F : X.Modules}
 The opens live in the usual Zariski site (`over U` is restriction to the site
 of opens over `U`). -/
 theorem exists_iff (F : X.Modules) :
-    (∃ L : X.Line, Nonempty (realize L ≅ F)) ↔
+    (∃ L : X.Line, Nonempty (Bridge.sheaf L ≅ F)) ↔
     ∀ x : X, ∃ U : X.Opens, x ∈ U ∧ Nonempty (SheafOfModules.over F U ≅ .unit _) := by
   constructor
   · rintro ⟨L, ⟨i⟩⟩ x
@@ -91,13 +89,13 @@ theorem exists_iff (F : X.Modules) :
     exact ⟨L, ⟨X.modFunctor.mapIso e.toIso ≪≫ i⟩⟩
 
 theorem realize_mul (L M : X.Line) :
-    Nonempty (realize (L*M) ≅ X.modFunctor.obj (L.toMod.tensor M.toMod)) :=
+    Nonempty (Bridge.sheaf (L*M) ≅ X.modFunctor.obj (L.toMod.tensor M.toMod)) :=
   ⟨X.modFunctor.mapIso (M.toMod.tensorTwist L).toIso.symm⟩
 
 variable (L : X.Line)
 
 /-- The raw regular sections are exactly global sections. -/
-def sections : Γ(realize L, ⊤) ≃ {s : X.Raw // L.Reg s} :=
+def sections : Γ(Bridge.sheaf L, ⊤) ≃ {s : X.Raw // L.Reg s} :=
   (X.modSec L.toMod _).toEquiv.trans
     { toFun := fun t => ⟨fun x => t x ⟨trivial⟩, fun x => by
         have : L.toMod.sheets.RegOn (⊤ : X.Opens) (fun x => t x ⟨trivial⟩) :=

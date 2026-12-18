@@ -9,7 +9,6 @@ import OAI.NumberTheory.Beal.Sensor.Send
 public import OAI.NumberTheory.Beal.Bose
 public import OAI.NumberTheory.Beal.Cone.Environment
 public import OAI.NumberTheory.Beal.ScaledModel
-import OAI.NumberTheory.Beal.Sensor.Bounded
 import OAI.NumberTheory.Beal.Sensor.Bracket
 public import OAI.NumberTheory.Beal.Sensor.Multiplexing
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs

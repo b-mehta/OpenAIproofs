@@ -82,8 +82,6 @@ theorem Adj.symm (h : G.Adj x y) : G.Adj y x := by
 
 @[refl] theorem Reach.refl (x : V) : G.Reach x x := Relation.ReflTransGen.refl
 
-@[simp] theorem reach_refl (G : Map V) (x : V) : G.Reach x x := .refl x
-
 theorem Reach.trans (h : G.Reach x y) (h' : G.Reach y z) : G.Reach x z :=
   Relation.ReflTransGen.trans h h'
 

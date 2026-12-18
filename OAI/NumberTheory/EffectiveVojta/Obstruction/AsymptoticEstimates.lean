@@ -4,6 +4,7 @@ public import OAI.NumberTheory.EffectiveVojta.Obstruction.HelperAndTargetStacks
 import OAI.NumberTheory.ABC.Transport.EvenFibers
 import OAI.NumberTheory.ABC.ScaleLogs
 import OAI.NumberTheory.Transcendence.Arith.Scl
+public import OAI.NumberTheory.EffectiveVojta.Obstruction.TransportParameters
 
 /-!
 # Size estimates at large degree
@@ -46,8 +47,6 @@ end
 
 variable (P : ProbeParameters)
 
-public lemma H_pos : 0 < P.H := (Real.exp_pos _).trans_le P.H_lo
-
 public lemma zeta_small : 2 * P.σ.zeta ≤ 1 := by
   rw [Scale.zeta, ← mul_div_assoc, mul_one, div_le_one P.σ.S_pos]
   exact le_trans (by norm_num) P.σ.hS
@@ -57,7 +56,7 @@ even at maximum test length. -/
 public lemma helperHeight_small (T : ℕ) {m : ℕ} (hm : m ≤ P.σ.mstar) :
     m * (3 * helperHeight P T) ≤ P.σ.zeta * (T * P.H) / 4 := by
   scl unfold [helperHeight, Scale.zeta, ProbeParameters.X, Scale.B] only
-    [hm, H_pos P, P.σ.mstar_le, P.σ.hn, P.σ.hS]
+    [hm, OAI.NumberTheory.EffectiveVojta.Obstruction.PrimeTransport.H_pos P, P.σ.mstar_le, P.σ.hn, P.σ.hS]
 
 public lemma pairwise_modulus (T : ℕ) :
     Pairwise (fun i j => IsCoprime (modulus P T i) (modulus P T j)) := by
@@ -92,7 +91,7 @@ private lemma supply :
   rw [abs_of_pos (Finset.prod_pos fun i _ => pow_pos (pos i) _),
     Real.log_prod (fun i _ => (pow_pos (pos i) _).ne'), ← mul_assoc]
   simp only [Real.log_pow]
-  refine (mul_le_mul_of_nonneg_right hT (H_pos P).le).trans ?_
+  refine (mul_le_mul_of_nonneg_right hT (OAI.NumberTheory.EffectiveVojta.Obstruction.PrimeTransport.H_pos P).le).trans ?_
   rw [mul_assoc, mul_assoc, ← nsmul_eq_mul, ← Finset.card_univ, ← Finset.sum_const]
   exact Finset.sum_le_sum fun i _ =>
     mul_le_mul_of_nonneg_left (P.prime_lo _ i.2) (Nat.cast_nonneg _)
@@ -120,11 +119,11 @@ private lemma size_index {T u v : ℕ} (hT : P.σ.N ≤ T) (d : Stage P T)
 
 private lemma log_budget (e : ℕ) :
     ∀ᶠ T : ℕ in atTop, 16 + 8 * (e * log T) ≤ P.σ.zeta * (T * P.H) := by
-  scl only [P.σ.zeta_pos, H_pos P]
+  scl only [P.σ.zeta_pos, OAI.NumberTheory.EffectiveVojta.Obstruction.PrimeTransport.H_pos P]
 
 private lemma baseline :
     ∀ᶠ T : ℕ in atTop, 2 ≤ T * P.H ∧ 1 ≤ helperHeight P T := by
-  scl unfold [helperHeight] only [H_pos P]
+  scl unfold [helperHeight] only [OAI.NumberTheory.EffectiveVojta.Obstruction.PrimeTransport.H_pos P]
 
 /-- All late-stage estimates hold at once, uniformly in the data of a stage
 subject to polynomial dimension bounds. -/

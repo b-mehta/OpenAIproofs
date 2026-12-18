@@ -5,6 +5,7 @@ public import OAI.NumberTheory.EffectiveVojta.Obstruction.JetAgreement
 import OAI.NumberTheory.EffectiveVojta.Jacobian.DerivativeDiscrepancy
 import OAI.NumberTheory.EffectiveVojta.Jacobian.GluingCorrection
 import OAI.NumberTheory.Transcendence.Arith.Scl
+public import OAI.Analysis.RealBounds
 
 /-!
 # Single-target gluing
@@ -29,7 +30,7 @@ public theorem noSeed_of_noJetAgreement (no : Obstruction.NoJetAgreement) : NoSe
   rw [towerEq] at hκ hH
   have h : A ≤ A + c := le_add_of_nonneg_right (zero_le_one.trans hc)
   have e : exp (A + c) ≤ B := tower (by decide : 1 ≤ 9) _
-  have hB : 10 ^ 10 ≤ B := ((hA.trans h).trans (le_exp _)).trans e
+  have hB : 10 ^ 10 ≤ B := ((hA.trans h).trans (OAI.Analysis.self_le_exp _)).trans e
   have setup : Preparation.Setup A (exp^[3] A) κ H c B K := {
     hB := hB
     hK := ((Real.exp_monotone.iterate 20) (show B ^ 3 ≤ exp B by scl only [hB])).trans_eq

@@ -86,7 +86,7 @@ end
 omit [DecidableEq I] [DecidableEq J] in
 lemma ramp_matrixGerm {r : LogScale u} {q : Regime} {B : ι → Matrix I J ℂ}
     (h : r.Good q (seqGerm u B)) : r.All q (matrixGerm u B) :=
-  fun i j => h.map (fun m => m i j) (fun m => m.entry_le_opNorm i j)
+  fun i j => h.map (fun m => m i j) (fun m => m.norm_apply_le_linfty_opNorm i j)
 
 omit [DecidableEq I] [DecidableEq J] in
 lemma sub_matrixGerm_of_tendsto {r : LogScale u} {B : ι → Matrix I J ℂ} {B₀}

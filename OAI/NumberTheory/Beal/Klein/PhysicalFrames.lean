@@ -4,8 +4,6 @@ public import OAI.NumberTheory.Beal.Klein.Theory
 import OAI.NumberTheory.Beal.Klein.PhysicalPackTactic
 public import OAI.NumberTheory.Beal.Klein.Definitions
 public import OAI.NumberTheory.Beal.Klein.Frame
-import OAI.NumberTheory.Beal.Klein.PhysicalPackPositive
-import OAI.NumberTheory.Beal.Klein.PhysicalPackSurd
 
 /-!
 # Frame formulas for the physical model

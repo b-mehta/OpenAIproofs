@@ -5,9 +5,7 @@ public import OAI.NumberTheory.Beal.Angle
 public import OAI.NumberTheory.Beal.Band
 public import OAI.NumberTheory.Beal.Cone.Sector
 public import OAI.NumberTheory.Beal.Cut
-public import OAI.NumberTheory.Beal.JetBounds.BoundedProbes
 public import OAI.NumberTheory.Beal.JetBounds.Frame
-public import OAI.NumberTheory.Beal.JetBounds.Gate
 public import OAI.NumberTheory.Beal.JetBounds.Jet
 public import OAI.NumberTheory.Beal.JetBounds.JetLaws
 public import OAI.NumberTheory.Beal.JetBounds.Lower

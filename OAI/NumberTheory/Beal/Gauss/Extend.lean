@@ -7,8 +7,6 @@ import Mathlib.Order.Filter.FilterProduct
 import Mathlib.Algebra.MvPolynomial.Rename
 import Mathlib.RingTheory.Localization.FractionRing
 public import OAI.NumberTheory.Beal.Cone.PriceModel
-import OAI.NumberTheory.Beal.Gauss.Generic
-public import OAI.NumberTheory.Beal.Gauss.Monomial
 public import OAI.NumberTheory.Beal.Gauss.System
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Defs
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Limit

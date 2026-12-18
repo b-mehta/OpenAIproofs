@@ -1,10 +1,14 @@
 module
 
-public import OAI.NumberTheory.Transcendence.Exponential.Displacement.EquivariantDerivation
+public import OAI.NumberTheory.Transcendence.Basic
+public import OAI.NumberTheory.Transcendence.Exponential.Displacement.Witness
+import OAI.NumberTheory.Transcendence.Shared.FieldDerivation
+import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
 import OAI.NumberTheory.Transcendence.Fields.Automorphism
 import Mathlib.Algebra.AlgebraicCard
 public import OAI.NumberTheory.Transcendence.Groups.MatrixField
 import Mathlib.LinearAlgebra.Vandermonde
+public import OAI.NumberTheory.Transcendence.Exponential.Displacement.EquivariantDerivation
 
 /-!
 # From a logarithmic orbit seed to the displacement witness

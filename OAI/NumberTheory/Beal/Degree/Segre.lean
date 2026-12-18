@@ -6,11 +6,8 @@ public import OAI.NumberTheory.Beal.Asymptotic
 public import OAI.NumberTheory.Beal.Cone.Costs
 public import OAI.NumberTheory.Beal.Cone.PriceModel
 public import OAI.NumberTheory.Beal.Cone.Sector
-public import OAI.NumberTheory.Beal.Degree.Action
-public import OAI.NumberTheory.Beal.Degree.Block
 public import OAI.NumberTheory.Beal.Degree.DegreeBound
 public import OAI.NumberTheory.Beal.Degree.Gain
-public import OAI.NumberTheory.Beal.Degree.OrdinaryDeterminant
 public import OAI.NumberTheory.Beal.LocalModel
 public import OAI.NumberTheory.Transcendence.Tensor.Price
 

@@ -14,11 +14,6 @@ public section
 namespace OAI.NumberTheory.EffectiveVojta.Jacobian.Gluing
 open OAI.NumberTheory.ABC.Witt Filter MvPolynomial
 
-lemma eventually_cast_ne {n : ℤ} (h : n ≠ 0) : ∀ᶠ p : ℕ in atTop, (n : ZMod p) ≠ 0 :=
-  (eventually_gt_atTop n.natAbs).mono fun _ hp e => h
-    (Int.eq_zero_of_dvd_of_natAbs_lt_natAbs ((ZMod.intCast_zmod_eq_zero_iff_dvd ..).mp e)
-      (by rwa [Int.natAbs_natCast]))
-
 variable (p s : ℕ) {ι : Type}
 
 lemma lastWeight_cast : (lastWeight p s : ℝ) = (p : ℝ) ^ (s - 1) := Nat.cast_pow ..

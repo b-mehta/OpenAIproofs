@@ -1,5 +1,10 @@
 module
 
+public import OAI.NumberTheory.Transcendence.Exponential.Probe.Spec
+import OAI.NumberTheory.Transcendence.Exponential.Probe.Local
+import OAI.NumberTheory.Transcendence.Shared.PolyAction.Basic
+import Mathlib.Data.ZMod.QuotientRing
+import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import OAI.NumberTheory.Transcendence.Exponential.Probe.Global
 
 /-!

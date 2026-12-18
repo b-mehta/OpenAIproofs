@@ -1,7 +1,9 @@
 module
 
-public import OAI.LinearAlgebra.Unitriangular.Basic
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.LinearAlgebra.Matrix.Transvection
+public import OAI.LinearAlgebra.Unitriangular.Basic
 
 /-!
 # Coordinates on the unitriangular group

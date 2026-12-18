@@ -8,6 +8,7 @@ import Mathlib.Data.Matrix.ColumnRowPartitioned
 public import OAI.NumberTheory.Beal.Calibration.Move
 public import OAI.NumberTheory.Beal.Spectral
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
+public import OAI.NumberTheory.Beal.Width.Shape
 
 noncomputable section
 set_option autoImplicit false
@@ -307,24 +308,21 @@ lemma back_injective : Function.Injective (back (m := m)) := by
   · exact (back_lt j i).ne h |>.elim
   · exact congrArg _ (Fin.ext h)
 
-def emb (σ : K →+* ℂ) : 𝓞 K →+* ℂ :=
-  σ.comp (algebraMap (𝓞 K) K)
-
 omit [NumberField K] in
 lemma det_map (M : Matrix (Coord m) (Coord m) (𝓞 K)) (hd : M.det = 1) (σ : K →+* ℂ) :
-    (M.map (emb σ)).det = 1 :=
-  ((emb σ).map_det M).symm.trans (hd ▸ _root_.map_one (emb σ))
+    (M.map (Width.embO σ)).det = 1 :=
+  ((Width.embO σ).map_det M).symm.trans (hd ▸ _root_.map_one (Width.embO σ))
 
 lemma lift_xOnly (M : Matrix (Coord m) (Coord m) (𝓞 K))
     (h : Coord m → ℝ) (w : ℝ) (r : Coord m → ℕ) (P : (K →+* ℂ) → ℝ)
     (hdet : M.det = 1) (hi : Function.Injective r)
     (hr : ∀ i j, r j < r i → h i ≤ h j)
-    (hpred : ∀ σ (O : Orth r (M.map (emb σ))), ∑ i, h i * O.len i = P σ) :
+    (hpred : ∀ σ (O : Orth r (M.map (Width.embO σ))), ∑ i, h i * O.len i = P σ) :
     ∃ V : (Act.xOnly M h).Vol w, V.pred = ∑ σ, P σ := by
-  have hmat (σ : K →+* ℂ) : (Act.xOnly M h).mat.map (emb σ) =
-      fromBlocks (M.map (emb σ)) ((0 : ℝ) • M.map (emb σ)) 0 1 := by
-    ext (i | i) (j | j) <;> simp [Act.xOnly, Matrix.one_apply, apply_ite (emb σ)]
-  simpa using exists_lift (Act.xOnly M h) w 0 h r (fun σ => M.map (emb σ)) P
+  have hmat (σ : K →+* ℂ) : (Act.xOnly M h).mat.map (Width.embO σ) =
+      fromBlocks (M.map (Width.embO σ)) ((0 : ℝ) • M.map (Width.embO σ)) 0 1 := by
+    ext (i | i) (j | j) <;> simp [Act.xOnly, Matrix.one_apply, apply_ite (Width.embO σ)]
+  simpa using exists_lift (Act.xOnly M h) w 0 h r (fun σ => M.map (Width.embO σ)) P
     hmat (det_map M hdet) rfl (by simp) hi hr hpred
 
 end MoveLift
@@ -340,7 +338,7 @@ section MoveGraph
 
 variable (s : Input K) (σ : K →+* ℂ)
 
-def linear : Matrix (XCoord s.m) (Fin 2) ℂ := s.L.map (emb σ)
+def linear : Matrix (XCoord s.m) (Fin 2) ℂ := s.L.map (Width.embO σ)
 
 def localJ : ℝ := log ‖(s.Xi σ).det‖ / 2
 
@@ -371,8 +369,8 @@ lemma det_gram_C : (gram (C s σ)).det = (s.Xi σ).det := by
 lemma vol_C : vol (C s σ) = localJ s σ := by rw [vol, det_gram_C]; rfl
 
 lemma rows_cipher :
-    (cipher s).map (emb σ) = fromRows (C s σ) (Y s) := by
-  ext (i | i) (j | j) <;> simp [cipher, C, Y, linear, Matrix.one_apply, apply_ite (emb σ)]
+    (cipher s).map (Width.embO σ) = fromRows (C s σ) (Y s) := by
+  ext (i | i) (j | j) <;> simp [cipher, C, Y, linear, Matrix.one_apply, apply_ite (Width.embO σ)]
 
 lemma proj_eq :
     proj s σ = fromCols (H s σ) (s.Xi σ)⁻¹ := by
@@ -447,12 +445,12 @@ lemma exists_pure (U t : ℝ) (htu : t ≤ U) (w : ℝ) :
 
 variable (v : FinPlace K) (σ : K →+* ℂ)
 
-def basisA : Matrix (Coord s.m) (Coord s.m) ℂ := (cipherFlag s v).map (emb σ)
+def basisA : Matrix (Coord s.m) (Coord s.m) ℂ := (cipherFlag s v).map (Width.embO σ)
 
 lemma basisA_det : (basisA s v σ).det = 1 := det_map _ (cipherFlag_det s v) σ
 
 lemma basisA_head : (basisA s v σ).submatrix Sum.inl id = C s σ := by
-  ext i (j | j) <;> simp [basisA, cipherFlag, C, linear, Matrix.one_apply, apply_ite (emb σ)]
+  ext i (j | j) <;> simp [basisA, cipherFlag, C, linear, Matrix.one_apply, apply_ite (Width.embO σ)]
 
 def seg : XCoord m ⊕ Unit → Coord m := Sum.map id (fun _ => 0)
 
@@ -543,8 +541,8 @@ lemma exists_mix (U t : ℝ) (ht : 0 ≤ t - (s.flag v).w / 2)
   refine exists_lift _ w 1 _ front (basisA s v) _ ?_ (basisA_det s v) rfl ?_ front_injective
     (flagH_front s v hu) (fun σ => pred_flag s v σ U t)
   · intro σ
-    change (Act.mix s U t v).mat.map (emb σ) = _
-    ext (i | i) (j | j) <;> simp [Act.mix, basisA, Matrix.one_apply, apply_ite (emb σ)]
+    change (Act.mix s U t v).mat.map (Width.embO σ) = _
+    ext (i | i) (j | j) <;> simp [Act.mix, basisA, Matrix.one_apply, apply_ite (Width.embO σ)]
   · exact fun _ i => (Act.mix_h_mem s v ht hu (.inl i)).1
 
 lemma tendsto_toll : Tendsto (fun D : ℕ => toll (-2 * log D) 1) atTop (𝓝 0) := by
@@ -609,13 +607,13 @@ variable (σ : K →+* ℂ)
 
 /-- Last two rows. -/
 def sent : Matrix (Fin 2) (Coord s.m) ℂ :=
-  ((backward s n B).map (emb σ)).submatrix Sum.inr id
+  ((backward s n B).map (Width.embO σ)).submatrix Sum.inr id
 
 lemma sent_eq :
-    sent s n B σ = (n : ℂ) • Y s + fromCols (B.map (emb σ)) 1 * C s σ := by
+    sent s n B σ = (n : ℂ) • Y s + fromCols (B.map (Width.embO σ)) 1 * C s σ := by
   rw [sent, backward, Matrix.map_mul, rows_cipher]
   rw [fromBlocks_map, fromBlocks_mul_fromRows, fromCols_map,
-    Matrix.map_smulₛₗ _ (emb σ) _ (by simp), map_natCast,
+    Matrix.map_smulₛₗ _ (Width.embO σ) _ (by simp), map_natCast,
     Matrix.map_one (n := Fin 2) _ (by simp) (by simp), Matrix.smul_mul, Matrix.one_mul]
   exact (add_comm _ _)
 
@@ -626,7 +624,7 @@ lemma sent_pos : (gram (sent s n B σ)).PosDef := by
   rw [isUnit_iff_isUnit_det, det_map _ (backward_det s n B)]
   exact isUnit_one
 
-lemma pred_negative (U t : ℝ) (O : Orth back ((backward s n B).map (emb σ))) :
+lemma pred_negative (U t : ℝ) (O : Orth back ((backward s n B).map (Width.embO σ))) :
     ∑ i, pureH s (-U) (-t) i * O.len i = (U - t) * vol (sent s n B σ) := by
   have h := O.total
   rw [vol_zero (det_map _ (backward_det s n B) σ), Fintype.sum_sum_type] at h
@@ -659,7 +657,7 @@ lemma approx_sent :
     ArchApprox.approximate (fun σ => H s σ i (.inl j)) (fun σ => by rw [H_star]; rfl)
   let b (n : ℕ) := Matrix.of (fun i j => x i j n)
   refine ⟨b, fun σ => ?_⟩
-  have h : Tendsto (fun n : ℕ => (n : ℂ)⁻¹ • fromCols ((b n).map (emb σ)) 1)
+  have h : Tendsto (fun n : ℕ => (n : ℂ)⁻¹ • fromCols ((b n).map (Width.embO σ)) 1)
       atTop (𝓝 (H s σ)) := by
     refine tendsto_pi_nhds.mpr (fun i => tendsto_pi_nhds.mpr ?_)
     rintro (j | j)

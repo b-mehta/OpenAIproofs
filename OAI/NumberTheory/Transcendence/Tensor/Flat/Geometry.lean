@@ -1,7 +1,7 @@
 module
 
 public import OAI.NumberTheory.Transcendence.Tensor.Flat.Defs
-import OAI.NumberTheory.Transcendence.Shared.GaussianAbsolute
+public import OAI.Probability.GaussianAbsolute
 
 /-!
 # Width geometry for the polygon argument
@@ -48,7 +48,7 @@ lemma abs_projection (x : Plane) :
   rw [← integral_map (φ := fun g => ⟪x, g⟫) (f := fun t => |t|) (by fun_prop) (by fun_prop), h,
     integral_map (by fun_prop) (by fun_prop)]
   simp only [abs_mul, abs_norm, integral_const_mul]
-  rw [mul_left_comm, normalized_integral_abs_gaussianReal, mul_comm]
+  rw [mul_left_comm, OAI.Probability.normalized_integral_abs_gaussianReal, mul_comm]
 
 lemma projection_ae {x : Plane} (hx : x ≠ 0) : ∀ᵐ g ∂μ, ⟪x, g⟫ ≠ 0 := by
   have h : (‖x‖^2).toNNReal ≠ 0 := by positivity
@@ -394,5 +394,13 @@ theorem chain {z : Plane} (hs : s.Nonempty) (hm : ∀ v ∈ s, ‖v‖ ≤ ‖z�
     k.chain le_rfl hk.le (F := s) (by rfl) (fun u _ => k.cover u)
 
 end Cap
+
+lemma width_image_smul (s : Finset Plane) {a : ℝ} (ha : 0 ≤ a) :
+    width (s.image (a • ·)) = a * width s := by
+  rcases s.eq_empty_or_nonempty with rfl | hs
+  · simp [width]
+  rw [width, width, dite_eq_left hs, dite_eq_left (hs.image _), mul_left_comm a,
+    ← integral_const_mul a]
+  simp only [Finset.sup'_image, Finset.mul₀_sup' ha, Function.comp_def, real_inner_smul_right]
 
 end OAI.NumberTheory.Transcendence.Tensor.Flat

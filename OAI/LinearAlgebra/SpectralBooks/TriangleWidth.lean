@@ -1,5 +1,5 @@
 import OAI.LinearAlgebra.SpectralBooks.Width
-import OAI.LinearAlgebra.SpectralBooks.GaussianAbsolute
+import OAI.Probability.GaussianAbsolute
 
 /-! # Gaussian mean width of segments and triangles -/
 
@@ -30,7 +30,7 @@ theorem normalized_integral_abs_inner (x : E) :
       _ = ∫ t : ℝ, |‖x‖ * t| ∂(gaussianReal 0 1) := by
         rw [hmap, integral_map (by fun_prop) (by fun_prop)]
       _ = _ := by simp [abs_mul, integral_const_mul]
-  rw [hi, mul_left_comm, normalized_integral_abs_gaussianReal, mul_comm]
+  rw [hi, mul_left_comm, OAI.Probability.normalized_integral_abs_gaussianReal, mul_comm]
 
 private theorem twice_range_of_three (a b c : ℝ) :
     2 * (max a (max b c) + max (-a) (max (-b) (-c))) =

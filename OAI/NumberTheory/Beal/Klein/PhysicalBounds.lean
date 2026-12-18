@@ -4,7 +4,6 @@ public import OAI.NumberTheory.Beal.Klein.Theory
 import OAI.NumberTheory.Beal.Klein.PhysicalPackTactic
 import Mathlib.Tactic.Linarith
 public import OAI.NumberTheory.Beal.Klein.Definitions
-import OAI.NumberTheory.Beal.Klein.PhysicalPackSurd
 
 /-!
 # Bounds on physical invariants on the sphere

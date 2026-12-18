@@ -4,9 +4,6 @@ public import OAI.NumberTheory.Beal.Mordell.Equations
 import OAI.NumberTheory.Beal.Mordell.Sound
 import OAI.NumberTheory.Beal.Mordell.Fast
 import OAI.NumberTheory.Beal.Mordell.Checker
-public import OAI.NumberTheory.Beal.Mordell.Cubic
-import OAI.NumberTheory.Beal.Mordell.Key
-import OAI.NumberTheory.Beal.Mordell.Tape
 import Lean.Elab.Tactic.ElabTerm
 import OAI.NumberTheory.Beal.Tactic.InlineNat
 

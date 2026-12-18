@@ -1,5 +1,10 @@
 module
 
+public import OAI.NumberTheory.Transcendence.Arith.Scl.Rules
+public meta import OAI.NumberTheory.Transcendence.Arith.Scl.AppKey
+public import Mathlib.Order.Filter.Basic
+public meta import Lean.Elab.Tactic.Basic
+public import OAI.Algebra.RealCast
 public import OAI.NumberTheory.Transcendence.Arith.Scl.Cuts
 public import OAI.NumberTheory.Transcendence.Shared.GenericPoint
 
@@ -489,9 +494,9 @@ def comparison (k : Kind) (r : Rel) (a b pf : Expr) (neg : Bool) : Gen.M Unit :=
       | .real, .le => ``Asym.realNLe
       | .real, .lt => ``Asym.realNLt
       | .real, .eq => ``Asym.realNEq
-      | .nat, .le => if neg then ``Asym.natNLe else ``Asym.natLe
+      | .nat, .le => if neg then ``Asym.natNLe else ``OAI.Algebra.RealCast.natLe
       | .nat, .lt => if neg then ``Asym.natNLt else ``Asym.natLt
-      | .nat, .eq => if neg then ``Asym.natNEq else ``Asym.natEq
+      | .nat, .eq => if neg then ``Asym.natNEq else ``OAI.Algebra.RealCast.natEq
       | .int, .le => if neg then ``Asym.intNLe else ``Asym.intLe
       | .int, .lt => if neg then ``Asym.intNLt else ``Asym.intLt
       | .int, .eq => if neg then ``Asym.intNEq else ``Asym.intEq
@@ -544,9 +549,9 @@ def antecedent (acc : Ante) (k : Kind) (r : Rel) (a b : Expr) (neg : Bool) :
   let f := mkConst (match k, r with
     | .real, .le => ``Asym.notLe
     | .real, .lt => ``Asym.notLt
-    | .real, .eq => if neg then ``Asym.ne else ``RealTerm.antisymm
-    | .nat, .le => if neg then ``Asym.Nat.notLe else ``Asym.Nat.le
-    | .nat, .lt => if neg then ``Asym.Nat.notLt else ``Asym.Nat.lt
+    | .real, .eq => if neg then ``Asym.ne else ``OAI.Algebra.RealCast.antisymm
+    | .nat, .le => if neg then ``Asym.Nat.notLe else ``OAI.Algebra.RealCast.natOfLe
+    | .nat, .lt => if neg then ``Asym.Nat.notLt else ``OAI.Algebra.RealCast.natOfLt
     | .nat, .eq => if neg then ``Asym.Nat.ne else ``Asym.Nat.eq
     | .int, .le => if neg then ``Asym.Int.notLe else ``Asym.Int.le
     | .int, .lt => if neg then ``Asym.Int.notLt else ``Asym.Int.lt
@@ -579,7 +584,7 @@ partial def condition (acc : Ante) (t : Expr) (neg := false) :
   | .neg a =>
     if neg then
       let some (x, acc) ← condition acc a | return none
-      return some (mkApp2 (mkConst ``Asym.doubleNeg) a x, acc)
+      return some (mkApp2 (mkConst ``not_not_intro) a x, acc)
     condition acc a true
   | .retry q => condition acc q neg
   | _ => return none

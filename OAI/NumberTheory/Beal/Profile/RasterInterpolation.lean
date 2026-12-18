@@ -11,8 +11,7 @@ public import OAI.NumberTheory.Beal.ProbeCalculus.Definitions
 public import OAI.NumberTheory.Beal.ProbeCalculus.ReadingLaws
 public import OAI.NumberTheory.Beal.Profile.Radial
 public import OAI.NumberTheory.Beal.Profile.Raster
-public import OAI.NumberTheory.Beal.Profile.RasterBasic
-public import OAI.NumberTheory.Beal.Profile.RasterDensity
+public import OAI.NumberTheory.Beal.Profile.RasterExpression
 public import OAI.NumberTheory.Beal.Profile.Shape
 public import OAI.NumberTheory.Transcendence.Tensor.Price
 

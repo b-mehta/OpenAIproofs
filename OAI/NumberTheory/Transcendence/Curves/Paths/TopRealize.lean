@@ -1,11 +1,17 @@
 module
 
+public import OAI.NumberTheory.Transcendence.Geo.TopSite.Local
+public import Mathlib.Topology.IsLocalHomeomorph
+public import Mathlib.Topology.Homotopy.Lifting
+public import OAI.NumberTheory.Transcendence.Deep.Lisse.Basic
+public import Mathlib.Basic.Finite.Prod
+public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Topology.Homotopy.LocallyContractible
 public import OAI.NumberTheory.Transcendence.Curves.PathTopology
 public import OAI.NumberTheory.Transcendence.Curves.Paths.Covering
-public import OAI.NumberTheory.Transcendence.Deep.Lisse.TopPath
 public import Mathlib.Algebra.Group.Subgroup.Defs
 public import Mathlib.Topology.Algebra.Group.Defs
+public import OAI.NumberTheory.Transcendence.Deep.Lisse.TopPath
 
 /-! # Realizing path actions on good spaces
 

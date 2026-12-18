@@ -1,5 +1,7 @@
 module
 
+public import OAI.NumberTheory.Transcendence.Shared.MatOp
+public import OAI.NumberTheory.Transcendence.MatrixApprox.Basic
 public import OAI.NumberTheory.Transcendence.Curves.Continuation.Spec
 public import OAI.NumberTheory.Transcendence.Shared.ProdSwap
 

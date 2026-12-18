@@ -6,7 +6,7 @@ import OAI.NumberTheory.Beal.Gauss.Mirror
 import OAI.NumberTheory.Beal.Cone.Convexity
 public import OAI.NumberTheory.Beal.Cone.Costs
 public import OAI.NumberTheory.Beal.Cone.Environment
-public import OAI.NumberTheory.Beal.Cone.Family
+public import OAI.NumberTheory.Beal.Cone.AtSite
 public import OAI.NumberTheory.Beal.Cone.Price
 public import OAI.NumberTheory.Beal.Cone.PriceModel
 public import OAI.NumberTheory.Beal.Gauss.Coefficients
@@ -15,7 +15,6 @@ public import OAI.NumberTheory.Beal.Gauss.Lift
 public import OAI.NumberTheory.Beal.Gauss.PriceAt
 import OAI.NumberTheory.Beal.Gauss.Scale
 public import OAI.NumberTheory.Beal.Gauss.System
-public import OAI.NumberTheory.Beal.Gauss.Trial
 public import OAI.NumberTheory.Beal.Gauss.Valid
 public import OAI.NumberTheory.Beal.Mean.Basic
 public import OAI.NumberTheory.Beal.Mean.Regular

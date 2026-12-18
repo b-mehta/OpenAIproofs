@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import OAI.NumberTheory.ABC.Witt.Defs
+public import OAI.Analysis.RealBounds
 
 /-!
 # Two-scale discrepancy on jets
@@ -115,11 +116,8 @@ lemma sizes_le (hH : 0 < H) {z : ι → ℤ} {i : ι} (hB : 0 ≤ B)
     exact mul_nonneg hB hH.le
   rwa [← Real.log_abs, Real.log_le_iff_le_exp (abs_pos.mpr h0)]
 
-lemma le_exp (x : ℝ) : x ≤ exp x :=
-  (le_add_of_nonneg_right zero_le_one).trans (Real.add_one_le_exp x)
-
 lemma tower {m n : ℕ} (hmn : m ≤ n) (x : ℝ) : exp^[m] x ≤ exp^[n] x :=
-  Real.exp_monotone.monotone_iterate_of_le_map (le_exp x) hmn
+  Real.exp_monotone.monotone_iterate_of_le_map (OAI.Analysis.self_le_exp x) hmn
 
 namespace Scale
 
@@ -133,7 +131,7 @@ lemma cube : B ≤ B ^ 3 := le_self_pow₀ s.oneB (by decide)
 lemma expB : exp B ≤ K :=
   (Real.exp_monotone s.cube).trans ((tower (by decide : 1 ≤ 20) _).trans s.hK)
 
-lemma BK : B ≤ K := (le_exp _).trans s.expB
+lemma BK : B ≤ K := (OAI.Analysis.self_le_exp _).trans s.expB
 lemma oneK : 1 ≤ K := s.oneB.trans s.BK
 lemma Bpos : 0 < B := zero_lt_one.trans_le s.oneB
 lemma Kpos : 0 < K := zero_lt_one.trans_le s.oneK

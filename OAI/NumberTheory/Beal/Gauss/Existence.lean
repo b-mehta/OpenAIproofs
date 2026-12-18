@@ -7,18 +7,15 @@ import OAI.NumberTheory.Beal.Gauss.BatchArch
 import OAI.NumberTheory.Beal.Gauss.ConstantTensors
 import OAI.NumberTheory.Beal.Gauss.Descent
 public import OAI.NumberTheory.Beal.Cone.Environment
-public import OAI.NumberTheory.Beal.Cone.Family
+public import OAI.NumberTheory.Beal.Cone.AtSite
 public import OAI.NumberTheory.Beal.Cone.Price
 public import OAI.NumberTheory.Beal.Cone.PriceModel
 import OAI.NumberTheory.Beal.Gauss.Coefficients
 import OAI.NumberTheory.Beal.Gauss.Core
 import OAI.NumberTheory.Beal.Gauss.Lift
-import OAI.NumberTheory.Beal.Gauss.Monomial
 import OAI.NumberTheory.Beal.Gauss.PolynomialFormula
-import OAI.NumberTheory.Beal.Gauss.Sign
 public import OAI.NumberTheory.Beal.Gauss.System
 import OAI.NumberTheory.Beal.Gauss.TensorTrials
-public import OAI.NumberTheory.Beal.Gauss.Trial
 public import OAI.NumberTheory.Beal.Mean.Basic
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 

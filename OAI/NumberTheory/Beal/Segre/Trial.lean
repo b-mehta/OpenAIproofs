@@ -10,13 +10,11 @@ public import OAI.NumberTheory.Beal.Angle
 public import OAI.NumberTheory.Beal.Asymptotic
 public import OAI.NumberTheory.Beal.Bose
 public import OAI.NumberTheory.Beal.Cone.AtSite
-public import OAI.NumberTheory.Beal.Cone.Body
 public import OAI.NumberTheory.Beal.Cone.Environment
 public import OAI.NumberTheory.Beal.Cone.Leg
 public import OAI.NumberTheory.Beal.Cone.Price
 public import OAI.NumberTheory.Beal.Cone.PriceModel
 public import OAI.NumberTheory.Beal.Cone.Sector
-public import OAI.NumberTheory.Beal.Cone.Tap
 public import OAI.NumberTheory.Beal.Degree.Power
 public import OAI.NumberTheory.Beal.LocalModel
 public import OAI.NumberTheory.Beal.ProbeCalculus.Definitions

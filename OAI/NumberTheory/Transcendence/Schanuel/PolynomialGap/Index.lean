@@ -5,6 +5,7 @@ import OAI.NumberTheory.Transcendence.Schanuel.PolynomialGap.Branch
 import OAI.NumberTheory.Transcendence.PeriodRelations.Specialization.Polydisc.Slice
 import OAI.NumberTheory.Transcendence.MumfordTate.Spec.General
 import Mathlib.Topology.Algebra.MvPolynomial
+public import OAI.Analysis.RealBounds
 
 namespace OAI.NumberTheory.Transcendence.Schanuel.PolynomialGap
 
@@ -71,7 +72,7 @@ lemma budget {A d ρ u v W D : ℝ}
     _ ≤ A * (log 2 * ((1-ρ)/2 - ρ * (W/D))) := by
       apply mul_le_mul_of_nonneg_left _ ha
       have b : 1/8 ≤ (1-ρ)/2 - ρ * (W/D) := by linarith
-      exact le_trans (by norm_num) (mul_le_mul le_log2 b (by norm_num) log2_pos.le)
+      exact le_trans (by norm_num) (mul_le_mul le_log2 b (by norm_num) OAI.Analysis.zero_lt_log_two.le)
     _ = ρ * (log 2 * (-(A*W/D))) + (1 - ρ) * (log 2 * (A/2)) := by ring
     _ ≤ _ := add_le_add (mul_le_mul_of_nonneg_left hu p)
       (mul_le_mul_of_nonneg_left hv (by linarith))

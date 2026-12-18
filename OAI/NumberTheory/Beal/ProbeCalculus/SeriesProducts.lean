@@ -1,7 +1,7 @@
 module
 public import OAI.NumberTheory.Beal.ProbeCalculus.Validity
 public import OAI.NumberTheory.Beal.Asymptotic.Iteration
-public import OAI.NumberTheory.Beal.Cone.Body
+public import OAI.NumberTheory.Beal.Cone.AtSite
 public import OAI.NumberTheory.Beal.ProbeCalculus.Series
 
 public section

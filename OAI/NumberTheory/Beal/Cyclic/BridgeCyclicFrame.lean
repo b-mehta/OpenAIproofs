@@ -2,7 +2,6 @@ module
 
 public import OAI.NumberTheory.Beal.Cyclic.BridgeFrame
 public import OAI.NumberTheory.Beal.Cyclic.Global
-public import OAI.NumberTheory.Beal.Cyclic.BridgeMetric
 public import OAI.NumberTheory.Beal.Cyclic.Cover
 public import OAI.NumberTheory.Beal.Cyclic.Shape
 public import OAI.NumberTheory.Transcendence.Arith.Adelic.Defs

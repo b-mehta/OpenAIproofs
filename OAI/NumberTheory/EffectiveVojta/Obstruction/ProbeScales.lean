@@ -48,7 +48,7 @@ lemma scale_S : g.scale.S = g.C ^ 4 := rfl
 
 lemma scale_n : g.scale.n = g.Q ^ 2 := rfl
 
-private lemma tower_mono : Monotone fun n ↦ exp^[n] :=
+public lemma tower_mono : Monotone fun n ↦ exp^[n] :=
   Function.monotone_iterate_of_id_le fun x ↦ le_trans (le_add_of_nonneg_right zero_le_one)
     (Real.add_one_le_exp x)
 

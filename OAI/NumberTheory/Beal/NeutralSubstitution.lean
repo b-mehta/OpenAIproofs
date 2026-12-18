@@ -9,14 +9,12 @@ public import OAI.NumberTheory.Beal.Band
 public import OAI.NumberTheory.Beal.Cone.Environment
 public import OAI.NumberTheory.Beal.Frobenius
 public import OAI.NumberTheory.Beal.JetBounds.JetLaws
-import OAI.NumberTheory.Beal.NeutralSubstitution.Auxiliary
 import OAI.NumberTheory.Beal.NeutralSubstitution.Cooling
 import OAI.NumberTheory.Beal.NeutralSubstitution.Denominators
 import OAI.NumberTheory.Beal.NeutralSubstitution.Star
 public import OAI.NumberTheory.Beal.NeutralSubstitution.Syntax
-import OAI.NumberTheory.Beal.NeutralSubstitution.Transmission
 public import OAI.NumberTheory.Beal.Spectral
-import OAI.NumberTheory.Beal.WindowPrice.Mix
+import OAI.NumberTheory.Beal.WindowPrice.Recession
 public import OAI.NumberTheory.Beal.WindowPrice.System
 public import OAI.NumberTheory.Beal.WindowPrice.Test
 public import OAI.NumberTheory.Beal.WindowPrice.TestPrice

@@ -1,9 +1,11 @@
 module
 
-public import OAI.NumberTheory.Transcendence.Arith.Scl.Pack
+public import Mathlib.Basic.Real.Basic
+public import OAI.NumberTheory.Transcendence.Arith.Scl.Simplex
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.Analysis.Complex.ExponentialBounds
-public import OAI.NumberTheory.Transcendence.Arith.Scl.Simplex
+public import OAI.Algebra.RealCast
+public import OAI.NumberTheory.Transcendence.Arith.Scl.Pack
 
 /-!
 # Inference rules for `scl`
@@ -135,7 +137,6 @@ theorem weak_growth (b : Bool) (x : ℝ) :
   · simpa [RealTerm.add, RealTerm.scale, RealTerm.neg, L_neg] using
       L_small (b := b) (neg_nonneg.mpr h)
 
-theorem one_rule : (0 : ℝ) < 1 := by norm_num
 theorem log_one_rule (b : Bool) : L b 1 = 0 := by simp [L_eq]
 
 theorem add_rule (x y : ℝ) : x + y = x +ₗ y := rfl
@@ -223,8 +224,6 @@ theorem min_rules (x y : ℝ) :
     min x y ≤ x ∧ min x y ≤ y ∧
     (x ≤ y → min x y = x) ∧ (y ≤ x → min x y = y) :=
   ⟨min_le_left .., min_le_right .., min_eq_left, min_eq_right⟩
-
-theorem norm_rule (x : ℝ) : ‖x‖ = |x| := Real.norm_eq_abs _
 
 /-! ## Rational scaling
 A compact path for literals and multiplications/divisions by them.
@@ -619,8 +618,6 @@ theorem int_ceil (x : ℝ) :
   ⟨Int.le_ceil x, Int.ceil_lt_add_one x⟩
 end Integer
 
-theorem complex_norm (z : ℂ) : 0 ≤ ‖z‖ := norm_nonneg _
-
 theorem pi_rules : 2 ≤ Real.pi ∧ Real.pi ≤ 4 := ⟨Real.two_le_pi, Real.pi_le_four⟩
 
 end
@@ -803,15 +800,13 @@ theorem realNEq (a b : ℝ) (h : ¬a = b) :
     (a ≤ b → a < b) ∧ (b ≤ a → b < a) :=
   ⟨fun h' => lt_of_le_of_ne h' h, fun h' => lt_of_le_of_ne h' (Ne.symm h)⟩
 
-theorem natLe (a b : ℕ) (h : a ≤ b) : (a : ℝ) ≤ b := by exact_mod_cast h
-theorem natEq (a b : ℕ) (h : a = b) : (a : ℝ) = b := by rw [h]
 theorem natLt (a b : ℕ) (h : a < b) : (a : ℝ) < b ∧ RealTerm.add a 1 ≤ b := by
   refine ⟨by exact_mod_cast h, ?_⟩
   rw [RealTerm.add]
   exact_mod_cast (show a + 1 ≤ b by omega)
 theorem natNLe (a b : ℕ) (h : ¬a ≤ b) : (b : ℝ) < a ∧ RealTerm.add b 1 ≤ a :=
   natLt b a (lt_of_not_ge h)
-theorem natNLt (a b : ℕ) (h : ¬a < b) : (b : ℝ) ≤ a := natLe b a (le_of_not_gt h)
+theorem natNLt (a b : ℕ) (h : ¬a < b) : (b : ℝ) ≤ a := OAI.Algebra.RealCast.natLe b a (le_of_not_gt h)
 
 theorem intLe (a b : ℤ) (h : a ≤ b) : (a : ℝ) ≤ b := by exact_mod_cast h
 theorem intEq (a b : ℤ) (h : a = b) : (a : ℝ) = b := by rw [h]
@@ -849,18 +844,15 @@ theorem neR (a : ℝ) (h : 0 < |a|) : a ≠ 0 := abs_pos.mp h
 theorem neL (a : ℝ) (h : 0 < |a|) : 0 ≠ a := Ne.symm (neR a h)
 theorem neR' (a : ℝ) (h : a ≠ 0) : 0 < |a| := abs_pos.mpr h
 theorem neL' (a : ℝ) (h : 0 ≠ a) : 0 < |a| := abs_pos.mpr h.symm
-theorem doubleNeg (p : Prop) (h : p) : ¬¬p := fun f => f h
 
 namespace Nat
 
 variable (a b : Nat)
 
-theorem le (h : (a : ℝ) ≤ b) : a ≤ b := by exact_mod_cast h
-theorem lt (h : (a : ℝ) < b) : a < b := by exact_mod_cast h
 theorem eq (h : (a : ℝ) ≤ b) (g : (b : ℝ) ≤ a) : a = b :=
-  le_antisymm (le _ _ h) (le _ _ g)
-theorem notLe (h : (b : ℝ) < a) : ¬a ≤ b := (lt _ _ h).not_ge
-theorem notLt (h : (b : ℝ) ≤ a) : ¬a < b := (le _ _ h).not_gt
+  le_antisymm (OAI.Algebra.RealCast.natOfLe _ _ h) (OAI.Algebra.RealCast.natOfLe _ _ g)
+theorem notLe (h : (b : ℝ) < a) : ¬a ≤ b := (OAI.Algebra.RealCast.natOfLt _ _ h).not_ge
+theorem notLt (h : (b : ℝ) ≤ a) : ¬a < b := (OAI.Algebra.RealCast.natOfLe _ _ h).not_gt
 theorem ne (h : 0 < |(a : ℝ) - b|) : a ≠ b :=
   fun e => Asym.ne _ _ h (by rw [e])
 
@@ -901,10 +893,6 @@ theorem notLt (a b : ℝ) (h : a < b → False) : b ≤ a := le_of_not_gt h
 theorem notLe (a b : ℝ) (h : a ≤ b → False) : b < a := lt_of_not_ge h
 
 theorem reflex (a : ℝ) : a ≤ a := le_refl _
-theorem weaken (a b : ℝ) (h : a < b) : a ≤ b := le_of_lt h
-theorem eqLe (a b : ℝ) (h : a = b) : a ≤ b := h.le
-theorem eqGe (a b : ℝ) (h : a = b) : b ≤ a := h.ge
-theorem antisymm (a b : ℝ) (h : a ≤ b) (g : b ≤ a) : a = b := le_antisymm h g
 
 end RealTerm
 end
@@ -943,7 +931,7 @@ def Fact.weaken (v : Array Expr) (f : Fact) : Fact :=
   if f.lit.r == .le then f else
   let a := f.lit.lhs
   let b := f.lit.rhs
-  let lem := if f.lit.strict then ``RealTerm.weaken else ``RealTerm.eqLe
+  let lem := if f.lit.strict then ``OAI.Algebra.RealCast.weaken else ``OAI.Algebra.RealCast.eqLe
   ⟨.le a b, f.pf.map fun h => mkApp3 (mkConst lem) (a.real v) (b.real v) h, f.rank⟩
 
 namespace Farkas
@@ -1025,7 +1013,7 @@ def Rule.fire (r : Rule) (proofs : List Pf) : Fact :=
 def Fact.eqGe (v : Array Expr) (f : Fact) : Fact :=
   let a := f.lit.lhs
   let b := f.lit.rhs
-  ⟨.le b a, f.pf.map fun h => mkApp3 (mkConst ``RealTerm.eqGe) (a.real v) (b.real v) h, f.rank⟩
+  ⟨.le b a, f.pf.map fun h => mkApp3 (mkConst ``OAI.Algebra.RealCast.eqGe) (a.real v) (b.real v) h, f.rank⟩
 
 structure Edges where
   binary : Bool

@@ -27,8 +27,6 @@ namespace OAI.NumberTheory.Transcendence.Tensor.Flat
 open Filter Topology
 open scoped Classical
 
-abbrev sh (s : Finset Plane) (I : Type) := Layout.shared (fun x : s => x.val) I
-
 /-- Exponential units (base two). We test only nonempty finite formats. -/
 structure Profile where
   ρ {X : Type} (L : Layout Plane X) (T : X → ℂ) : ℝ
@@ -110,7 +108,7 @@ lemma rpow_log (L : Layout Plane X) (h : T ≠ 0) : (2:ℝ) ^ v.log L T = v.ρ L
 
 /-! ### Selector scaling -/
 
-def shPrice (s : Finset Plane) (I : Type) := v.log (sh s I) (shared _ _ ℂ)
+def shPrice (s : Finset Plane) (I : Type) := v.log (OAI.NumberTheory.Transcendence.Tensor.broadcast s I) (shared _ _ ℂ)
 
 def overhead (s : Finset Plane) := v.shPrice s Bool
 
@@ -166,7 +164,7 @@ lemma sh_eq (s : Finset Plane) (I : Type) [Finite I] [Nonempty I] :
     mul_le_mul_of_nonneg_right hi (v.overhead_nn s)]
 
 lemma sh_eq_exp (s : Finset Plane) (I : Type) [Finite I] [Nonempty I] :
-    v.ρ (sh s I) (shared _ _ ℂ) = 2 ^ (v.overhead s * bits I) := by
+    v.ρ (OAI.NumberTheory.Transcendence.Tensor.broadcast s I) (shared _ _ ℂ) = 2 ^ (v.overhead s * bits I) := by
   rw [← v.sh_eq]
   exact (v.rpow_log _ (shared_ne _ _)).symm
 
@@ -297,7 +295,7 @@ multiplex restrictions. -/
 lemma Block.extract {t : I → X → ℂ} (ht : Block s L t) (hs : s.Nonempty)
     (hL : L.supp ⊆ s) (hM : M.supp ⊆ s)
     {J : Type} (e : J → I) (he : Function.Injective e) (h : ∀ j, L.Res (t (e j)) M U) :
-    L.Res (∑ i, t i) (M.prod (sh s J)) (tmul U (shared _ _ ℂ)) := by
+    L.Res (∑ i, t i) (M.prod (OAI.NumberTheory.Transcendence.Tensor.broadcast s J)) (tmul U (shared _ _ ℂ)) := by
   let := Fintype.ofFinite X
   simp only [Layout.res_iff] at h ⊢
   choose F hF hU using h
@@ -370,7 +368,7 @@ lemma direct {t : I → X → ℂ} (ht : Block s L t) (hs : s.Nonempty)
 
 end Profile
 
-lemma sh_supp (s : Finset Plane) (I : Type) : (sh s I).supp ⊆ s :=
+lemma sh_supp (s : Finset Plane) (I : Type) : (OAI.NumberTheory.Transcendence.Tensor.broadcast s I).supp ⊆ s :=
   (Layout.supp_pi _).trans (Set.iUnion_subset fun i =>
     (Layout.supp_atom _ _).trans (Set.singleton_subset_iff.mpr i.property))
 
@@ -403,7 +401,7 @@ lemma res (h : Push L T M U) : L.Res T M U := by
   exact ⟨_, Layout.pure_eq (hf.comp (L.local_fst M)) (L.local_snd M), e⟩
 
 lemma sh_drop (h : t ⊆ s) (ht : t.Nonempty) :
-    Push (sh s I) (shared _ _ K) (sh t I) (shared _ _ K) := by
+    Push (OAI.NumberTheory.Transcendence.Tensor.broadcast s I) (shared _ _ K) (OAI.NumberTheory.Transcendence.Tensor.broadcast t I) (shared _ _ K) := by
   have := ht.to_subtype
   have := (ht.mono h).to_subtype
   refine ⟨fun x i => x ⟨_, h i.property⟩, fun _ _ _ r i e => r _ e, fun g => ?_⟩
@@ -413,13 +411,13 @@ lemma wire_mul (g : I × I → K) : ∑ x, wire I K x * g x = ∑ i, g (i, i) :=
   simp [Fintype.sum_prod_type, wire]
 
 lemma sh_wire (ha : a ∈ s) (hb : b ∈ s) :
-    Push (sh s I) (shared _ _ K) (Layout.wire a b I) (wire I K) := by
+    Push (OAI.NumberTheory.Transcendence.Tensor.broadcast s I) (shared _ _ K) (Layout.wire a b I) (wire I K) := by
   have : Nonempty (↥s) := ⟨⟨a, ha⟩⟩
   refine ⟨fun x => (x ⟨_, ha⟩, x ⟨_, hb⟩), fun _ _ _ r => ⟨r ⟨_, ha⟩, r ⟨_, hb⟩⟩, fun g => ?_⟩
   rw [Layout.sum_shared_mul (fun x : s → I => g (x ⟨_, ha⟩, x ⟨_, hb⟩)), wire_mul]
 
 lemma wire_sh (a b : Plane) :
-    Push (Layout.wire a b I) (wire I K) (sh {a, b} I) (shared _ _ K) := by
+    Push (Layout.wire a b I) (wire I K) (OAI.NumberTheory.Transcendence.Tensor.broadcast {a, b} I) (shared _ _ K) := by
   refine ⟨fun x i => if i.val = a then x.1 else x.2, ?_, fun g => ?_⟩
   · intro z x y r i e
     have h : i.val = a ∨ i.val = b := by simpa only [Finset.mem_insert, Finset.mem_singleton] using i.property
@@ -441,8 +439,8 @@ variable (v : Profile) {s t : Finset Plane}
 
 lemma overhead_subsingleton (hs : s.card ≤ 1) : v.overhead s = 0 := by
   have : Subsingleton (↥s) := Fintype.card_le_one_iff_subsingleton.mp (by simpa)
-  have hp : (sh s Bool).Pure (shared _ _ ℂ) :=
-    ((sh s Bool).pure_const 1).congr (fun x => (ite_eq_left
+  have hp : (OAI.NumberTheory.Transcendence.Tensor.broadcast s Bool).Pure (shared _ _ ℂ) :=
+    ((OAI.NumberTheory.Transcendence.Tensor.broadcast s Bool).pure_const 1).congr (fun x => (ite_eq_left
       (show ∀ i j, x i = x j from fun i j => congrArg x (Subsingleton.elim _ _))).symm)
   unfold overhead shPrice log
   rw [le_antisymm (v.le_one hp) (v.one_le _ (shared_ne _ _)), Real.logb_one]
@@ -529,11 +527,11 @@ lemma Tight.pos (hv : v.Tight) (hs : 2 ≤ s.card) : 0 < v.overhead s := by
 
 lemma directSum (hs : s.Nonempty) (hL : L.supp ⊆ s) (hd : 0 < v.overhead s)
     {I : Type} [Fintype I] [Nonempty I] (t : I → X → ℂ) :
-    v.ρ (L.prod (sh s I)) (blockTensor s t) ^ (v.overhead s)⁻¹ =
+    v.ρ (L.prod (OAI.NumberTheory.Transcendence.Tensor.broadcast s I)) (blockTensor s t) ^ (v.overhead s)⁻¹ =
       ∑ i, v.ρ L (t i) ^ (v.overhead s)⁻¹ := by
   let d (i : I) (z : s → I) := if z = (fun _ => i) then (1:ℂ) else 0
   have he : blockTensor s t = ∑ i, tmul (t i) (d i) := by funext; simp [blockTensor, d]
-  have hb : Block s (L.prod (sh s I)) (fun i => tmul (t i) (d i)) := by
+  have hb : Block s (L.prod (OAI.NumberTheory.Transcendence.Tensor.broadcast s I)) (fun i => tmul (t i) (d i)) := by
     intro a ha i j x y r hx hy
     simp [d] at hx hy
     have hr := r.2 ⟨a, ha⟩ rfl
@@ -542,7 +540,7 @@ lemma directSum (hs : s.Nonempty) (hL : L.supp ⊆ s) (hd : 0 < v.overhead s)
     (Set.union_subset hL (sh_supp _ _))) hd]
 
   refine Finset.sum_congr rfl fun i _ => ?_
-  have hp : (sh s I).Pure (d i) :=
+  have hp : (OAI.NumberTheory.Transcendence.Tensor.broadcast s I).Pure (d i) :=
     Layout.pure_eq (Layout.local_id _) (Layout.local_const _ _ (fun _ => i))
   have hn : d i ≠ 0 := fun h => by simpa [d] using congrFun h (fun _ => i)
   rw [v.mul, le_antisymm (v.le_one hp) (v.one_le _ hn), mul_one]
@@ -559,7 +557,7 @@ def Tight.test (hv : v.Tight) : FlatTest where
 
 omit [Nonempty X] in
 lemma block_res {I : Type} [Fintype I] (t : I → X → ℂ) :
-    (L.prod (sh s I)).Res (blockTensor s t) L (∑ i, t i) := by
+    (L.prod (OAI.NumberTheory.Transcendence.Tensor.broadcast s I)).Res (blockTensor s t) L (∑ i, t i) := by
   -- Same contraction as SensorTwo.FlatPrices.
   have eq : ∑ i, t i = fun x => ∑ y, blockTensor s t (x, y) := by
     funext
@@ -587,7 +585,7 @@ def ofTest (w : FlatTest) : Profile where
     refine ⟨i, (w.mono (block_res (s := s') T)).trans ?_⟩
     have sub : L.supp ⊆ s' := fun x hx => Finset.mem_insert_of_mem
       (Finset.mem_insert_of_mem (hL hx))
-    unfold sh
+    unfold OAI.NumberTheory.Transcendence.Tensor.broadcast
     rw [← Real.rpow_le_rpow_iff (w.nonneg ..) (mul_nonneg (w.nonneg ..) (by positivity))
         (inv_pos.mpr hc), he L sub,
       Real.mul_rpow (w.nonneg ..) (by positivity), mul_comm c,

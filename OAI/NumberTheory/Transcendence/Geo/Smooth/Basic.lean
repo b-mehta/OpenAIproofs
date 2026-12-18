@@ -2,6 +2,8 @@ module
 
 public import OAI.NumberTheory.Transcendence.Geo.Smooth.Defs
 public import OAI.NumberTheory.Transcendence.Geo.Smooth.RingBasic
+public import OAI.NumberTheory.Transcendence.Deep.Primitive.ValPair
+public import OAI.NumberTheory.Transcendence.Geo.Proj.UnitOpen
 
 /-! # Smoothness and coordinates on schemes: basics
 
@@ -26,24 +28,6 @@ namespace AlgebraicGeometry
 universe u
 
 variable {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
-
-lemma locallyOfFinitePresentation_of_comp_ft (f : X ⟶ Y) (g : Y ⟶ Z)
-    [LocallyOfFinitePresentation (f ≫ g)] [LocallyOfFiniteType g] :
-    LocallyOfFinitePresentation f := by
-  refine (HasRingHomProperty.iff_exists_appLE (P := @LocallyOfFinitePresentation)
-    ((RingHom.finitePresentation_stableUnderComposition.stableUnderCompositionWithLocalizationAway
-      RingHom.finitePresentation_holdsForLocalizationAway).left)).mpr fun x ↦ ?_
-  obtain ⟨U, hU, hxU, -⟩ := exists_isAffineOpen_mem_and_subset
-    (show g (f x) ∈ (⊤ : Z.Opens) from trivial)
-  obtain ⟨V, hV, hxV, leV⟩ := exists_isAffineOpen_mem_and_subset
-    (show f x ∈ g ⁻¹ᵁ U from hxU)
-  obtain ⟨W, hW, hxW, leW⟩ := exists_isAffineOpen_mem_and_subset
-    (show x ∈ f ⁻¹ᵁ V from hxV)
-  refine ⟨⟨V, hV⟩, ⟨W, hW⟩, hxW, leW,
-    RingHom.FinitePresentation.of_comp_finiteType _ ?_ (g.finiteType_appLE hU hV leV)⟩
-  rw [← CommRingCat.hom_comp]
-  erw [f.appLE_comp_appLE]
-  exact (f ≫ g).finitePresentation_appLE hU hW _
 
 namespace Scheme.Hom
 
@@ -75,7 +59,7 @@ lemma FPAt.comp (hf : f.FPAt x) (hg : g.FPAt (f x)) : (f ≫ g).FPAt x := by
   obtain ⟨U, hx, hU⟩ := hg
   obtain ⟨V, leV, hxV, hV⟩ := hf.shrink (show x ∈ f ⁻¹ᵁ U from hx)
   have : LocallyOfFinitePresentation (f.resLE U V leV ≫ U.ι) := by rwa [f.resLE_comp_ι]
-  have := locallyOfFinitePresentation_of_comp_ft (f.resLE U V leV) U.ι
+  have := LocallyOfFinitePresentation.of_comp (f.resLE U V leV) U.ι
   refine ⟨V, hxV, ?_⟩
   rw [← Category.assoc, ← f.resLE_comp_ι leV, Category.assoc]
   infer_instance
@@ -84,7 +68,7 @@ lemma FPAt.of_comp_ft (h : (f ≫ g).FPAt x) {U : Y.Opens} (hx : f x ∈ U)
     [LocallyOfFiniteType (U.ι ≫ g)] : f.FPAt x := by
   obtain ⟨V, leV, hxV, hV⟩ := h.shrink (show x ∈ f ⁻¹ᵁ U from hx)
   rw [← Category.assoc, ← f.resLE_comp_ι leV, Category.assoc] at hV
-  have := locallyOfFinitePresentation_of_comp_ft (f.resLE U V leV) (U.ι ≫ g)
+  have := LocallyOfFinitePresentation.of_comp (f.resLE U V leV) (U.ι ≫ g)
   refine ⟨V, hxV, ?_⟩
   rw [← f.resLE_comp_ι leV]
   infer_instance
@@ -221,15 +205,11 @@ lemma _root_.RingHom.FormalChart.of_postcomp_bijective
 
 end
 
-private lemma bijective_stalk_open (f : X ⟶ Y) [IsOpenImmersion f] (x : X) :
-    Function.Bijective (f.mapOs x) :=
-  ConcreteCategory.bijective_of_isIso (f.stalkMap x)
-
 lemma Coord.of_open (h : (f ≫ g).Coord x (f.mapOs x ∘ t)) [IsOpenImmersion f] :
     g.Coord (f x) t := by
   have hr := h.formal
   rw [comp_mapOs] at hr
-  exact ⟨h.fpAt.of_open, hr.of_postcomp_bijective (bijective_stalk_open ..)⟩
+  exact ⟨h.fpAt.of_open, hr.of_postcomp_bijective (bijective_mapOs ..)⟩
 
 lemma SmoothAt.of_open (h : (f ≫ g).SmoothAt x) [IsOpenImmersion f] :
     g.SmoothAt (f x) :=
@@ -239,7 +219,7 @@ lemma Chart.of_open (h : (f ≫ g).Chart x (f.mapOs x ∘ t)) [IsOpenImmersion f
     g.Chart (f x) t := by
   have hr := h.formal
   rw [comp_mapOs] at hr
-  exact ⟨h.fpAt.of_open, hr.of_postcomp_bijective (bijective_stalk_open ..)⟩
+  exact ⟨h.fpAt.of_open, hr.of_postcomp_bijective (bijective_mapOs ..)⟩
 
 lemma EtaleAt.of_open (h : (f ≫ g).EtaleAt x) [IsOpenImmersion f] :
     g.EtaleAt (f x) :=

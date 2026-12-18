@@ -5,6 +5,7 @@ import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Joint.Convex
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Movement
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Scale
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Sum
+public import OAI.NumberTheory.Transcendence.Tensor.Flat.Geometry
 
 /-!
 # Cold price on residue tensors

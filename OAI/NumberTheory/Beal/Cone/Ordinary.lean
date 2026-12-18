@@ -2,12 +2,9 @@ module
 public import OAI.NumberTheory.Beal.Cone.Batch
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Sum
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Joint.Convex
-public import OAI.NumberTheory.Beal.Cone.Body
-public import OAI.NumberTheory.Beal.Cone.Family
+public import OAI.NumberTheory.Beal.Cone.AtSite
 public import OAI.NumberTheory.Beal.Cone.Price
 public import OAI.NumberTheory.Beal.Cone.PriceModel
-public import OAI.NumberTheory.Beal.Cone.Separation
-public import OAI.NumberTheory.Beal.Cone.Tap
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Basic
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Defs
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Soft

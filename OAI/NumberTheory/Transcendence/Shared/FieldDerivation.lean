@@ -6,6 +6,7 @@ public import Mathlib.RingTheory.AlgebraicIndependent.Basic
 public import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.Algebra.TrivSqZeroExt.Ideal
 import Mathlib.RingTheory.Smooth.Field
+public import OAI.NumberTheory.Transcendence.Shared.Smooth
 
 /-!
 # Derivations of field extensions in characteristic zero
@@ -74,12 +75,6 @@ localization. Consequently we can specify first-order increments
 on the generators and on the coefficient field simultaneously.
 -/
 
-private theorem smooth (K E : Type*) [Field K] [Field E] [Algebra K E] [CharZero E] :
-    Algebra.FormallySmooth K E := by
-  obtain ⟨ι, x, hx⟩ := exists_isTranscendenceBasis' K E
-  have := hx.isAlgebraic_field
-  exact Algebra.FormallySmooth.of_algebraicIndependent_of_isSeparable hx.1
-
 private theorem section_of_smooth {A E : Type*} [CommRing A] [Field E] [Algebra A E]
     [Algebra.FormallySmooth A E] (q : A →+* TrivSqZeroExt E E)
     (hq : ∀ a, (q a).fst = algebraMap A E a) :
@@ -102,7 +97,7 @@ theorem lift_independent {K E : Type*} [Field K] [Field E] [Algebra K E] [CharZe
   let A := Algebra.adjoin K (Set.range x)
   let L := IntermediateField.adjoin K (Set.range x)
   have : Algebra.FormallySmooth A L := .of_isLocalization (nonZeroDivisors A)
-  have : Algebra.FormallySmooth L E := smooth L E
+  have : Algebra.FormallySmooth L E := formallySmooth_charZero L E
   have : Algebra.FormallySmooth A E := .comp A L E
   let y : ι → TrivSqZeroExt E E := fun i => (x i, v i)
   let φ := MvPolynomial.eval₂Hom d y

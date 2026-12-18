@@ -4,11 +4,11 @@ public import OAI.NumberTheory.Beal.Asymptotic
 public import OAI.NumberTheory.Beal.Cone.Costs
 public import OAI.NumberTheory.Beal.Cone.Environment
 public import OAI.NumberTheory.Beal.Cone.Sector
-public import OAI.NumberTheory.Beal.ProbeCalculus.Constructors
+public import OAI.NumberTheory.Beal.ProbeCalculus.Attachment
 public import OAI.NumberTheory.Beal.ProbeCalculus.ProbeBasic
-public import OAI.NumberTheory.Beal.ProbeCalculus.ProbeValuation
+public import OAI.NumberTheory.Beal.ProbeCalculus.ProbeTap
 public import OAI.NumberTheory.Beal.ProbeCalculus.RawProbes
-public import OAI.NumberTheory.Beal.ProbeCalculus.SaturationWorld
+public import OAI.NumberTheory.Beal.ProbeCalculus.SaturationAssignments
 public import OAI.NumberTheory.Beal.ProbeCalculus.Series
 public import OAI.NumberTheory.Beal.ProbeCalculus.Validity
 public import OAI.NumberTheory.Transcendence.Tensor.Price

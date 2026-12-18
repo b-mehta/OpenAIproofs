@@ -2,6 +2,7 @@ module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.Holonomy.Comparison
 public import OAI.NumberTheory.Transcendence.Shared.PolyAction.Basic
+public import OAI.NumberTheory.Transcendence.Schanuel.Flags.Quotient
 
 /-!
 # Logarithm and moment projection
@@ -24,13 +25,7 @@ open PolyAction
 
 variable {p : Pole} {ι : Type} {n d : ℕ}
 
-/-- The first letter as word. -/
-def short (h : 1 ≤ n) : W n := ⟨[false], h⟩
-@[simp] lemma len_short (h : 1 ≤ n) : len (short h) = 1 := rfl
-lemma short_ne_empty (h : 1 ≤ n) : short h ≠ emptyW := by
-  intro e
-  have := congrArg len e
-  simp [len, short, emptyW] at this
+@[simp] lemma len_short (h : 1 ≤ n) : len (Flags.letter h) = 1 := rfl
 
 def wind (g : Loop p) : ℤ := bet p ℤ 1 g [false]
 
@@ -147,11 +142,11 @@ lemma one_coeff (R : Type*) [CommRing R] :
   simp [Series.coeff_eq, Pi.single_apply, emptyW]
 
 lemma cmp1_short_empty (u v : Dot p) (hn : 1 ≤ n) :
-    (cmp1 n u v).val (short hn) emptyW = v.log - u.log := by
+    (cmp1 n u v).val (Flags.letter hn) emptyW = v.log - u.log := by
   have h := cmp1_bet n u v 1
   rw [map_one, one_coeff, mulVec_single_one] at h
-  refine (congrFun h (short hn)).trans ?_
-  rw [Series.coeff_eq, short, hol_short hn, logPath_thru, wind_one]
+  refine (congrFun h (Flags.letter hn)).trans ?_
+  rw [Series.coeff_eq, Flags.letter, hol_short hn, logPath_thru, wind_one]
   simp
 
 /-! ## de Rham -/

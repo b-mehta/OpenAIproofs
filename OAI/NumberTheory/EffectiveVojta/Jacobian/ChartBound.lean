@@ -7,6 +7,7 @@ import OAI.NumberTheory.EffectiveVojta.Jacobian.JetRepresentatives
 import OAI.NumberTheory.EffectiveVojta.Jacobian.LabelLifts
 import OAI.NumberTheory.EffectiveVojta.Jacobian.ArchimedeanGain
 import OAI.NumberTheory.Transcendence.Arith.Scl
+public import OAI.NumberTheory.EffectiveVojta.Obstruction.ProbeScales
 
 /-!
 # Integer Jacobian estimate from absence of gluing seeds
@@ -28,16 +29,12 @@ private lemma long (hn : 10 ≤ n) : n ^ 10 ≤ exp^[6] n := by
   change _ ≤ exp (exp (exp (exp (exp (exp n)))))
   scl only [hn]
 
-private lemma tower_mono : Monotone fun m => exp^[m] :=
-  Function.monotone_iterate_of_id_le fun x =>
-    (le_add_of_nonneg_right zero_le_one).trans (Real.add_one_le_exp x)
-
 private lemma threshold_one (hn : 10 ≤ n) (hc : 1 ≤ c) : 1 ≤ threshold :=
-  le_trans (show 1 ≤ n + c by linarith) (tower_mono (Nat.zero_le _) _)
+  le_trans (show 1 ≤ n + c by linarith) (Obstruction.JetAgreement.tower_mono (Nat.zero_le _) _)
 
 private lemma room (hn : 10 ≤ n) (hc : 0 ≤ c) {t : ℕ} (ht : t ≤ 60) :
     exp^[t] ((⌈exp^[6] n⌉₊ : ℝ) ^ 20 + c) ≤ threshold := by
-  refine le_trans ?_ (tower_mono (show t + 8 ≤ 100 by omega) _)
+  refine le_trans ?_ (Obstruction.JetAgreement.tower_mono (show t + 8 ≤ 100 by omega) _)
   beta_reduce
   rw [Function.iterate_add_apply]
   apply Real.exp_monotone.iterate
@@ -45,8 +42,8 @@ private lemma room (hn : 10 ≤ n) (hc : 0 ≤ c) {t : ℕ} (ht : t ≤ 60) :
   let s := exp^[6] (n + c)
   change (⌈r⌉₊ : ℝ) ^ 20 + c ≤ exp (exp s)
   have rs : r ≤ s := Real.exp_monotone.iterate _ (le_add_of_nonneg_right hc)
-  have hr : n ≤ r := tower_mono (Nat.zero_le _) _
-  have hs : n + c ≤ s := tower_mono (Nat.zero_le _) _
+  have hr : n ≤ r := Obstruction.JetAgreement.tower_mono (Nat.zero_le _) _
+  have hs : n + c ≤ s := Obstruction.JetAgreement.tower_mono (Nat.zero_le _) _
   have b : (⌈r⌉₊ : ℝ) ≤ r + 1 := (Nat.ceil_lt_add_one (by linarith only [hn, hr])).le
   scl only [hn, hc, rs, hr, hs, b]
 

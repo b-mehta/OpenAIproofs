@@ -1,9 +1,12 @@
 module
 
-public import OAI.NumberTheory.Transcendence.Tensor.Price.Sums
-public import OAI.NumberTheory.Transcendence.Shared.PowerSpan
-import Mathlib.Algebra.MvPolynomial.Funext
+public import OAI.NumberTheory.Transcendence.Shared.ZariskiCurve
+public import OAI.NumberTheory.Transcendence.Tensor.Layout
 import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.Pi
+public import OAI.NumberTheory.Transcendence.Tensor.Price.Sums
+import Mathlib.Algebra.MvPolynomial.Funext
+public import OAI.NumberTheory.Transcendence.Shared.PowerSpan
 
 /-!
 # Span compression for symmetric tensors; Zariski price lemma

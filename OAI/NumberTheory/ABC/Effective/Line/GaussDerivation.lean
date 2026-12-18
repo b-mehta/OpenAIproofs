@@ -4,6 +4,7 @@ public import OAI.NumberTheory.ABC.Effective.Line.TranslatedGaussNorm
 import OAI.NumberTheory.ABC.Witt.Determinant
 import OAI.NumberTheory.ABC.Effective.Line.Tangent
 import OAI.NumberTheory.ABC.Witt.TranslateBounds
+public import OAI.NumberTheory.ABC.Polar.Retraction
 
 /-!
 # Tangent action and recovering a large term
@@ -63,7 +64,7 @@ variable [Fact p.Prime] [NeZero s] (v : LogValuation (WP σ s K) Γ) (b : Γ)
 private lemma tangent_aux (hv : BaseGeneric v)
     (i : σ) (k : Fin s) (n : ℕ) (c : Γ)
     (hc : ∀ (x : σ × Fin s) (m : σ × Fin s →₀ ℕ),
-      Finsupp.weight (wtNat p) m + p ^ k.val = wtNat p x →
+      Finsupp.weight (Polar.genWeight p) m + p ^ k.val = Polar.genWeight p x →
       Finsupp.weight (radius p b n) m ≤ radius p b n x + c)
     (f : WP σ s K) :
     μ p v b n (D p i k f) ≤ μ p v b n f + ↑c := by
@@ -82,7 +83,7 @@ private lemma tangent_aux (hv : BaseGeneric v)
   have hm' := hX.invDeriv (Finsupp.single (i, k) 1) m hm
   rw [Finsupp.weight_single, one_smul, eq_sub_iff_add_eq] at hm'
   rw [← Nat.cast_inj (R := ℝ), Nat.cast_add, cast_weight_wtNat]
-  simpa [wt, wtNat] using hm'
+  simpa [wt, Polar.genWeight] using hm'
 
 lemma μ_tangent (hv : BaseGeneric v) (i : σ) (k : Fin s) (f : WP σ s K) :
     μ p v b s (D p i k f) ≤ μ p v b s f + ↑(p ^ k.val • b) := by

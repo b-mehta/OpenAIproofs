@@ -4,7 +4,6 @@ public import OAI.NumberTheory.Beal.Mordell.Equations
 import Mathlib.RingTheory.Coprime.Lemmas
 import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Algebra.Ring.GeomSum
-public import OAI.NumberTheory.Beal.Mordell.Cubic
 
 /-!
 # Congruence conditions

@@ -4,7 +4,6 @@ public import OAI.NumberTheory.Beal.JetBounds.Frame
 public import OAI.NumberTheory.Beal.ScaledModel.ProfileRealization
 public import OAI.NumberTheory.Transcendence.Arith.Place.FixedEmbedding
 public import OAI.NumberTheory.Beal.Cut
-public import OAI.NumberTheory.Beal.JetBounds.BoundedProbes
 public import OAI.NumberTheory.Beal.Jets.Prism
 public import OAI.NumberTheory.Beal.ProbeCalculus.Definitions
 public import OAI.NumberTheory.Beal.Residue

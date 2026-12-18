@@ -7,8 +7,6 @@ import OAI.NumberTheory.Beal.Klein.PhysicalPackTactic
 import Mathlib.Tactic.Ring
 public import OAI.NumberTheory.Beal.Klein.Definitions
 import OAI.NumberTheory.Beal.Klein.Linear
-import OAI.NumberTheory.Beal.Klein.PhysicalPackPositive
-import OAI.NumberTheory.Beal.Klein.PhysicalPackSurd
 
 set_option autoImplicit false
 noncomputable section

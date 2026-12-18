@@ -3,6 +3,7 @@ module
 import OAI.NumberTheory.Transcendence.Arith.Gauge.Pivot
 public import OAI.NumberTheory.Transcendence.Curves.RCost.Wjets
 public import Mathlib.Analysis.Normed.Field.Ultra
+public import OAI.NumberTheory.Transcendence.Curves.RCost.SplitDiagonal
 
 /-!
 # Annihilator of a window of section jets
@@ -29,7 +30,6 @@ open scoped Polynomial
 
 variable {k : Type} [Field k] {L : Line k} {A : Cover L} {c : k}
 
-abbrev D (L : Line k) := L.d.natDegree + 1
 abbrev Sheet (A : Cover L) (c : k) := A.Fiber (.id k) c
 abbrev J (A : Cover L) (c : k) (l : ℕ) := Sheet A c × Fin l
 abbrev Ordinary (A : Cover L) (c : k) :=
@@ -37,8 +37,8 @@ abbrev Ordinary (A : Cover L) (c : k) :=
 
 /-- Frame bounds, including location of the dual. -/
 def Framed (A : Cover L) : Prop :=
-  ∃ F : A.Frame (Fin A.deg), (∀ i, F.wt i ≤ D L) ∧
-    ∀ i, L.d • A.traceDual F.toBasis i ∈ A.W (D L - (F.wt i : ℤ))
+  ∃ F : A.Frame (Fin A.deg), (∀ i, F.wt i ≤ Short.D L) ∧
+    ∀ i, L.d • A.traceDual F.toBasis i ∈ A.W (Short.D L - (F.wt i : ℤ))
 
 
 def jet (p : Sheet A c) (i : ℕ) : A →ₗ[k] k where
@@ -59,7 +59,7 @@ def tail (c : k) (l j : ℕ) (f : A) : J A c l → k :=
 
 /-- Dual-normalization sections, with the clearing property isolated. -/
 structure Witness (g : A) : Prop where
-  clear : L.d • g ∈ A.W (D L)
+  clear : L.d • g ∈ A.W (Short.D L)
   test {f : A} {n : ℤ} (hf : f ∈ A.W n) :
     Algebra.trace L.R A (f * g) ∈ L.Bdd n
 
@@ -68,14 +68,14 @@ section Formula
 variable {ι : Type} [Fintype ι] (F : A.Frame ι) (r : ι → k[X])
 
 theorem witness_sum (hd : ∀ i,
-      L.d • A.traceDual F.toBasis i ∈ A.W (D L - (F.wt i : ℤ)))
+      L.d • A.traceDual F.toBasis i ∈ A.W (Short.D L - (F.wt i : ℤ)))
     (hr : ∀ i, (r i).natDegree ≤ F.wt i) :
     Witness (∑ i, r i • A.traceDual F.toBasis i) where
   clear := by
     rw [Finset.smul_sum]
     refine (A.W _).sum_mem (fun i _ => ?_)
     rw [smul_comm, Algebra.smul_def]
-    exact A.W_mono (show F.wt i + (D L - (F.wt i : ℤ)) ≤ D L by omega)
+    exact A.W_mono (show F.wt i + (Short.D L - (F.wt i : ℤ)) ≤ Short.D L by omega)
       (mul_mem_W (A.polynomial_mem_W (fun _ => by exact_mod_cast hr i)) (hd i))
   test {f n} hf := by
     rw [Finset.mul_sum, map_sum]
@@ -386,8 +386,8 @@ theorem carry_j {j : ℕ} (hj : j ≤ l) :
   rw [Fintype.card_prod, Fintype.card_fin, h.ord.card, Nat.mul_comm]
   exact Nat.mul_le_mul hj (by omega)
 
-theorem witness (hl : D L < l) {g : A} (hg : Witness g) (hM : 0 ≤ M)
-    (hs : ShortJet α c (D L + 1) g M) :
+theorem witness (hl : Short.D L < l) {g : A} (hg : Witness g) (hM : 0 ≤ M)
+    (hs : ShortJet α c (Short.D L + 1) g M) :
     ShortJet α c l g (r^5*M) := by
   obtain ⟨a, hb⟩ := h.boundary
   have := (hb.mono hl le_rfl).forward h.carry_l hl hs
@@ -397,7 +397,7 @@ theorem witness (hl : D L < l) {g : A} (hg : Witness g) (hM : 0 ≤ M)
 
 /-- Tail estimate, in dual form. If the first j jet vectors are small,
 the next m+1 jets are close to the window for W_{m-1}. -/
-theorem dual_tail {m j : ℕ} (hm : D L ≤ m) (hl : j + m < l)
+theorem dual_tail {m j : ℕ} (hm : Short.D L ≤ m) (hl : j + m < l)
     (hf : f ∈ A.W (m - 1 + (j : ℤ))) (hM : 0 ≤ M) (hs : ShortJet α c j f M)
     {t : J A c (m+1) → k}
     (ht : ∀ x ∈ A.W (m-1 : ℤ), t ⬝ᵥ A.jets c (m+1) x = 0)
@@ -503,7 +503,7 @@ variable {α : AbsoluteValue k ℝ} {l m j : ℕ} {r M : ℝ}
 variable (h : Local α A c l r)
 include h
 
-theorem tail_error (p : Retraction α (window A c m)) (hm : D L ≤ m) (hl : j + m < l)
+theorem tail_error (p : Retraction α (window A c m)) (hm : Short.D L ≤ m) (hl : j + m < l)
     {f : A} (hf : f ∈ A.W (m - 1 + (j : ℤ))) (hM : 0 ≤ M) (hs : ShortJet α c j f M)
     (i : J A c (m+1)) :
     α (tail c (m+1) j f i - window A c m (p.back (tail c (m+1) j f)) i) ≤ r^6*M := by
@@ -511,7 +511,7 @@ theorem tail_error (p : Retraction α (window A c m)) (hm : D L ≤ m) (hl : j +
   exact h.dual_tail hm hl hf hM hs (fun x hx => p.kill ⟨x, hx⟩ i) (fun k => p.diff k i)
 
 private theorem lift_core (p : Retraction α (window A c m))
-    (hm : D L ≤ m) (hl : j + m < l)
+    (hm : Short.D L ≤ m) (hl : j + m < l)
     (y : J A c j → k) (hM : 0 ≤ M) (hy : ∀ i, α (y i) ≤ M) :
     ∃ x ∈ A.W (m - 1 + (j : ℤ)), A.jets c j x = y ∧ ShortJet α c l x (r^7*M) := by
   obtain ⟨F, hw, _⟩ := h.frame
@@ -543,13 +543,13 @@ theorem retraction (m : ℕ) : Nonempty (Retraction α (window A c m)) :=
   Retraction.exists_of_injective α _ (h.frame.window_injective h.ord m)
 
 /-- Quantitative lift from arbitrary jets, without iterating one-jet lifts. -/
-theorem lift {n : ℤ} (hl : j + D L < l)
+theorem lift {n : ℤ} (hl : j + Short.D L < l)
     (hn : L.d.natDegree + (j : ℤ) ≤ n)
     (y : J A c j → k) (hM : 0 ≤ M) (hy : ∀ i, α (y i) ≤ M) :
     ∃ x ∈ A.W n, A.jets c j x = y ∧ ShortJet α c l x (r^7*M) := by
-  obtain ⟨p⟩ := h.retraction (D L)
+  obtain ⟨p⟩ := h.retraction (Short.D L)
   obtain ⟨x, hx, hxx⟩ := h.lift_core p le_rfl hl y hM hy
-  exact ⟨x, A.W_mono (by unfold D; omega) hx, hxx⟩
+  exact ⟨x, A.W_mono (by unfold Short.D; omega) hx, hxx⟩
 
 end Local
 end OAI.NumberTheory.Transcendence.Curves.RCost

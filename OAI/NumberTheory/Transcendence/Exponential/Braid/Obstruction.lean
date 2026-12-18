@@ -4,6 +4,8 @@ public import OAI.NumberTheory.Transcendence.Exponential.Braid.Spec
 public import OAI.NumberTheory.Transcendence.Tensor.Dual.TransferSpec
 import OAI.NumberTheory.Transcendence.Exponential.Braid.Sample
 import OAI.NumberTheory.Transcendence.Exponential.Braid.Channel
+public import OAI.Analysis.RealBounds
+public import OAI.NumberTheory.Transcendence.Schanuel.PolynomialGap.Gap
 
 
 noncomputable section
@@ -68,7 +70,7 @@ theorem B_room : 23 * L D ≤ Real.log 2 * B D := by
   have hl : 46 ≤ L D := by linarith only [h.big, h.wide]
   rw [B]
   linarith only [mul_le_mul_of_nonneg_right hl h.Lpos.le,
-    mul_le_mul_of_nonneg_right half_le_log (sq_nonneg (L D))]
+    mul_le_mul_of_nonneg_right OAI.Analysis.half_le_log_two (sq_nonneg (L D))]
 
 theorem discount_pos : 0 < discount s := zpow_pos h.pos _
 
@@ -134,7 +136,7 @@ theorem height {l : ℝ} (hl : l ≤ L D) :
   have k : (6:ℝ) ≤ s := by linarith only [h.big]
   rw [H]
   linarith only [b, mul_le_mul_of_nonneg_right k (h.Dpos.le.trans b),
-    log_le_one, hl.trans h.L_le, h.lo]
+    Arith.Dioph.log2_le, hl.trans h.L_le, h.lo]
 
 theorem save_precision {l : ℝ} (hl : l ≤ L D) :
     - ((s : ℝ)^2000000 * D) + (s : ℝ)^200 * D + 3*l + 2 ≤ Real.log 2 * -Q s D := by
@@ -146,12 +148,12 @@ theorem save_precision {l : ℝ} (hl : l ≤ L D) :
     _ ≤ (s : ℝ) * Q s D := mul_le_mul_of_nonneg_right (by linarith only [h.big]) h.Qpos.le
     _ = (s : ℝ)^301 * D := by rw [Q]; ring
     _ ≤ _ := mul_le_mul_of_nonneg_right (pow_le_pow_right₀ h.one_le (by decide)) h.Dpos.le
-  linarith only [a, b, k, hl.trans h.L_le, h.lo, mul_le_mul_of_nonneg_right log_le_one h.Qpos.le]
+  linarith only [a, b, k, hl.trans h.L_le, h.lo, mul_le_mul_of_nonneg_right Arith.Dioph.log2_le h.Qpos.le]
 
 theorem ref_precision :
     Real.exp (-(D ^ (0.1 : ℝ))) ≤ (2 : ℝ) ^ (-precision D) := by
   rw [Real.rpow_def_of_pos (by norm_num : (0:ℝ) < 2), mul_neg, Real.exp_le_exp, neg_le_neg_iff]
-  exact mul_le_of_le_one_left h.precision_pos.le log_le_one
+  exact mul_le_of_le_one_left h.precision_pos.le Arith.Dioph.log2_le
 
 end Scales
 
@@ -200,7 +202,7 @@ public theorem NoBraid.assemblyStep [Transfer] : NoBraid := by
     (mul_nonneg (zpow_nonneg h.pos.le _) (Nat.cast_nonneg _))
     (by rw [dim]; exact cut_room R)
     (by linarith only [h.B_big])
-    (by linarith only [h.B_room, msg, log_le_one, h.Lone])
+    (by linarith only [h.B_room, msg, Arith.Dioph.log2_le, h.Lone])
     (h.height small) (h.save_precision small)
   exact Transfer.obstruction (P.isTarget g) R.width
     (by linarith only [h.B_big]) (format_room h R msg)

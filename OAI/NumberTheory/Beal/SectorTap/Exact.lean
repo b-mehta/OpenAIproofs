@@ -10,9 +10,7 @@ public import OAI.NumberTheory.Beal.ProbeCalculus.Definitions
 public import OAI.NumberTheory.Beal.ProbeCalculus.ReadingLaws
 public import OAI.NumberTheory.Beal.ProbeCalculus.Series
 public import OAI.NumberTheory.Beal.Residue
-import OAI.NumberTheory.Beal.SectorTap.Box
 public import OAI.NumberTheory.Beal.SectorTap.Definitions
-import OAI.NumberTheory.Beal.SectorTap.Extension
 public import OAI.NumberTheory.Transcendence.Tensor.Price
 
 

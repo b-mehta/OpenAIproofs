@@ -24,7 +24,7 @@ Seven comparator targets covering five families:
 | Beal and Fermat | Beal, FermatLastTheorem |
 
 The import closure of those targets, trimmed to the declarations they use, is
-3984 Lean modules, carved out of the 211584 in the upstream library, and every
+3074 Lean modules, carved out of the 211584 in the upstream library, and every
 one of them is checked into this repository. Mathlib is the only dependency:
 upstream's 27 third-party packages and their compatibility patches sit outside
 this closure, so neither appears here, and building this repository fetches
@@ -42,22 +42,24 @@ the import closure of the target's solution and challenge modules.
 
 | target | wall: original / here | CPU: original / here | peak: original / here | lines: original / here |
 |---|--:|--:|--:|--:|
-| EffectiveABC | 98 / 89 | 2164 / 1524 (1.42x) | 9.6 / 7.6 | 117428 / 107825 |
-| ExtendedRiemannHypothesis | 320 / 156 | 4764 / 3184 (1.50x) | 13.6 / 9.9 | 199900 / 170753 |
-| Schanuel | out of memory at 90 GiB / 212 | not finished / 5885 | over 90 / 11.3 | 1409441 / 347749 |
-| EffectiveVojta | 407 / 131 | 6193 / 3186 (1.94x) | 18.8 / 8.9 | 298996 / 196310 |
-| Beal | 391 / 295 | 4409 / 3184 (1.38x) | 15.6 / 14.1 | 176207 / 174314 |
-| FermatLastTheorem | 370 / 301 | 4341 / 3182 (1.36x) | 15.8 / 13.7 | 176243 / 174350 |
-| all six together | not buildable (Schanuel) / 634 | not buildable / 12914 | not buildable / 20.4 | 1717118 / 663075 |
+| EffectiveABC | 98 / 64 | 2164 / 1226 (1.77x) | 9.6 / 7.8 | 117428 / 107862 |
+| ExtendedRiemannHypothesis | 320 / 130 | 4764 / 2501 (1.90x) | 13.6 / 9.3 | 199900 / 171288 |
+| Schanuel | out of memory at 90 GiB / 168 | not finished / 4545 | over 90 / 11.6 | 1409441 / 349031 |
+| EffectiveVojta | 407 / 136 | 6193 / 2402 (2.58x) | 18.8 / 8.5 | 298996 / 196946 |
+| Beal | 391 / 273 | 4409 / 2617 (1.68x) | 15.6 / 13.7 | 176207 / 173816 |
+| FermatLastTheorem | 370 / 275 | 4341 / 2618 (1.66x) | 15.8 / 13.5 | 176243 / 173852 |
+| all six together | not buildable (Schanuel) / 519 | not buildable / 10211 | not buildable / 18.8 | 1717118 / 663913 |
 
 The whole upstream library is 211584 modules and about 37.8 million lines; this repository is
-3984 modules and 661692 lines.
+3074 modules and 662530 lines.
 
 Measured on one machine with 32 logical CPUs and 123 GB of RAM. Original: openai/math on
 Lean 4.34.1, commit `0a7d702ba` for the first four targets and `d8a83e95f` for Beal and
-FermatLastTheorem. Here: Lean 4.36.0, times measured at `7c29c9e8`, lines counted at the
-current commit. The machine was shared during the runs here, which inflates their wall times;
-CPU time and peak memory are the steadier comparison. Means of 2 to 5 runs.
+FermatLastTheorem. Here: Lean 4.36.0, times at commit 29d49251 (later commits change CPU by under 1.2%), lines at the current commit. Each build here started only when no
+other lean or lake process was running and the 1-minute load average was at most 4 (highest
+at a start: 3.96; during the builds, which load the CPUs themselves, the mean was
+15.0 and the highest 32.7). Means of 2 to 5 runs for the
+original, 2 runs here.
 
 ## Building
 

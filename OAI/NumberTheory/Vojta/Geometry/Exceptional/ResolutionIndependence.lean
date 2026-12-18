@@ -1,10 +1,46 @@
 module
 
-public import OAI.NumberTheory.Vojta.Geometry.Birational.Existence
+public import OAI.NumberTheory.Vojta.Geometry.Birational.Resolution
+import OAI.NumberTheory.Transcendence.Geo.Resolution.Main
+import OAI.NumberTheory.Transcendence.Deep.PBC.Chow
+import OAI.NumberTheory.Transcendence.Geo.Smooth.Reduced
+import OAI.NumberTheory.Vojta.Geometry.Scheme.Image
+public import OAI.NumberTheory.Vojta.Geometry.Birational.IsomorphismLocus
+public import OAI.NumberTheory.Vojta.Geometry.LineBundle.Big
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+public import Mathlib.AlgebraicGeometry.FunctionField
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+import Mathlib.AlgebraicGeometry.ValuativeCriterion
+import Mathlib.AlgebraicGeometry.SpreadingOut
+import Mathlib.RingTheory.DiscreteValuationRing.TFAE
+import Mathlib.Data.ENat.Basic
+import Mathlib.RingTheory.DividedPowers.DPMorphism
+import Mathlib.RingTheory.Ideal.Quotient.Defs
+import OAI.NumberTheory.Transcendence.Deep.Frob.Lift
+import OAI.NumberTheory.Transcendence.Deep.TraySh.PLDiagram
+import Mathlib.AlgebraicTopology.SimplexCategory.SemiSimplexCategory
+import Mathlib.Algebra.Ring.NegOnePow
+import Mathlib.LinearAlgebra.BilinearMap
+import Mathlib.Algebra.Module.Prod
+import Mathlib.Algebra.FiveLemma
+import OAI.NumberTheory.Transcendence.Geo.Log.Chart
+import OAI.NumberTheory.Transcendence.Geo.Log.FormsSh
+import OAI.NumberTheory.Transcendence.Geo.Topos.Push
+import OAI.NumberTheory.Transcendence.Geo.Proj.TwistQC
+import OAI.NumberTheory.Transcendence.Geo.Smooth.DimensionSmooth
+import Mathlib.RingTheory.Regular.Free
+import Mathlib.RingTheory.PicardGroup
+import Mathlib.Algebra.Algebra.Epi
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Algebra.Category.ModuleCat.Projective
+import Mathlib.Algebra.Category.ModuleCat.ProjectiveDimension
+import Mathlib.RingTheory.Smooth.Basic
+public import OAI.NumberTheory.Transcendence.Geo.Point.Basic
 public import OAI.NumberTheory.Transcendence.Geo.Proj.BaseChange
-public import OAI.NumberTheory.Vojta.Geometry.Birational.Hartogs
 public import OAI.NumberTheory.Vojta.Geometry.Logarithmic.CanonicalComparison
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import OAI.NumberTheory.Vojta.Geometry.Birational.Existence
+public import OAI.NumberTheory.Vojta.Geometry.Birational.Hartogs
 
 /-!
 # Independence of resolution

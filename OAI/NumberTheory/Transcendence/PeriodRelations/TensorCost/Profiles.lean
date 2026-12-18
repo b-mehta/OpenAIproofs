@@ -102,12 +102,12 @@ lemma sum {a : I → X → ℂ} (hS : L.supp ⊆ S) (h : ∀ i, Cost v L (a i) c
     Cost v L (∑ i, a i) (c + v.overhead S * bits I) := v.bound_sum hS h
 
 lemma share (S : Finset Plane) (A : Type) [Finite A] [Nonempty A] :
-    Cost v (broadcast S A) (shared S A ℂ) (v.overhead S * bits A) := (v.sh_eq_exp S A).le
+    Cost v (OAI.NumberTheory.Transcendence.Tensor.broadcast S A) (shared S A ℂ) (v.overhead S * bits A) := (v.sh_eq_exp S A).le
 
 lemma payback (S : Finset Plane) (A : Type) [Finite A] [Nonempty A] :
-    Cost v (L.prod (broadcast S A)) (tmul t (shared S A ℂ)) (c + v.overhead S * bits A) ↔
+    Cost v (L.prod (OAI.NumberTheory.Transcendence.Tensor.broadcast S A)) (tmul t (shared S A ℂ)) (c + v.overhead S * bits A) ↔
       Cost v L t c := by
-  change Cost v (L.prod (sh S A)) .. ↔ _
+  change Cost v (L.prod (OAI.NumberTheory.Transcendence.Tensor.broadcast S A)) .. ↔ _
   rw [Cost, v.mul, v.sh_eq_exp, Real.rpow_add (by norm_num : (0:ℝ)<2),
     mul_le_mul_iff_left₀ (by positivity)]
   rfl

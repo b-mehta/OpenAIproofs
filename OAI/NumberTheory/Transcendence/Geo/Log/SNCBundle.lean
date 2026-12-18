@@ -1,19 +1,38 @@
 module
 
+public import OAI.NumberTheory.Transcendence.Deep.Frob.Lift
+public import OAI.NumberTheory.Transcendence.Geo.Log.Diff
+public import Mathlib.LinearAlgebra.Basis.Defs
+public import Mathlib.RingTheory.Ideal.Operations
+import Mathlib.Algebra.TrivSqZeroExt.Ideal
+import Mathlib.RingTheory.Noetherian.Nilpotent
+import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import OAI.NumberTheory.Transcendence.Deep.Frob.Free
+public import Mathlib.RingTheory.TensorProduct.Maps
+public import Mathlib.RingTheory.Localization.Basic
+public import OAI.NumberTheory.Transcendence.Geo.Log.LogSch
+public import Mathlib.RingTheory.DividedPowers.DPMorphism
+public import OAI.NumberTheory.Transcendence.Geo.Log.Chart
+public import OAI.NumberTheory.Transcendence.Geo.Smooth.Defs
+import OAI.NumberTheory.Transcendence.Geo.Smooth.NilLift
+public import OAI.NumberTheory.Transcendence.Geo.Ideal.Sp
+public import Mathlib.Algebra.CharP.Frobenius
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Basic
+public import OAI.NumberTheory.Transcendence.Geo.Point.SFT
+public import Mathlib.RingTheory.LocalRing.Module
+public import OAI.NumberTheory.Transcendence.Geo.Smooth.RingTangent
+public import OAI.NumberTheory.Transcendence.Geo.Smooth.TangentDefs
 public import OAI.NumberTheory.Transcendence.Geo.Log.Family
-public import OAI.NumberTheory.Transcendence.Deep.Frob.Scheme
 public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.AlgebraicGeometry.AffineSpace
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-public import Mathlib.RingTheory.LocalRing.Module
-public import OAI.NumberTheory.Transcendence.Geo.Smooth.RingTangent
-public import OAI.NumberTheory.Transcendence.Geo.Smooth.TangentDefs
 import Mathlib.Algebra.Module.FinitePresentation
 import Mathlib.RingTheory.RingHom.Flat
 import Mathlib.Topology.Compactness.Compact
 import OAI.NumberTheory.Transcendence.Geo.QC.BaseChange
+public import OAI.NumberTheory.Transcendence.Deep.Frob.Scheme
 
 /-!
 # The log bundle for an SNC divisor

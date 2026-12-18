@@ -1,8 +1,563 @@
 module
 
-public import OAI.NumberTheory.Transcendence.Schanuel.BackwardExtension.Projection
+public import Mathlib.Topology.MetricSpace.Contracting
+public import OAI.NumberTheory.Transcendence.Schanuel.CAT.Tail
+public import OAI.NumberTheory.Transcendence.Schanuel.CAT.Rays
+public import OAI.NumberTheory.Transcendence.Schanuel.Growth.ChangeOfLabels
+public import OAI.NumberTheory.Transcendence.Schanuel.StateSpace.TailBounds
+public import OAI.NumberTheory.Transcendence.Schanuel.Growth.Contractions
+public import OAI.NumberTheory.Transcendence.Schanuel.Growth.Recurrence
+public import OAI.NumberTheory.Transcendence.Schanuel.Growth.NormalRegister
+public import OAI.NumberTheory.Transcendence.Schanuel.Register.ProductLaws
+public import OAI.NumberTheory.Transcendence.Schanuel.Register.GradeLaws
+public import OAI.NumberTheory.Transcendence.Schanuel.Return.Projection
+public import OAI.NumberTheory.Transcendence.Schanuel.Growth.DiagonalClosure
+public import OAI.NumberTheory.Transcendence.Schanuel.Growth.MetricSlope
+public import OAI.NumberTheory.Transcendence.Schanuel.Signs.Basic
+public import OAI.NumberTheory.Transcendence.Schanuel.Register.StepGrading
+public import OAI.NumberTheory.Transcendence.Schanuel.Growth.NormalPairs
+public import OAI.NumberTheory.Transcendence.Schanuel.Return.Bounds
+public import OAI.NumberTheory.Transcendence.Schanuel.BackwardExtension.Sequence
+public import OAI.NumberTheory.Transcendence.Schanuel.EllipticTest.Uniformity
+public import OAI.NumberTheory.Transcendence.Schanuel.EllipticReturn.Quadrilateral
+public import OAI.NumberTheory.Transcendence.Schanuel.Growth.Disc
+import OAI.NumberTheory.Transcendence.Schanuel.Register.DiskProducts
+import OAI.NumberTheory.Transcendence.Schanuel.EllipticTest.Calibration
+import OAI.NumberTheory.Transcendence.Schanuel.EllipticTest.Radius
+import OAI.NumberTheory.Transcendence.Schanuel.Return.Products
+import OAI.NumberTheory.Transcendence.Schanuel.Growth.Projection
+import OAI.NumberTheory.Transcendence.Schanuel.Return.TailBound
+public import OAI.NumberTheory.Transcendence.Schanuel.Signs.Diamond
+import OAI.NumberTheory.Transcendence.Schanuel.Register.ProductSteps
+public import OAI.Analysis.DirectedMetric
 public import OAI.NumberTheory.Transcendence.Schanuel.Return.Cost
 public import OAI.NumberTheory.Transcendence.Schanuel.Signs.Vertical
+
+section
+-- merged from OAI.NumberTheory.Transcendence.Schanuel.BackwardExtension.Completeness
+
+/-!
+# Completeness of normal states
+
+Symmetrize the directed cost on normal states to obtain a metric. For a free ultrafilter
+this space is complete.
+-/
+
+@[expose] public noncomputable section
+
+open OAI.Analysis OAI.Analysis.DirectedMetric
+
+namespace OAI.NumberTheory.Transcendence.Schanuel
+
+open Growth
+open scoped Alphabet
+
+namespace BackwardExtension
+
+open Filter Topology
+
+variable {ι : Type*} {B : ScaledFamily ι} [StateSpace.Facts]
+variable {X : ι → Type} [∀ i, AddCommGroup (X i)] [∀ i, Alphabet (X i)]
+
+/-- States normal relative to `r`. The symmetrized defect gives the metric on this space. -/
+@[ext]
+structure NormalState (r : LimitState B X) where
+  node : LimitState B X
+  here : LimitState.Here r node
+
+namespace NormalState
+
+variable {r : LimitState B X}
+
+lemma band (x : NormalState r) : x.node.Band 0 1 := x.here.band
+lemma normal (x : NormalState r) : LimitState.Normal r x.node := x.here.normal
+
+instance : SemilatticeInf (NormalState r) where
+  le x y := x.node ≤ y.node
+  le_refl _ := le_rfl
+  le_trans _ _ _ := le_trans
+  le_antisymm _ _ h g := NormalState.ext (le_antisymm h g)
+  inf x y := ⟨x.node ⊓ y.node,x.band.inf y.band,x.normal.inf y.normal⟩
+  inf_le_left _ _ := inf_le_left
+  inf_le_right _ _ := inf_le_right
+  le_inf _ _ _ := le_inf
+
+lemma le_iff {x y : NormalState r} : x ≤ y ↔ x.node ≤ y.node := Iff.rfl
+
+local notation "ofR" => algebraMap ℝ (RealGerm B.U)
+
+def cost (x y : NormalState r) := (x.node.D y.node).toReal
+
+@[simp] lemma cost_real (x y : NormalState r) : ofR (cost x y) = x.node.D y.node :=
+  (x.normal.symm.trans y.normal).locality.D_real
+
+lemma cost_nonneg (x y : NormalState r) : 0 ≤ cost x y := by
+  rw [← (algebraMap_strictMono (RealGerm B.U)).le_iff_le,map_zero,cost_real]
+  exact LimitState.D_nonneg ..
+
+lemma cost_zero {x y : NormalState r} : cost x y = 0 ↔ x ≤ y := by
+  rw [← (algebraMap_strictMono (RealGerm B.U)).injective.eq_iff,map_zero,cost_real,le_iff,LimitState.le_def]
+
+lemma cost_triangle (x y z : NormalState r) : cost x z ≤ cost x y + cost y z := by
+  rw [← (algebraMap_strictMono (RealGerm B.U)).le_iff_le,map_add,cost_real,cost_real,cost_real]
+  exact LimitState.D_triangle ..
+
+instance : MetricSpace (NormalState r) where
+  dist x y := cost x y + cost y x
+  dist_self x := by rw [cost_zero.mpr le_rfl,add_zero]
+  dist_comm _ _ := add_comm ..
+  dist_triangle x y z := by linarith [cost_triangle x y z,cost_triangle z y x]
+  eq_of_dist_eq_zero {x y} h := by
+    change cost x y + cost y x = 0 at h
+    rw [add_eq_zero_iff_of_nonneg (cost_nonneg x y) (cost_nonneg y x),
+      cost_zero,cost_zero] at h
+    exact le_antisymm h.1 h.2
+
+lemma dist_eq (x y : NormalState r) : dist x y = cost x y + cost y x := rfl
+
+lemma cost_le_dist (x y : NormalState r) : cost x y ≤ dist x y :=
+  le_add_of_nonneg_right (cost_nonneg y x)
+
+lemma D_le_iff (x y : NormalState r) (ε : ℝ) : x.node.D y.node ≤ ofR ε ↔ cost x y ≤ ε := by
+  rw [← cost_real,(algebraMap_strictMono (RealGerm B.U)).le_iff_le]
+
+lemma tendsto {p : ℕ → NormalState r} {x : NormalState r} :
+    Tendsto p atTop (𝓝 x) ↔
+    ∀ ε > (0 : ℝ), ∀ᶠ n in atTop,
+      (p n).node.D x.node ≤ ofR ε ∧ x.node.D (p n).node ≤ ofR ε := by
+  simp only [D_le_iff,Metric.tendsto_nhds]
+  refine ⟨fun h ε hε => ?_,fun h ε hε => ?_⟩
+  · filter_upwards [h ε hε] with n hn
+    exact ⟨(cost_le_dist ..).trans hn.le,
+      ((cost_le_dist ..).trans_eq (dist_comm ..)).trans hn.le⟩
+  · filter_upwards [h (ε/3) (by positivity)] with n hn
+    rw [dist_eq]
+    linarith [hn.1,hn.2]
+
+instance [CAT.UL.Free B.U] : CompleteSpace (NormalState r) := by
+  apply UniformSpace.complete_of_cauchySeq_tendsto
+  intro p hp
+  obtain ⟨x,hx,h⟩ := LimitState.complete_here (fun n => (p n).node) (fun n => (p n).here)
+    (fun ε hε => by
+      obtain ⟨N,h⟩ := Metric.cauchySeq_iff.mp hp ε hε
+      exact ⟨N, fun m hm n hn => (D_le_iff ..).mpr ((cost_le_dist ..).trans
+        (h _ hm _ hn).le)⟩)
+  exact ⟨⟨x,hx⟩,tendsto.mpr h⟩
+
+def orderedDistance (r : LimitState B X) : OrderedDistance (NormalState r) where
+  D := cost
+  nonneg := cost_nonneg
+  zero_iff := cost_zero
+  chain h g := by
+    rw [← (algebraMap_strictMono (RealGerm B.U)).injective.eq_iff,map_add,cost_real,cost_real,cost_real]
+    rw [le_iff] at h g
+    rw [LimitState.D_of_le (h.trans g),LimitState.D_of_le g,LimitState.D_of_le h,sub_add_sub_cancel]
+  triangle := cost_triangle
+  symm := dist_eq
+
+@[simp] lemma orderedDistance_D_real (x y : NormalState r) : ofR ((orderedDistance r).D x y) = x.node.D y.node :=
+  cost_real x y
+
+end NormalState
+end BackwardExtension
+end OAI.NumberTheory.Transcendence.Schanuel
+end
+
+end
+
+section
+-- merged from OAI.NumberTheory.Transcendence.Schanuel.BackwardExtension.Restriction
+
+/-!
+# Restriction to high bits
+
+Split the width into a low and a high part. If the low part vanishes, restriction
+preserves the directed distance and reflects normality on the initial interval.
+-/
+
+@[expose] public noncomputable section
+
+open OAI.Analysis
+
+namespace OAI.NumberTheory.Transcendence.Schanuel
+
+open Growth
+open scoped Alphabet
+
+namespace BackwardExtension
+
+open Register Growth.LimitState
+
+variable {ι α : Type}
+
+structure BitSplit (M : DigitScale ι) where
+  L : ι → ℕ
+  le_N : L ≤ M.N
+  short : M.eval (fun i => (L i : ℝ)) ≤ 3
+
+namespace BitSplit
+
+variable {M : DigitScale ι} (C : BitSplit M)
+
+def high := C.L + M.N
+
+def low := M.N - C.L
+
+lemma width_eq : M.width = C.low + C.high := by
+  rw [low,high,← add_assoc]
+  ext i; simp only [Pi.sub_apply,Pi.add_apply,DigitScale.width,Nat.sub_add_cancel (C.le_N i)]
+
+lemma high_le : C.high ≤ M.width := by rw [C.width_eq]; exact le_add_self
+
+lemma N_le : M.N ≤ C.high := le_add_self
+
+lemma L_le : C.L ≤ C.high := le_self_add
+
+lemma low_le : C.low ≤ M.width := by rw [C.width_eq]; exact le_self_add
+
+lemma finite (α : Type) [Finite α] :
+    ∃ c : ℝ, M.mass (fun i => ComplexDigits (C.L i) α) ≤ algebraMap ℝ _ c := by
+  rw [bus_mass]
+  refine ⟨Nat.card α * (2 * Real.log 2) * 3,?_⟩
+  rw [map_mul _ _ 3,map_ofNat _ 3]
+  apply mul_le_mul_of_nonneg_left C.short
+  simpa only [map_zero] using (algebraMap_strictMono (RealGerm M.U)).monotone
+    (show 0 ≤ Nat.card α * (2 * Real.log 2) by positivity)
+
+variable [StateSpace.Facts] [Finite α]
+
+/-- Interval above marker whose low grade is still cold. -/
+structure Cold (j : FullRegister M α) : Prop where
+  band : j.Band 0 1
+  marker_le : FullRegister.marker M α ≤ j
+  lowBits_eq : lowBits C.low j = anchor _ _ 0
+
+lemma Cold.gain {j : FullRegister M α} (h : C.Cold j) :
+    (highBits C.high j).length - (highBits C.high (anchor _ _ 0 : FullRegister M α)).length =
+      j.length - (anchor _ _ 0 : FullRegister M α).length := by
+  rw [length_sub_highBits_iff C.width_eq h.band.lower,h.lowBits_eq,lowBits_anchor C.low_le]
+
+variable [DigitScale.Facts]
+
+lemma marker_high :
+    highBits C.high (FullRegister.marker M α) = step _ _ _ C.L := by
+  rw [FullRegister.marker, highBits_step C.high_le]
+  congr 1
+  ext i; simp only [high, Pi.sub_apply, Pi.add_apply,DigitScale.width]
+  have : C.L i ≤ M.N i := C.le_N i
+  omega
+
+lemma split_marker_high :
+    relabel (bitsChart α (show C.high = C.L + M.N from rfl))
+      (highBits C.high (FullRegister.marker M α)) =
+      pack (anchor _ _ 0) (anchor _ _ 1) := by
+  rw [marker_high]
+  exact step_split ..
+
+lemma high_marker_normal :
+    Normal (anchor _ _ 1) (highBits C.high (FullRegister.marker M α)) := by
+  rw [marker_high]
+  have e : C.high = C.L + M.N := rfl
+  obtain ⟨_,hc⟩ := C.finite α
+  apply normal_reflect
+    (normal_of_mass (lowBits C.L _) (lowBits C.L _) hc) _ _
+    (fun _ _ => by rw [←lowBits_shift C.L_le]; exact D_lowBits C.L_le _ _)
+    (fun _ _ => by rw [←lowBits_shift C.L_le]; exact D_lowBits C.L_le _ _)
+  · apply Eq.ge
+    rw [Signs.low_high_iff e (band_step ..).upper,
+      highBits_above e (band_step ..) le_rfl, highBits_anchor C.N_le]
+  · rw [LimitState.le_def.mp (band_step ..).upper]
+    exact D_nonneg ..
+
+lemma Cold.here {j : FullRegister M α} (h : C.Cold j) :
+    Here (FullRegister.marker M α) j := by
+  refine ⟨h.band, ?_⟩
+  have m := (FullRegister.band_marker M α).lower
+  exact normal_reflect
+    ((C.high_marker_normal).symm.middle (highBits_mono C.high_le h.marker_le)
+      (h.band.highBits C.high_le).upper)
+    ((intervalContraction_highBits C.high_le).D_eq (h.gain C) ⟨m,h.marker_le⟩ ⟨h.band.lower,le_rfl⟩).ge
+    ((intervalContraction_highBits C.high_le).D_eq (h.gain C) ⟨h.band.lower,le_rfl⟩ ⟨m,h.marker_le⟩).ge
+    (fun _ _ => by rw [← highBits_shift C.high_le]; exact D_highBits C.high_le _ _)
+    (fun _ _ => by rw [← highBits_shift C.high_le]; exact D_highBits C.high_le _ _)
+
+end BitSplit
+
+open Signs
+
+lemma starts_resolved [StateSpace.Facts] [DigitScale.Facts] {M : DigitScale ι} [Finite α]
+    {x : FullRegister M α} (hx : x.Band 0 1) (h : FullRegister.marker M α ≤ x) :
+    Resolved (FullRegister.marker M α) x := by
+  refine ⟨0, ?_⟩
+  have e : M.width = M.N+M.N := rfl
+  have w : M.width = cut M 0 + M.N := by
+    ext; simp only [cut,DigitScale.width,Pi.add_apply,zero_mul,Nat.ceil_zero,add_zero,
+      min_eq_right (Nat.le_add_right _ _)]
+  exact (low_high_iff w h).mpr ((highBits_above e (FullRegister.band_marker ..) le_rfl).trans
+    (highBits_above e hx h).symm)
+
+end BackwardExtension
+end OAI.NumberTheory.Transcendence.Schanuel
+end
+
+end
+
+section
+-- merged from OAI.NumberTheory.Transcendence.Schanuel.BackwardExtension.Projection
+
+/-!
+# Comparing return projections
+
+On pairs of normal states, the return defines a nonexpansive projection. Restriction to
+the high bits compares this projection with the projection on the restricted states.
+-/
+
+@[expose] public noncomputable section
+
+open OAI.Analysis OAI.Analysis.DirectedMetric
+
+namespace OAI.NumberTheory.Transcendence.Schanuel
+
+open Growth
+open scoped Alphabet
+
+namespace BackwardExtension
+
+open Return Register Growth.LimitState
+
+variable {ι α : Type} [StateSpace.Facts] [Finite α]
+variable {M : DigitScale ι} {s : RotationTree ι GaussianGL → Prop} {n : ι → ℕ}
+
+section packet
+variable {B : ScaledFamily ι} {a : Register B n α}
+
+def packet (u : NormalState a × NormalState a) := pair u.1.node u.2.node
+
+lemma packet_here (u : NormalState a × NormalState a) : Here (pair a a) (packet u) :=
+  u.1.here.pair u.2.here
+
+lemma packet_pairDefect (u v : NormalState a × NormalState a) :
+    algebraMap ℝ _ ((NormalState.orderedDistance a).pairDefect u v) = D (packet u) (packet v) := by
+  rw [packet,packet,OrderedDistance.pairDefect,map_add,NormalState.orderedDistance_D_real,NormalState.orderedDistance_D_real,D_pair]
+
+lemma packet_le {u v : NormalState a × NormalState a} : packet u ≤ packet v ↔ u ≤ v := pair_le_pair
+
+lemma packet_inj : Function.Injective (packet (a := a)) := fun _ _ eq =>
+  le_antisymm (packet_le.mp eq.le) (packet_le.mp eq.ge)
+
+end packet
+
+/-- A projection base which splits over two copies of the normal state space. -/
+structure ProjectionBase (s : RotationTree ι GaussianGL → Prop) (a : Register M.toScaledFamily n α) where
+  base : Register M.toScaledFamily n (α⊕α)
+  seat : Seat s base
+  split : ∃ x y : Register M.toScaledFamily n α, pair x y = base
+  normal : Normal base (pair a a)
+  charged : Charged s
+
+namespace ProjectionBase
+
+def hot (hs : Charged s) :
+    ProjectionBase s (anchor M.toScaledFamily _ 1 : Register _ n α) where
+  base := anchor _ _ 1
+  seat := seat_hot _
+  split := ⟨_,_,pair_anchor _⟩
+  normal := by rw [pair_anchor]
+  charged := hs
+
+variable {a : Register M.toScaledFamily n α} (b : ProjectionBase s a)
+
+lemma here (u : NormalState a × NormalState a) : Here b.base (packet u) :=
+  ⟨(packet_here u).band,b.normal.trans (packet_here u).normal⟩
+
+def fitted (u : NormalState a × NormalState a) :=
+  fit s b.base u.1.node u.2.node
+
+variable [Return.Facts]
+
+lemma pair_fitted (u : NormalState a × NormalState a) :
+    pair (b.fitted u).1 (b.fitted u).2 = press s b.base (packet u) :=
+  (projectionLaws M).pair_fit b.charged b.seat b.split (b.here u)
+
+lemma fitted_here (u : NormalState a × NormalState a) :
+    Here a (b.fitted u).1 ∧ Here a (b.fitted u).2 := by
+  rw [← here_pair,pair_fitted]
+  have h := (projectionLaws M).here_press b.seat (b.here u)
+  exact ⟨h.band,b.normal.symm.trans h.normal⟩
+
+def projectPair (u : NormalState a × NormalState a) : NormalState a × NormalState a :=
+  (⟨_,(b.fitted_here u).1⟩,⟨_,(b.fitted_here u).2⟩)
+
+lemma packet_projectPair (u : NormalState a × NormalState a) :
+    packet (b.projectPair u) = press s b.base (packet u) :=
+  b.pair_fitted u
+
+def projection : PairProjection (NormalState.orderedDistance a) where
+  run := b.projectPair
+  idem u := by
+    apply packet_inj
+    rw [packet_projectPair,packet_projectPair]
+    exact press_idem M b.seat (b.here u)
+  nonexp u v := by
+    rw [← (algebraMap_strictMono (RealGerm M.U)).le_iff_le, packet_pairDefect, packet_pairDefect,
+      packet_projectPair, packet_projectPair]
+    exact (projectionLaws M).D_press b.seat (b.here u) (b.here v)
+
+lemma packet_run (u : NormalState a × NormalState a) :
+    packet (b.projection.run u) = press s b.base (packet u) :=
+  b.pair_fitted u
+
+lemma fixed_iff {u : NormalState a × NormalState a} :
+    b.projection.run u = u ↔ MetricFixed s (packet u) := by
+  rw [← packet_inj.eq_iff,packet_run]
+  exact press_eq_iff M b.seat (b.here u)
+
+end ProjectionBase
+
+abbrev HighState (M : DigitScale ι) (n : ι → ℕ) (α : Type) [Finite α] :=
+  NormalState (anchor M.toScaledFamily _ 1 : Register _ n α)
+
+abbrev MarkerState (M : DigitScale ι) (α : Type) [Finite α] :=
+  NormalState (FullRegister.marker M α)
+
+namespace BitSplit
+
+variable (C : BitSplit M) [DigitScale.Facts]
+
+def κ (x : MarkerState M α) : HighState M C.high α :=
+  ⟨highBits C.high x.node, x.band.highBits C.high_le,
+    C.high_marker_normal.trans (x.normal.highBits C.high_le)⟩
+
+lemma packet_κ (u : MarkerState M α × MarkerState M α) :
+    packet (Prod.map C.κ C.κ u) = highBits C.high (packet u) :=
+  (highBits_pair C.high_le ..).symm
+
+lemma D_κ (x y : MarkerState M α) :
+    (NormalState.orderedDistance _).D (C.κ x) (C.κ y) ≤ (NormalState.orderedDistance _).D x y := by
+  rw [← (algebraMap_strictMono (RealGerm M.U)).le_iff_le,
+    NormalState.orderedDistance_D_real, NormalState.orderedDistance_D_real]
+  exact D_highBits C.high_le ..
+
+variable {C}
+
+def Cold.top {j : FullRegister M α} (h : C.Cold j) : MarkerState M α := ⟨j,h.here C⟩
+
+lemma Cold.exact_κ {j : FullRegister M α} (h : C.Cold j)
+    {x y : MarkerState M α} (hx : x ≤ h.top) (hy : y ≤ h.top) :
+    (NormalState.orderedDistance _).D (C.κ x) (C.κ y) = (NormalState.orderedDistance _).D x y := by
+  rw [← (algebraMap_strictMono (RealGerm M.U)).injective.eq_iff,
+    NormalState.orderedDistance_D_real, NormalState.orderedDistance_D_real]
+  exact (intervalContraction_highBits C.high_le).D_eq (h.gain C) ⟨x.band.lower,hx⟩ ⟨y.band.lower,hy⟩
+
+lemma Cold.inf_κ {j : FullRegister M α} (h : C.Cold j)
+    {x y : MarkerState M α} (hx : x ≤ h.top) (hy : y ≤ h.top) :
+    C.κ (x ⊓ y) = C.κ x ⊓ C.κ y :=
+  NormalState.ext ((intervalContraction_highBits C.high_le).inf (h.gain C)
+    ⟨x.band.lower,hx⟩ ⟨y.band.lower,hy⟩)
+
+variable (C)
+
+lemma compare_κ [Return.Facts] (b : ProjectionBase s (FullRegister.marker M α)) (u : MarkerState M α × MarkerState M α) :
+    Prod.map C.κ C.κ (b.projection.run u) ≤
+      (ProjectionBase.hot b.charged).projection.run (Prod.map C.κ C.κ u) := by
+  rw [← packet_le,packet_κ,ProjectionBase.packet_run,ProjectionBase.packet_run,packet_κ]
+  refine (projectionLaws M).highBits_press C.high_le b.seat (seat_hot _) ?_ (b.here u)
+  refine Normal.trans ?_ (b.normal.symm.highBits C.high_le)
+  change Normal (anchor _ _ 1) _
+  rw [highBits_pair C.high_le, ← pair_anchor]
+  exact C.high_marker_normal.pair C.high_marker_normal
+
+end BitSplit
+
+open Filter Topology
+
+lemma NormalState.sqLim {B : ScaledFamily ι} {a : Register B n α} {u : ℕ → NormalState a} {v}
+    (h : Tendsto u atTop (𝓝 v)) :
+    SqLim (fun i => (u i).node) v.node :=
+  .of_D (fun _ => NormalState.band _) v.band (NormalState.tendsto.mp h)
+
+/-! ## Projection at the initial pair -/
+
+namespace Seed
+
+variable [Microstates.Ready]
+variable {L : ι → ℕ} {a b : FullRegister M Unit} (h : Seed L a b)
+
+def bitSplit : BitSplit M where
+  L := L
+  short := h.short
+  le_N := h.le_N
+
+def eligible : RotationTree ι GaussianGL → Prop :=
+  Eligible M h.bitSplit.high (pair a b)
+
+include h
+
+lemma geA : FullRegister.marker M Unit ≤ a := h.meet ▸ inf_le_right
+lemma geB : FullRegister.marker M Unit ≤ b := h.meet ▸ inf_le_left
+
+lemma fits' : EllipticReturn.Fits M.U h.eligible := h.fits
+
+lemma fast : MetricFixed h.eligible (pair a b) := fast_seed M h.bitSplit.high _
+
+lemma fast_high :
+    MetricFixed h.eligible (pair (highBits h.bitSplit.high a) (highBits h.bitSplit.high b)) :=
+  highBits_pair h.bitSplit.high_le a b ▸ fast_seed_high M h.bitSplit.high (pair a b)
+
+lemma charged : Charged h.eligible :=
+  charged_eligible h.bitSplit.high_le (imaginaryInvariant_maxwell h.maxwellA) (imaginaryInvariant_maxwell h.maxwellB)
+
+lemma modest : Modest M h.eligible := modest_eligible M h.bitSplit.high _
+
+variable [DigitScale.Facts]
+
+lemma cold : h.bitSplit.Cold (b ⊔ a) :=
+  ⟨h.tightB.band.sup h.tightA.band,h.geB.trans le_sup_left,h.low⟩
+
+lemma custA : RegisterBounds a where
+  tight := h.tightA
+  maxwell := h.maxwellA
+  liftable := h.liftableA
+  here := ⟨h.tightA.band,(h.cold.here h.bitSplit).normal.middle h.geA le_sup_right⟩
+
+lemma custB : RegisterBounds b where
+  tight := h.tightB
+  maxwell := h.maxwellB
+  liftable := h.liftableB
+  here := ⟨h.tightB.band,(h.cold.here h.bitSplit).normal.middle h.geB le_sup_left⟩
+
+def projectionBase : ProjectionBase h.eligible (FullRegister.marker M Unit) where
+  base := pair a b
+  seat := ⟨(h.custA.here.pair h.custB.here).band,h.fast⟩
+  split := ⟨_,_,rfl⟩
+  normal := (h.custA.here.pair h.custB.here).normal.symm
+  charged := h.charged
+
+variable [Return.Facts] [Return.BoundsStable]
+
+def comparison : ProjectionComparison h.projectionBase.projection
+    (ProjectionBase.hot (M := M) (n := h.bitSplit.high) (α := Unit) h.charged).projection where
+  κ := h.bitSplit.κ
+  nonexp := h.bitSplit.D_κ
+  compare := h.bitSplit.compare_κ h.projectionBase
+  top := h.cold.top
+  exact_below := h.cold.exact_κ
+  inf_below := h.cold.inf_κ
+  keep x := RegisterBounds x.node
+  keep_inf hx hy := hx.inf hy
+  stop {q m} hq hm := by
+    obtain ⟨t,hq,keep,maps,closed⟩ := regBounds_stop h.charged h.modest h.fast h.custA h.custB hq hm
+    refine ⟨NormalState.node ⁻¹' t,hq, fun _ hx => keep _ hx,?_,fun _ hx => maps _ hx⟩
+    rw [← isSeqClosed_iff_isClosed]
+    intro x y hx hy
+    exact closed _ _ hx y.here (NormalState.sqLim hy)
+
+end Seed
+end BackwardExtension
+end OAI.NumberTheory.Transcendence.Schanuel
+end
+
+end
 
 /-!
 # Existence of a descending sequence

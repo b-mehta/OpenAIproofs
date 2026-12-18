@@ -1,5 +1,10 @@
 module
 
+public import OAI.NumberTheory.Transcendence.Curves.Paths.GalMatrix
+public import OAI.NumberTheory.Transcendence.Schanuel.Kummer.Displacement
+import OAI.NumberTheory.Transcendence.Deep.Lisse.EtGalois
+import OAI.NumberTheory.Transcendence.Shared.PadicMod
+import Mathlib.Analysis.Complex.CoveringMap
 public import OAI.NumberTheory.Transcendence.Schanuel.Holonomy.Comparison
 public import OAI.NumberTheory.Transcendence.Schanuel.Kummer.Grading
 

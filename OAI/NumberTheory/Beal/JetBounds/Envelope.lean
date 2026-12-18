@@ -5,9 +5,7 @@ public import OAI.NumberTheory.Beal.JetBounds.Aligned
 public import OAI.NumberTheory.Beal.JetBounds.Bridge
 public import OAI.NumberTheory.Beal.Band
 public import OAI.NumberTheory.Beal.Cone.Sector
-public import OAI.NumberTheory.Beal.JetBounds.BoundedProbes
-public import OAI.NumberTheory.Beal.JetBounds.Coefficients
-public import OAI.NumberTheory.Beal.JetBounds.Folding
+public import OAI.NumberTheory.Beal.JetBounds.FullRank
 public import OAI.NumberTheory.Beal.JetBounds.Frame
 public import OAI.NumberTheory.Beal.JetBounds.Jet
 public import OAI.NumberTheory.Beal.JetBounds.Strip

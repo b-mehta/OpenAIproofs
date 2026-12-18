@@ -1,10 +1,14 @@
 module
 
+public import OAI.NumberTheory.Transcendence.Curves.Paths.TWordsTopology
+public import Mathlib.Analysis.Normed.Algebra.Basic
+import Mathlib.Analysis.Normed.Lp.PiLp
 public import OAI.NumberTheory.Transcendence.Schanuel.Holonomy.Differential
-public import OAI.NumberTheory.Transcendence.Curves.Paths.TWordsNorm
 public import OAI.NumberTheory.Transcendence.Schanuel.Flags.Arcs
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 import OAI.NumberTheory.Transcendence.Shared.TensorPoly
+public import OAI.NumberTheory.Transcendence.Schanuel.Flags.Quotient
+public import OAI.NumberTheory.Transcendence.Curves.Paths.TWordsNorm
 
 /-!
 # Analytic endpoints
@@ -172,7 +176,7 @@ lemma Dot.analytic_log {f : E → Dot p} (hf : ContinuousAt f x)
     AnalyticAt ℂ (fun v => (f v).log) x := by
   simpa only [cmp1_short_empty, log_one, sub_zero] using
     (analytic_cmp1 1 (f := fun _ => 1) continuousAt_const hf analyticAt_const ha).op_apply
-      (short le_rfl) emptyW
+      (Flags.letter le_rfl) emptyW
 
 @[fun_prop] lemma Dot.continuous_log : Continuous (log (p := p)) := by
   refine continuous_iff_continuousAt.mpr fun d => ?_

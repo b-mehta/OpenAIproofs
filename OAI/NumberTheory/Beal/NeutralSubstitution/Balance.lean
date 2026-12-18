@@ -4,7 +4,6 @@ public import OAI.NumberTheory.Beal.NeutralSubstitution.Cooling
 public import OAI.NumberTheory.Beal.NeutralSubstitution.Star
 public import OAI.NumberTheory.Beal.Band
 public import OAI.NumberTheory.Beal.Cone.Environment
-public import OAI.NumberTheory.Beal.NeutralSubstitution.Auxiliary
 public import OAI.NumberTheory.Beal.NeutralSubstitution.Syntax
 public import OAI.NumberTheory.Beal.PrimeEstimate.ErrorTerm
 public import OAI.NumberTheory.Beal.Spectral

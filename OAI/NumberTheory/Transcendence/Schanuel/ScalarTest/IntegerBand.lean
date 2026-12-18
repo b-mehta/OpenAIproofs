@@ -1,7 +1,10 @@
 module
 
-public import OAI.NumberTheory.Transcendence.Schanuel.Register.StepArrow
+public import OAI.NumberTheory.Transcendence.Schanuel.Register.StepGrading
+import OAI.NumberTheory.Transcendence.Schanuel.DigitPhase.Blocks
+import OAI.NumberTheory.Transcendence.Schanuel.Register.Windows
 public import OAI.NumberTheory.Transcendence.Schanuel.ScalarTest.Register
+public import OAI.NumberTheory.Transcendence.Schanuel.Register.StepArrow
 
 /-!
 # Appending the integer band

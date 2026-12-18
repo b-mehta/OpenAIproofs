@@ -3,6 +3,7 @@ module
 public import OAI.NumberTheory.Transcendence.Schanuel.Flags.Pivot
 public import OAI.NumberTheory.Transcendence.Shared.TaylorSeries
 public import OAI.NumberTheory.Transcendence.Shared.MatOp
+public import OAI.NumberTheory.Transcendence.Schanuel.Specialization.Triangular
 
 /-!
 # Induced flags along holomorphic arcs
@@ -103,18 +104,13 @@ variable [DecidableEq n] {A : Arc n}
 
 lemma arc_mat (h : A.Hol) : AnalyticAt ℂ A.mat 0 := h
 
-lemma arc_coor (h : A.Hol) : AnalyticAt ℂ A.coor 0 := by
-  change AnalyticAt ℂ (fun z => ((A.basis z)⁻¹).val) 0
-  simp only [GeneralLinearGroup.coe_inv]
-  exact (arc_mat h).op_inv (A.basis 0).isUnit
-
 /-- Taylor frame. -/
 def taylorFrame (h : A.Hol) : Frame n ℂ⟦X⟧ where
   degree := A.degree
   basis := ⟨taylorMatrix A.mat, taylorMatrix A.coor, by
-    rw [← taylorMatrix_mul (arc_mat h) (arc_coor h)]
+    rw [← taylorMatrix_mul (arc_mat h) (OAI.NumberTheory.Transcendence.Schanuel.Specialization.Arc.Hol.coor h)]
     simp_rw [Arc.mat, Arc.coor, Frame.mat_mul_coor, taylorMatrix_one], by
-    rw [← taylorMatrix_mul (arc_coor h) (arc_mat h)]
+    rw [← taylorMatrix_mul (OAI.NumberTheory.Transcendence.Schanuel.Specialization.Arc.Hol.coor h) (arc_mat h)]
     simp_rw [Arc.mat, Arc.coor, Frame.coor_mul_mat, taylorMatrix_one]⟩
 
 lemma taylorFrame_mat (h : A.Hol) : (taylorFrame h).mat = taylorMatrix A.mat := rfl
@@ -133,8 +129,8 @@ def trans (F : Frame n ℂ⟦X⟧) : Prop :=
 
 lemma trans_iff (h : A.Hol) : trans (taylorFrame h) ↔ A.Transverse := by
   rw [trans, connection, taylorFrame_coor, taylorFrame_mat, ← taylorMatrix_deriv (arc_mat h)]
-  erw [← taylorMatrix_mul (arc_coor h) (arc_mat h).deriv,
-    shift_taylorMatrix ((arc_coor h).op_mul (arc_mat h).deriv),
+  erw [← taylorMatrix_mul (OAI.NumberTheory.Transcendence.Schanuel.Specialization.Arc.Hol.coor h) (arc_mat h).deriv,
+    shift_taylorMatrix ((OAI.NumberTheory.Transcendence.Schanuel.Specialization.Arc.Hol.coor h).op_mul (arc_mat h).deriv),
     Arc.Transverse, and_iff_right h]
   rfl
 
@@ -265,7 +261,7 @@ variable [DecidableEq n]
 lemma germ_frame {A : Arc n} (h : A.Hol) :
     ∃ F : Frame n germs, taylorFrame h = F.map val := by
   obtain ⟨P, hp⟩ := germ_mat (arc_mat h)
-  obtain ⟨Q, hq⟩ := germ_mat (arc_coor h)
+  obtain ⟨Q, hq⟩ := germ_mat (OAI.NumberTheory.Transcendence.Schanuel.Specialization.Arc.Hol.coor h)
   rw [← taylorFrame_mat h] at hp
   rw [← taylorFrame_coor h] at hq
   have eq : P * Q = 1 := by
@@ -328,9 +324,9 @@ lemma realize_arrow (a : A.Hol) (b : B.Hol)
     (h : (taylorFrame a).Arrow (taylorFrame b) (taylorMatrix f)) :
     ∀ᶠ z in 𝓝 0, (A.atPt z).Arrow (B.atPt z) (f z) := by
   rw [Frame.Arrow, Frame.Twist, taylorFrame_mat, taylorFrame_coor,
-    ← taylorMatrix_mul (arc_coor b) hf,
-    ← taylorMatrix_mul ((arc_coor b).op_mul hf) (arc_mat a),
-    PreservesFlag, shift_taylorMatrix (((arc_coor b).op_mul hf).op_mul (arc_mat a))] at h
+    ← taylorMatrix_mul (OAI.NumberTheory.Transcendence.Schanuel.Specialization.Arc.Hol.coor b) hf,
+    ← taylorMatrix_mul ((OAI.NumberTheory.Transcendence.Schanuel.Specialization.Arc.Hol.coor b).op_mul hf) (arc_mat a),
+    PreservesFlag, shift_taylorMatrix (((OAI.NumberTheory.Transcendence.Schanuel.Specialization.Arc.Hol.coor b).op_mul hf).op_mul (arc_mat a))] at h
   exact h
 
 namespace Germ

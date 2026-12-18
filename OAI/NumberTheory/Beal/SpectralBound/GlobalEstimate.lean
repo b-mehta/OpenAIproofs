@@ -17,8 +17,6 @@ import OAI.NumberTheory.Beal.Rate.Pair
 import OAI.NumberTheory.Beal.Rate.Upper
 public import OAI.NumberTheory.Beal.Spectral
 import OAI.NumberTheory.Beal.SpectralBound.Discriminant
-public import OAI.NumberTheory.Beal.SpectralBound.MarkerError
-public import OAI.NumberTheory.Beal.SpectralBound.PrimeErrors
 import OAI.NumberTheory.Beal.WeightedSum
 public import OAI.NumberTheory.Beal.WindowPrice.Test
 public import OAI.NumberTheory.Beal.WindowPrice.TestPrice

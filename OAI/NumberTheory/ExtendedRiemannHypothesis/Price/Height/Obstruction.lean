@@ -7,6 +7,7 @@ import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.Amp
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.Arithmetic
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Sum
 import OAI.NumberTheory.Transcendence.Arith.Place.Value
+public import OAI.Analysis.RealBounds
 
 /-!
 # From archimedean to finite-place obstruction
@@ -183,15 +184,6 @@ private lemma Pair.endgame (p : Pair H L T Z r h g) (ho : ArchOnly H)
       (mul_le_mul_of_nonneg_left (by linarith only [hy, hgap]) (Nat.cast_nonneg n))
 
 -- Small thresholds and large powers.
-private lemma small (hμ : μ < 0) (x : ℝ) : ∃ t ∈ Set.Ioo (0 : ℝ) 1, μ + t * x < 0 := by
-  have h₁ : ∀ᶠ t in 𝓝[>] (0 : ℝ), t ∈ Set.Ioo 0 1 := Ioo_mem_nhdsGT zero_lt_one
-  have ht : Tendsto (fun t => μ + t * x) (𝓝[>] 0) (𝓝 (μ + 0 * x)) :=
-    (continuous_const.add (continuous_id'.mul continuous_const)).continuousAt.continuousWithinAt
-  rw [zero_mul, add_zero] at ht
-  exact (h₁.and (ht.eventually (gt_mem_nhds hμ))).exists
-
-private lemma large {a : ℝ} (ha : 0 < a) (b : ℝ) : ∀ᶠ n : ℕ in atTop, b < n * a :=
-  (tendsto_natCast_atTop_atTop.atTop_mul_const ha).eventually_gt_atTop b
 
 omit [Finite X] in
 private lemma arch_bound (r : Place K → ℝ) (E Z : X → K) :
@@ -212,9 +204,9 @@ private lemma Pair.obstruction (p : Pair H L T Z r h g) (ho : ArchOnly H)
   -- Choose a second threshold to handle even the (possibly huge)
   -- growth rate at infinity, then n large enough to absorb fixed costs.
   obtain ⟨D, hD, hw⟩ := arch_bound r (T - Z) Z
-  obtain ⟨θ', hθ', hμ'⟩ := small hμ (D + log 2)
-  obtain ⟨n, hgap', hn⟩ := ((large hθ'.1 (2 * toll S + 1)).and
-    (large (neg_pos.mpr hμ') (cost K + log 2 + 1))).exists
+  obtain ⟨θ', hθ', hμ'⟩ := OAI.Analysis.exists_mem_Ioo_add_mul_neg hμ (D + log 2)
+  obtain ⟨n, hgap', hn⟩ := ((OAI.Analysis.eventually_lt_natCast_mul hθ'.1 (2 * toll S + 1)).and
+    (OAI.Analysis.eventually_lt_natCast_mul (neg_pos.mpr hμ') (cost K + log 2 + 1))).exists
   rw [mul_comm _ θ'] at hgap'
   have hD' : 0 ≤ n * (D + log 2) :=
     mul_nonneg (Nat.cast_nonneg _) (add_nonneg hD (log_nonneg (by norm_num)))
@@ -241,7 +233,7 @@ public theorem archOnly_height (ho : ArchOnly H) : H.height := by
   -- Suppose the mean is negative.
   apply le_of_not_gt
   intro hneg
-  obtain ⟨θ, hθ, hsmall⟩ := small hneg (mean fun v => |r v|)
+  obtain ⟨θ, hθ, hsmall⟩ := OAI.Analysis.exists_mem_Ioo_add_mul_neg hneg (mean fun v => |r v|)
   -- Choose a power at which all the approximants are available,
   -- also large enough to absorb the loss from gluing them.
   let S := insert 0 L.finite_supp.toFinset
@@ -249,7 +241,7 @@ public theorem archOnly_height (ho : ArchOnly H) : H.height := by
   have hL : L.supp ⊆ S := by simp [S]
   let C := Flat.width S * log (Fintype.card s)
   have he : ∀ᶠ n : ℕ in atTop, 2 * toll S + 1 ≤ θ * (n * δ - C) := by
-    filter_upwards [large (mul_pos hθ.1 hδ) (2 * toll S + 1 + θ * C)] with n hn
+    filter_upwards [OAI.Analysis.eventually_lt_natCast_mul (mul_pos hθ.1 hδ) (2 * toll S + 1 + θ * C)] with n hn
     linarith only [hn]
   obtain ⟨n, ha, hgap, hn⟩ := (hfreq.and_eventually (he.and (eventually_gt_atTop 0))).exists
   have hL' := (L.supp_pow n).trans hL

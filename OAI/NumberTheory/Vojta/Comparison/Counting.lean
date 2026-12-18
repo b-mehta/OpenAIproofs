@@ -1,7 +1,9 @@
 module
 
+public import OAI.NumberTheory.Transcendence.Geo.Point.Residue
+public import Mathlib.AlgebraicGeometry.Morphisms.Finite
+public import Mathlib.NumberTheory.NumberField.Basic
 public import OAI.NumberTheory.Vojta.Statements
-public import OAI.NumberTheory.Vojta.Geometry.AlgebraicPoint.FieldOfDefinition
 public import OAI.NumberTheory.Vojta.Geometry.Counting.Discriminant
 import OAI.NumberTheory.Transcendence.Geo.An.Basic
 import OAI.NumberTheory.Transcendence.Geo.Proj.LineScheme
@@ -11,6 +13,7 @@ import OAI.NumberTheory.Vojta.Geometry.LineBundle.Positivity
 import OAI.NumberTheory.Transcendence.Arith.AlgHeight.Defs
 import OAI.NumberTheory.Transcendence.Geo.Proj.Ample
 import OAI.NumberTheory.Vojta.Geometry.Counting.ContactIndicator
+public import OAI.NumberTheory.Vojta.Geometry.AlgebraicPoint.FieldOfDefinition
 
 /-! # Passage for points and counting -/
 

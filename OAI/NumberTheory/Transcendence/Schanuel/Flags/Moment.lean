@@ -84,7 +84,7 @@ def Diagram.Arithmetic (P : Diagram ι n m d) : Prop :=
     (x : Rˣ) (f : Slots ι m → GL (W n) R)
     (B : Matrix (Mon ι d) (Mon ι d) R),
     (∀ i, GradedScaling len (x : R) (f i).val) →
-    (∀ r, (f (.inr r)).val (short hn) emptyW = 0) →
+    (∀ r, (f (.inr r)).val (letter hn) emptyW = 0) →
     B * (bettiMoment ι hd).map (Int.castRingHom R) =
       (bettiMoment ι hd).map (Int.castRingHom R) * (tensorFamily (fun i => f (.inl i))).val →
     P.Links (tensorFamily f) ((x : R) ^ (m+1) • B)

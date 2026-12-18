@@ -1,6 +1,13 @@
 module
 
-public import OAI.NumberTheory.Vojta.Geometry.Logarithmic.BundleCriterion
+public import OAI.NumberTheory.Vojta.Geometry.Logarithmic.CanonicalBundle
+public import OAI.NumberTheory.Vojta.Geometry.Logarithmic.Coordinates
+public import OAI.NumberTheory.Vojta.Geometry.Logarithmic.ParameterProduct
+public import OAI.NumberTheory.Transcendence.RingSh.SchemeModules
+public import OAI.NumberTheory.Transcendence.Geo.Point.Basic
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import Mathlib.Algebra.Category.ModuleCat.Differentials.Presheaf
+public import OAI.NumberTheory.Vojta.Geometry.Logarithmic.NormalCrossings
 import OAI.NumberTheory.Vojta.Geometry.Logarithmic.CrossingsDescent
 import OAI.NumberTheory.Vojta.Geometry.Logarithmic.RegularParameters
 import OAI.NumberTheory.Transcendence.LogFam.DifferentialSheaf
@@ -8,6 +15,95 @@ import OAI.NumberTheory.Transcendence.ModSh.TensorOperations
 import OAI.NumberTheory.Vojta.Geometry.Logarithmic.CanonicalComparison
 import OAI.NumberTheory.Vojta.Geometry.Logarithmic.Cotangent
 import Mathlib.Algebra.BigOperators.Finsupp.Basic
+public import OAI.NumberTheory.Vojta.Geometry.Comparison.LineBundles
+public import OAI.NumberTheory.Vojta.Statements
+
+section
+-- merged from OAI.NumberTheory.Vojta.Geometry.Logarithmic.BundleCriterion
+
+/-! # Semantic certificate: boundaries and canonical bundles
+
+For brevity we package for smooth proper integral varieties over
+characteristic zero fields, as needed in statements A, B and C.
+-/
+
+@[expose] public section
+noncomputable section
+
+open AlgebraicGeometry CategoryTheory OAI.NumberTheory.Transcendence
+open scoped RingSh.Realization
+
+namespace OAI.NumberTheory.Vojta.Geometry
+namespace BoundaryProperties
+
+variable {X : Scheme.{0}}
+
+/-- Free locally, rank n: local sections forming stalkwise bases. -/
+def LocFree (M : X.Modules) (n : ℕ) : Prop :=
+  ∀ x : X, ∃ U : X.Opens, x ∈ U ∧ ∃ s : Fin n → Γ(M, U),
+    ∀ y (hy : y ∈ U), ∃ b : Module.Basis (Fin n) (X.Os y) (M.presheaf.stalk y),
+      ∀ i, b i = M.presheaf.germ U y hy (s i)
+
+/-- Exterior product: alternating map of module sheaves. -/
+@[ext]
+structure Alt (M P : X.Modules) (n : ℕ) where
+  app (U : X.Opens) : Γ(M, U) [⋀^Fin n]→ₗ[Γ(X, U)] Γ(P, U)
+  natural {U V : X.Opens} (i : V ⟶ U) (v : Fin n → Γ(M, U)) :
+    P.presheaf.map i.op (app U v) =
+      app V (fun j => M.presheaf.map i.op (v j))
+
+/-- P is exterior power sheaf via universal property. -/
+def IsExterior (M P : X.Modules) (n : ℕ) : Prop :=
+  ∃ a : Alt M P n, ∀ (N : X.Modules) (b : Alt M N n),
+    ∃! h : P ⟶ N, ∀ U v, h.app U (a.app U v) = b.app U v
+
+/-- For a line L: I is an effective Cartier divisor with corresponding line L, i.e.,
+L has a section whose zero scheme is I and whose germ is
+a nonzerodivisor everywhere in a stalk frame. -/
+def IsDivisorLine (I : X.IdealSheafData) (L : X.Modules) : Prop :=
+  ∃ s : Γ(L, ⊤), ∀ x, ∃ e : L.presheaf.stalk x ≃ₗ[X.Os x] X.Os x,
+    let a := e (L.presheaf.germ ⊤ x trivial s)
+    I.stalk x = Ideal.span {a} ∧ a ∈ nonZeroDivisors (X.Os x)
+
+variable {k : Type} [Field k]
+
+/-- Conclusions over integral schemes proper over a field of characteristic zero. -/
+structure Facts (π : X ⟶ Sp k) : Prop where
+  snc (D : Set X) : SNC π D ↔ Smooth π ∧ IsClosed D ∧ ParameterSNC (boundaryIdeal D)
+  nc [Smooth π] (D : Set X) : NC π D ↔ IsClosed D ∧ ParameterNC (boundaryIdeal D)
+  sncIdeal [Smooth π] (I : X.IdealSheafData) :
+    ParameterSNC I ↔ SNC π I.support ∧ I = boundaryIdeal I.support
+  ncIdeal [Smooth π] (I : X.IdealSheafData) :
+    ParameterNC I ↔ NC π I.support ∧ I = boundaryIdeal I.support
+  coordinates (D : Set X) :
+    (NC π D ↔ EtaleLocallyCrossing π D) ∧
+      (SNC π D ↔ ZariskiLocallyCrossing π D)
+  geometric [Smooth π] {K : Type} [Field K] [Algebra k K] [Algebra.IsAlgebraic k K]
+      {X' : Scheme.{0}} {p : X' ⟶ X} {π' : X' ⟶ Sp K} :
+    IsPullback p π' π (Sp.map (algebraMap k K)) →
+    (∀ D, NC π D ↔ NC π' (p ⁻¹' D)) ∧
+      ∀ I : X.IdealSheafData, ParameterNC I ↔ ParameterNC (I.comap p)
+  subset (D : Set X) : SNC π D → NC π D
+  empty [Smooth π] : SNC π ∅ ∧ (logCanonical π ∅).Isomorphic (canonical π)
+  divisor (D : Set X) : NC π D →
+    ((boundaryIdeal D).support : Set X) = D ∧
+    IsReduced (boundaryIdeal D).subscheme ∧
+    IsDivisorLine (boundaryIdeal D) (Bridge.sheaf (boundaryLine D))
+  canonical [Smooth π] :
+    ∃ (n : ℕ) (M : X.Modules), topologicalKrullDim X = n ∧ IsKaehlerDifferentialSheaf π M ∧ LocFree M n ∧
+      IsExterior M (Bridge.sheaf (canonical π)) n
+
+end BoundaryProperties
+
+def LogMeaning : Prop :=
+  ∀ {k : Type} [Field k] [CharZero k] {X : Scheme.{0}}
+    [IsIntegral X] (π : X ⟶ Sp k) [IsProper π], BoundaryProperties.Facts π
+
+end OAI.NumberTheory.Vojta.Geometry
+end
+end
+
+end
 
 noncomputable section
 
@@ -126,12 +222,12 @@ lemma locFree (h : M.VBOfRank n) : LocFree (F M) n := by
   exact (X.modStalk M y).symm_apply_apply _
 
 lemma divisor {D : Set X} (hc : (boundaryIdeal D).IsCartier) :
-    IsDivisorLine (boundaryIdeal D) (sheaf (boundaryLine D)) := by
+    IsDivisorLine (boundaryIdeal D) (Bridge.sheaf (boundaryLine D)) := by
   obtain ⟨t, ht⟩ := sections (M := (boundaryLine D).toMod) (U := ⊤) (s := boundarySection D)
     (fun x _ => (cuts_boundary hc).reg x)
   refine ⟨t, fun x => ⟨X.modStalk _ x, ?_⟩⟩
   have e : (X.modStalk (boundaryLine D).toMod x
-      ((sheaf (boundaryLine D)).presheaf.germ ⊤ x trivial t) : X.Os x) =
+      ((Bridge.sheaf (boundaryLine D)).presheaf.germ ⊤ x trivial t) : X.Os x) =
       boundarySection D x := ht x _
   rw [e]
   exact ⟨(cuts_boundary hc).stalk x, (cuts_boundary hc).regular hc x⟩

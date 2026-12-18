@@ -1,6 +1,8 @@
 module
 
-public import OAI.NumberTheory.Transcendence.Deep.N.Trace
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Group.Ultra
+public import Mathlib.RingTheory.Trace.Basic
 public import Mathlib.RingTheory.PowerSeries.Basic
 public import OAI.NumberTheory.Transcendence.Deep.Gauss.Core
 import Mathlib.RingTheory.PowerSeries.PiTopology
@@ -9,6 +11,7 @@ import Mathlib.Algebra.Polynomial.Taylor
 import Mathlib.Topology.Algebra.UniformRing
 import OAI.NumberTheory.Transcendence.Curves.Taylor.Lift
 import Mathlib.RingTheory.Etale.Field
+public import OAI.NumberTheory.Transcendence.Deep.N.Trace
 
 /-!
 # Quantitative infinitesimal lifting on an ultrametric field

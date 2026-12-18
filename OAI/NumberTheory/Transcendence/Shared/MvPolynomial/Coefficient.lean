@@ -72,4 +72,19 @@ public theorem coeff_X_mul_apply [DecidableEq σ] (m : σ →₀ ℕ) (i : σ)
     coeff m (X i * p) = if i ∈ m.support then coeff (m - Finsupp.single i 1) p else 0 :=
   coeff_X_mul' m i p
 
+/-- Add one variable at a time. -/
+@[elab_as_elim]
+public theorem _root_.Finsupp.induction_single_one {motive : (σ →₀ ℕ) → Prop} (d : σ →₀ ℕ)
+    (zero : motive 0) (step : ∀ (d : σ →₀ ℕ) (i : σ), motive d → motive (d + Finsupp.single i 1)) :
+    motive d := by
+  induction d using Finsupp.induction₂ with
+  | zero => exact zero
+  | add_single i n d _ _hn ih =>
+    clear _hn
+    induction n with
+    | zero => simpa
+    | succ n h =>
+      rw [Finsupp.single_add, ← add_assoc]
+      exact step _ _ h
+
 end MvPolynomial

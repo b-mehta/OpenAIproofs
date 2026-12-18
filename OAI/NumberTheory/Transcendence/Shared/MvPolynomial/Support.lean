@@ -4,6 +4,7 @@ public import Mathlib.Algebra.MvPolynomial.Monad
 public import Mathlib.Data.Finsupp.Weight
 public import Mathlib.Algebra.MvPolynomial.CommRing
 public import Mathlib.Algebra.MvPolynomial.Eval
+public import OAI.NumberTheory.Transcendence.Shared.MvPolynomial.Coefficient
 
 
 /-!
@@ -38,21 +39,6 @@ lemma mem_support_mul {p q : MvPolynomial σ R} {e}
     ∃ d ∈ p.support, ∃ d' ∈ q.support, d + d' = e := by
   classical
   exact Finset.mem_add.mp (support_mul p q h)
-
-/-- Add one variable at a time. -/
-@[elab_as_elim]
-theorem _root_.Finsupp.induction_single_one {motive : (σ →₀ ℕ) → Prop} (d : σ →₀ ℕ)
-    (zero : motive 0) (step : ∀ (d : σ →₀ ℕ) (i : σ), motive d → motive (d + Finsupp.single i 1)) :
-    motive d := by
-  induction d using Finsupp.induction₂ with
-  | zero => exact zero
-  | add_single i n d _ _hn ih =>
-    clear _hn
-    induction n with
-    | zero => simpa
-    | succ n h =>
-      rw [Finsupp.single_add, ← add_assoc]
-      exact step _ _ h
 
 lemma mem_support_eval₂Hom_rel
     (r : (σ →₀ ℕ) → (τ →₀ ℕ) → Prop)

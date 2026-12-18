@@ -1,7 +1,6 @@
 module
 
 public import OAI.NumberTheory.Beal.Cone.AtSite
-public import OAI.NumberTheory.Beal.Cone.Body
 public import OAI.NumberTheory.Beal.Cone.Leg
 public import OAI.NumberTheory.Beal.Cone.PriceModel
 public import OAI.NumberTheory.Transcendence.Tensor.Price

@@ -4,6 +4,7 @@ public import OAI.NumberTheory.Transcendence.RingSh.SchemeModules
 public import OAI.NumberTheory.Transcendence.Geo.Proj.LineScheme
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Monoidal
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Sheafification
+public import OAI.NumberTheory.Vojta.Statements
 
 /-! # Meaning of the Line representation
 
@@ -56,12 +57,9 @@ def MulBy {L K : X.Line} (e : sheaf L ≅ sheaf K) (u : X.Rawˣ) : Prop :=
       ((TopCat.Presheaf.stalkFunctor _ x).map e.hom.mapPresheaf a) =
         u.val x * trivialization L x a
 
-abbrev presheaf (M : X.Modules) :
-    PresheafOfModules.{0} (X.presheaf ⋙ forget₂ _ RingCat) := M.val
-
 open MonoidalCategory in
 def tensor (M N : X.Modules) : X.Modules :=
-  (PresheafOfModules.sheafification (𝟙 X.ringCatSheaf.obj)).obj (presheaf M ⊗ presheaf N :)
+  (PresheafOfModules.sheafification (𝟙 X.ringCatSheaf.obj)).obj (OAI.NumberTheory.Vojta.presheaf M ⊗ OAI.NumberTheory.Vojta.presheaf N :)
 
 end Bridge
 

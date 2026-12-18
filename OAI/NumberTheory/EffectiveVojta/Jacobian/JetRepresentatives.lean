@@ -6,6 +6,7 @@ import OAI.NumberTheory.EffectiveVojta.Jacobian.WittJets
 import all OAI.NumberTheory.Vojta.Geometry.Jacobian.AmbientBound
 import all OAI.NumberTheory.ABC.Witt.TranslateBounds
 import OAI.NumberTheory.ABC.Witt.JetBasic
+public import OAI.Algebra.ZModCast
 
 /-!
 # Jet property of the seed
@@ -119,7 +120,7 @@ public theorem seed_jets (δ1 : δ ≤ 1)
       ∃ u, C.Valid u ∧ z = C.label u ∧ (C.z u.x : ZMod p) ≠ 0 := by
     refine (eventually_all_finset S).mpr fun z hz' => ?_
     obtain ⟨u, hu, hzu⟩ := hs z hz'
-    exact (Ambient.red_ne hu.1).mono fun _ hp => ⟨u, hu, hzu, hp⟩
+    exact (OAI.Algebra.eventually_intCast_ne_zero hu.1).mono fun _ hp => ⟨u, hu, hzu, hp⟩
   have primes : ∃ᶠ p : ℕ in atTop, p.Prime := frequently_atTop.mpr Nat.exists_infinite_primes
   apply (primes.and_eventually (cert.and good)).mono
   rintro p ⟨hp, hc, hv⟩

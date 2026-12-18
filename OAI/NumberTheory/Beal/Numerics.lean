@@ -2,8 +2,6 @@ module
 
 public import OAI.NumberTheory.Beal.Numerics.Exp
 public meta import OAI.NumberTheory.Beal.Numerics.Exp
-public import OAI.NumberTheory.Beal.Numerics.Interval
-public import OAI.NumberTheory.Beal.Numerics.Raw
 
 /-!
 `beal_num`: small numerical inequalities in ℝ via interval certificates.

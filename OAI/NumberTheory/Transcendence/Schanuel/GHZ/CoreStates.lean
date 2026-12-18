@@ -1,11 +1,14 @@
 module
 
+public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.ActionLaws
+public import OAI.NumberTheory.Transcendence.Schanuel.Circuit.Stable
+import OAI.NumberTheory.Transcendence.Schanuel.Circuit.Retraction
 public import OAI.NumberTheory.Transcendence.Schanuel.GHZ.System
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.CellGenerator
-public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Stabilization
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Perturbation
 public import OAI.NumberTheory.Transcendence.Schanuel.Disk.System
 public import OAI.NumberTheory.Transcendence.Schanuel.Circuit.Particle
+public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Stabilization
 
 /-!
 # Realizing the thermal engine

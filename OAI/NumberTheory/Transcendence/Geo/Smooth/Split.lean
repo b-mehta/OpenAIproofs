@@ -1,9 +1,22 @@
 module
 
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import Mathlib.AlgebraicGeometry.Properties
+public import Mathlib.RingTheory.Length
+import Mathlib.RingTheory.KrullDimension.Regular
+import Mathlib.RingTheory.OrderOfVanishing.Basic
+import Mathlib.RingTheory.LocalRing.Length
+public import OAI.NumberTheory.Transcendence.Geo.Ideal.Basic
+public import Mathlib.AlgebraicGeometry.Morphisms.Flat
+import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
+import Mathlib.AlgebraicGeometry.ResidueField
+import Mathlib.RingTheory.AlgebraicIndependent.Basic
+import OAI.NumberTheory.Transcendence.Geo.Point.Local
 public import OAI.NumberTheory.Transcendence.Geo.Smooth.DimensionSmooth
 public import OAI.NumberTheory.Transcendence.Geo.Ideal.Decompose
-public import OAI.NumberTheory.Transcendence.Geo.Ideal.Multiplicity
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+public import OAI.NumberTheory.Transcendence.Geo.Ideal.Multiplicity
 
 /-!
 # Splitting SNC labels

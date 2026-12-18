@@ -22,16 +22,13 @@ public import OAI.NumberTheory.Beal.ScaledModel.Series
 import OAI.NumberTheory.Beal.SectorTap.Basic
 public import OAI.NumberTheory.Beal.SectorTap.Definitions
 public import OAI.NumberTheory.Beal.Segre.Coefficients
-import OAI.NumberTheory.Beal.Width.Algebra
 import OAI.NumberTheory.Beal.Width.Gradient
-import OAI.NumberTheory.Beal.Width.Setup
 import OAI.NumberTheory.Beal.Width.Shape
 import OAI.NumberTheory.Beal.WindowPrice.CostReduction
 public import OAI.NumberTheory.Beal.WindowPrice.Read
 import OAI.NumberTheory.Beal.WindowPrice.Standard
 public import OAI.NumberTheory.Beal.WindowPrice.Test
 public import OAI.NumberTheory.Beal.WindowPrice.TestPrice
-public import OAI.NumberTheory.Beal.WindowPrice.Transfer
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 public import OAI.NumberTheory.Transcendence.Tensor.Price
 

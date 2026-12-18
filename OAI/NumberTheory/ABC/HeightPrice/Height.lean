@@ -9,6 +9,7 @@ import OAI.NumberTheory.Transcendence.Tensor.Layout.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.BigOperators
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Soft
+public import OAI.Analysis.RealBounds
 
 /-!
 # All-places tensor-power height obstruction
@@ -70,13 +71,13 @@ public theorem height {H : ColdPrice K} (ho : ArchOnly H)
       H.val (L.pow n) Y ≤ ↑((n : ℝ) * h - n * δ) ∧
       Bound v (tpow T n - Y) (n * a v) := by
   obtain ⟨b, hb, ht, hab⟩ := exists_bound ha.1 hi
-  obtain ⟨θ, hθ, hneg⟩ := small hμ (mean b - μ)
+  obtain ⟨θ, hθ, hneg⟩ := OAI.Analysis.exists_mem_Ioo_add_mul_neg hμ (mean b - μ)
   have hf := eventually_cofinite.mp (Place.eventually_iff_fin.mp
     (light_iff_eventually.mp ha.1))
   let S := hf.toFinset
   -- Both mean and gap conditions will hold with room for overhead.
-  filter_upwards [large (neg_pos.mpr hneg) 3,
-    large (mul_pos hθ.1 hδ) (2 * toll s + 1 + θ * overhead s S)]
+  filter_upwards [OAI.Analysis.eventually_lt_natCast_mul (neg_pos.mpr hneg) 3,
+    OAI.Analysis.eventually_lt_natCast_mul (mul_pos hθ.1 hδ) (2 * toll s + 1 + θ * overhead s S)]
     with n hn hg
   intro hlocal
   have hi' : ∀ x, IsIntegral ℤ (tpow T n x) := fun x =>

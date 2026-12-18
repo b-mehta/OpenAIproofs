@@ -1,9 +1,20 @@
 module
 
+public import OAI.NumberTheory.Transcendence.Arc.Route
+public import OAI.NumberTheory.Transcendence.Curves.Taylor.Transfer
+public import OAI.NumberTheory.Transcendence.Curves.Paths.Monodromy
+public import OAI.NumberTheory.Transcendence.MatrixApprox.Defs
+public import OAI.NumberTheory.Transcendence.Curves.Localization.Defs
+public import OAI.NumberTheory.Transcendence.Arc.RouteLabels
+public import OAI.NumberTheory.Transcendence.Arc.Preparation
+import OAI.NumberTheory.Transcendence.Shared.JetMatHeight
+import OAI.NumberTheory.Transcendence.Arc.Available
+import OAI.NumberTheory.Transcendence.Arc.Card
+import OAI.NumberTheory.Transcendence.Shared.PowBound
 public import OAI.NumberTheory.Transcendence.Curves.Integrals.Frame
-public import OAI.NumberTheory.Transcendence.Arc.RouteAvailable
 public import OAI.NumberTheory.Transcendence.Drive.Primitive
 public import OAI.NumberTheory.Transcendence.Arc.Cyclic
+public import OAI.NumberTheory.Transcendence.Arc.RouteAvailable
 
 /-!
 # The drive on path frames

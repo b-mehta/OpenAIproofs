@@ -1,6 +1,8 @@
 module
 
 public import OAI.NumberTheory.Transcendence.Arith.Gauge.Pivot
+public import OAI.NumberTheory.Transcendence.Curves.RCost.Wjets
+public import Mathlib.Analysis.Normed.Field.Ultra
 public import OAI.NumberTheory.Transcendence.Curves.RCost.SplitDiagonal
 public import OAI.NumberTheory.Transcendence.Curves.RCost.LocalJet
 

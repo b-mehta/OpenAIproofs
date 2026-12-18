@@ -53,7 +53,7 @@ variable {k : Type} [Field k] [CharZero k] {L : Line k} (A : Cover L)
 
 theorem framed : Framed A := by
   refine ⟨A.frame, fun i => (A.frame.wt_le i).trans (Nat.le_succ _), fun i => ?_⟩
-  simpa [D] using A.frame.d_traceDual_W i
+  simpa [Short.D] using A.frame.d_traceDual_W i
 
 namespace Short
 

@@ -1,6 +1,8 @@
 module
 
 public import OAI.NumberTheory.Transcendence.Arith.Scl.Rules
+public import OAI.Algebra.RealCast
+import OAI.NumberTheory.Transcendence.Arith.Scl.Generate
 
 /-!
 # Search backend for `scl`
@@ -432,7 +434,6 @@ end
 
 public theorem eqFlip (x y : ℝ) (e : x = y) : y = x := e.symm
 public theorem eqComp (x y z : ℝ) (e : x = y) (f : y = z) : x = z := e.trans f
-public theorem eqId (x : ℝ) : x = x := rfl
 public theorem liftLe (b : Bool) (x y : ℝ) (h : x ≤ y) (p : 0 < x) : Rules.L b x ≤ Rules.L b y :=
   Rules.compareLe b false false 0 0 x y p h
 public theorem liftLt (b : Bool) (x y : ℝ) (h : x < y) (p : 0 < x) : Rules.L b x < Rules.L b y :=
@@ -460,7 +461,7 @@ structure Aliases where
 
 def Aliases.init (v : Array Expr) : Aliases :=
   let xs := Array.range v.size
-  ⟨xs, v.map fun x => .pure (mkApp (mkConst ``eqId) x),
+  ⟨xs, v.map fun x => .pure (mkApp (mkConst ``OAI.NumberTheory.Transcendence.Arith.Scl.Monomial.Proof.rfl') x),
    xs.map fun x => [x]⟩
 
 def flip (v : Array Expr) (x y : Nat) (p : Pf) : Pf :=
@@ -625,7 +626,7 @@ def lp₀ (v : Array Expr) (pos : Fact) (u : Nat) : LP :=
   {lp with t}
 
 def init (v : Array Expr) (g : Edges) (input : Array Rule) : State :=
-  let pos : Fact := ⟨.lt .zero (.var g.one), .pure (mkConst ``Rules.one_rule), 0⟩
+  let pos : Fact := ⟨.lt .zero (.var g.one), .pure (mkConst ``Real.zero_lt_one), 0⟩
   let s := input.foldl (fun (s : State) r =>
     if r.guards.isEmpty then s.push ⟨r.result, r.pf, r.rank⟩
     else s.addRule r)

@@ -8,17 +8,12 @@ public import OAI.NumberTheory.Beal.Cone.Sector
 import OAI.NumberTheory.Beal.ProbeCalculus.ProbeBasic
 import OAI.NumberTheory.Beal.ProbeCalculus.ProbeElementary
 import OAI.NumberTheory.Beal.ProbeCalculus.ProbeFocus
-import OAI.NumberTheory.Beal.ProbeCalculus.ProbeLattice
-import OAI.NumberTheory.Beal.ProbeCalculus.ProbeLinear
+import OAI.NumberTheory.Beal.ProbeCalculus.ProbeTap
 import OAI.NumberTheory.Beal.ProbeCalculus.ProbePort
-import OAI.NumberTheory.Beal.ProbeCalculus.ReadBounds
 import OAI.NumberTheory.Beal.ProbeCalculus.ReadComap
 import OAI.NumberTheory.Beal.ProbeCalculus.ReadInterpolation
-import OAI.NumberTheory.Beal.ProbeCalculus.ReadLogic
-import OAI.NumberTheory.Beal.ProbeCalculus.ReadRaise
 import OAI.NumberTheory.Beal.ProbeCalculus.ReadTap
-import OAI.NumberTheory.Beal.ProbeCalculus.SaturationChart
-import OAI.NumberTheory.Beal.ProbeCalculus.SaturationWorld
+import OAI.NumberTheory.Beal.ProbeCalculus.SaturationAssignments
 public import OAI.NumberTheory.Transcendence.Tensor.Price
 
 public section

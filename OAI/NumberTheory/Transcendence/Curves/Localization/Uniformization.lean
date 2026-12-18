@@ -5,6 +5,7 @@ import Mathlib.Analysis.Complex.Schwarz
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import OAI.Analysis.Harmonic.Disc
 
 /-!
 # Uniformization of open sets omitting two points, for localization
@@ -63,12 +64,6 @@ variable {U V : Set ℂ} {x z a : ℂ} {f : ℂ → ℂ}
 
 /-! ## Disc automorphisms -/
 
-private def T (a z : ℂ) : ℂ := (a - z) / (1 - conj a * z)
-
-private theorem T_zero (a : ℂ) : T a 0 = a := by simp [T]
-
-private theorem T_self (a : ℂ) : T a a = 0 := by simp [T]
-
 private theorem gap_pos (hz : z ∈ D) : 0 < 1 - ‖z‖^2 :=
   sub_pos.mpr (pow_lt_one₀ (norm_nonneg _) (mem_D.mp hz) (by decide))
 
@@ -83,33 +78,33 @@ private theorem T_den_lt (ha : a ∈ D) (hz : z ∈ D) : ‖a - z‖ < ‖1 - co
 private theorem T_den (ha : a ∈ D) (hz : z ∈ D) : 1 - conj a * z ≠ 0 :=
   norm_pos_iff.mp ((norm_nonneg _).trans_lt (T_den_lt ha hz))
 
-private theorem T_maps (ha : a ∈ D) : MapsTo (T a) D D := by
+private theorem T_maps (ha : a ∈ D) : MapsTo (Analysis.Harmonic.discSwap a) D D := by
   intro z hz
-  rw [mem_D, T, norm_div, div_lt_one (norm_pos_iff.mpr (T_den ha hz))]
+  rw [mem_D, Analysis.Harmonic.discSwap, norm_div, div_lt_one (norm_pos_iff.mpr (T_den ha hz))]
   exact T_den_lt ha hz
 
-private theorem T_twice (ha : a ∈ D) (hz : z ∈ D) : T a (T a z) = z := by
-  rw [T, div_eq_iff (T_den ha (T_maps ha hz))]
-  have h : a - z = T a z * (1 - conj a * z) := (div_eq_iff (T_den ha hz)).mp rfl
+private theorem T_twice (ha : a ∈ D) (hz : z ∈ D) : Analysis.Harmonic.discSwap a (Analysis.Harmonic.discSwap a z) = z := by
+  rw [Analysis.Harmonic.discSwap, div_eq_iff (T_den ha (T_maps ha hz))]
+  have h : a - z = Analysis.Harmonic.discSwap a z * (1 - conj a * z) := (div_eq_iff (T_den ha hz)).mp rfl
   linear_combination h
 
 private theorem T_deriv (ha : a ∈ D) (hz : z ∈ D) :
-    HasDerivAt (T a) ((-(1 - ‖a‖ ^ 2) : ℝ) / (1 - conj a * z)^2) z := by
+    HasDerivAt (Analysis.Harmonic.discSwap a) ((-(1 - ‖a‖ ^ 2) : ℝ) / (1 - conj a * z)^2) z := by
   convert! ((hasDerivAt_id' z).const_sub a).div
     (((hasDerivAt_id' z).const_mul (conj a)).const_sub 1) (T_den ha hz) using 1
   rw [Complex.sq_norm, Complex.ofReal_neg, Complex.ofReal_sub, Complex.ofReal_one, ← Complex.mul_conj]
   ring
 
-private theorem T_diff (ha : a ∈ D) : DifferentiableOn ℂ (T a) D :=
+private theorem T_diff (ha : a ∈ D) : DifferentiableOn ℂ (Analysis.Harmonic.discSwap a) D :=
   fun _ hz => (T_deriv ha hz).differentiableAt.differentiableWithinAt
 
 private theorem T_deriv_zero (ha : a ∈ D) :
-    ‖deriv (T a) 0‖ = 1 - ‖a‖^2 := by
+    ‖deriv (Analysis.Harmonic.discSwap a) 0‖ = 1 - ‖a‖^2 := by
   rw [(T_deriv ha zero_D).deriv, mul_zero, sub_zero, one_pow, div_one,
     Complex.norm_real, norm_neg, Real.norm_of_nonneg (gap_pos ha).le]
 
 private theorem T_deriv_self (ha : a ∈ D) :
-    ‖deriv (T a) a‖ = (1 - ‖a‖^2)⁻¹ := by
+    ‖deriv (Analysis.Harmonic.discSwap a) a‖ = (1 - ‖a‖^2)⁻¹ := by
   have e : 1 - conj a * a = (↑(1 - ‖a‖^2 : ℝ) : ℂ) := by
     rw [mul_comm, Complex.mul_conj, Complex.sq_norm, Complex.ofReal_sub, Complex.ofReal_one]
   rw [(T_deriv ha ha).deriv, norm_div, norm_pow, e, Complex.norm_real,
@@ -124,8 +119,8 @@ public theorem schwarz_pick {s : ℂ → ℂ} {r : ℝ}
   have hz := mem_ball_self (x := z) hr
   have ha := sm hz
   have cd := (T_diff ha).comp sd sm
-  have cm : MapsTo (T (s z) ∘ s) (ball z r) (closedBall ((T (s z) ∘ s) z) 1) := by
-    rw [Function.comp_apply, T_self]
+  have cm : MapsTo (Analysis.Harmonic.discSwap (s z) ∘ s) (ball z r) (closedBall ((Analysis.Harmonic.discSwap (s z) ∘ s) z) 1) := by
+    rw [Function.comp_apply, Analysis.Harmonic.discSwap.at_self]
     exact ((T_maps ha).comp sm).mono_right ball_subset_closedBall
   have h := Complex.norm_deriv_le_div_of_mapsTo_ball cd cm hr
   rw [deriv_comp z (T_deriv ha ha).differentiableAt (sd.differentiableAt (ball_mem_nhds _ hr)),
@@ -173,10 +168,10 @@ variable {b : ℂ}
 private theorem sq_mem_D : z^2 ∈ D ↔ z ∈ D := by
   rw [mem_D, mem_D, norm_pow, pow_lt_one_iff_of_nonneg (norm_nonneg _) (by decide)]
 
-private def ψ (b : ℂ) : ℂ → ℂ := T (b^2) ∘ (T b ^ 2)
+private def ψ (b : ℂ) : ℂ → ℂ := Analysis.Harmonic.discSwap (b^2) ∘ (Analysis.Harmonic.discSwap b ^ 2)
 
 private theorem ψ_zero (b : ℂ) : ψ b 0 = 0 := by
-  simp [ψ, T_zero, T_self]
+  simp [ψ, Analysis.Harmonic.discSwap.at_zero, Analysis.Harmonic.discSwap.at_self]
 
 private theorem ψ_diff (hb : b ∈ D) : DifferentiableOn ℂ (ψ b) D :=
   (T_diff (sq_mem_D.mpr hb)).comp ((T_diff hb).pow _) fun _ hz =>
@@ -186,9 +181,9 @@ private theorem ψ_deriv (hb : b ∈ D) :
     ‖deriv (ψ b) 0‖ = 2 * ‖b‖ / (1 + ‖b‖^2) := by
   have ha := sq_mem_D.mpr hb
   have d := ((T_diff hb).differentiableAt (open_D.mem_nhds zero_D)).hasDerivAt.pow 2
-  have e : (T b ^ 2) 0 = b^2 := by simp [T_zero]
+  have e : (Analysis.Harmonic.discSwap b ^ 2) 0 = b^2 := by simp [Analysis.Harmonic.discSwap.at_zero]
   rw [ψ, deriv_comp _ ((T_diff ha).differentiableAt (open_D.mem_nhds (e.symm ▸ ha))) d.differentiableAt,
-    d.deriv, e, T_zero, norm_mul, T_deriv_self ha, norm_pow, norm_mul, T_deriv_zero hb]
+    d.deriv, e, Analysis.Harmonic.discSwap.at_zero, norm_mul, T_deriv_self ha, norm_pow, norm_mul, T_deriv_zero hb]
   norm_num
   rw [show 1 - (‖b‖^2)^2 = (1 - ‖b‖^2) * (1 + ‖b‖^2) by ring]
   field_simp [(gap_pos hb).ne']
@@ -200,9 +195,9 @@ private theorem ψ_lift (hb : b ∈ D) {c : ℂ} {r : ℝ} {s : ℂ → ℂ}
     ∃ t : ℂ → ℂ, DifferentiableOn ℂ t (ball c r) ∧ MapsTo t (ball c r) D ∧
       (∀ w ∈ ball c r, ψ b (t w) = s w) ∧ t y = z := by
   have ha := sq_mem_D.mpr hb
-  have ne : ∀ w ∈ ball c r, T (b^2) (s w) ≠ 0 :=
+  have ne : ∀ w ∈ ball c r, Analysis.Harmonic.discSwap (b^2) (s w) ≠ 0 :=
     fun w hw => div_ne_zero (sub_ne_zero.mpr (sn w hw).symm) (T_den ha (sm hw))
-  have base : T b z ^ 2 = T (b^2) (s y) := by
+  have base : Analysis.Harmonic.discSwap b z ^ 2 = Analysis.Harmonic.discSwap (b^2) (s y) := by
     rw [sy]
     exact (T_twice ha (sq_mem_D.mpr (T_maps hb hz))).symm
   obtain ⟨q, qd, qe, qy⟩ := exists_based_sqrt ((T_diff ha).comp sd sm) ne hy base
@@ -210,8 +205,8 @@ private theorem ψ_lift (hb : b ∈ D) {c : ℂ} {r : ℝ} {s : ℂ → ℂ}
     intro w hw
     rw [← sq_mem_D, qe w hw]
     exact T_maps ha (sm hw)
-  refine ⟨T b ∘ q, (T_diff hb).comp qd qm, (T_maps hb).comp qm, fun w hw => ?_, ?_⟩
-  · change T _ ((T b (T b (q w)))^2) = s w
+  refine ⟨Analysis.Harmonic.discSwap b ∘ q, (T_diff hb).comp qd qm, (T_maps hb).comp qm, fun w hw => ?_, ?_⟩
+  · change Analysis.Harmonic.discSwap _ ((Analysis.Harmonic.discSwap b (Analysis.Harmonic.discSwap b (q w)))^2) = s w
     rw [T_twice hb (qm hw), qe w hw]
     exact T_twice ha (sm hw)
   · rw [Function.comp_apply, qy, T_twice hb hz]

@@ -81,9 +81,6 @@ theorem row_le_opNorm (A : Matrix m n R) (i : m) :
     ∑ j, ‖A i j‖ ≤ ‖A‖ :=
   (opNorm_le_iff (norm_nonneg _)).mp le_rfl i
 
-theorem entry_le_opNorm (A : Matrix m n R) (i : m) (j : n) : ‖A i j‖ ≤ ‖A‖ :=
-  le_trans (single_le_sum (fun k _ => norm_nonneg (A i k)) (mem_univ j)) (A.row_le_opNorm i)
-
 theorem opNorm_le_card {A : Matrix m n R} (hc : 0 ≤ c) (h : ∀ i j, ‖A i j‖ ≤ c) :
     ‖A‖ ≤ Fintype.card n * c := by
   refine (opNorm_le_iff (by positivity)).mpr (fun i => ?_)
@@ -172,7 +169,7 @@ variable {m n R : Type*} [Fintype m] [Fintype n] [SeminormedAddCommGroup R]
   {A : Matrix m n R} {c : ℝ}
 
 theorem MatSmall.of_op (h : ‖A‖ ≤ Real.exp c) : MatSmall c A :=
-  fun i j => (A.entry_le_opNorm i j).trans h
+  fun i j => (A.norm_apply_le_linfty_opNorm i j).trans h
 
 theorem MatSmall.op (h : MatSmall c A) :
     ‖A‖ ≤ Fintype.card n * Real.exp c :=

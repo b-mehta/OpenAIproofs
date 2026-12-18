@@ -37,7 +37,7 @@ private theorem noCrossing : NoCrossing := by
   have compression := @PatchImpliesCompression.assemblyStep panels
     HasOpenLift.assemblyStep SparseGenus.assemblyStep HasSeparator.assemblyStep
   have meso := @HasMeso.assemblyStep Graded.Numeric.assemblyStep
-  have phaseA := @CompressionImpliesPhaseA.assemblyStep SparseGenus.assemblyStep meso
+  have phaseA := @Transcendence.Tensor.Diagonal.PhaseA.final SparseGenus.assemblyStep meso
   exact NoCrossing.assemblyStep Host.assemblyStep CrossingImpliesPatch.assemblyStep
     compression phaseA Recut.assemblyStep
 

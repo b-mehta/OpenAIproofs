@@ -6,18 +6,12 @@ public import OAI.NumberTheory.Beal.Cyclic.Local
 import OAI.NumberTheory.Beal.Cyclic.FiberNumbers
 import OAI.NumberTheory.Beal.Cyclic.LocalRoot
 public import OAI.NumberTheory.Beal.Cyclic.Cover
-import OAI.NumberTheory.Beal.Cyclic.FiberGlobal
-import OAI.NumberTheory.Beal.Cyclic.FiberLocal
 import OAI.NumberTheory.Beal.Cyclic.PrimeSum
 import OAI.NumberTheory.Beal.Cyclic.Shape
 public import OAI.NumberTheory.Beal.Eisenstein.Basic
 public import OAI.NumberTheory.Beal.Jets
-import OAI.NumberTheory.Beal.Jets.Algebra
-import OAI.NumberTheory.Beal.Jets.Cast
-import OAI.NumberTheory.Beal.Jets.Valuation
+import OAI.NumberTheory.Beal.Jets.Peel
 import OAI.NumberTheory.Beal.Numerics.Exp
-import OAI.NumberTheory.Beal.Numerics.Interval
-import OAI.NumberTheory.Beal.Numerics.Raw
 import OAI.NumberTheory.Beal.Numerics
 
 noncomputable section

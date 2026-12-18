@@ -4,7 +4,6 @@ public import OAI.NumberTheory.Beal.Mordell.Equations
 import OAI.NumberTheory.Beal.Mordell.Reduction
 import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.RingTheory.Coprime.Lemmas
-public import OAI.NumberTheory.Beal.Mordell.Cubic
 
 /-!
 From a solution obtain a reduced binary cubic representing `|z| ^ m`.

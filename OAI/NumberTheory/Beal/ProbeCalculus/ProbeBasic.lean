@@ -4,10 +4,7 @@ public import OAI.NumberTheory.Beal.Cone.Costs
 public import OAI.NumberTheory.Beal.Cone.Environment
 public import OAI.NumberTheory.Beal.Cone.Sector
 public import OAI.NumberTheory.Beal.ProbeCalculus.RawProbes
-public import OAI.NumberTheory.Beal.ProbeCalculus.SaturationChart
-public import OAI.NumberTheory.Beal.ProbeCalculus.SaturationTransport
-public import OAI.NumberTheory.Beal.ProbeCalculus.SaturationTyping
-public import OAI.NumberTheory.Beal.ProbeCalculus.SaturationWorld
+public import OAI.NumberTheory.Beal.ProbeCalculus.SaturationAssignments
 public import OAI.NumberTheory.Beal.ProbeCalculus.Series
 public import OAI.NumberTheory.Transcendence.Tensor.Price
 

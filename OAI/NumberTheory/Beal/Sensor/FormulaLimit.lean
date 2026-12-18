@@ -19,16 +19,12 @@ public import OAI.NumberTheory.Beal.Profile.Band
 public import OAI.NumberTheory.Beal.Profile.LogHaar
 public import OAI.NumberTheory.Beal.Profile.Radial
 public import OAI.NumberTheory.Beal.ScaledModel
-public import OAI.NumberTheory.Beal.Sensor.Baseline
 public import OAI.NumberTheory.Beal.Sensor.Curve
 public import OAI.NumberTheory.Beal.Sensor.Formula
 public import OAI.NumberTheory.Beal.Sensor.Multiplexing
 public import OAI.NumberTheory.Beal.Sensor.NoiseProfile
-public import OAI.NumberTheory.Beal.Sensor.Parts
 public import OAI.NumberTheory.Beal.Sensor.Port
 public import OAI.NumberTheory.Beal.Sensor.PowerSensors
-public import OAI.NumberTheory.Beal.Sensor.Read
-import OAI.NumberTheory.Beal.Sensor.Regions
 public import OAI.NumberTheory.Beal.Sensor.Slots
 import OAI.NumberTheory.Beal.Sensor.Trajectory
 public import OAI.NumberTheory.Beal.WindowPrice.Read

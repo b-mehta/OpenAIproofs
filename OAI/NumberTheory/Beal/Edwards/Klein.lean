@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.Beal.Edwards.Form
 public import Mathlib.Basic.Real.Basic
 import OAI.NumberTheory.Beal.Tactic.PackedRing
-import OAI.NumberTheory.Beal.Tactic.PackedRingCore
 
 
 /-!

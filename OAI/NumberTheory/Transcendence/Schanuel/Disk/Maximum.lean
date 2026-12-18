@@ -3,6 +3,7 @@ module
 public import OAI.NumberTheory.Transcendence.Schanuel.Disk.Supports
 public import OAI.NumberTheory.Transcendence.Schanuel.Subharmonic.Limit
 import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Holomorphic
+public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.TotalVolume
 
 /-!
 # Maximum principle for volume
@@ -21,14 +22,6 @@ open Filter Metric Presentation ShiftedLattice
 
 section
 variable {X Y : Type} [Fintype X]
-
-theorem cond_push (p : PP X) (M : Matrix Y X ℂ) (h : Surj M) :
-    (p.push M h).cond = p.cond := by
-  classical
-  unfold PP.cond PP.push Gen.push Gen.rows
-  congr 1
-  ext i j
-  simp [Matrix.mul_apply, Fintype.sum_sum_type, Matrix.one_apply]
 
 theorem diff_mul {I K L : Type} [Fintype K] {s : Set ℂ}
     {M : ℂ → Matrix I K ℂ} {N : ℂ → Matrix K L ℂ}
@@ -49,7 +42,7 @@ theorem subharmonicLimit_push (p : PP X) (b : VolumeData) {r : ℝ} (hr : 0 < r)
     (hd : ∀ i j, DiffContOnCl ℂ (fun z => M z i j) (ball 0 r))
     (hs : ∀ z, Surj (M z)) :
     SubharmonicLimit (fun z => (p.push (M z) (hs z)).total b) (closedBall 0 r) := by
-  simp only [PP.total, cond_push, sub_eq_add_neg]
+  simp only [PP.total, Presentation.PP.push_cond, sub_eq_add_neg]
   have h : ∀ (i : p.K ⊕ Y) (j : p.portLayout.port),
       DiffContOnCl ℂ (fun z => (p.push (M z) (hs z)).gen.mat i j) (ball 0 r) := by
     classical

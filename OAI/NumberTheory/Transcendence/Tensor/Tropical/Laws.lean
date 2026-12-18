@@ -1,9 +1,12 @@
 module
 
-public import OAI.NumberTheory.Transcendence.Tensor.Tropical.Trajectory
+public import OAI.NumberTheory.Transcendence.Tensor.Tropical.Object
+public import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+public import OAI.NumberTheory.Transcendence.Tensor.Tropical.Separation
 public import OAI.NumberTheory.Transcendence.Tensor.WireGeometry.LogPrice
 import OAI.NumberTheory.Transcendence.Tensor.Price.Sums
-
+public import OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Labels
+public import OAI.NumberTheory.Transcendence.Tensor.Tropical.Trajectory
 
 /-!
 # Wire laws for tropical tensor prices
@@ -43,8 +46,6 @@ lemma distOf_pull (f : S' → S) :
   dsimp only [distOf, Distance.pull]
   rw [map_ray (Raw.edge_allowed a b), ← Raw.map_obj, Raw.map_edge]
 
-lemma bits_fin_two : bits (Fin 2) = 1 := by norm_num [bits_eq]
-
 lemma bits_le_bits [Fintype X] [Nonempty X] [Fintype Y] [Nonempty Y] :
     bits X ≤ bits Y ↔ Fintype.card X ≤ Fintype.card Y := by
   rw [bits_le_iff, rpow_bits, Nat.cast_le]
@@ -80,7 +81,7 @@ lemma IsPrice.edge (hv : IsPrice Tx v) (a b : S) (X : Type) [Finite X] [Nonempty
   apply le_antisymm <;> apply le_of_amortized (v (ray m (Raw.edge a b (Fin 2)).obj)) <;>
     intro n hn
   · refine (hv.edge_compare a b n ⌈n * bits X⌉₊ (Y := Fin 2) ?_).trans ?_
-    · rw [bits_fin_two, mul_one]
+    · rw [Schanuel.TensorPrice.bits_two, mul_one]
       exact Nat.le_ceil _
     rw [← mul_assoc, ← add_one_mul]
     exact mul_le_mul_of_nonneg_right
@@ -89,7 +90,7 @@ lemma IsPrice.edge (hv : IsPrice Tx v) (a b : S) (X : Type) [Finite X] [Nonempty
   · rw [← mul_assoc]
     refine le_trans ?_ (add_le_add_left (hv.edge_compare a b ⌊n * bits X⌋₊ n
       (X := Fin 2) (by
-        rw [bits_fin_two, mul_one]
+        rw [Schanuel.TensorPrice.bits_two, mul_one]
         exact Nat.floor_le (mul_nonneg (Nat.cast_nonneg _) (bits_nonneg _)))) _)
     rw [← add_one_mul]
     exact mul_le_mul_of_nonneg_right (Nat.lt_floor_add_one _).le (hv.nonneg tx_compatible _)
@@ -331,7 +332,7 @@ lemma closed_distOf (P : (Traj S m → ℝ) → Prop) (hP : IsClosed {v|P v}) :
     refine closure_minimal ?_ hc (ho.inter_closure ⟨lt_add_one (g d), hd⟩)
     rintro _ ⟨h, v, hv, hp, rfl⟩
     refine ⟨v, ⟨⟨hv, ?_⟩, hp⟩, rfl⟩
-    rw [hv.star_price, bits_fin_two, mul_one]
+    rw [hv.star_price, Schanuel.TensorPrice.bits_two, mul_one]
     exact le_of_lt h
   obtain ⟨v, ⟨⟨hv, _⟩, hp⟩, eq⟩ := hi
   exact ⟨v, hv, hp, eq⟩

@@ -3,13 +3,12 @@ public import OAI.NumberTheory.Beal.ProbeCalculus.TensorAction
 import all OAI.NumberTheory.Beal.ProbeCalculus.Definitions
 import all OAI.NumberTheory.Beal.ProbeCalculus.TensorAction
 import OAI.NumberTheory.Beal.Cone
-public import OAI.NumberTheory.Beal.Cone.Body
+public import OAI.NumberTheory.Beal.Cone.AtSite
 public import OAI.NumberTheory.Beal.Cone.Environment
 public import OAI.NumberTheory.Beal.Cone.Price
 public import OAI.NumberTheory.Beal.Cone.Sector
-public import OAI.NumberTheory.Beal.Cone.Tap
 import OAI.NumberTheory.Beal.ProbeCalculus.ReadInterpolation
-import OAI.NumberTheory.Beal.ProbeCalculus.ReadRealization
+import OAI.NumberTheory.Beal.ProbeCalculus.ReadTap
 import OAI.NumberTheory.Beal.ProbeCalculus.SaturationAssignments
 public import OAI.NumberTheory.Beal.ProbeCalculus.Series
 public import OAI.NumberTheory.Transcendence.Tensor.Price

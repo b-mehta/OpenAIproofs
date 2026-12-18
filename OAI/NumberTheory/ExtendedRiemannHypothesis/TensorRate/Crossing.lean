@@ -3,6 +3,7 @@ module
 public import OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Labels
 import OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Extraction
 import OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Energy
+public import OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Crossing
 
 /-!
 # Crossing for tensor prices
@@ -22,9 +23,7 @@ open Filter Topology
 variable (K : Type) [Field K]
 
 abbrev W (X : Type) := wire X K
-abbrev wl {S : Type} := @Layout.wire S
-abbrev Quad (X Y : Type) := (X × X) × (Y × Y)
-def rev {X Y : Type} (q : Quad X Y) : Quad X Y := (q.1, q.2.swap)
+def rev {X Y : Type} (q : Transcendence.Tensor.WireGeometry.Quad X Y) : Transcendence.Tensor.WireGeometry.Quad X Y := (q.1, q.2.swap)
 
 variable {X Y R R' : Type}
 
@@ -33,7 +32,7 @@ structure Cut (X Y R : Type) where
   right : X → Y → R → K
 
 variable {K}
-def Cut.eval [Fintype R] (f : Cut K X Y R) (q : Quad X Y) : K :=
+def Cut.eval [Fintype R] (f : Cut K X Y R) (q : Transcendence.Tensor.WireGeometry.Quad X Y) : K :=
   ∑ r, f.left q.1.1 q.2.1 r * f.right q.1.2 q.2.2 r
 
 def Works [Fintype R] [Fintype R'] (f : Cut K X Y R) (g : Cut K X Y R') :=
@@ -76,12 +75,6 @@ theorem shifted (t u δ : ℝ) (ht : 0 < t) (hu : 0 < u)
   · funext ⟨⟨i,j⟩,a,b⟩
     by_cases he : a = b <;> by_cases he' : i = j <;>
       simpa [W, wire, Cut.eval, rev, Factors.entry, he, he'] using congrArg (Int.cast : ℤ → K) (hF i j a b).symm
-
-theorem nonempty_of_bits_eq {x : ℝ} {n : ℕ} (hn : 0 < n) (hx : 0 < x)
-    (he : bits X = x * n) : Nonempty X := by
-  by_contra! he'
-  rw [bits_subsingleton] at he
-  exact (mul_pos hx (by exact_mod_cast hn)).ne he
 
 /-! ## A charge calculus (compare TP) -/
 
@@ -126,7 +119,7 @@ theorem Charge.add [Finite S] {T' : X → K} (h : Charge P L T p) (k : Charge P 
 variable (P)
 
 theorem wire_charge (a b : S) (X : Type) [Finite X] [Nonempty X] :
-    Charge P (wl a b X) (W K X) (P.d a b * bits X) :=
+    Charge P (Transcendence.Tensor.WireGeometry.wl a b X) (W K X) (P.d a b * bits X) :=
   (P.edge ..).le
 
 theorem at_charge {a : S} (h : L.At a T) : Charge P L T 0 := by
@@ -138,7 +131,7 @@ variable {P}
 theorem Charge.send [Fintype Y] [Nonempty Y] {a b : S} {T : X × Y → K}
     (h : Charge P (L.prod (.atom b Y)) T p) {f : X → Y} (hf : L.At a f) :
     Charge P L (fun x => T (x,f x)) (p + P.d a b * bits Y) := by
-  have hk : (L.prod (.atom b Y)).Local (wl a b Y) (fun x => (f x.1, x.2)) :=
+  have hk : (L.prod (.atom b Y)).Local (Transcendence.Tensor.WireGeometry.wl a b Y) (fun x => (f x.1, x.2)) :=
     (hf.local_atom.comp (Layout.local_fst _ _)).prod (Layout.local_snd _ _)
   classical
   simpa [W, Tensor.wire] using (h.mul ((wire_charge P _ _ _).pull hk)).contract
@@ -163,11 +156,11 @@ theorem centered {I : Type} [Finite I] {L : Layout S I} (f : X → Y → R → K
   t * (P.d x p + P.d y p') + u * (P.d z p + P.d w p') + v * P.d p p'
 
 theorem cut [Fintype R] [Nonempty R] (f : Cut K X Y R) (x y z w p p' : S) :
-    Charge P ((wl x y X).prod (wl z w Y)) f.eval
+    Charge P ((Transcendence.Tensor.WireGeometry.wl x y X).prod (Transcendence.Tensor.WireGeometry.wl z w Y)) f.eval
       (cost P x y z w p p' (bits X) (bits Y) (bits R)) := by
-  let L := ((wl x y X).prod (wl z w Y)).prod (.atom p R)
+  let L := ((Transcendence.Tensor.WireGeometry.wl x y X).prod (Transcendence.Tensor.WireGeometry.wl z w Y)).prod (.atom p R)
   have hr : L.At p Prod.snd := fun _ _ h => h.2 rfl
-  have hl := centered P f.left (i := fun a : Quad X Y × R => a.1.1.1)
+  have hl := centered P f.left (i := fun a : Transcendence.Tensor.WireGeometry.Quad X Y × R => a.1.1.1)
     (j := fun a => a.1.2.1) (x := x) (y := z) (L := L)
     (fun _ _ h => h.1.1.1 rfl) (fun _ _ h => h.1.2.1 rfl) hr
   have hh := centered P f.right (L := L.prod (.atom p' R))
@@ -179,7 +172,7 @@ theorem cut [Fintype R] [Nonempty R] (f : Cut K X Y R) (x y z w p p' : S) :
   · unfold cost; ring
 
 theorem cut_rev [Fintype R] [Nonempty R] (f : Cut K X Y R) (x y z w p p' : S) :
-    Charge P ((wl x y X).prod (wl z w Y)) (f.eval ∘ rev)
+    Charge P ((Transcendence.Tensor.WireGeometry.wl x y X).prod (Transcendence.Tensor.WireGeometry.wl z w Y)) (f.eval ∘ rev)
       (cost P x y w z p p' (bits X) (bits Y) (bits R)) :=
   (cut P f x y w z _ _).pull (f := rev) (fun _ _ _ h => ⟨h.1,h.2.2,h.2.1⟩)
 
@@ -205,10 +198,10 @@ public theorem crossing [Finite S] (x y z w : S) (t u δ : ℝ)
     hs.eventually_const_lt (Real.sqrt_pos.mpr (by linarith only [hr])), h]
     with n hn ha hb hc hd he
   obtain ⟨X,Y,R,R',_,_,_,_,f,g,hX,hY,hR,hR',hw⟩ := he
-  have := nonempty_of_bits_eq hn ha hX
-  have := nonempty_of_bits_eq hn hb hY
-  have := nonempty_of_bits_eq hn hc hR
-  have := nonempty_of_bits_eq hn hd hR'
+  have := Transcendence.Tensor.WireGeometry.nonempty_of_bits_eq hn ha hX
+  have := Transcendence.Tensor.WireGeometry.nonempty_of_bits_eq hn hb hY
+  have := Transcendence.Tensor.WireGeometry.nonempty_of_bits_eq hn hc hR
+  have := Transcendence.Tensor.WireGeometry.nonempty_of_bits_eq hn hd hR'
   have hq := (cut P f x y z w p p').add (cut_rev P g x y z w m m')
   rw [← hw] at hq
   change P ((Raw.edge K x y X).obj * (Raw.edge K z w Y).obj) ≤ _ at hq

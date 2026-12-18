@@ -87,7 +87,7 @@ theorem OAI.NumberTheory.Transcendence.Tensor.Diagonal.HasMeso.assembled :
 
 theorem OAI.NumberTheory.Transcendence.Tensor.Diagonal.CompressionImpliesPhaseA.assembled :
     OAI.NumberTheory.Transcendence.Tensor.Diagonal.CompressionImpliesPhaseA :=
-  @OAI.NumberTheory.Transcendence.Tensor.Diagonal.CompressionImpliesPhaseA.assemblyStep
+  @OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseA.final
     (@OAI.NumberTheory.Transcendence.Tensor.Diagonal.SparseGenus.assemblyStep)
     (@OAI.NumberTheory.Transcendence.Tensor.Diagonal.HasMeso.assembled)
 

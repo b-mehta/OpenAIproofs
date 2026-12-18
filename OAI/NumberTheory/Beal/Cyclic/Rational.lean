@@ -7,12 +7,9 @@ import OAI.NumberTheory.Beal.Cyclic.FiberNumbers
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.MeanInequalitiesPow
 public import OAI.NumberTheory.Beal.Cyclic.Cover
-import OAI.NumberTheory.Beal.Cyclic.FiberGlobal
-import OAI.NumberTheory.Beal.Cyclic.FiberLocal
 import OAI.NumberTheory.Beal.Cyclic.PrimeSum
 public import OAI.NumberTheory.Beal.Jets
-import OAI.NumberTheory.Beal.Jets.Algebra
-import OAI.NumberTheory.Beal.Jets.Cast
+import OAI.NumberTheory.Beal.Jets.Peel
 public import OAI.NumberTheory.Beal.PrimitiveSum
 
 noncomputable section

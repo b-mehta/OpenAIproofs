@@ -1,7 +1,8 @@
 module
 
+public import OAI.NumberTheory.Transcendence.Arith.Arch
+public import OAI.NumberTheory.Transcendence.Shared.ModCyc
 public import OAI.NumberTheory.Transcendence.Arith.Local.ModCyc
-public import OAI.NumberTheory.Transcendence.Arith.ArchCyc
 import Mathlib.NumberTheory.PrimesCongruentOne
 public import OAI.NumberTheory.Transcendence.Arith.CFT.Dual
 public import OAI.NumberTheory.Transcendence.Arith.CFT.Field
@@ -9,6 +10,37 @@ public import OAI.NumberTheory.Transcendence.Arith.CFT.FrobMatch
 public import OAI.NumberTheory.Transcendence.Arith.Local.Frob
 public import OAI.NumberTheory.Transcendence.Arith.CFT.HeckeNorm
 public import OAI.NumberTheory.Transcendence.Arith.GalLift
+
+section
+-- merged from OAI.NumberTheory.Transcendence.Arith.ArchCyc
+
+/-!
+# Cyclotomic character on complex conjugations
+-/
+
+@[expose] public section
+
+namespace OAI.NumberTheory.Transcendence.Arith
+
+lemma modCyc_conjQ (n : ℕ) [NeZero n] :
+    modCyc n conjQ = -1 := by
+  apply Units.ext
+  apply injective_tateChar
+  rw [← gal_tateRoot, Units.val_neg, Units.val_one,
+    show (-1:ZMod n) = ((-1:ℤ):ZMod n) by simp]
+  apply Subtype.ext
+  rw [coe_conjQ, coe_tateChar_intCast, coe_tateRoot, ← Complex.exp_conj]
+  simp [map_ofNat]
+
+lemma modCyc_archConj (n : ℕ) [NeZero n] (g : GQ) :
+    modCyc n (archConj g) = -1 := by
+  rw [archConj, map_mul, map_mul, map_inv, mul_comm _ (modCyc n conjQ),
+    mul_assoc, inv_mul_cancel, mul_one, modCyc_conjQ]
+
+end OAI.NumberTheory.Transcendence.Arith
+end
+
+end
 
 /-!
 # Auxiliary cyclotomic characters
@@ -57,7 +89,7 @@ lemma exists_cycChar [CycloAux] : ∃ ψ : Hecke K, Match (cycChar K φ) ψ ∧
 
 end
 
-private lemma order_test {q d : ℕ} (hq : 1 < q) (hd : 0 < d)
+public lemma order_test {q d : ℕ} (hq : 1 < q) (hd : 0 < d)
     (a : (ZMod (q^d - 1))ˣ) (ha : a.val = q) :
     orderOf a = d := by
   have he (m : ℕ) : a ^ m = 1 ↔ q^d - 1 ∣ q^m - 1 := by

@@ -2,6 +2,7 @@ module
 
 public import OAI.NumberTheory.Transcendence.Arith.Scl.Rules
 public meta import OAI.NumberTheory.Transcendence.Arith.Scl.AppKey
+public import OAI.Algebra.RealCast
 
 /-!
 # Generating the log-linear diagram for `scl`
@@ -139,7 +140,7 @@ def atHead (x : Expr) : M Expr := do
   match_expr (meta := false) x with
   | Norm.norm α _ a =>
     if !α.isConstOf ``Real then return x
-    let rhs := (← getConstInfo ``Rules.norm_rule).type.bindingBody!.appArg!
+    let rhs := (← getConstInfo ``Real.norm_eq_abs).type.bindingBody!.appArg!
     return rhs.instantiate1 a
   | HDiv.hDiv α β _ _ a b =>
     if !(α.isConstOf ``Real && β.isConstOf ``Real) then return x
@@ -483,7 +484,7 @@ def visit (i : Nat) : M Unit := do
     lemmaAt ``Rules.abs_rules #[b, a]
     if !c.abs then visitAbs b a
   | Norm.norm α _ a =>
-    if α.isConstOf ``Complex then lemmaAt ``Rules.complex_norm #[a]
+    if α.isConstOf ``Complex then lemmaAt ``Complex.norm_nonneg #[a]
   | Real.pi => lemmaAt ``Rules.pi_rules #[]
   | Real.log a =>
     if !c.binary then return -- already transformed atHead
@@ -533,7 +534,7 @@ def deepen (first : Bool) (skip : Expr → Bool) : M Unit := do
 def seed : M Nat := do
   let c ← readThe Cfg
   let b := cfgBin c
-  lemmaAt ``Rules.one_rule #[]
+  lemmaAt ``Real.zero_lt_one #[]
   lemmaAt ``Rules.log_one_rule #[b]
   if !c.binary then lemmaAt ``Rules.log_two_false #[]
   let two ← twoTerm

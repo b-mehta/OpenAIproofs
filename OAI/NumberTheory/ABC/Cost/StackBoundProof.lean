@@ -4,6 +4,7 @@ public import OAI.NumberTheory.ABC.Cost.StackBoundSpec
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Joint.Convex
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Sum
 import OAI.NumberTheory.Transcendence.Tensor.Flat.Geometry
+public import OAI.NumberTheory.ABC.Cost.RestoreTest
 
 /-!
 # Stack bounds
@@ -55,10 +56,6 @@ private lemma upper [Finite α] [Nonempty α] [Finite D] [Nonempty D] [Finite V]
   · rintro ⟨⟨a, x, v, b⟩, i⟩
     rw [Finset.sum_eq_single (x, b, i)] <;> grind [wire, tmul, hc a x v b i]
 
-private abbrev carrierLayout {S : Type} (A L M T : S) (α D E δ : Type) :
-    Layout S (α × D × E × δ) :=
-  (Layout.atom A α).prod ((Layout.atom L D).prod ((Layout.atom M E).prod (.atom T δ)))
-
 /-- W_i in the manuscript. -/
 private def carrier (mask : D → α) (out : E → δ) (e : Matrix E D K)
     (x : α × D × E × δ) : K :=
@@ -70,7 +67,7 @@ private lemma extract [Finite α] [Finite D] [Finite V] [Finite δ]
     {z : Shape α D V δ R → K} {mask : D → α} {out : E → δ}
     {e : Matrix E D K} {p : Matrix R C K} {idx : E → C → V}
     (h : Block z mask out e p idx) :
-    P.val (carrierLayout A L M T α D E δ) (carrier mask out e) +
+    P.val (Restore.quad A L M T α D E δ) (carrier mask out e) +
       ↑(dist M T * Real.log (Nat.card C)) ≤
     P.val (layout A L M T α D V δ R) z := by
   rw [← val_wire_dist P, ← P.val_tmul]
@@ -98,7 +95,7 @@ private lemma retrieve [Finite α] [Fintype D] [Fintype E] [Finite δ]
     (eqi : D ≃ α × I) (eqj : E ≃ δ × J)
     (hi : ∀ x, (eqi x).1 = mask x) (hj : ∀ y, (eqj y).1 = out y) :
     P.val ((Layout.atom A D).prod (.atom T E)) (fun (x, y) => e y x) ≤
-      P.val (carrierLayout A L M T α D E δ) (carrier mask out e) +
+      P.val (Restore.quad A L M T α D E δ) (carrier mask out e) +
       ↑(dist A L * Real.log (Nat.card I)) +
       ↑(dist M T * Real.log (Nat.card J)) := by
   rw [← val_wire_dist P, ← val_wire_dist P, ← P.val_tmul, ← P.val_tmul]
@@ -163,7 +160,7 @@ private lemma flat [Finite α] [Nonempty α] [Finite D] [Nonempty D]
     (hmask : Balanced mask) (hout : Balanced out)
     (hcard : Nat.card D = Nat.card E) (he : HasLeftInv e) :
     ↑(fee A L M T α D δ) ≤
-    P.val (carrierLayout A L M T α D E δ) (carrier mask out e) := by
+    P.val (Restore.quad A L M T α D E δ) (carrier mask out e) := by
   obtain ⟨I, _, _, eqi, hi⟩ := hmask
   obtain ⟨J, _, _, eqj, hj⟩ := hout
   let := Fintype.ofFinite D
@@ -187,15 +184,15 @@ private lemma convex
     [Finite α] [Finite D] [Finite E] [Finite δ]
     {A L M T L' M' L₀ M₀ : Plane} (hm : Mirror A L M T L' M' L₀ M₀)
     (W : α × D × E × δ → K) :
-    P.real (carrierLayout A L₀ M₀ T α D E δ) W ≤
-    (1 / 2) * P.real (carrierLayout A L M T α D E δ) W +
-    (1 / 2) * P.real (carrierLayout A L' M' T α D E δ) W := by
-  have h := (P.convexOn_real (carrierLayout (0 : Fin 4) 1 2 3 α D E δ) W).2
+    P.real (Restore.quad A L₀ M₀ T α D E δ) W ≤
+    (1 / 2) * P.real (Restore.quad A L M T α D E δ) W +
+    (1 / 2) * P.real (Restore.quad A L' M' T α D E δ) W := by
+  have h := (P.convexOn_real (Restore.quad (0 : Fin 4) 1 2 3 α D E δ) W).2
     (Set.mem_univ ![A, L, M, T]) (Set.mem_univ ![A, L', M', T])
     (show (0 : ℝ) ≤ 1 / 2 by norm_num) (show (0 : ℝ) ≤ 1 / 2 by norm_num) (by norm_num)
   have hid (x : Plane) : (1 / 2 : ℝ) • x + (1 / 2 : ℝ) • x = x := by
     rw [← add_smul]; norm_num
-  simpa [-one_div, carrierLayout, Layout.map_prod, Layout.map_atom, hid, hm.l_mid, hm.m_mid]
+  simpa [-one_div, Restore.quad, Layout.map_prod, Layout.map_atom, hid, hm.l_mid, hm.m_mid]
     using h
 
 /-- Uniform bounds for stacks (abstract form). -/

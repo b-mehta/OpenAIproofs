@@ -26,7 +26,6 @@ public import OAI.NumberTheory.Beal.Spectral
 public import OAI.NumberTheory.Beal.WindowPrice.Read
 public import OAI.NumberTheory.Beal.WindowPrice.Test
 public import OAI.NumberTheory.Beal.WindowPrice.TestPrice
-public import OAI.NumberTheory.Beal.WindowPrice.Transfer
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 
 

@@ -123,7 +123,7 @@ theorem host_slab {F : Host s} (h : F.Fast) :
   rw [hv, finsum_eq_sum_of_fintype]
   exact ask_sum F u
 
-theorem final [SparseGenus] [HasMeso] : CompressionImpliesPhaseA := by
+public theorem final [SparseGenus] [HasMeso] : CompressionImpliesPhaseA := by
   intro compress
   obtain ⟨T,h⟩ := compress p z 100 le_rfl
   use T
@@ -135,8 +135,5 @@ theorem final [SparseGenus] [HasMeso] : CompressionImpliesPhaseA := by
   exact ⟨A,sa,fa,fun x => by rw [v]; exact near c ha x⟩
 
 end PhaseA
-
-public theorem CompressionImpliesPhaseA.assemblyStep [SparseGenus] [HasMeso] :
-    CompressionImpliesPhaseA := PhaseA.final
 
 end OAI.NumberTheory.Transcendence.Tensor.Diagonal

@@ -150,9 +150,6 @@ lemma chart (x : 𝔸(n; S)) : (𝔸(n; S) ↘ S).Chart x (fun i ↦ raw S i x) 
   · intro _ _ _ _ _ _ _ _ _ _ _ _ _ _
     exact pt_ext_raw
 
-instance : Smooth (𝔸(n; S) ↘ S) :=
-  Scheme.Hom.smooth_iff_forall_smoothAt.mpr fun x ↦ (chart x).smoothAt
-
 lemma coord_iff (a : X ⟶ 𝔸(n; S)) (x : X) :
     (a ≫ 𝔸(n; S) ↘ S).Coord x (fun i ↦ a.rawMap (raw S i) x) ↔ a.SmoothAt x :=
   ⟨fun h ↦ h.smoothAt_of_comp (chart _),

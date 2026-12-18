@@ -1,8 +1,13 @@
 module
 
-public import OAI.NumberTheory.Transcendence.Eff.Steps
+public import OAI.NumberTheory.Transcendence.Eff.Program
+public meta import Lean.Elab.Tactic.Basic
+public meta import Lean.Elab.Tactic.ElabTerm
+public meta import Lean.Elab.Tactic.Change
+public meta import Lean.Meta.ExprDefEq
 public meta import Lean.Meta.DiscrTree.Basic
 public meta import Lean.Meta.SynthInstance
+public import OAI.NumberTheory.Transcendence.Eff.Steps
 
 /-!
 # eff rule selection, matching and application

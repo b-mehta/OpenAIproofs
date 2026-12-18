@@ -1,15 +1,11 @@
 module
 
 public import OAI.NumberTheory.Beal.Cone.AtSite
-public import OAI.NumberTheory.Beal.Cone.Body
 public import OAI.NumberTheory.Beal.Cone.Costs
 public import OAI.NumberTheory.Beal.Cone.Environment
 public import OAI.NumberTheory.Beal.Cone.Price
 public import OAI.NumberTheory.Beal.Cone.PriceModel
-public import OAI.NumberTheory.Beal.Cone.Separation
-public import OAI.NumberTheory.Beal.Cone.Tap
 public import OAI.NumberTheory.Beal.Gauss.System
-public import OAI.NumberTheory.Beal.Gauss.Trial
 public import OAI.NumberTheory.Beal.Gauss.Valid
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.Basic
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.Defs

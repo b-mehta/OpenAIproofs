@@ -5,7 +5,6 @@ public import OAI.NumberTheory.Beal.Cyclic.LocalBridge
 import OAI.NumberTheory.Beal.Cyclic.BridgeBounds
 import OAI.NumberTheory.Beal.Cyclic.BridgeCyclicFrame
 import OAI.NumberTheory.Beal.Cyclic.BridgeFrame
-import OAI.NumberTheory.Beal.Cyclic.BridgeMetric
 public import OAI.NumberTheory.Beal.Cyclic.Cover
 public import OAI.NumberTheory.Beal.Cyclic.Local
 import OAI.NumberTheory.Beal.Cyclic.Shape

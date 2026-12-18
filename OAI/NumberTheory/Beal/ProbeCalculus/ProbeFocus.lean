@@ -1,26 +1,584 @@
 module
-public import OAI.NumberTheory.Beal.ProbeCalculus.ProbeSplice
-public import OAI.NumberTheory.Beal.ProbeCalculus.ProbePull
+
 public import OAI.NumberTheory.Beal.Asymptotic
 public import OAI.NumberTheory.Beal.Cone.Costs
 public import OAI.NumberTheory.Beal.Cone.Environment
 public import OAI.NumberTheory.Beal.Cone.Sector
-public import OAI.NumberTheory.Beal.ProbeCalculus.Partition
-public import OAI.NumberTheory.Beal.ProbeCalculus.ProbeAngular
+public import OAI.NumberTheory.Beal.ProbeCalculus.Attachment
 public import OAI.NumberTheory.Beal.ProbeCalculus.ProbeBasic
-public import OAI.NumberTheory.Beal.ProbeCalculus.ProbeDefect
 public import OAI.NumberTheory.Beal.ProbeCalculus.ProbeElementary
-public import OAI.NumberTheory.Beal.ProbeCalculus.ProbeLattice
-public import OAI.NumberTheory.Beal.ProbeCalculus.ProbeLinear
-public import OAI.NumberTheory.Beal.ProbeCalculus.ProbePort
-public import OAI.NumberTheory.Beal.ProbeCalculus.ProbeRestriction
-public import OAI.NumberTheory.Beal.ProbeCalculus.ProbeShift
 public import OAI.NumberTheory.Beal.ProbeCalculus.ProbeTap
-public import OAI.NumberTheory.Beal.ProbeCalculus.ProbeValuation
-public import OAI.NumberTheory.Beal.ProbeCalculus.SaturationWorld
-public import OAI.NumberTheory.Beal.ProbeCalculus.Sector
+public import OAI.NumberTheory.Beal.ProbeCalculus.ProbePort
+public import OAI.NumberTheory.Beal.ProbeCalculus.RawProbes
+public import OAI.NumberTheory.Beal.ProbeCalculus.SaturationAssignments
 public import OAI.NumberTheory.Beal.ProbeCalculus.Series
 public import OAI.NumberTheory.Transcendence.Tensor.Price
+public import OAI.NumberTheory.Beal.ProbeCalculus.Partition
+public import OAI.NumberTheory.Beal.ProbeCalculus.ProbeDisplacement
+public import OAI.NumberTheory.Beal.Cone.Geometry
+public import OAI.NumberTheory.Beal.ProbeCalculus.Sector
+
+section
+-- merged from OAI.NumberTheory.Beal.ProbeCalculus.ProbeRestriction
+
+@[expose] public section
+noncomputable section
+namespace OAI.NumberTheory.Beal.ProbeCalculus.Internal
+open OAI.NumberTheory.Beal.Cone Filter
+open scoped Classical
+set_option autoImplicit false
+
+variable {ι : Type} {u : Ultrafilter ι} {L : Series u} {W : World L}
+variable {X Y Z : ι → Type}
+variable {A : ∀ i, Env (X i)} {B : ∀ i, Env (Y i)}
+variable {C : ι → Type} [∀ i, Finite (C i)] [∀ i, Nonempty (C i)]
+variable {I J K : Sector} {a b c : Plane} {s t : ι → Plane}
+variable {x x' : W.Val X} {y : W.Val Y}
+variable [∀ i, Finite (X i)] [∀ i, AddCommGroup (X i)]
+variable [∀ i, Finite (Y i)] [∀ i, AddCommGroup (Y i)]
+
+namespace Probe
+open World
+variable {P Q : Probe L I X}
+@[simp] theorem res_self (P : Probe L I X) : P.res I = P :=
+  mk_rep P
+
+theorem res_res (P : Probe L I X) (h : J ≤ I) (k : K ≤ J) :
+    (P.res J).res K = P.res K := by
+  obtain ⟨P,rfl⟩ := mk_surjective P
+  rw [← mk_res _ h, ← mk_res _ k, ← mk_res _ (k.trans h)]
+
+theorem res_mono (h : J ≤ I) (hle : P ≤ Q) : P.res J ≤ Q.res J := by
+  rw [le_iff]
+  intro W x
+  rw [has_res h, has_res h]
+  exact fun hx => ⟨hx.1,hx.2.mono hle⟩
+
+theorem res_tapSeq (s : ι → Plane) (h : J ≤ I) :
+    (tapSeq s : Probe L I X).res J = tapSeq s :=
+  (mk_res (Raw.tap s) h).symm
+
+theorem res_tap (a : Plane) (h : J ≤ I) :
+    (tap a : Probe L I X).res J = tap a := res_tapSeq _ h
+
+variable [Costs]
+
+theorem defect_res_le (P Q : Probe L I X) (h : J ≤ I) :
+    (P.res J).defect (Q.res J) ≤ P.defect Q := by
+  obtain ⟨P,rfl⟩ := mk_surjective P
+  obtain ⟨Q,rfl⟩ := mk_surjective Q
+  rw [← mk_res _ h, ← mk_res _ h, defect_mk]
+  exact Ctx.inc_le_defect ((Q.typed_port J).mono (fun _ ht => ht.mono h)) (Q.supplies_port J)
+
+theorem res_sup (P Q : Probe L I X) (h : J ≤ I) :
+    (P ⊔ Q).res J = P.res J ⊔ Q.res J := by
+  refine ext fun W x => ?_
+  rw [has_res h, has_sup, has_sup, has_res h, has_res h]
+  tauto
+
+theorem res_shiftSeq (P : Probe L I X) (s : ι → Plane) (h : J ≤ I) :
+    (P.shiftSeq s).res J = (P.res J).shiftSeq s := by
+  obtain ⟨P,rfl⟩ := mk_surjective P
+  rw [← mk_shift, ← mk_res _ h, ← mk_res _ h, mk_shift]
+
+theorem res_shift (P : Probe L I X) (a : Plane) (h : J ≤ I) :
+    (P.shift a).res J = (P.res J).shift a := res_shiftSeq P _ h
+
+theorem res_ask (P : Probe L I X) (Q : Probe L I Y) (f : ∀ i, X i →+ Y i) (h : J ≤ I) :
+    (P.ask Q f).res J = (P.res J).ask (Q.res J) f := by
+  refine ext fun W x => ?_
+  rw [has_res h, has_ask le_rfl, has_ask le_rfl, has_res h, has_res h]
+  exact ⟨fun h => ⟨⟨h.1,h.2.1⟩, h.1.send _, h.2.2⟩,
+    fun h => ⟨h.1.1,h.1.2,h.2.2⟩⟩
+
+theorem res_pull (Q : Probe L I Y) (a : Plane) (f : ∀ i, X i →+ Y i) (h : J ≤ I) :
+    (Q.pull a f).res J = (Q.res J).pull a f := by
+  rw [pull, res_ask _ _ _ h, res_tap _ h]
+  rfl
+
+end Probe
+end OAI.NumberTheory.Beal.ProbeCalculus.Internal
+end
+end
+
+end
+
+section
+-- merged from OAI.NumberTheory.Beal.ProbeCalculus.ProbeAngular
+
+@[expose] public section
+noncomputable section
+namespace OAI.NumberTheory.Beal.ProbeCalculus.Internal
+open OAI.NumberTheory.Beal.Cone Filter
+open scoped Classical
+set_option autoImplicit false
+
+variable {ι : Type} {u : Ultrafilter ι} {L : Series u} {W : World L}
+variable {X Y Z : ι → Type}
+variable {A : ∀ i, Env (X i)} {B : ∀ i, Env (Y i)}
+variable {C : ι → Type} [∀ i, Finite (C i)] [∀ i, Nonempty (C i)]
+variable {I J K : Sector} {a b c : Plane} {s t : ι → Plane}
+variable {x x' : W.Val X} {y : W.Val Y}
+variable [∀ i, Finite (X i)] [∀ i, AddCommGroup (X i)]
+variable [∀ i, Finite (Y i)] [∀ i, AddCommGroup (Y i)]
+
+namespace Probe
+open MeasureTheory Topology
+
+private theorem separator_point (h : I.Split J K) (p q M ε : ℝ) (hε : 0 < ε) :
+    ∃ a, (∀ r ∈ J, temp r a ≤ 0) ∧
+      K.width (fun r => max (q - (p + temp r a)) 0) * M ≤ ε := by
+  let a (n : ℕ) : Plane := (n : ℝ) • !₂[1,-K.lo]
+  have ht n r : temp r (a n) = n * (r-K.lo) := by
+    unfold a
+    rw [temp_smul]
+    simp [temp, sub_eq_add_neg]
+  let f n r := max (q - (p + temp r (a n))) 0
+  have hd : Tendsto (fun n => K.width (f n)) atTop (𝓝 0) := by
+    unfold Sector.width
+    rw [← integral_zero (G := ℝ) (μ := slopeVol.restrict K)]
+    refine tendsto_integral_of_dominated_convergence (fun _ => max (q-p) 0)
+      (fun n => (show Continuous (f n) by unfold f; fun_prop).aestronglyMeasurable)
+      (integrable_const _) ?_ ?_
+    · intro n
+      filter_upwards [ae_restrict_mem K.measurableSet] with r hr
+      unfold f
+      rw [Real.norm_of_nonneg (le_max_right ..), ht]
+      have hb : 0 ≤ (n:ℝ) * (r-K.lo) :=
+        mul_nonneg (Nat.cast_nonneg _) (sub_nonneg.mpr hr.1)
+      exact max_le_max (by linarith) le_rfl
+    · have he : ∀ᵐ r ∂slopeVol, r ≠ K.lo := by simp [ae_iff]
+      filter_upwards [ae_restrict_mem K.measurableSet, ae_restrict_of_ae he] with r hr ne
+      apply tendsto_const_nhds.congr'
+      filter_upwards [(tendsto_natCast_atTop_atTop.atTop_mul_const
+        (sub_pos.mpr (lt_of_le_of_ne hr.1 ne.symm))).eventually (eventually_ge_atTop (q-p))]
+        with n hn
+      unfold f
+      rw [ht, max_eq_right (by linarith)]
+  obtain ⟨n,hn⟩ := ((hd.mul_const M).eventually
+    (ge_mem_nhds (by simpa using hε))).exists
+  refine ⟨a n, fun r hr => ?_,hn⟩
+  rw [ht]
+  exact mul_nonpos_of_nonneg_of_nonpos (Nat.cast_nonneg _)
+    (sub_nonpos.mpr (hr.2.trans h.2.1.le))
+
+variable [Costs]
+variable {P Q : Probe L I X}
+
+/-- A translation making a probe lower (on J) while nearly dominating
+any other prescribed probe (on K). Choose it pointwise so that even
+bounds of unbounded temperature and group size work. -/
+theorem separator (P Q : Probe L I X) (h : I.Split J K) (ε : ℝ) (hε : 0 < ε) :
+    ∃ s, ((P.res J).shiftSeq s ≤ P.res J) ∧
+      (Q.res K).defect ((P.res K).shiftSeq s) ≤ Asymptotic.const u ε := by
+  obtain ⟨p,hp⟩ := (P.res K).exists_tapSeq_le
+  obtain ⟨q,hq⟩ := (Q.res K).exists_le_tapSeq
+  choose s hs hd using fun i =>
+    separator_point h (p i) (q i) (Real.log (Nat.card (X i))) ε hε
+  refine ⟨s, ?_, (defect_mono hq (shiftSeq_le_shiftSeq_iff.mpr hp)).trans ?_⟩
+  · apply le_trans _ (shiftSeq_zero _).le
+    exact shiftSeq_mono _ (.of_forall fun i r hr => by simpa using hs i r hr)
+  · rw [shiftSeq_tapSeq, defect_tapSeq, ← Asymptotic.mk_const]
+    exact Asymptotic.monotone_mk fun i => by simpa using hd i
+
+/-- Two stages of reading pay the original cost. Here P ≤ Q. -/
+theorem defect_two_stage (hle : P ≤ Q) (s : ι → Plane) :
+    Q.defect P = Q.defect (P.shiftSeq s ⊔ P) +
+      (Q.shiftSeq s).defect (Q ⊔ P.shiftSeq s) := by
+  have h : (Q.shiftSeq s).defect Q = (P.shiftSeq s).defect P :=
+    le_antisymm (displacement_le ..) (displacement_le ..)
+  rw [defect_of_ge hle]
+  unfold defect at *
+  rw [sup_left_comm Q, sup_eq_left.mpr hle, sup_left_comm (Q.shiftSeq s),
+    sup_eq_left.mpr (shiftSeq_le_shiftSeq_iff.mpr hle),
+    sup_comm (P.shiftSeq s) Q, sup_comm Q (Q.shiftSeq s)]
+  linear_combination (norm := abel) -h
+
+/-- Use the separator to charge the J-cost and K-cost to successive stages. -/
+theorem add_defect_le (hle : P ≤ Q) (h : I.Split J K) :
+    (Q.res J).defect (P.res J) + (Q.res K).defect (P.res K) ≤ Q.defect P := by
+  refine Asymptotic.le_of_forall_le_add_const fun ε hε => ?_
+  obtain ⟨s,hj,hk⟩ := separator P Q h ε hε
+  rw [defect_two_stage hle s, add_assoc]
+  refine add_le_add ?_ ?_
+  · simpa only [res_sup _ _ h.left_le, res_shiftSeq _ _ h.left_le, sup_eq_right.mpr hj]
+      using defect_res_le Q (P.shiftSeq s ⊔ P) h.left_le
+  · refine le_trans ?_ (add_le_add (defect_res_le _ _ h.right_le) hk)
+    rw [← defect_shiftSeq (Q.res K) (P.res K) s, res_sup _ _ h.right_le,
+      res_shiftSeq _ _ h.right_le, res_shiftSeq _ _ h.right_le]
+    apply le_trans (defect_triangle _ (Q.res K ⊔ (P.res K).shiftSeq s) _)
+    rw [defect_of_ge le_sup_right]
+    exact le_rfl
+
+theorem len_split (P : Probe L I X) (h : I.Split J K) :
+    P.len = (P.res J).len + (P.res K).len := by
+  -- The putative discrepancy is monotone, and vanishes on all taps.
+  let d (Q : Probe L I X) := Q.len - ((Q.res J).len + (Q.res K).len)
+  have hm : Monotone d := by
+    intro P Q hle
+    unfold d
+    have hadd := add_defect_le hle h
+    rw [defect_of_ge hle, defect_of_ge (res_mono h.left_le hle),
+      defect_of_ge (res_mono h.right_le hle)] at hadd
+    linear_combination (norm := (abel_nf; exact le_rfl)) hadd
+  have hz s : d (tapSeq s) = 0 := by
+    unfold d
+    rw [sub_eq_zero, res_tapSeq _ h.left_le, res_tapSeq _ h.right_le]
+    simp only [len_tapSeq, ← Asymptotic.mk_add, h.dot, add_mul]
+  obtain ⟨s,hs⟩ := P.exists_tapSeq_le
+  obtain ⟨t,ht⟩ := P.exists_le_tapSeq
+  exact sub_eq_zero.mp <| le_antisymm ((hm ht).trans (hz _).le) ((hz _).ge.trans (hm hs))
+
+theorem len_bisect (P : Probe L I X) (h : I.Bisect J K) :
+    P.len = (P.res J).len + (P.res K).len :=
+  h.elim (len_split _) fun s => (len_split P s).trans (add_comm ..)
+
+theorem len_partition (P : Probe L I X) {p : Finset Sector} (h : I.Partition p) :
+    P.len = ∑ J ∈ p, (P.res J).len := by
+  obtain ⟨P,rfl⟩ := mk_surjective P
+  exact (h.sum (fun I => (mk I P).len)
+    (fun _ _ _ s => by rw [len_split _ s, ← mk_res _ s.left_le, ← mk_res _ s.right_le])).trans
+      (Finset.sum_congr rfl fun _ hj => by rw [← mk_res _ (h.le hj)])
+
+theorem defect_partition (P Q : Probe L I X) {p : Finset Sector} (h : I.Partition p) :
+    P.defect Q = ∑ J ∈ p, (P.res J).defect (Q.res J) := by
+  rw [defect, len_partition _ h, len_partition Q h, ← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl fun _ hj => ?_
+  rw [res_sup _ _ (h.le hj)]
+  rfl
+
+theorem le_partition {p : Finset Sector} (h : I.Partition p) :
+    P ≤ Q ↔ ∀ J ∈ p, P.res J ≤ Q.res J := by
+  simp only [← defect_eq_zero]
+  rw [defect_partition _ _ h]
+  exact Finset.sum_eq_zero_iff_of_nonneg (fun _ _ => defect_nonneg _ _)
+
+theorem le_bisect (h : I.Bisect J K) :
+    P ≤ Q ↔ P.res J ≤ Q.res J ∧ P.res K ≤ Q.res K := by
+  rw [le_partition h.pair]
+  simp
+
+theorem le_split (h : I.Split J K) :
+    P ≤ Q ↔ P.res J ≤ Q.res J ∧ P.res K ≤ Q.res K :=
+  le_bisect h.bisect
+
+/-- If identical outside J, the defect is all in J. -/
+theorem defect_local (h : J ≤ I) (hout : ∀ K ≤ I, J.Apart K → P.res K ≤ Q.res K) :
+    P.defect Q = (P.res J).defect (Q.res J) := by
+  induction h using Sector.subsector_induction with
+  | self => simp
+  | @split I I' K s h _ ih =>
+    rw [defect_partition _ _ s.pair, Finset.sum_pair s.apart.ne,
+      defect_eq_zero.mpr (hout K s.right_le (s.apart.mono h le_rfl)), add_zero, ih,
+      res_res _ s.left_le h, res_res _ s.left_le h]
+    intro U hu ha
+    rw [res_res _ s.left_le hu, res_res _ s.left_le hu]
+    exact hout U (hu.trans s.left_le) ha
+
+/-- Test on a subsector and its exterior. -/
+theorem le_of_res (h : J ≤ I) (h₁ : P.res J ≤ Q.res J)
+    (h₂ : ∀ K ≤ I, J.Apart K → P.res K ≤ Q.res K) :
+    P ≤ Q := by
+  rwa [← defect_eq_zero, defect_local h h₂, defect_eq_zero]
+
+theorem eq_of_res (h : J ≤ I) (h₁ : P.res J = Q.res J)
+    (h₂ : ∀ K ≤ I, J.Apart K → P.res K = Q.res K) :
+    P = Q :=
+  le_antisymm
+    (le_of_res h h₁.le (fun K k a => (h₂ K k a).le))
+    (le_of_res h h₁.ge (fun K k a => (h₂ K k a).ge))
+
+end Probe
+end OAI.NumberTheory.Beal.ProbeCalculus.Internal
+end
+end
+
+end
+
+section
+-- merged from OAI.NumberTheory.Beal.ProbeCalculus.ProbePull
+
+@[expose] public section
+noncomputable section
+namespace OAI.NumberTheory.Beal.ProbeCalculus.Internal
+open OAI.NumberTheory.Beal.Cone Filter
+open scoped Classical
+set_option autoImplicit false
+
+variable {ι : Type} {u : Ultrafilter ι} {L : Series u} {W : World L}
+variable {X Y Z : ι → Type}
+variable {A : ∀ i, Env (X i)} {B : ∀ i, Env (Y i)}
+variable {C : ι → Type} [∀ i, Finite (C i)] [∀ i, Nonempty (C i)]
+variable {I J K : Sector} {a b c : Plane} {s t : ι → Plane}
+variable {x x' : W.Val X} {y : W.Val Y}
+variable [∀ i, Finite (X i)] [∀ i, AddCommGroup (X i)]
+variable [∀ i, Finite (Y i)] [∀ i, AddCommGroup (Y i)]
+
+variable [Costs]
+variable {P Q R : Probe L I X}
+namespace Probe
+
+open World
+
+variable (f : ∀ i, X i →+ Y i) (F G : Probe L I Y)
+
+theorem tap_le_pull (a : Plane) : tap a ≤ F.pull a f :=
+  le_iff.mpr fun _ _ h => (has_pull.mp h).1
+
+theorem pull_tap (a : Plane) : (tap a : Probe L I Y).pull a f = tap a := by
+  refine le_antisymm ?_ (tap_le_pull f _ a)
+  rw [le_iff]
+  intro W x hx
+  obtain ⟨ht,ha⟩ := has_tap.mp hx
+  exact has_pull.mpr ⟨hx, has_tap.mpr ⟨ht.map _, ha.map _⟩⟩
+
+theorem pull_sup (a : Plane) :
+    (F ⊔ G).pull a f = F.pull a f ⊔ G.pull a f := by
+  refine ext fun _ _ => ?_
+  rw [has_pull,has_sup,has_sup,has_pull,has_pull]
+  rw [and_and_and_comm, and_self]
+
+theorem pull_mono {F G : Probe L I Y} (h : F ≤ G) :
+    F.pull a f ≤ G.pull a f := by
+  rw [← sup_eq_right, ← pull_sup, sup_eq_right.mpr h]
+
+theorem shift_pull (a b : Plane) :
+    (F.pull a f).shift b = (F.shift b).pull (a+b) f := by
+  refine (eq_shiftSeq ?_).symm
+  intro W x
+  change (W.shift b).Has _ _ ↔ _
+  rw [has_pull, ← shift_tap, has_shift, has_shift, has_pull]
+
+theorem pull_raise (h : ∀ r ∈ I, temp r a ≤ temp r b) :
+    F.pull b f = F.pull a f ⊔ tap b := by
+  refine ext fun _ _ => ?_
+  rw [has_pull,has_sup,has_pull]
+  exact ⟨fun k => ⟨⟨k.1.mono (tap_mono h),k.2⟩,k.1⟩, fun k => ⟨k.2,k.1.2⟩⟩
+
+theorem has_pull_send :
+    W.Has (F.pull a f) x ↔
+      W.Has (tap a : Probe L I X) x ∧ W.Has F (W.send f x) :=
+  has_pull
+
+theorem has_transfer_send :
+    W.Has (F.transfer f P) y ↔
+      ∃ x, W.Has P x ∧ W.Has F (y - W.send f x) :=
+  has_transfer
+
+theorem transfer_le (P : Probe L I X) : F.transfer f P ≤ F := by
+  rw [le_iff]
+  intro W x hx
+  rw [has_transfer_send]
+  exact ⟨0, has_zero, by simpa⟩
+
+theorem len_transfer (h : tap a ≤ P) :
+    (F.transfer f P).len = F.len - (F.pull a f).defect P := by
+  have hsup : F.pull a f ⊔ P = P.ask F f := by
+    refine ext fun W x => ?_
+    rw [has_sup, has_pull_send, has_ask le_rfl]
+    exact ⟨fun k => ⟨k.2,k.1.2⟩, fun k => ⟨⟨k.1.mono h,k.2⟩,k.1⟩⟩
+  rw [transfer, defect, hsup, sub_sub_eq_add_sub, eq_sub_iff_add_eq]
+  rw [add_comm, len_ask_add_tr _ _ _ le_rfl, add_comm]
+
+theorem pull_transfer (h : tap a ≤ P) :
+    (F.transfer f P).pull a f = P ⊓ F.pull a f := by
+  refine ext fun W x => ?_
+  rw [has_pull_send, has_transfer_send, has_inf]
+  constructor
+  · rintro ⟨hx,z,hz,hf⟩
+    refine ⟨z,hz,?_⟩
+    rw [has_pull_send, map_sub]
+    exact ⟨hx.sub (hz.mono h),hf⟩
+  · rintro ⟨z,hz,hg⟩
+    rw [has_pull_send,map_sub] at hg
+    exact ⟨by simpa using hg.1.add (hz.mono h), z, hz, hg.2⟩
+
+theorem le_transfer_iff (h : tap a ≤ P) :
+    G ≤ F.transfer f P ↔ G ≤ F ∧ G.pull a f ≤ P := by
+  constructor
+  · intro k
+    refine ⟨k.trans (transfer_le f F P), (pull_mono f k).trans ?_⟩
+    rw [pull_transfer f F h]
+    exact inf_le_left
+  · rintro ⟨h₁,h₂⟩
+    rw [le_iff]
+    intro W y
+    rw [has_transfer_send]
+    rintro ⟨x,hx,hy⟩
+    have k := hx.mono h₂
+    rw [has_pull_send] at k
+    simpa using (hy.mono h₁).add k.2
+
+theorem exists_pull_interval (h : F ≤ G)
+    (hp : F.pull a f ≤ P) (hq : P ≤ G.pull a f) :
+    ∃ H : Probe L I Y, F ≤ H ∧ H ≤ G ∧ H.pull a f = P := by
+  have ht := (tap_le_pull f F a).trans hp
+  exact ⟨G.transfer f P, (le_transfer_iff f G F ht).mpr ⟨h,hp⟩,
+    transfer_le f G P, by rw [pull_transfer f G ht, inf_eq_left.mpr hq]⟩
+
+theorem defect_pull_le (a : Plane) :
+    (F.pull a f).defect (G.pull a f) ≤ F.defect G := by
+  have ht := tap_le_pull f G a
+  have k := len_mono ((le_transfer_iff f F (F ⊓ G) ht).mpr
+    ⟨inf_le_left,pull_mono f inf_le_right⟩)
+  rw [len_transfer f F ht, le_sub_comm] at k
+  rw [defect_eq_sub_inf F G]
+  exact k
+
+theorem cap_pull_le (h : tap a ≤ F) : (F.pull a f).cap a ≤ F.cap a := by
+  rw [← defect_tap_right (tap_le_pull f F a), ← defect_tap_right h, ← pull_tap (Y := Y) f a]
+  exact defect_pull_le _ _ _ _
+
+theorem cap_pull_of_surjective (h : tap a ≤ F)
+    (hf : ∀ᶠ i in u, Function.Surjective (f i)) :
+    (F.pull a f).cap a = F.cap a := by
+  have e : F.transfer f (tap a) = tap a := by
+    refine le_antisymm ?_ ((le_transfer_iff f F _ le_rfl).mpr ⟨h,(pull_tap f a).le⟩)
+    rw [le_iff]
+    intro W y hy
+    rw [has_transfer]
+    let g := fun i => Function.invFun (f i)
+    obtain ⟨ht,ha⟩ := has_tap.mp hy
+    refine ⟨_, has_tap.mpr ⟨ht.map g,ha.map g⟩, has_zero.congr ?_⟩
+    filter_upwards [hf] with i hi
+    funext w
+    rw [Function.rightInverse_invFun hi, sub_self]
+    rfl
+  have k := len_transfer f F (a := a) le_rfl
+  rw [e, defect_tap_right (tap_le_pull f F a)] at k
+  change _ = F.len - (tap a : Probe L I Y).len
+  rw [k, sub_sub_cancel]
+
+theorem defect_pull_interval
+    (h : (G.pull a f).len - (F.pull a f).len = G.len - F.len)
+    {U V : Probe L I Y} (hu₀ : F ≤ U) (hu₁ : U ≤ G) (hv₀ : F ≤ V) (hv₁ : V ≤ G) :
+    (U.pull a f).defect (V.pull a f) = U.defect V := by
+  let d (T : Probe L I Y) := (T.pull a f).len - T.len
+  have hd : Antitone d := by
+    intro R S hrs
+    have k := defect_pull_le f S R a
+    rw [defect_of_ge (pull_mono f hrs), defect_of_ge hrs] at k
+    rw [← sub_nonpos, sub_sub_sub_comm] at k
+    exact sub_nonpos.mp k
+  have e (R S : Probe L I Y) :
+      (S.pull a f).len - (R.pull a f).len = S.len - R.len ↔ d S = d R := by
+    unfold d
+    rw [sub_eq_sub_iff_add_eq_add, sub_eq_sub_iff_add_eq_add, add_comm S.len]
+  have ec {T} (h₀ : F ≤ T) (h₁ : T ≤ G) : d T = d F :=
+    le_antisymm (hd h₀) (((e F G).mp h).ge.trans (hd h₁))
+  rw [defect, ← pull_sup, defect]
+  exact (e ..).mpr ((ec (hu₀.trans le_sup_left) (sup_le hu₁ hv₁)).trans (ec hv₀ hv₁).symm)
+
+end Probe
+end OAI.NumberTheory.Beal.ProbeCalculus.Internal
+end
+end
+
+end
+
+section
+-- merged from OAI.NumberTheory.Beal.ProbeCalculus.ProbeSplice
+
+@[expose] public section
+noncomputable section
+namespace OAI.NumberTheory.Beal.ProbeCalculus.Internal
+open OAI.NumberTheory.Beal.Cone Filter
+open scoped Classical
+set_option autoImplicit false
+
+variable {ι : Type} {u : Ultrafilter ι} {L : Series u} {W : World L}
+variable {X Y Z : ι → Type}
+variable {A : ∀ i, Env (X i)} {B : ∀ i, Env (Y i)}
+variable {C : ι → Type} [∀ i, Finite (C i)] [∀ i, Nonempty (C i)]
+variable {I J K : Sector} {a b c : Plane} {s t : ι → Plane}
+variable {x x' : W.Val X} {y : W.Val Y}
+variable [∀ i, Finite (X i)] [∀ i, AddCommGroup (X i)]
+variable [∀ i, Finite (Y i)] [∀ i, AddCommGroup (Y i)]
+
+variable [Costs]
+variable {P Q R : Probe L I X}
+namespace Probe
+
+open World
+
+theorem patch_le (P : Probe L J X) (Q : Probe L I X) (h : J ≤ I) : P.patch Q ≤ Q :=
+  fun _ _ hx => (has_patch h).mpr ⟨0,has_zero, by simpa using hx⟩
+
+theorem res_patch (P : Probe L J X) (Q : Probe L I X) (h : J ≤ I) :
+    (P.patch Q).res J = P ⊓ Q.res J := by
+  refine ext fun W x => ?_
+  rw [has_res h, has_patch h, has_inf]
+  simp only [has_res h]
+  constructor
+  · rintro ⟨ht,y,hp,hq⟩
+    exact ⟨y,hp,ht.sub hp.typed,hq⟩
+  · rintro ⟨y,hp,ht,hq⟩
+    exact ⟨by simpa using ht.add hp.typed, y,hp,hq⟩
+
+theorem len_patch (P : Probe L J X) (Q : Probe L I X) (h : J ≤ I) :
+    (P.patch Q).len = Q.len - (Q.res J).len + ((P.patch Q).res J).len := by
+  have ha : P.ask Q (fun _ => .id _) = P ⊔ Q.res J := by
+    refine ext fun W x => ?_
+    rw [has_ask_id h, has_sup, has_res h]
+    exact ⟨fun hx => ⟨hx.1,hx.1.typed,hx.2⟩, fun hx => ⟨hx.1,hx.2.2⟩⟩
+  rw [res_patch _ _ h]
+  have add : (P ⊔ Q.res J).len + (P.patch Q).len = P.len + Q.len := by
+    rw [← ha]
+    exact len_ask_add_tr _ _ _ h
+  linear_combination (norm := abel) add - len_sup_add_len_inf P (Q.res J)
+
+theorem res_patch_bisect (P : Probe L J X) (Q : Probe L I X) (h : I.Bisect J K) :
+    (P.patch Q).res K = Q.res K := by
+  apply eq_of_len (res_mono h.right_le (patch_le _ _ h.left_le))
+  have e := len_patch P Q h.left_le
+  rw [len_bisect _ h, len_bisect Q h, add_sub_cancel_left, add_comm] at e
+  exact add_right_cancel e
+
+omit [Costs] in
+theorem res_surjective (h : J ≤ I) :
+    Function.Surjective (fun P : Probe L I X => P.res J) :=
+  fun P => ⟨mk I P.rep, (mk_res _ h).symm.trans (mk_rep P)⟩
+
+theorem splice (P : Probe L J X) (Q : Probe L K X) (h : I.Bisect J K) :
+    ∃ R : Probe L I X, R.res J = P ∧ R.res K = Q := by
+  obtain ⟨P,rfl⟩ := res_surjective h.left_le P
+  obtain ⟨Q,rfl⟩ := res_surjective h.right_le Q
+  refine ⟨(P.res J).patch ((Q.res K).patch (P ⊔ Q)), ?_, ?_⟩
+  · rw [res_patch _ _ h.left_le, res_patch_bisect _ _ h.symm]
+    exact inf_eq_left.mpr (res_mono h.left_le le_sup_left)
+  · rw [res_patch_bisect _ _ h, res_patch _ _ h.right_le]
+    exact inf_eq_left.mpr (res_mono h.right_le le_sup_right)
+
+/-- Surgery on an arbitrary subsector. -/
+theorem surgery (P : Probe L J X) (Q : Probe L I X) (h : J ≤ I) :
+    ∃ R : Probe L I X, R.res J = P ∧ ∀ K ≤ I, J.Apart K → R.res K = Q.res K := by
+  induction h using Sector.subsector_induction with
+  | self => exact ⟨P,res_self _,fun _ k ha => (ha.symm.not_le k).elim⟩
+  | @split I I' K s h he ih =>
+    obtain ⟨R,rj,rk⟩ := ih (Q.res I')
+    obtain ⟨S,si,sk⟩ := splice R (Q.res K) s
+    refine ⟨S, by rw [← res_res _ s.left_le h, si, rj], fun U hu ha => ?_⟩
+    rcases he U hu ha with hu' | hu'
+    · rw [← res_res _ s.left_le hu', si, rk _ hu' ha, res_res _ s.left_le hu']
+    · rw [← res_res _ s.right_le hu', sk, res_res _ s.right_le hu']
+
+theorem res_inf (P Q : Probe L I X) (h : J ≤ I) :
+    (P ⊓ Q).res J = P.res J ⊓ Q.res J := by
+  refine le_antisymm (le_inf (res_mono h inf_le_left) (res_mono h inf_le_right)) ?_
+  obtain ⟨R,rj,rk⟩ := surgery (P.res J ⊓ Q.res J) (P ⊓ Q) h
+  rw [← rj]
+  exact res_mono h (le_inf
+    (le_of_res h (rj.le.trans inf_le_left) (fun K k ha =>
+      (rk K k ha).le.trans (res_mono k inf_le_left)))
+    (le_of_res h (rj.le.trans inf_le_right) (fun K k ha =>
+      (rk K k ha).le.trans (res_mono k inf_le_right))))
+
+end Probe
+end OAI.NumberTheory.Beal.ProbeCalculus.Internal
+end
+end
+
+end
 
 @[expose] public section
 noncomputable section

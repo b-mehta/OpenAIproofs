@@ -23,10 +23,4 @@ private lemma zEval {T : Type} [CommRing T] (x : I → ℤ) (g : MvPolynomial I 
   rw [← aeval_eq_eval]
   exact (zmap (Int.castRingHom T) ..).symm
 
-private lemma red_ne {x : ℤ} (hx : x ≠ 0) :
-    ∀ᶠ p : ℕ in atTop, (x : ZMod p) ≠ 0 := by
-  filter_upwards [eventually_gt_atTop x.natAbs] with p hp h
-  apply hp.not_ge (Nat.le_of_dvd (Int.natAbs_pos.mpr hx) _)
-  simpa using Int.natAbs_dvd_natAbs.mpr ((ZMod.intCast_zmod_eq_zero_iff_dvd ..).mp h)
-
 end OAI.NumberTheory.Vojta.Geometry.Jacobian.Ambient

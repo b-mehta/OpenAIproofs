@@ -21,14 +21,6 @@ open MvPolynomial OAI.NumberTheory.ABC.Witt
 variable {p s : ℕ} [Fact p.Prime] [NeZero s]
 variable {R A : Type*} [CommRing R] [CommRing A] {σ : Type*}
 
-omit [NeZero s] in
-theorem witt_mem (S : Subring R) (x : W p s R) :
-    x ∈ (W.map S.subtype).range ↔ ∀ j, x.slot j ∈ S := by
-  constructor
-  · rintro ⟨y, rfl⟩ j; exact (y.slot j).property
-  · intro h
-    exact ⟨.mk fun j => ⟨x.slot j, h j⟩, rfl⟩
-
 /-! ## New slot acts by differential -/
 
 section

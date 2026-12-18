@@ -5,7 +5,6 @@ import OAI.NumberTheory.Beal.Tactic.PackedRing
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
-import OAI.NumberTheory.Beal.Tactic.PackedRingCore
 
 
 /-!

@@ -2,6 +2,7 @@ module
 import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.NumberTheory.Padics.Complex
+public import OAI.NumberTheory.Transcendence.Arith.Local.Basic
 
 /-!
 # The local logarithm via a limit of powers
@@ -22,13 +23,6 @@ variable (p : ℕ) [hp : Fact p.Prime] (K : Type*) [NormedField K]
   [NormedAlgebra ℚ_[p] K]
 include p
 
-public lemma norm_p : ‖(p : K)‖ = (p : ℝ)⁻¹ := by
-  rw [← map_natCast (algebraMap ℚ_[p] K), norm_algebraMap', Padic.norm_p]
-
-public lemma norm_p_lt_one : ‖(p : K)‖ < 1 := by
-  rw [← map_natCast (algebraMap ℚ_[p] K), norm_algebraMap']
-  exact Padic.norm_p_lt_one
-
 public lemma norm_natCast {n : ℕ} (hn : 0 < n) :
     ‖(n : K)‖ = ((p : ℝ) ^ padicValNat p n)⁻¹ := by
   rw [← map_natCast (algebraMap ℚ_[p] K), norm_algebraMap',
@@ -43,7 +37,7 @@ public lemma inv_norm_natCast_le (n : ℕ) :
   exact_mod_cast Nat.le_of_dvd hn (Nat.padicValNat_def ▸ pow_multiplicity_dvd p n)
 
 public lemma tendsto_pow_p : Tendsto (fun n : ℕ => (p : K)^n) atTop (𝓝 0) :=
-  tendsto_pow_atTop_nhds_zero_of_norm_lt_one (norm_p_lt_one p K)
+  tendsto_pow_atTop_nhds_zero_of_norm_lt_one (OAI.NumberTheory.Transcendence.Arith.Local.norm_p_lt_one p K)
 
 variable {K}
 

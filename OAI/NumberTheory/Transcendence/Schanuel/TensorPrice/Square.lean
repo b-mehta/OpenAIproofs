@@ -141,20 +141,18 @@ lemma Safe.mask {r s : Raw ℚ S} (h : Safe 1 a b r.obj) (m : Mask r s) : Safe 0
   · rw [v, Int.cast_one, mul_one]
     exact t i
 
-lemma bit : bits (Fin 2) = 1 := by norm_num [bits_eq]
-
 lemma safe_bridge {a b : S} (h : dist (put a) (put b) ≤ 4) : Safe 1 2 4 (bridge a b) := by
   apply safe
   · intro i
     change ShortEntry (2-1*bits (Fin 2 × Fin 2)) (wire (Fin 2) ℚ i)
-    norm_num [bits_prod, bit]
+    norm_num [bits_prod, bits_two]
     unfold wire
     split
     · exact ShortEntry.one
     · exact ShortEntry.zero _
   · change TP ((Layout.wire ..).map put) (fun i => (wire _ ℚ i : ℂ)) _
     simp only [Layout.wire, Layout.map_prod, Layout.map_atom]
-    exact ((tp_wire (put a) (put b) (Fin 2)).mono (by rwa [bit, mul_one])).congr
+    exact ((tp_wire (put a) (put b) (Fin 2)).mono (by rwa [bits_two, mul_one])).congr
       fun i => by unfold wire; split <;> simp
 
 def SafeAt (f : ℝ) (m : ℕ) (x : Obj ℚ S) :=
@@ -205,7 +203,7 @@ variable {n : ℕ}
 
 lemma bitsI (n) : bits (I n) = 4*n := by
   change bits (Fin n → (Fin 2 × Fin 2) × Fin 2 × Fin 2) = _
-  simp only [bits_fun,bits_prod,bit,Nat.card_fin]
+  simp only [bits_fun,bits_prod,bits_two,Nat.card_fin]
   ring
 
 lemma cardI (n) : (Fintype.card (I n) : ℝ) = 2 ^ (4*n) := by
@@ -216,7 +214,7 @@ lemma target : IsTarget layout Y 10 := by
   have z := (IsTarget.wire (put 0) (put 2) (Fin 2)).prod
     (IsTarget.wire (put 1) (put 3) (Fin 2))
   obtain ⟨-,-,-,-,d,d'⟩ := distdata
-  rw [d,d',bit, mul_one, show (5+5:ℝ) = 10 by norm_num] at z
+  rw [d,d',bits_two, mul_one, show (5+5:ℝ) = 10 by norm_num] at z
   change IsTarget (((Layout.wire ..).prod (Layout.wire ..)).map put) _ _
   simpa only [Layout.wire,Layout.map_prod,Layout.map_atom] using z
 

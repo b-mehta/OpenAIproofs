@@ -4,7 +4,6 @@ public import OAI.NumberTheory.Beal.Edwards.Klein
 import OAI.NumberTheory.Beal.Tactic.PackedRing
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Tactic.Positivity
-import OAI.NumberTheory.Beal.Tactic.PackedRingCore
 
 
 /-!

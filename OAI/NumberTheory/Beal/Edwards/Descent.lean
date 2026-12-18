@@ -11,7 +11,6 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 public import OAI.NumberTheory.Beal.Edwards.Form
 import OAI.NumberTheory.Beal.Edwards.Klein
-import OAI.NumberTheory.Beal.Tactic.PackedRingCore
 
 
 /-!

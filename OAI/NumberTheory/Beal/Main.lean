@@ -7,7 +7,6 @@ import OAI.NumberTheory.Beal.Signatures
 import OAI.NumberTheory.Beal.SpectralBound.Inequality
 import OAI.NumberTheory.Beal.Cyclic.LocalEstimate
 import OAI.NumberTheory.Beal.Cyclic.Bridge
-import OAI.NumberTheory.Beal.Cyclic.DegreeSixBound
 import OAI.NumberTheory.Beal.Cyclic.DegreeTwelveEstimate
 import OAI.NumberTheory.Beal.Cyclic.Rational
 import OAI.NumberTheory.Beal.Pair

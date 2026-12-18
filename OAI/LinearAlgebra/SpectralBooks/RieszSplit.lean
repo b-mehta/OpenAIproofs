@@ -1,9 +1,15 @@
-import Mathlib.Analysis.Convex.Cone.Extension
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Topology.ContinuousMap.Ordered
-import Mathlib.Algebra.Order.Module.PositiveLinearMap
+module
+
+public import Mathlib.Analysis.Convex.Cone.Extension
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Topology.ContinuousMap.Ordered
+public import Mathlib.Algebra.Order.Module.PositiveLinearMap
+public import Mathlib.Analysis.LocallyConvex.Separation
+public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 
 /-! # Decomposition of a real continuous functional into positive functionals -/
+
+@[expose] public section
 
 namespace OAI
 namespace LinearAlgebra
@@ -11,7 +17,7 @@ namespace SpectralBooks
 
 variable {X : Type*} [TopologicalSpace X] [CompactSpace X]
 
-private theorem norm_sup_zero_add_le (f g : C(X, ℝ)) :
+public theorem norm_sup_zero_add_le (f g : C(X, ℝ)) :
     ‖(f + g) ⊔ 0‖ ≤ ‖f ⊔ 0‖ + ‖g ⊔ 0‖ := by
   apply (ContinuousMap.norm_le _ (by positivity)).2
   intro x
@@ -25,7 +31,7 @@ private theorem norm_sup_zero_add_le (f g : C(X, ℝ)) :
     exact add_le_add ((le_max_left _ _).trans hf) ((le_max_left _ _).trans hg)
   · positivity
 
-private theorem norm_sup_zero_smul (c : ℝ) (hc : 0 ≤ c) (f : C(X, ℝ)) :
+public theorem norm_sup_zero_smul (c : ℝ) (hc : 0 ≤ c) (f : C(X, ℝ)) :
     ‖(c • f) ⊔ 0‖ = c * ‖f ⊔ 0‖ := by
   have h : (c • f) ⊔ 0 = c • (f ⊔ 0) := by
     ext x
@@ -33,7 +39,7 @@ private theorem norm_sup_zero_smul (c : ℝ) (hc : 0 ≤ c) (f : C(X, ℝ)) :
     rw [mul_max_of_nonneg _ _ hc, mul_zero]
   rw [h, norm_smul, Real.norm_eq_abs, abs_of_nonneg hc]
 
-private theorem norm_le_parts (f : C(X, ℝ)) : ‖f‖ ≤ ‖f ⊔ 0‖ + ‖(-f) ⊔ 0‖ := by
+public theorem norm_le_parts (f : C(X, ℝ)) : ‖f‖ ≤ ‖f ⊔ 0‖ + ‖(-f) ⊔ 0‖ := by
   apply (ContinuousMap.norm_le _ (by positivity)).2
   intro x
   have hf := (f ⊔ 0).apply_le_norm x
@@ -69,6 +75,55 @@ theorem exists_positiveLinearMap_sub (L : C(X, ℝ) →L[ℝ] ℝ) :
   · simpa [B, neg_nonpos.mpr hf] using hG (0, f)
   · change L f = G (f, 0) - -G (0, f)
     exact (hdiag ⟨(f, f), sub_self f⟩).symm.trans (by simp [← map_add])
+
+section
+
+open Set MeasureTheory
+open scoped CompactlySupported
+
+variable [T2Space X] [MeasurableSpace X] [BorelSpace X]
+
+public theorem exists_measure_of_positiveLinearMap (P : C(X, ℝ) →ₚ[ℝ] ℝ) :
+    ∃ μ : Measure X, IsFiniteMeasure μ ∧ ∀ f : C(X, ℝ), ∫ x, f x ∂μ = P f := by
+  let Λ : C_c(X, ℝ) →ₚ[ℝ] ℝ :=
+    { toFun := fun f ↦ P f.toContinuousMap
+      map_add' := fun f g ↦ P.map_add _ _
+      map_smul' := fun c f ↦ P.map_smul _ _
+      monotone' := fun _ _ h ↦ P.monotone h }
+  refine ⟨RealRMK.rieszMeasure Λ, inferInstance, fun f ↦ ?_⟩
+  let fc : C_c(X, ℝ) := ⟨f, HasCompactSupport.of_compactSpace _⟩
+  exact RealRMK.integral_rieszMeasure Λ fc
+
+/-- A family which determines finite Borel measures on a compact Hausdorff
+space spans a uniformly dense subspace of the real continuous functions. -/
+theorem dense_span_of_separates_measures (S : Set C(X, ℝ))
+    (hsep : ∀ (μ ν : Measure X) [IsFiniteMeasure μ] [IsFiniteMeasure ν],
+      (∀ f ∈ S, ∫ x, f x ∂μ = ∫ x, f x ∂ν) → μ = ν) :
+    Dense (Submodule.span ℝ S : Set C(X, ℝ)) := by
+  intro f
+  by_contra hf
+  let M := (Submodule.span ℝ S).topologicalClosure
+  have hf' : f ∉ M := hf
+  obtain ⟨L, c, hM, hfc⟩ := geometric_hahn_banach_closed_point M.convex
+    (Submodule.isClosed_topologicalClosure _) hf'
+  have hzero (g : C(X, ℝ)) (hg : g ∈ M) : L g = 0 := by
+    by_contra h
+    have hc := hM ((c / L g) • g) (M.smul_mem _ hg)
+    rw [map_smul, smul_eq_mul, div_mul_cancel₀ _ h] at hc
+    exact hc.false
+  obtain ⟨P, N, hL⟩ := exists_positiveLinearMap_sub L
+  obtain ⟨μ, hμ, hP⟩ := exists_measure_of_positiveLinearMap P
+  obtain ⟨ν, hν, hN⟩ := exists_measure_of_positiveLinearMap N
+  have heq := hsep μ ν fun g hg ↦ by
+    rw [hP, hN]
+    exact sub_eq_zero.mp ((hL g).symm.trans
+      (hzero g ((Submodule.span ℝ S).le_topologicalClosure (Submodule.subset_span hg))))
+  have hLf : L f = 0 := by rw [hL, ← hP, ← hN, heq, sub_self]
+  have h0 := hM 0 M.zero_mem
+  simp only [map_zero] at h0
+  exact (h0.trans hfc).ne' hLf
+
+end
 
 end SpectralBooks
 end LinearAlgebra

@@ -1,5 +1,7 @@
 module
 
+public import OAI.NumberTheory.Transcendence.Arith.GalLift
+public import OAI.NumberTheory.Transcendence.Arith.Local.Place
 public import OAI.NumberTheory.Transcendence.Arith.CFT.FrobMatch
 public import OAI.NumberTheory.Transcendence.Arith.CFT.HeckeNorm
 public import OAI.NumberTheory.Transcendence.Arith.Local.GalLift

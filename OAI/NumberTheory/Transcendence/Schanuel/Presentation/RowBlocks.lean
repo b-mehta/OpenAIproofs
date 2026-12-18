@@ -1,6 +1,7 @@
 module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Basic
+public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Operations
 
 /-!
 # Rectangles of rows
@@ -167,24 +168,10 @@ theorem Lift.image_big [Fintype Y] (c : Lift g) (v : g.portLayout.port × h.port
   rw [c.spin_apply]
   exact congrFun (c.top (col h v (Sum.inr y))) k
 
-private theorem pushed {A B : Type} [Fintype A] (p : PP A)
-    (M : Matrix B A ℂ) (h : Surj M) (v : p.portLayout.port → ℂ) (x : B → ℂ) :
-    (p.push M h).Sol v x ↔ ∃ y, p.Sol v y ∧ M *ᵥ y = x := by
-  simp only [PP.Sol, PP.push, Gen.push, ← mulVec_mulVec, fromBlocks_mulVec]
-
-  simp only [one_mulVec, zero_mulVec, zero_add, add_zero]
-  constructor
-  · intro h
-    exact ⟨_, funext (by rintro (i|i); exact congrFun h (Sum.inl i); rfl),
-      funext fun i => congrFun h (Sum.inr i)⟩
-  · rintro ⟨y,e,rfl⟩
-    rw [e]
-    rfl
-
 theorem Lift.photo_implies [Fintype X] [Fintype Y] (c : Lift g)
     (v : g.portLayout.port × h.portLayout.port → ℂ) (x : K × Y → ℂ) :
     ((photo c.big h).push _ c.surj_spin).Sol v x → (photo g h).Sol v x := by
-  rw [pushed]
+  rw [PP.sol_push]
   rintro ⟨y, t, rfl⟩
   rw [photo_iff] at t ⊢
   exact ⟨fun l => c.sub _ (t.1 l), by rw [← t.2, c.image_big]⟩
@@ -192,7 +179,7 @@ theorem Lift.photo_implies [Fintype X] [Fintype Y] (c : Lift g)
 theorem Lift.implies_negative [Fintype Y] (c : Lift g)
     (v : g.portLayout.port × h.portLayout.port → ℂ) (x : K × Y → ℂ) :
     (negative g h).Sol v x → ((negative c.big h).push _ c.surj_spin).Sol v x := by
-  rw [negative_iff, pushed]
+  rw [negative_iff, PP.sol_push]
   rintro ⟨t,rfl⟩
   refine ⟨_, ?_, c.image_big v⟩
   rw [negative_iff]

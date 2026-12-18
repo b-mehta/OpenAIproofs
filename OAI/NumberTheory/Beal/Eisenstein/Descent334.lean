@@ -13,6 +13,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Data.Int.ModEq
 import Mathlib.Tactic.LinearCombination
+public import OAI.NumberTheory.Beal.QuarticCube.Common
 
 /-!
 # An elementary descent for the (3,3,4) case
@@ -29,9 +30,6 @@ whose sum is a square and product has shape `±4^k * 243 * b^8`.
 -/
 
 namespace OAI.NumberTheory.Beal.Eisenstein.Descent334
-
-private theorem two : Prime (2:ℤ) := Int.prime_ofNat_iff.mpr Nat.prime_two
-private theorem three : Prime (3:ℤ) := Int.prime_ofNat_iff.mpr Nat.prime_three
 
 variable {x y c : ℤ}
 
@@ -55,7 +53,7 @@ private theorem Shape.divFour (h : Shape 243 (4*x)) : Shape 243 x := by
   obtain ⟨_|k,t,h⟩ := h
   · rw [pow_zero, one_mul] at h
     have hd : (2:ℤ) ∣ 243 * t^8 := h.dvd_iff_dvd_right.mp (by omega)
-    obtain ⟨b,rfl⟩ := two.dvd_of_dvd_pow ((two.dvd_or_dvd hd).resolve_left (by decide))
+    obtain ⟨b,rfl⟩ := Int.prime_two.dvd_of_dvd_pow ((Int.prime_two.dvd_or_dvd hd).resolve_left (by decide))
     rw [show 243 * (2*b)^8 = 4*(4^3 * (243*b^8)) by ring] at h
     exact ⟨3,b,h.of_mul_left (Associated.refl _) (by decide)⟩
   · rw [pow_succ', mul_assoc] at h
@@ -97,7 +95,7 @@ private theorem Shape.split (hc : IsCoprime x y) (hx : IsCoprime 3 x)
     by_cases ho : IsCoprime 2 x
     · exact Shape.splitRight hc' ho h'
     rw [mul_comm x] at h'
-    exact (Shape.splitRight hc'.symm (cop_other two hc' ho) h').symm
+    exact (Shape.splitRight hc'.symm (cop_other Int.prime_two hc' ho) h').symm
   exact ⟨h1,h2.mul_const⟩
 
 private theorem Shape.small (h : Shape c x) (h8 : ¬8 ∣ x) :
@@ -112,11 +110,8 @@ private theorem Shape.small (h : Shape c x) (h8 : ¬8 ∣ x) :
     | 0 | 1 => decide
     | k+2 => exact (h8 ⟨2*4^k*(c*t^8), by ring⟩).elim
 
-private theorem powMod (x m : ℤ) (n : ℕ) : x^n % m = (x%m)^n % m :=
-  Int.ModEq.pow n (Int.emod_emod x m).symm
-
 private theorem odd_eighth (ho : x%2 = 1) : x^8%32 = 1 := by
-  rw [powMod]
+  rw [QuarticCube.pow_rem]
   have h0 := Int.emod_nonneg x (by decide : (32:ℤ) ≠ 0)
   have h1 := Int.emod_lt_of_pos x (by decide : (0:ℤ) < 32)
   have hh : x%32%2 = 1 := by omega
@@ -138,7 +133,7 @@ variable {w : ℤ}
 private theorem not_both_odd (hx : Shape 1 x) (hy : Shape 243 y) (hs : x+y = w^2)
     (hxo : x%2 = 1) (hyo : y%2 = 1) : False := by
   have h := congrArg (·%32) hs
-  rw [Int.add_emod, powMod] at h
+  rw [Int.add_emod, QuarticCube.pow_rem] at h
   have check : ∀ r : Fin 32,
       let s := (r.val : ℤ)^2%32
       20 ≠ s ∧ 14 ≠ s ∧ 18 ≠ s ∧ 12 ≠ s := by decide
@@ -155,19 +150,19 @@ private theorem not_both_odd (hx : Shape 1 x) (hy : Shape 243 y) (hs : x+y = w^2
 
 private theorem odd_or (hc : IsCoprime x y) : x%2 = 1 ∨ y%2 = 1 := by
   by_cases hd : IsCoprime 2 x
-  · rw [two.coprime_iff_not_dvd] at hd; omega
-  · have hd' := cop_other two hc hd
-    rw [two.coprime_iff_not_dvd] at hd'; omega
+  · rw [Int.prime_two.coprime_iff_not_dvd] at hd; omega
+  · have hd' := cop_other Int.prime_two hc hd
+    rw [Int.prime_two.coprime_iff_not_dvd] at hd'; omega
 
 public theorem sq_three (w : ℤ) : w^2%3 = 0 ∨ w^2%3 = 1 := by
-  rw [powMod]
+  rw [QuarticCube.pow_rem]
   have h0 := Int.emod_nonneg w (by decide : (3:ℤ) ≠ 0)
   have h1 := Int.emod_lt_of_pos w (by decide : (0:ℤ) < 3)
   generalize w%3 = r at h0 h1 ⊢
   interval_cases r <;> decide
 
 private theorem sq_eight (w : ℤ) : w^2%8 = 0 ∨ w^2%8 = 1 ∨ w^2%8 = 4 := by
-  rw [powMod]
+  rw [QuarticCube.pow_rem]
   have h0 := Int.emod_nonneg w (by decide : (8:ℤ) ≠ 0)
   have h1 := Int.emod_lt_of_pos w (by decide : (0:ℤ) < 8)
   generalize w%8 = r at h0 h1 ⊢
@@ -182,7 +177,7 @@ private theorem classify (hc : IsCoprime x y) (hs : x+y = w^2)
     have hw : ¬ 2 ∣ w^2 := by
       intro hd
       exact hn (by omega) (by omega)
-    rw [two.dvd_pow_iff_dvd (by decide)] at hw
+    rw [Int.prime_two.dvd_pow_iff_dvd (by decide)] at hw
     omega
   have h8 : ¬8 ∣ x := by
     intro hd
@@ -193,7 +188,7 @@ private theorem classify (hc : IsCoprime x y) (hs : x+y = w^2)
   rw [one_mul, Int.associated_iff_natAbs, Int.natAbs_eq_natAbs_iff] at ha
   refine ⟨t,ht,?_⟩
   have hx' : x%3 = 1 := by
-    rw [three.coprime_iff_not_dvd] at hx3
+    rw [Int.prime_three.coprime_iff_not_dvd] at hx3
     have hd' : 3 ∣ y := dvd_trans (by decide) hy.dvd
     have hw := sq_three w
     omega
@@ -227,7 +222,7 @@ private theorem smaller_oriented (h : Pair x y) (h3 : IsCoprime 3 x) :
   have hy0 := right_ne_zero_of_mul h.ne
   obtain ⟨hx,hy⟩ := Shape.split hc h3 h.shape
   obtain ⟨hw,t,ht,hx'|hx'⟩ := classify hc hs h3 hx hy
-  · have ho : t^4%2 = 1 := by rw [powMod,ht]; decide
+  · have ho : t^4%2 = 1 := by rw [QuarticCube.pow_rem,ht]; decide
     obtain ⟨a,ha⟩ : 2 ∣ t^4 + w := by omega
     obtain ⟨b,hb⟩ : 2 ∣ t^4 - w := by omega
     have hab : -y = 4*(a*b) := by
@@ -266,12 +261,12 @@ private theorem impossible (h : Pair x y) : False := by
       by_cases h3 : IsCoprime 3 x
       · exact smaller_oriented h h3
       rw [mul_comm x]
-      exact smaller_oriented h.swap (cop_other three h.coprime h3)
+      exact smaller_oriented h.swap (cop_other Int.prime_three h.coprime h3)
     rw [hm] at lt
     exact ih _ lt hab rfl
 
 private theorem two_mod_four {d : ℤ} (h : d^2%8 = 4) : d%4 = 2 := by
-  rw [powMod] at h
+  rw [QuarticCube.pow_rem] at h
   rw [show d%4 = d%8%4 by omega]
   have h0 := Int.emod_nonneg d (by decide : (8:ℤ) ≠ 0)
   have h1 := Int.emod_lt_of_pos d (by decide : (0:ℤ) < 8)
@@ -291,13 +286,13 @@ public theorem no_second {t s d : ℤ} (hs : s ≠ 0)
     exact ⟨hf.symm ▸ hn, by rw [ha,hf]; exact (ho.mul_left hc).pow_left,
       hf.symm ▸ hp, _, ha⟩
   have ht : t%2 = 1 := by
-    have ht' := two.coprime_iff_not_dvd.mp (cop_other two hc.symm ho)
+    have ht' := Int.prime_two.coprime_iff_not_dvd.mp (cop_other Int.prime_two hc.symm ho)
     omega
-  have h2 : t^2%2 = 1 := by rw [powMod,ht]; decide
+  have h2 : t^2%2 = 1 := by rw [QuarticCube.pow_rem,ht]; decide
   have hd : d%4 = 2 := by
-    rw [two.coprime_iff_not_dvd, not_not] at ho
-    have h4 : t^4%2 = 1 := by rw [powMod,ht]; decide
-    obtain ⟨s',hs'⟩ := two.dvd_of_dvd_pow ((two.dvd_or_dvd ho).resolve_left (by decide))
+    rw [Int.prime_two.coprime_iff_not_dvd, not_not] at ho
+    have h4 : t^4%2 = 1 := by rw [QuarticCube.pow_rem,ht]; decide
+    obtain ⟨s',hs'⟩ := Int.prime_two.dvd_of_dvd_pow ((Int.prime_two.dvd_or_dvd ho).resolve_left (by decide))
     have h8 : 8 ∣ s^8 := ⟨32*s'^8, by rw [hs']; ring⟩
     exact two_mod_four (by omega)
   obtain ⟨x,hx⟩ : 4 ∣ 2*t^2+d := by omega

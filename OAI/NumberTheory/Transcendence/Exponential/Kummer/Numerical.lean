@@ -1,14 +1,35 @@
 module
 
+public import OAI.NumberTheory.Transcendence.Arith.Scale.Defs
+public import OAI.NumberTheory.Transcendence.Shared.TatePeriod
 public import OAI.NumberTheory.Transcendence.Exponential.Kummer.Spec
 public import OAI.NumberTheory.Transcendence.Exponential.LogScaled
-public import OAI.NumberTheory.Transcendence.Exponential.BasicExclusion
 import OAI.NumberTheory.Transcendence.Groups.Affine.Descent
 import OAI.NumberTheory.Transcendence.Groups.Affine.Independence
 import OAI.NumberTheory.Transcendence.Shared.LogSpan
 import OAI.NumberTheory.Transcendence.Fields.Core
 import OAI.NumberTheory.Transcendence.Fields.Linear
 public import OAI.NumberTheory.Transcendence.Shared.Logs
+
+section
+-- merged from OAI.NumberTheory.Transcendence.Exponential.BasicExclusion
+
+/-! Binomial exclusion needed for exponential–Tate independence. -/
+
+@[expose] public noncomputable section
+
+namespace OAI.NumberTheory.Transcendence.Exponential
+
+open Arith
+
+def BasicExclusion : Prop :=
+  ∀ (σ : Scale) (β : qbar), β ≠ 0 → ∀ m : ℤ,
+    Transcendental σ.S (σ.ι (Complex.exp β / tatePeriod ^ m))
+
+end OAI.NumberTheory.Transcendence.Exponential
+end
+
+end
 
 /-! From Kummer character obstruction to numerical independence. -/
 

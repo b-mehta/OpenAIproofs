@@ -6,6 +6,7 @@ public import Mathlib.Algebra.Order.AbsoluteValue.Basic
 import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import Mathlib.Algebra.BigOperators.Field
+public import OAI.NumberTheory.LegendreDefect
 
 public section
 noncomputable section
@@ -40,41 +41,39 @@ theorem av_nat (hv : IsNonarchimedean v) (hp : p.Prime) (hl : v p < 1)
 
 end
 
-private def defect (p m : ℕ) : ℝ := (m:ℝ) / (p-1) - padicValNat p m.factorial
-
-private theorem defect_nonneg (hp : p.Prime) (m : ℕ) : 0 ≤ defect p m := by
+private theorem defect_nonneg (hp : p.Prime) (m : ℕ) : 0 ≤ OAI.NumberTheory.legendreDefect p m := by
   have : Fact p.Prime := ⟨hp⟩
   have h : (1:ℝ) < p := by exact_mod_cast hp.one_lt
-  rw [defect, Nat.padicValNat_def, sub_nonneg, le_div_iff₀' (sub_pos.mpr h)]
+  rw [OAI.NumberTheory.legendreDefect, Nat.padicValNat_def, sub_nonneg, le_div_iff₀' (sub_pos.mpr h)]
   obtain rfl | hm := m.eq_zero_or_pos
   · simp
   · rw [← Nat.cast_one (R := ℝ), ← Nat.cast_sub hp.one_lt.le]
     exact_mod_cast (sub_one_mul_multiplicity_factorial_lt_of_ne_zero p hm.ne').le
 
 private theorem defect_step (hp : p.Prime) (m : ℕ) :
-    defect p m ≤ defect p (m/p) + 1 := by
+    OAI.NumberTheory.legendreDefect p m ≤ OAI.NumberTheory.legendreDefect p (m/p) + 1 := by
   have : Fact p.Prime := ⟨hp⟩
   have h : (1:ℝ) < p := by exact_mod_cast hp.one_lt
   have hm : (m:ℝ) + 1 ≤ (p:ℝ) + p * ((m/p:ℕ):ℝ) := by
     exact_mod_cast (show m + 1 ≤ p + p*(m/p) by
       have := Nat.mod_lt m hp.pos; have := Nat.mod_add_div m p; omega)
-  rw [defect, defect, Nat.padicValNat_def, Nat.padicValNat_def, ← multiplicity_mul_div_factorial,
+  rw [OAI.NumberTheory.legendreDefect, OAI.NumberTheory.legendreDefect, Nat.padicValNat_def, Nat.padicValNat_def, ← multiplicity_mul_div_factorial,
     multiplicity_factorial_mul, Nat.cast_add]
   have := sub_pos.mpr h
   field_simp
   linarith
 
 private theorem defect_le_nat (hp : p.Prime) (m s : ℕ) :
-    defect p m ≤ s + (m:ℝ)/(s+1) := by
+    OAI.NumberTheory.legendreDefect p m ≤ s + (m:ℝ)/(s+1) := by
   have h : (2:ℝ) ≤ p := by exact_mod_cast hp.two_le
   induction s generalizing m with
   | zero =>
     simpa only [Nat.cast_zero, zero_add, div_one] using
-      (show defect p m ≤ m from
+      (show OAI.NumberTheory.legendreDefect p m ≤ m from
         (sub_le_self _ (by positivity)).trans (div_le_self (by positivity) (by linarith)))
   | succ s ih =>
     calc
-      _ ≤ defect p (m/p) + 1 := defect_step hp m
+      _ ≤ OAI.NumberTheory.legendreDefect p (m/p) + 1 := defect_step hp m
       _ ≤ _ := by
         have halve : (((m/p:ℕ):ℝ))/(s+1) ≤ m/(s+1+1:ℝ) := by
           rw [div_le_div_iff₀ (by positivity) (by positivity)]
@@ -87,7 +86,7 @@ private theorem defect_le_nat (hp : p.Prime) (m s : ℕ) :
         linarith only [ih (m/p), halve]
 
 private theorem defect_le (hp : p.Prime) (m : ℕ) {t : ℝ} (ht : 0 < t) :
-    defect p m ≤ t + (m:ℝ)/t :=
+    OAI.NumberTheory.legendreDefect p m ≤ t + (m:ℝ)/t :=
   (defect_le_nat hp m ⌊t⌋₊).trans (add_le_add (Nat.floor_le ht.le)
     (div_le_div_of_nonneg_left (by positivity) ht (Nat.lt_floor_add_one t).le))
 
@@ -104,10 +103,10 @@ theorem vp_multinomial_le (hp : p.Prime) {ι : Type} (s : Finset ι) (f : ι →
   have e' := congrArg (Nat.cast (R := ℝ)) e
   push_cast at e'
   calc
-    _ ≤ ∑ i ∈ s, defect p (f i) := by
-      simp only [defect, sum_sub_distrib, ← sum_div]
+    _ ≤ ∑ i ∈ s, OAI.NumberTheory.legendreDefect p (f i) := by
+      simp only [OAI.NumberTheory.legendreDefect, sum_sub_distrib, ← sum_div]
       have := defect_nonneg hp (∑ i ∈ s, f i)
-      rw [defect, Nat.cast_sum] at this
+      rw [OAI.NumberTheory.legendreDefect, Nat.cast_sum] at this
       linarith only [this, e']
     _ ≤ _ := by
       simpa [sum_add_distrib, ← sum_div] using sum_le_sum (s := s) (fun i _ => defect_le hp (f i) ht)

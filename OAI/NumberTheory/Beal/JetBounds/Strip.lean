@@ -13,6 +13,7 @@ public import OAI.NumberTheory.Beal.Band
 public import OAI.NumberTheory.Beal.Profile.Band
 public import OAI.NumberTheory.Beal.Profile.LogHaar
 public import OAI.NumberTheory.Beal.Profile.Radial
+public import OAI.NumberTheory.Beal.NeutralSubstitution.Denominators
 
 @[expose] public section
 noncomputable section
@@ -23,12 +24,6 @@ open Profile MeasureTheory Filter
 
 variable {p : Nat.Primes}
 variable {b : Budget p} {D D' : Band} {t r : ℝ}
-
-theorem prime_gt (p : Nat.Primes) : (1 : ℝ) < p.val := by
-  exact_mod_cast p.prop.one_lt
-
-theorem log_prime_pos (p : Nat.Primes) : 0 < Real.log p.val :=
-  Real.log_pos (prime_gt _)
 
 theorem Period.len (h : Period p D) : D.len = Real.log p.val := by
   rw [Band.len, h, mul_div_cancel_right₀ _ D.pos.ne']
@@ -291,7 +286,7 @@ theorem cut_le (g : Strip b) (D : Band) : g.cut D ≤ g := by
 def Simple (g : Strip b) : Prop := ∃ D, Period p D ∧ g.On D
 
 def period (p : Nat.Primes) (l : ℝ) (hl : 0 < l) : Band :=
-  ⟨l, p.val*l, hl, lt_mul_of_one_lt_left hl (prime_gt _)⟩
+  ⟨l, p.val*l, hl, lt_mul_of_one_lt_left hl (NeutralSubstitution.prime_one_lt _)⟩
 
 theorem On.simple (h : g.On D) (hD : D.hi ≤ p.val * D.lo) : g.Simple :=
   ⟨period p _ D.pos, rfl, h.mono (by exact Band.le_iff.mpr ⟨le_rfl, hD⟩)⟩
@@ -302,7 +297,7 @@ theorem induction_simple {motive : Strip b → Prop}
     (step : ∀ f g, Disjoint f g → motive f → motive g → motive (f ⊔ g))
     (g : Strip b) : motive g := by
   obtain ⟨D, hg⟩ := g.exists_on
-  obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt (D.hi / D.lo) (prime_gt p)
+  obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt (D.hi / D.lo) (NeutralSubstitution.prime_one_lt p)
   rw [div_lt_iff₀ D.pos] at hn
   induction n generalizing D g with
   | zero =>

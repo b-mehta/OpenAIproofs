@@ -1,9 +1,385 @@
 module
 
-public import OAI.NumberTheory.Transcendence.Geo.Resolution.SceneBorder
-public import OAI.NumberTheory.Transcendence.Geo.Resolution.Run
+public import OAI.NumberTheory.Transcendence.Geo.Resolution.Scene
+import OAI.NumberTheory.Transcendence.Geo.Resolution.Algorithm
+public import OAI.NumberTheory.Transcendence.Geo.Smooth.SNCDefs
+import OAI.NumberTheory.Transcendence.Geo.Smooth.Closed
 public import OAI.NumberTheory.Transcendence.Geo.Blowup.Projective
 import OAI.NumberTheory.Transcendence.Geo.Proj.Projective
+
+section
+-- merged from OAI.NumberTheory.Transcendence.Geo.Resolution.Run
+
+/-!
+# Principalization and its gentle variant
+
+Existence of a finite sequence of smooth blowups principalizing a
+given ideal sheaf compatibly with a border, over any characteristic
+zero field. Each step divides the controlled ideal by the exceptional
+ideal once; the end condition says that only exceptional factors remain.
+
+In the gentle variant we leave points alone wherever one element of
+the ideal would already give a smooth divisor transverse to the border;
+at the end this holds everywhere.
+
+The centers have an auxiliary property in either variant. Away
+from the border, if the algorithm hits a point where the ideal
+already defines a smooth subscheme, the center must agree with
+this subscheme there.
+-/
+
+@[expose] public section
+noncomputable section
+
+namespace OAI.NumberTheory.Transcendence.Resolution
+
+variable {k : Type} [Field k] [CharZero k]
+
+open AlgebraicGeometry CategoryTheory Scheme IdealSheafData
+
+variable {X Y : Scene k} {gentle : Prop} {I : X.X.IdealSheafData}
+
+/-- Point where no more steps are necessary. -/
+def Scene.Good (X : Scene k) (gentle : Prop) (I : X.X.IdealSheafData) (x : X.X) : Prop :=
+  I.stalk x = ⊤ ∨
+    (gentle ∧ ∃ t : (X.place x).A, t ∈ I.stalk x ∧ Meets (X.border x) ∅ (van t) 1)
+
+lemma Scene.good_normal (x : X.X) :
+    X.Good False I x ↔ I.stalk x = ⊤ := by simp [Good]
+
+namespace Step
+
+variable (s : Step X Y)
+
+/-- The exceptional ideal. -/
+def exceptional : Y.X.IdealSheafData := s.C.comap s.f
+
+/-- Controlled transform with marking one. -/
+def transform (I : X.X.IdealSheafData) : Y.X.IdealSheafData :=
+  (I.comap s.f).quotBy s.exceptional
+
+lemma exceptional_stalk (y : Y.X) :
+    s.exceptional.stalk y = (s.move y).E := stalk_comap ..
+
+lemma exceptional_wall : Y.wall X.n = s.exceptional := by
+  rw [s.walls, Scene.newWall, ite_eq_left rfl]
+  rfl
+
+lemma transform_stalk (I : X.X.IdealSheafData) (y : Y.X) :
+    (s.transform I).stalk y = (s.move y).strict (I.stalk (s.f y)) := by
+  rw [transform, stalk_quotBy _ s.exceptional.fg, stalk_comap, exceptional_stalk]
+  rfl
+
+structure Suitable (gentle : Prop) (I : X.X.IdealSheafData) : Prop where
+  le : I ≤ s.C
+  avoids : ∀ x, X.Good gentle I x → s.C.stalk x = ⊤
+  shield : ∀ x, s.C.stalk x ≠ ⊤ → (X.border x).Bare →
+    Neat (P := X.place x) (I.stalk x) → s.C.stalk x = I.stalk x
+
+end Step
+
+/-- There is a finite run ending in the good condition everywhere. -/
+inductive Run (gentle : Prop) : (X : Scene k) → X.X.IdealSheafData → Prop
+  | finish {X : Scene k} {I : X.X.IdealSheafData}
+      (h : ∀ x, X.Good gentle I x) : Run gentle X I
+  | step {X Y : Scene k} {I : X.X.IdealSheafData}
+      (s : Step X Y) (h : s.Suitable gentle I)
+      (rest : Run gentle Y (s.transform I)) : Run gentle X I
+
+section
+
+private def start (I : X.X.IdealSheafData) : Sys X 1 :=
+  fun x => ⟨⊥, I.stalk x, bot_le⟩
+
+private lemma good (x : X.X) :
+    X.Good gentle I x ↔ ¬ (start I x).Bad (X.border x) gentle := by
+  have fit : Fits (X.border x) ∅ (start I x).H 0 := fits_bot
+  constructor
+  · rintro (e|⟨g,t,ht,h⟩)
+    · exact fun bad => bad.1.proper_I e
+    · exact Problem.Contact.not_bad
+        ⟨t,ht,by change Meets _ _ (⊥ ⊔ _) _; rw [bot_sup_eq]; exact h⟩ fit g rfl
+  · intro hn
+    by_cases e : I.stalk x = ⊤
+    · exact .inl e
+    have hit : (start I x).Hit :=
+      ((start I x).accept_one_iff).mpr (le_m e)
+    have g : gentle := by_contra fun hg => hn ⟨hit, fun H => (hg H).elim⟩
+    obtain ⟨t,ht,h⟩ := Problem.contact_of_not_bad fit hn
+    exact .inr ⟨g,t,ht,by rw [← bot_sup_eq (van t)]; exact h⟩
+
+private lemma start_turn (s : Step X Y) (I : X.X.IdealSheafData) (y : Y.X) :
+    (start I (s.f y)).turn (s.move y) = start (s.transform I) y := by
+  refine Problem.ext (s.move y).strict_bot ?_
+  change (s.move y).ctrl ⊥ 1 (I.stalk (s.f y)) = (s.transform I).stalk y
+  unfold Move.ctrl
+  rw [s.transform_stalk, (s.move y).strict_bot, bot_sup_eq, pow_one]
+  rfl
+
+private lemma of_solved {L : Family X 1} (solve : L.Solved gentle)
+    (hL : ∀ x, L.has x (start I x)) :
+    Run gentle X I := by
+  induction solve with
+  | finish done => exact .finish (fun x => (good x).mpr (done _ _ (hL x)))
+  | step s ok _ ih =>
+    refine .step s ⟨?_,?_,?_⟩ (ih (fun y => ⟨_,hL _,start_turn s _ y⟩))
+    · exact (le_iff_stalk ..).mpr fun x => (ok _ _ (hL x)).accept.sub
+    · exact fun x g => by_contra fun ne =>
+        (good x).mp g ((ok _ _ (hL x)).bad ne)
+    · exact fun x ne hb hn => (ok _ _ (hL x)).shield hb ne _
+        ⟨hn,bot_le,(fil_one bot_le).symm⟩
+
+end
+
+/-- The principalization algorithm (`gentle := False`) and
+the variant used for extending horizontal borders (`gentle := True`). -/
+theorem Scene.run (X : Scene k) (gentle : Prop) (I : X.X.IdealSheafData) :
+    Run gentle X I := by
+  let L : Family X 1 := ⟨fun x p => p = start I x⟩
+  have v : L.Valid ∅ 0 := by
+    refine ⟨Finset.empty_subset _, ?_, ?_, ?_⟩
+    · rintro x _ rfl; exact fits_bot
+    · rintro x _ _ rfl rfl; rfl
+    · intro x
+      exact ⟨start I, Filter.Eventually.of_forall (fun _ => rfl),
+        Spread.bot, Spread.stalk I⟩
+  exact of_solved (v.solved (fun _ => rfl)) (fun _ => rfl)
+
+end OAI.NumberTheory.Transcendence.Resolution
+end
+end
+
+end
+
+section
+-- merged from OAI.NumberTheory.Transcendence.Geo.Resolution.SceneBorder
+
+/-!
+# Bridge from scenes to strict normal crossings
+-/
+
+@[expose] public section
+noncomputable section
+
+namespace OAI.NumberTheory.Transcendence.Resolution
+
+variable {k : Type} [Field k] [CharZero k]
+
+open AlgebraicGeometry CategoryTheory Scheme IdealSheafData
+
+section
+
+variable {X Y : Scheme.{0}} {f : X ⟶ Sp k} {i : Y ⟶ X} {y : Y} {c d : ℕ}
+
+lemma map_top_iff {R S : Type} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S]
+    {φ : R →+* S} [IsLocalHom φ] {I : Ideal R} :
+    I.map φ = ⊤ ↔ I = ⊤ := by
+  refine ⟨fun e => by_contra fun ne => ?_, fun e => by rw [e, Ideal.map_top]⟩
+  apply (IsLocalRing.maximalIdeal.isMaximal S).ne_top
+  apply top_unique
+  rw [← e, Ideal.map_le_iff_le_comap]
+  intro x hx
+  exact fun u => IsLocalRing.le_maximalIdeal ne hx ((isUnit_map_iff φ x).mp u)
+
+abbrev CleanAt {x : X} (hx : f.SmoothAt x) (I : Ideal (X.Os x)) (c : ℕ) :=
+  Clean (P := site hx) I c
+
+lemma clean_of_open [IsOpenImmersion i] {g : Y ⟶ Sp k} (e : i ≫ f = g)
+    {I : Ideal (X.Os (i y))} {hx : f.SmoothAt (i y)} {hy : g.SmoothAt y}
+    (h : CleanAt hy (I.map (i.mapOs y)) c) :
+    CleanAt hx I c := by
+  subst g
+  intro ne
+  have ne' : I.map (i.mapOs y) ≠ ⊤ := fun e => ne (map_top_iff.mp e)
+  obtain ⟨t,ht,eq⟩ := h ne'
+  have b := i.bijective_mapOs_flat y
+  choose z hz using fun j => b.surjective (t j)
+  obtain rfl : i.mapOs y ∘ z = t := funext hz
+  have hn : f.Coord (i y) z := (Hom.coord_iff_open i y z).mpr ht
+  refine ⟨z,hn,?_⟩
+  have e' : (gen z).map (i.mapOs y) = I.map (i.mapOs y) := (map_gen ..).trans eq
+  exact (Ideal.comap_map_of_bijective _ b).symm.trans
+    ((congrArg (Ideal.comap _) e').trans (Ideal.comap_map_of_bijective _ b))
+
+lemma neat_ker [Smooth f] (i : Y ⟶ X) [IsClosedImmersion i] [Smooth (i ≫ f)] (x : X) :
+    Neat (P := site (f.smoothAt x)) (i.ker.stalk x) := by
+  have h : f.SmoothIdeal i.ker :=
+    Hom.smoothIdeal_ker_iff.mpr ⟨inferInstance,fun _ => f.smoothAt _⟩
+  by_cases e : i.ker.stalk x = ⊤
+  · rw [e]; exact neat_top
+  obtain ⟨_,_,z,hz,eq⟩ := h.coord x ((mem_support_iff_stalk_ne_top _).mpr e)
+  rw [eq]
+  have h' : (site (f.smoothAt x)).Coord z := hz
+  exact h'.clean.neat
+
+lemma clean_closed [IsClosedImmersion i] [LocallyOfFinitePresentation i]
+    {hx : f.SmoothAt (i y)} {hy : (i ≫ f).SmoothAt y}
+    {I : Ideal (X.Os (i y))} (ne : i.ker.stalk (i y) ≠ ⊤)
+    (hc : CleanAt hx (i.ker.stalk (i y)) c)
+    (h : CleanAt hx I d)
+    (ht : CleanAt hx (i.ker.stalk (i y) ⊔ I) (c+d)) :
+    CleanAt hy (I.map (i.mapOs y)) d := by
+  by_cases e : I = ⊤
+  · rw [e, Ideal.map_top]; exact clean_top
+  obtain ⟨z,_,hz⟩ := hc ne
+  obtain ⟨w,_,hw⟩ := h e
+  have hz' := ht.coord (sup_proper ne e) (z := Sum.elim z w)
+    (by rw [gen_elim, hz, hw]; rfl) (by simp)
+  have hu : f.Coord (i y) (Sum.elim z w) := hz'
+  have hv : (site hy).Coord (i.mapOs y ∘ w) :=
+    hu.closed_sum (i.fpAt y) hz.symm
+  change gen (R := X.Os (i y)) w = I at hw
+  erw [← hw, map_gen]
+  exact hv.clean_fin
+
+variable {ι κ : Type} {D : ι → X.IdealSheafData}
+
+lemma clean_snc {x : X} {hx : f.SmoothAt x} [Finite κ]
+    (h : f.SNC D) {e : κ → ι} (he : Function.Injective e) :
+    CleanAt hx (⨆ i, (D (e i)).stalk x) (Nat.card κ) := by
+  rw [← stalk_iSup]
+  by_cases eq : (⨆ i, D (e i)).stalk x = ⊤
+  · rw [eq]; exact clean_top
+  obtain ⟨t,ht,_,eq⟩ := (h.sncAt x).exists_coord_range he
+    ((mem_support_iff_stalk_ne_top _).mpr eq)
+  rw [eq]
+  exact Place.Coord.clean (P := site hx) (z := t) ht
+
+end
+
+lemma gen_eq_iSup_van {R ι : Type} [CommRing R] (z : ι → R) :
+    gen z = ⨆ i, van (z i) := by
+  apply eq_of_forall_ge_iff
+  intro I
+  simp_rw [gen_le, iSup_le_iff, van_le]
+
+namespace Scene
+
+variable {X : Scene k} {ι : Type}
+
+lemma cleanAt (X : Scene k) (x : X.X) (T : Finset ℕ) :
+    CleanAt (X.π.smoothAt x) (T.sup fun i => (X.wall i).stalk x) T.card :=
+  X.clean x T
+
+lemma clean_range (X : Scene k) (x : X.X) [Finite ι]
+    {e : ι → ℕ} (he : Function.Injective e) :
+    CleanAt (X.π.smoothAt x) (⨆ i, (X.wall (e i)).stalk x) (Nat.card ι) := by
+  let := Fintype.ofFinite ι
+  have h := X.cleanAt x (Finset.univ.image e)
+  rw [Finset.sup_image, Finset.card_image_of_injective _ he] at h
+  simpa [Finset.sup_eq_iSup, Nat.card_eq_fintype_card] using h
+
+lemma snc (X : Scene k) [Finite ι] {e : ι → ℕ} (he : Function.Injective e) :
+    X.π.SNC (X.wall ∘ e) := by
+  refine ⟨inferInstance,inferInstance,fun _ => fg _,fun x => ?_⟩
+  let a : Hom.active x (X.wall ∘ e) → ℕ := e ∘ Subtype.val
+  have h := X.clean_range x (show Function.Injective a from he.comp Subtype.val_injective)
+  have ne : (⨆ i, (X.wall (a i)).stalk x) ≠ ⊤ := by
+    apply (le_m_iff (P := X.place x)).mp
+    exact iSup_le fun i => le_m ((mem_support_iff_stalk_ne_top _).mp i.property)
+  have gen' (i) : ∃ t : X.X.Os x, van t = (X.wall (a i)).stalk x :=
+    ((X.border x).clean_wall (a i)).exists_generator
+  choose t ht using gen'
+  have eq : gen t = (⨆ i, (X.wall (a i)).stalk x) :=
+    (gen_eq_iSup_van t).trans (iSup_congr ht)
+  exact ⟨t,h.coord ne eq rfl,fun i => (ht i).symm⟩
+
+variable {C : X.X.IdealSheafData}
+
+namespace Center
+
+lemma smooth (h : X.Center ∅ C) : Smooth (C.subschemeι ≫ X.π) :=
+  (Hom.smoothIdeal_iff.mp h.smoothIdeal).1
+
+lemma clean (h : X.Center ∅ C) (z : C.subscheme)
+    (hz : (C.subschemeι ≫ X.π).SmoothAt z) (T : Finset ℕ) :
+    CleanAt hz (T.sup fun i => ((X.wall i).comap C.subschemeι).stalk z) T.card := by
+  obtain ⟨c,hc⟩ := h (C.subschemeι z)
+  have := C.fg_iff_fp.mp C.fg
+  have mem : C.subschemeι z ∈ (C.support : Set X.X) := by
+    rw [← C.range_subschemeι]
+    exact Set.mem_range_self _
+  have hT := X.cleanAt (C.subschemeι z) T
+  simp_rw [Finset.sup_eq_iSup, stalk_comap, ← Ideal.map_iSup, ← Finset.sup_eq_iSup]
+  apply clean_closed (c := c) (h := hT)
+  · rw [C.ker_subschemeι]
+    exact (mem_support_iff_stalk_ne_top _).mp mem
+  · rw [C.ker_subschemeι]; exact hc.clean
+  · rw [C.ker_subschemeι]; exact hc.meets T (by simp)
+
+/-- The induced scene on a transverse center. -/
+def scene (h : X.Center ∅ C) : Scene k where
+  X := C.subscheme
+  π := C.subschemeι ≫ X.π
+  smooth := h.smooth
+  compact := QuasiCompact.compactSpace_of_compactSpace C.subschemeι
+  n := X.n
+  wall i := (X.wall i).comap C.subschemeι
+  past z i hi := by rw [stalk_comap, X.past _ i hi, Ideal.map_top]
+  clean z T := h.clean z _ T
+
+lemma bare_scene (h : X.Center ∅ C) (z : C.subscheme) :
+    (h.scene.border z).Bare ↔ (X.border (C.subschemeι z)).Bare := by
+  change (∀ i, ((X.wall i).comap C.subschemeι).stalk z = ⊤) ↔ _
+  simp only [stalk_comap, map_top_iff]
+  rfl
+
+end Center
+
+/-- The condition for adding a new label. -/
+def CanAdd (X : Scene k) (K : X.X.IdealSheafData) : Prop :=
+  ∀ x, Meets (X.border x) ∅ (K.stalk x) 1
+
+def more (X : Scene k) (K : X.X.IdealSheafData) (i : ℕ) : X.X.IdealSheafData :=
+  if i = X.n then K else X.wall i
+
+variable {K : X.X.IdealSheafData}
+
+lemma CanAdd.clean (h : X.CanAdd K) (x : X.X) (T : Finset ℕ) :
+    CleanAt (X.π.smoothAt x) (T.sup fun i => (X.more K i).stalk x) T.card := by
+  have eq {T : Finset ℕ} (hn : X.n ∉ T) :
+      (T.sup fun i => (X.more K i).stalk x) = T.sup fun i => (X.wall i).stalk x :=
+    Finset.sup_congr rfl fun i hi => by
+      rw [more, ite_eq_right (show i ≠ X.n from fun e => hn (e ▸ hi))]
+  by_cases hn : X.n ∈ T
+  · rw [← Finset.insert_erase hn, Finset.sup_insert, eq (Finset.notMem_erase _ _),
+      Finset.card_insert_of_notMem (Finset.notMem_erase _ _), add_comm _ 1, more, ite_eq_left rfl]
+    exact h x _ (by simp)
+  · rw [eq hn]; exact X.cleanAt x T
+
+def CanAdd.scene (h : X.CanAdd K) : Scene k where
+  X := X.X
+  π := X.π
+  n := X.n + 1
+  wall := X.more K
+  past x i hi := by rw [more, ite_eq_right (by omega)]; exact X.past x i (by omega)
+  clean x T := h.clean x T
+
+def trivialBorder {B : Scheme.{0}} [CompactSpace B] (f : B ⟶ Sp k) [Smooth f] :
+    Scene k where
+  X := B
+  π := f
+  n := 0
+  wall _ := ⊤
+  past _ _ _ := stalk_top _
+  clean x T := by
+    change CleanAt (f.smoothAt x)
+      (T.sup fun _ => (⊤ : B.IdealSheafData).stalk x) _
+    rcases T.eq_empty_or_nonempty with rfl|hne
+    · exact clean_bot
+    · rw [Finset.sup_const hne, stalk_top]
+      exact clean_top
+
+lemma bare_trivialBorder {B : Scheme.{0}} [CompactSpace B] (f : B ⟶ Sp k) [Smooth f] (x : B) :
+    ((trivialBorder f).border x).Bare := fun _ => stalk_top _
+
+end Scene
+
+end OAI.NumberTheory.Transcendence.Resolution
+end
+end
+
+end
 
 /-!
 # Keeping track of the interior

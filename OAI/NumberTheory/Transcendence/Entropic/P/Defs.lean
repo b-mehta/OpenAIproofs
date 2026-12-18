@@ -1,7 +1,9 @@
 module
 
-public import OAI.NumberTheory.Transcendence.MixedTate.Interpolation.Law
+public import Mathlib.Geometry.Convex.ConvexSpace.Module
+public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import OAI.NumberTheory.Transcendence.MixedTate.Interpolation.Law
 
 /-!
 # Finite Shannon entropy

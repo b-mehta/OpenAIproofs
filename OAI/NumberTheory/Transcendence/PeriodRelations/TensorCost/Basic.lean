@@ -35,10 +35,6 @@ def halfPerimeter (K : Set Plane) : ℝ :=
 def Δ (S : Finset Plane) : ℝ :=
   halfPerimeter (convexHull ℝ (S : Set Plane))
 
-/-- Leg layout for an agreement tensor. -/
-abbrev broadcast (S : Finset Plane) (A : Type) :=
-  Layout.shared (fun x : S => (x : Plane)) A
-
 def readable {X A : Type} (L : Layout Plane X) (t : X → ℂ) (f : X → A)
     (S : Finset Plane) : Prop :=
   ∀ s ∈ S, ∀ x y, t x ≠ 0 → t y ≠ 0 → L.rel s x y → f x = f y

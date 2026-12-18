@@ -1,12 +1,40 @@
 module
 
+public import OAI.NumberTheory.Transcendence.Geo.ModSh.Exterior
+public import OAI.NumberTheory.Transcendence.Geo.ModSh.VB
+public import OAI.NumberTheory.Transcendence.Geo.Proj.LineScheme
 public import OAI.NumberTheory.Vojta.Geometry.Logarithmic.BoundaryLine
-public import OAI.NumberTheory.Vojta.Geometry.Logarithmic.DeterminantLine
 public import OAI.NumberTheory.Transcendence.Geo.Log.LogSch
 public import OAI.NumberTheory.Transcendence.Geo.Log.FormsSh
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import Mathlib.RingTheory.Etale.Basic
 public import Mathlib.RingTheory.RingHom.Smooth
+
+section
+-- merged from OAI.NumberTheory.Vojta.Geometry.Logarithmic.DeterminantLine
+
+/-! # Determinant line -/
+
+@[expose] public section
+noncomputable section
+
+open AlgebraicGeometry
+
+namespace OAI.NumberTheory.Transcendence.ModSh
+
+variable {X : Scheme.{0}}
+
+/-- A line bundle representing the top exterior power, for a vector bundle
+of constant rank. (Arbitrary if the hypothesis isn't met.) -/
+def detLine (M : ModSh X.𝒪) : X.Line :=
+  Classical.epsilon fun L => ∀ n, M.VBOfRank n →
+    Nonempty ((M.exterior n).Equiv L.toMod)
+
+end OAI.NumberTheory.Transcendence.ModSh
+end
+end
+
+end
 
 @[expose] public section
 noncomputable section

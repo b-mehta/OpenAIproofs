@@ -1,7 +1,14 @@
 module
 
-public import OAI.NumberTheory.Transcendence.Tensor.SensorTwo.FlatSpec
+public import OAI.NumberTheory.Transcendence.Tensor.Price
+public import Mathlib.Algebra.MvPolynomial.Degrees
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.Tactic.DeriveFintype
+public import OAI.NumberTheory.Transcendence.Arith.Adelic.Defs
+public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
+public import OAI.NumberTheory.Transcendence.Tensor.SensorTwo.FlatSpec
 
 /-!
 # Ordinary flat prices for arithmetic transfer in EP

@@ -223,7 +223,7 @@ theorem mass (hd : 0 < d) (k : ℕ) (m : ℕ → ℕ) (hm : Function.Injective m
 
 end Euler
 
-theorem windows : Windows := by
+public theorem windows : Windows := by
   intro E _ D
   obtain ⟨F,B,hm,hdF,hgood⟩ := support E
   obtain ⟨d,k,m,hd,hi,hvals⟩ := values F hm hdF
@@ -293,7 +293,5 @@ theorem windows : Windows := by
 end OAI.NumberTheory.Transcendence.Exponential.Probe.PrimeArgument
 
 namespace OAI.NumberTheory.Transcendence.Exponential.Probe
-
-public theorem Windows.assemblyStep : Windows := PrimeArgument.windows
 
 end OAI.NumberTheory.Transcendence.Exponential.Probe

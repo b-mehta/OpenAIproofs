@@ -1,5 +1,7 @@
 module
 
+public import OAI.NumberTheory.Transcendence.Schanuel.CAT.Basic
+public import Mathlib.Analysis.SpecificLimits.Basic
 public import OAI.NumberTheory.Transcendence.Schanuel.ShiftedLattice.Metric
 public import OAI.NumberTheory.Transcendence.Schanuel.CAT.Midpoints
 

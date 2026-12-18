@@ -1,8 +1,10 @@
 module
 
-public import OAI.NumberTheory.Transcendence.Groups.RSys.RegularBlock
+public import OAI.NumberTheory.Transcendence.Groups.RSys.Block
+public import OAI.NumberTheory.Transcendence.Groups.Affine.Regular
 import OAI.NumberTheory.Transcendence.Groups.Group.Basic
 import OAI.NumberTheory.Transcendence.Groups.Affine.Null
+public import OAI.NumberTheory.Transcendence.Groups.RSys.RegularBlock
 
 /-! Simultaneous Kummer matrices. -/
 

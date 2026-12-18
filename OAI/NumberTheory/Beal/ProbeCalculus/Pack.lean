@@ -6,12 +6,10 @@ import all OAI.NumberTheory.Beal.ProbeCalculus.TensorAction
 public import OAI.NumberTheory.Beal.Asymptotic
 public import OAI.NumberTheory.Beal.Asymptotic.Iteration
 import OAI.NumberTheory.Beal.Cone
-public import OAI.NumberTheory.Beal.Cone.Body
+public import OAI.NumberTheory.Beal.Cone.AtSite
 public import OAI.NumberTheory.Beal.Cone.Environment
 public import OAI.NumberTheory.Beal.Cone.Sector
-import OAI.NumberTheory.Beal.ProbeCalculus.ProbePack
 import OAI.NumberTheory.Beal.ProbeCalculus.ReadBridge
-import OAI.NumberTheory.Beal.ProbeCalculus.ReadPack
 public import OAI.NumberTheory.Beal.ProbeCalculus.Series
 public import OAI.NumberTheory.Transcendence.Tensor.Price
 

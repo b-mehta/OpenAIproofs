@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import OAI.NumberTheory.Transcendence.Schanuel.MovingFlags.Profile
 public import OAI.NumberTheory.Transcendence.Groups.WeightedBasis
 

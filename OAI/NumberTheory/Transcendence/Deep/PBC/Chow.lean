@@ -1,9 +1,12 @@
 module
-public import OAI.NumberTheory.Transcendence.Deep.ProjectiveLine.Line
+
+public import OAI.NumberTheory.Transcendence.Geo.Proj.Chart
+public import OAI.NumberTheory.Transcendence.Deep.ProjectiveLine.Global
 import OAI.NumberTheory.Transcendence.Geo.Proj.Projective
 public import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 import OAI.NumberTheory.Transcendence.Geo.Point.Density
 import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
+public import OAI.NumberTheory.Transcendence.Deep.ProjectiveLine.Line
 
 /-!
 # A Chow lemma

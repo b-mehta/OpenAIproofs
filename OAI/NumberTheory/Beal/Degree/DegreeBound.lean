@@ -7,13 +7,10 @@ public import OAI.NumberTheory.Beal.Asymptotic
 public import OAI.Combinatorics.WeakComposition
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import OAI.NumberTheory.Beal.Cone.AtSite
-public import OAI.NumberTheory.Beal.Cone.Body
 public import OAI.NumberTheory.Beal.Cone.Environment
 public import OAI.NumberTheory.Beal.Cone.Leg
 public import OAI.NumberTheory.Beal.Cone.PriceModel
 public import OAI.NumberTheory.Beal.Cone.Sector
-public import OAI.NumberTheory.Beal.Cone.Separation
-public import OAI.NumberTheory.Beal.Cone.Tap
 public import OAI.NumberTheory.Transcendence.Tensor.Price
 
 @[expose] public section

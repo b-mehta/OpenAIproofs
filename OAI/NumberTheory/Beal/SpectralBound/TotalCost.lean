@@ -12,9 +12,6 @@ public import OAI.NumberTheory.Beal.Packet
 public import OAI.NumberTheory.Beal.Rate
 public import OAI.NumberTheory.Beal.Spectral
 public import OAI.NumberTheory.Beal.SpectralBound.Comparison
-public import OAI.NumberTheory.Beal.SpectralBound.MarkerError
-public import OAI.NumberTheory.Beal.SpectralBound.PrimeErrors
-public import OAI.NumberTheory.Beal.SpectralBound.Test
 public import OAI.NumberTheory.Beal.WeightedSum
 public import OAI.NumberTheory.Beal.WindowPrice.Test
 public import OAI.NumberTheory.Beal.WindowPrice.TestPrice

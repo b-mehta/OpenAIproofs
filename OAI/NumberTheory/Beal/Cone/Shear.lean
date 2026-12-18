@@ -1,16 +1,13 @@
 module
 public import OAI.NumberTheory.Beal.Cone.Limit
 import OAI.NumberTheory.Transcendence.Tensor.Flat.Geometry
-public import OAI.NumberTheory.Beal.Cone.Body
+public import OAI.NumberTheory.Beal.Cone.AtSite
 public import OAI.NumberTheory.Beal.Cone.Environment
-public import OAI.NumberTheory.Beal.Cone.Hold
-public import OAI.NumberTheory.Beal.Cone.Mix
+public import OAI.NumberTheory.Beal.Cone.Back
 public import OAI.NumberTheory.Beal.Cone.Ordinary
 public import OAI.NumberTheory.Beal.Cone.Price
 public import OAI.NumberTheory.Beal.Cone.PriceModel
 public import OAI.NumberTheory.Beal.Cone.Sector
-public import OAI.NumberTheory.Beal.Cone.Separation
-public import OAI.NumberTheory.Beal.Cone.Tap
 public import OAI.NumberTheory.Transcendence.Tensor.Flat.Defs
 public import OAI.NumberTheory.Transcendence.Tensor.Price
 

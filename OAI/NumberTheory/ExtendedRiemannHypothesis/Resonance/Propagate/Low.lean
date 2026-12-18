@@ -8,6 +8,7 @@ import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Seed.RigidSupport
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Derived
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Read.Polytope
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Transfer.SpectralAlgebra
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Upgrade.Merge
 
 /-!
 # Low digit propagation
@@ -157,12 +158,6 @@ private def peeling {p : Params Q.q} (w : Window p) {W : View Plane E} (hw : V �
 
 end Peel
 
-private lemma coord_axis (P : Momentum) : P.coord axis = P.s := by
-  have : axis = EuclideanSpace.single 0 1 := by
-    ext i
-    fin_cases i <;> simp
-  exact congrArg P.coord this
-
 /-- Both low-digit propagation conclusions. -/
 public theorem lowPropagation : LowPropagation where
   tag {K _ _ Q _ s p E V n setup o} ho hk hB lows hx hv hS k _ A t ht γ i P hP := by
@@ -174,7 +169,7 @@ public theorem lowPropagation : LowPropagation where
       rw [Nat.cast_one, div_one] at hf
       apply ht.low l hs
       · exact hS l _ (lowWindow_low p s hB t.mem hf)
-      · rw [Low.dest, P'.coord_smul, coord_axis, hs, hv, ← EReal.coe_mul]
+      · rw [Low.dest, P'.coord_smul, Clock.Upgrade.coord_axis, hs, hv, ← EReal.coe_mul]
         exact EReal.coe_lt_coe_iff.mpr (lt_of_lt_of_le (by norm_num) (lowWindow_dest p hf))
     -- Propagate to output.
     have h := T.propagate ho.derived le_rfl hY i

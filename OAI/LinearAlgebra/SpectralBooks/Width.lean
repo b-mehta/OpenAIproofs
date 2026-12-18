@@ -1,9 +1,11 @@
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Probability.Distributions.Gaussian.Fernique
-import Mathlib.Probability.Distributions.Gaussian.Multivariate
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Probability.Distributions.Gaussian.Fernique
+public import Mathlib.Probability.Distributions.Gaussian.Multivariate
+public import Mathlib.Tactic.Linarith
 
 /-!
 # Mean width of a finite Euclidean configuration
@@ -11,6 +13,8 @@ import Mathlib.Tactic.Linarith
 We use the Gaussian normalization of the manuscript. The first variation when a
 site leaves the origin is an integral over the directions supported at the origin.
 -/
+
+@[expose] public section
 
 namespace OAI
 namespace LinearAlgebra

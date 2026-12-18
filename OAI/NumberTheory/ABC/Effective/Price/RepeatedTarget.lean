@@ -7,7 +7,6 @@ import OAI.NumberTheory.ABC.Effective.Primes
 import OAI.NumberTheory.ABC.Cost.Main
 import OAI.NumberTheory.ABC.Cost.FinalNumbers
 import OAI.NumberTheory.ABC.Cost.StackBoundApply
-import OAI.NumberTheory.ABC.Cost.MarkedResult
 import OAI.NumberTheory.ABC.ScaleBounds
 
 namespace OAI.NumberTheory.ABC.Effective.Price

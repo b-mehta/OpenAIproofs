@@ -2,6 +2,7 @@ module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.Holonomy.Galois
 public import OAI.NumberTheory.Transcendence.Schanuel.Holonomy.Moment
+public import OAI.NumberTheory.Transcendence.Schanuel.Flags.Quotient
 
 /-!
 # Arithmetic action on moments
@@ -31,7 +32,7 @@ theorem wind₂_of (g : Loop p) : wind₂ p (.of g.toPath) = (wind g : ℤ_[2]) 
   rw [wind₂, proBet_of, bet_single _ le_rfl]
 
 theorem proBet_short (h : 1 ≤ n) (a) :
-    (proBet p n a).coeff (short h) = wind₂ p a := by
+    (proBet p n a).coeff (Flags.letter h) = wind₂ p a := by
   symm
   have le : Bound.fin 1 ≤ .fin n := by simpa
   rw [wind₂, proBet, ← p.basis.trunc_proBetti le, Series.trunc_apply _ _ (by simp)]
@@ -51,10 +52,10 @@ theorem wind₂_gal {a a'} (h : (amid u v a).GalRel σ (amid u' v' a')) :
 /-- First column, simple row. -/
 theorem gal1_short_empty [ProGalois] (hu : Dot.Rel σ u u') (hv : Dot.Rel σ v v')
     (hn : 1 ≤ n) :
-    (gal1 n σ u v u' v').val (short hn) emptyW =
+    (gal1 n σ u v u' v').val (Flags.letter hn) emptyW =
       shift σ (v.log - u.log) (v'.log - u'.log) := by
   obtain ⟨a',h⟩ := exists_gal_amid hu hv (.of (1 : Loop p).toPath)
-  have e := congrFun (gal1_proBet n h) (short hn)
+  have e := congrFun (gal1_proBet n h) (Flags.letter hn)
   rw [proBet_of, map_one, one_coeff, mulVec_single_one, proBet_short, wind₂_gal h,
     wind₂_of, wind_one, Int.cast_zero, mul_zero, zero_add] at e
   exact e

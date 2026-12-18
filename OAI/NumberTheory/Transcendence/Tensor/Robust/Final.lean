@@ -1,9 +1,577 @@
 module
 
+public import OAI.NumberTheory.Transcendence.Tensor.Robust.BlockSpec
+public import OAI.NumberTheory.Transcendence.Tensor.Robust.AmplifierSpec
+public import OAI.NumberTheory.Transcendence.Tensor.Robust.Labels
 public import OAI.NumberTheory.Transcendence.Tensor.Price.Width
 public import OAI.NumberTheory.Transcendence.Tensor.Robust.TargetPrice
 public import OAI.NumberTheory.Transcendence.Tensor.Robust.Grid
-public import OAI.NumberTheory.Transcendence.Tensor.Robust.AmplifyPrice
+public import OAI.NumberTheory.Transcendence.Tensor.Robust.Table
+
+section
+-- merged from OAI.NumberTheory.Transcendence.Tensor.Robust.TablePush
+
+/-!
+# Pushing tables through routing kernels
+
+The delicate point is control of the archimedean error.
+Before routing, we ask that each row sum satisfy a stronger,
+ℓ¹-like bound. The index can be grouped in fibers of confusable
+inputs, with a norm majorant for each fiber; then the ℓ¹ cost is
+only charged over fibers. This hypothesis is preserved in powers,
+and suffices for a pointwise bound after routing.
+
+We also construct the small input table for the robust price proof
+and verify these estimates (except for price, treated separately).
+-/
+
+@[expose] public section
+noncomputable section
+
+namespace OAI.NumberTheory.Transcendence.Tensor.Robust.Table
+
+variable {I J X Z : Type}
+
+/-- Stronger archimedean estimate using confusability. -/
+def Controlled [Fintype J] (T : Table I J X) (r : X → X → Prop) : Prop :=
+  ∃ (C : Type) (_ : Fintype C) (code : X → C) (w : I → C → ℝ),
+    (∀ x y, code x = code y → r x y) ∧
+    (∀ i c, 0 ≤ w i c) ∧
+    (∀ i x, ‖T.row i x‖ ≤ w i (code x)) ∧
+    ∀ i, ∑ c, w i c ≤ (2 : ℝ) ^ (-T.a i)
+
+section
+
+variable [Fintype J] {T : Table I J X} {r : X → X → Prop}
+
+theorem Controlled.power (h : T.Controlled r)
+    (K : Type) [Fintype K] [DecidableEq K] :
+    (T.power K).Controlled (fun x y => ∀ k, r (x k) (y k)) := by
+  obtain ⟨C, finC, code, w, hcode, hnonneg, hnorm, hsum⟩ := h
+  refine ⟨K → C, inferInstance, fun x k => code (x k),
+    fun i c => ∏ k, w (i k) (c k), ?_, ?_, ?_, ?_⟩
+  · exact fun _ _ he k => hcode _ _ (congrFun he k)
+  · exact fun _ _ => Finset.prod_nonneg fun _ _ => hnonneg _ _
+  · intro i x
+    rw [power_row, norm_prod]
+    exact Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun _ _ => hnorm _ _
+  · intro i
+    rw [← Fintype.prod_sum fun k c => w (i k) c]
+    simp only [Table.power, ← Finset.sum_neg_distrib,
+      Real.rpow_sum_of_pos (by norm_num : (0 : ℝ) < 2)]
+    exact Finset.prod_le_prod₀
+      (fun _ _ => Finset.sum_nonneg fun _ _ => hnonneg _ _)
+      fun _ _ => hsum _
+
+theorem Controlled.norm_sum_le (h : T.Controlled r) (i : I) (s : Finset X)
+    (hsep : ∀ x ∈ s, ∀ y ∈ s, r x y → x = y) :
+    ‖∑ x ∈ s, T.row i x‖ ≤ (2 : ℝ) ^ (-T.a i) := by
+  classical
+  obtain ⟨C, finC, code, w, hcode, hnonneg, hnorm, hsum⟩ := h
+  calc
+    _ ≤ ∑ x ∈ s, ‖T.row i x‖ := _root_.norm_sum_le _ _
+    _ ≤ ∑ x ∈ s, w i (code x) := Finset.sum_le_sum fun _ _ => hnorm _ _
+    _ = ∑ c ∈ s.image code, w i c := by
+      rw [Finset.sum_image]
+      exact fun _ hx _ hy he => hsep _ hx _ hy (hcode _ _ he)
+    _ ≤ ∑ c, w i c :=
+      Finset.sum_le_sum_of_subset_of_nonneg
+        (Finset.subset_univ _) fun _ _ _ => hnonneg _ _
+    _ ≤ _ := hsum i
+
+end
+
+section
+
+variable [Fintype X]
+
+/-- Push each tensor through a kernel. -/
+def push (T : Table I J X) (ok : X × Z → Prop) : Table I J Z where
+  z i j y := ∑ x, T.z i j x * ind (ok (x, y))
+  a := T.a
+  d := T.d
+
+variable {T : Table I J X}
+
+theorem Divisible.push (h : T.Divisible) (ok : X × Z → Prop) :
+    (T.push ok).Divisible := by
+  intro i j y
+  apply DivBy.sum
+  intro x _
+  by_cases e : ok (x, y)
+  · rw [ind_of_true e, mul_one]
+    exact h i j x
+  · rw [ind_of_false e, mul_zero]
+    exact DivBy.zero _
+
+variable [Fintype J]
+
+theorem push_row (T : Table I J X) (ok : X × Z → Prop) (i : I) (y : Z) :
+    (T.push ok).row i y = ∑ x, T.row i x * ind (ok (x, y)) := by
+  simp only [row, push, Finset.sum_mul]
+  rw [Finset.sum_comm]
+
+theorem push_total [Fintype I] (T : Table I J X) (ok : X × Z → Prop) (y : Z) :
+    (T.push ok).total y = ∑ x, T.total x * ind (ok (x, y)) := by
+  simp only [total, push_row, Finset.sum_mul]
+  rw [Finset.sum_comm]
+
+variable {L : Layout Plane X} {P : X → Prop} {r : X → X → Prop}
+  {M : Layout Plane Z} {Q : Z → Prop} {c : ℝ} {ok : X × Z → Prop}
+
+theorem Controlled.push_arch (h : T.Controlled r)
+    (hk : IsRoute L P r M Q c ok) :
+    (T.push ok).Arch := by
+  classical
+  intro i y
+  rw [push_row]
+  let s := Finset.univ.filter fun x => ok (x, y)
+  have e : ∑ x, T.row i x * ind (ok (x, y)) = ∑ x ∈ s, T.row i x := by
+    simp [ind, s, Finset.sum_filter]
+  rw [e]
+  apply h.norm_sum_le
+  exact fun _ hx _ hx' =>
+    hk.sep y (Finset.mem_filter.mp hx).2 (Finset.mem_filter.mp hx').2
+
+theorem push_total_route [Fintype I]
+    (hT : ∀ x, T.total x = ind (P x))
+    (hk : IsRoute L P r M Q c ok) (hr : ∀ x y, P x → P y → r x y)
+    (z : Z) :
+    (T.push ok).total z = ind (Q z) := by
+  rw [push_total, hk.support z, ind_exists]
+  · simp_rw [ind_and, hT]
+  · exact fun _ _ hx hy => hk.sep z hx.2 hy.2 (hr _ _ hx.1 hy.1)
+
+end
+
+/-! ## The input table
+
+Suppose the zero-one tensor `Y` differs from `Z + D` by ℓ¹ norm
+at most `2 ^ (-n)`. We split `Y` using the displayed table:
+
+| row | 0 | 1 | 2 |
+|---|---|---|---|
+| unmarked | 0 | Z | D |
+| marked | Y | -Z | -D |
+
+The marked row sum is very small. For the unmarked row we exploit
+that it is very close to the ideal support.
+-/
+
+def splitTable (Y Z D : X → ℂ) (n : ℕ) (b d : ℤ) :
+    Table Bool (Option Bool) X where
+  z
+    | false, none => 0
+    | false, some false => Z
+    | false, some true => D
+    | true, none => Y
+    | true, some false => -Z
+    | true, some true => -D
+  a
+    | false => -2
+    | true => n - 2
+  d
+    | none => 0
+    | some false => b
+    | some true => d
+
+section
+
+variable (Y Z D : X → ℂ) (n : ℕ) (b d : ℤ)
+
+theorem splitTable_marked (x : X) :
+    (splitTable Y Z D n b d).row true x = Y x - Z x - D x := by
+  rw [row, Fintype.sum_option, Fintype.sum_bool]
+  change Y x + (-D x + -Z x) = _
+  ring
+
+theorem splitTable_unmarked (x : X) :
+    (splitTable Y Z D n b d).row false x = Y x - (Y x - Z x - D x) := by
+  rw [row, Fintype.sum_option, Fintype.sum_bool]
+  change 0 + (D x + Z x) = _
+  ring
+
+theorem splitTable_total (x : X) :
+    (splitTable Y Z D n b d).total x = Y x := by
+  rw [total, Fintype.sum_bool, splitTable_marked, splitTable_unmarked]
+  ring
+
+theorem splitTable_divisible (hY : ∀ x, Y x = 0 ∨ Y x = 1)
+    (hZ : ∀ x, DivBy (Z x) b) (hD : ∀ x, DivBy (D x) d) :
+    (splitTable Y Z D n b d).Divisible := by
+  rintro (_ | _) (_ | (_ | _)) x
+  · exact DivBy.zero _
+  · exact hZ _
+  · exact hD _
+  · change DivBy (Y x) 0
+    rcases hY x with e | e
+    · rw [e]; exact DivBy.zero _
+    · rw [e]; exact DivBy.one
+  · exact (hZ x).neg
+  · exact (hD x).neg
+
+theorem splitTable_controlled [Fintype X]
+    (hY : ∀ x, Y x = 0 ∨ Y x = 1)
+    (herr : ∑ x, ‖Y x - Z x - D x‖ ≤ ((2 : ℝ) ^ n)⁻¹) :
+    (splitTable Y Z D n b d).Controlled (Confusable fun x => Y x ≠ 0) := by
+  classical
+  let δ := ((2 : ℝ) ^ n)⁻¹
+  have hδ : 0 ≤ δ := by unfold δ; positivity
+  have hδ' : δ ≤ 1 := inv_le_one_of_one_le₀ (one_le_pow₀ (by norm_num))
+  let E := fun x => Y x - Z x - D x
+  change ∑ x, ‖E x‖ ≤ δ at herr
+  have hE (x : X) : ‖E x‖ ≤ δ := le_trans
+    (Finset.single_le_sum (fun _ _ => norm_nonneg _) (Finset.mem_univ x)) herr
+  -- Collect the ideal support in a single fiber, leave all
+  -- other fibers as singletons.
+  let code (x : X) := if Y x = 0 then some x else none
+  let weight (mark : Bool) : Option X → ℝ :=
+    fun c => Option.elim c (if mark then δ else 1 + δ) (fun x => ‖E x‖)
+  refine ⟨Option X, inferInstance, code, weight, ?_, ?_, ?_, ?_⟩
+  · intro x y he
+    by_cases hx : Y x = 0 <;> by_cases hy : Y y = 0 <;> simp [code, hx, hy] at he
+    · exact .inl he
+    · exact .inr ⟨hx, hy⟩
+  · intro mark c
+    cases c with
+    | some _ => exact norm_nonneg _
+    | none =>
+      cases mark
+      · exact add_nonneg zero_le_one hδ
+      · exact hδ
+  · intro mark x
+    cases mark
+    · rw [splitTable_unmarked]
+      change ‖Y x - E x‖ ≤ _
+      dsimp only [code]
+      split
+      next hx =>
+        rw [hx, zero_sub, norm_neg]
+        exact le_rfl
+      next hx =>
+        apply (norm_sub_le _ _).trans
+        rw [(hY x).resolve_left hx, norm_one]
+        exact add_le_add le_rfl (hE x)
+    · rw [splitTable_marked]
+      dsimp only [code]
+      split
+      · exact le_rfl
+      · exact hE x
+  · intro mark
+    rw [Fintype.sum_option]
+    cases mark
+    · change 1 + δ + ∑ x, ‖E x‖ ≤ (2 : ℝ) ^ (-(-2 : ℝ))
+      norm_num
+      linarith only [herr, hδ']
+    · change δ + ∑ x, ‖E x‖ ≤ (2 : ℝ) ^ (-((n : ℝ) - 2))
+      rw [show -((n : ℝ) - 2) = 2 + -(n : ℝ) by ring,
+        Real.rpow_add (by norm_num : (0 : ℝ) < 2), Real.rpow_neg (by norm_num),
+        Real.rpow_natCast]
+      change _ ≤ (2 : ℝ) ^ (2 : ℝ) * δ
+      norm_num
+      linarith only [herr, hδ]
+
+end
+
+end OAI.NumberTheory.Transcendence.Tensor.Robust.Table
+end
+end
+
+end
+
+section
+-- merged from OAI.NumberTheory.Transcendence.Tensor.Robust.AmplifyPrice
+
+/-!
+# Amplifying the price saving
+
+Here we use the geometric amplifier as a black box. We deduce that,
+if the block obstruction is valid, the discounted modular
+approximations are impossible.
+
+The price bound we track is affine-linear in the two error exponents of
+the table. The coefficients are scaled down in the packing, so we can
+allow arbitrarily large precision in the final block problem by choosing
+a sufficiently large amplification ratio. Meanwhile, the number of terms
+in the table-expansion for a block is controlled by taking a sufficiently
+large initial tensor power (where we feed in the hypothesis).
+-/
+
+@[expose] public section
+noncomputable section
+
+namespace OAI.NumberTheory.Transcendence.Tensor.Robust
+
+variable {I J X Z : Type}
+variable {L : Layout Plane X} {M : Layout Plane Z}
+variable {c α β : ℝ}
+
+namespace Table
+
+theorem Priced.map_power [Finite X] {T : Table I J X}
+    (h : T.Priced L c α β)
+    {U : Type} [Fintype U] (f : U → Plane → Plane) {r : ℝ} (hr : 0 ≤ r)
+    (hf : ∀ u x y, dist (f u x) (f u y) = r * dist x y) :
+    (T.power U).Priced (Layout.pi fun u => L.map (f u))
+      (r * (Fintype.card U * c)) (r * α) (r * β) := by
+  intro i j
+  refine (TP.tpi (fun u =>
+    (h (i u) (j u)).map (f u) hr (fun x y => (hf u x y).le))).mono ?_
+  rw [← Finset.mul_sum, price_sum]
+  unfold price
+  exact le_of_eq (by ring)
+
+theorem Priced.push [Fintype X] [Finite Z] {T : Table I J X}
+    (h : T.Priced L c α β)
+    {ok : X × Z → Prop} {d : ℝ} (hk : Pays (L.prod M) ok d) :
+    (T.push ok).Priced M (c + d) α β := by
+  intro i j
+  have hs : (M.prod L).Local (L.prod M) Prod.swap :=
+    fun _ _ _ he => ⟨he.2, he.1⟩
+  refine (((h i j).pull (M.local_snd L)).mul (hk.pull hs).tp).contract.mono ?_
+  change T.price c α β i j + d ≤ T.price (c + d) α β i j
+  unfold price
+  exact le_of_eq (by ring)
+
+theorem splitTable_priced [Finite X] {Y Z D : X → ℂ}
+    {w g h : ℝ} {n u v : ℕ}
+    (hY : TP L Y (w * n)) (hZ : TP L Z ((w - g) * n))
+    (hD : TP L D ((w + h) * n))
+    (hα : 0 ≤ α) (hg : g = α + β * u) (hh : h = β * v - α) :
+    (splitTable Y Z D n (-↑(u * n)) (v * n)).Priced L
+      ((w - α) * n + 2 * α) α β := by
+  have neg {T : X → ℂ} {p : ℝ} (hT : TP L T p) : TP L (-T) p := by
+    simpa using hT.smul (-1)
+  have := mul_nonneg hα (Nat.cast_nonneg (α := ℝ) n)
+  subst g
+  subst h
+  rintro (_|_) (_|(_|_)) <;>
+    simp only [price, splitTable] <;> push_cast
+  · exact TP.zero L _
+  · exact hZ.mono (le_of_eq (by ring))
+  · exact hD.mono (le_of_eq (by ring))
+  · exact hY.mono (le_of_eq (by ring))
+  · exact (neg hZ).mono (by linarith only [this])
+  · exact (neg hD).mono (by linarith only [this])
+
+theorem Priced.mono {T : Table I J X} (h : T.Priced L c α β)
+    {c' : ℝ} (hc : c ≤ c') : T.Priced L c' α β :=
+  fun i j => (h i j).mono <| by unfold price; gcongr
+
+/-! ## Surviving the push
+
+A table survives if its row estimates are strong enough to give
+row estimates after pushing through a route. We allow transforming
+the table depending on the route and a modest loss on the estimates
+(to be absorbed by the amplification ratio).
+
+There will be two versions:
+
+* ℓ¹-error with the minimal confusability relation (below)
+* Frobenius error with support cosets and random transformations
+  (later file)
+
+All price and two-error bookkeeping is common.
+-/
+
+variable [Fintype I] [Fintype J]
+
+/-- An exact expansion of the zero-one target satisfying
+divisibility and the affine price bound. -/
+structure Plan (T : Table I J X) (L : Layout Plane X) (P : X → Prop)
+    (c α β : ℝ) : Prop where
+  total : ∀ x, T.total x = ind (P x)
+  divisible : T.Divisible
+  priced : T.Priced L c α β
+
+/-- We can satisfy the row estimates after pushing, with
+a loss of (#rows times output dimension). -/
+def Survives [Fintype X] (T : Table I J X)
+    (L : Layout Plane X) (P : X → Prop) (r : X → X → Prop) : Prop :=
+  ∀ {Z : Type} [Fintype Z] [Nonempty Z] {M : Layout Plane Z} {Q d ok},
+    IsRoute L P r M Q d ok → ∀ {c α β}, T.Plan L P c α β →
+      ∃ S : Table I J X, S.Plan L P c α β ∧
+        ∀ i z, ‖(S.push ok).row i z‖ ≤ (2 : ℝ) ^ (-S.a i + (bits I + bits Z))
+
+/-- Survival also in products. -/
+def Ready [Fintype X] (T : Table I J X)
+    (L : Layout Plane X) (P : X → Prop) (r : X → X → Prop) : Prop :=
+  ∀ (U : Type) [Fintype U] [DecidableEq U] (f : U → Plane → Plane),
+    (T.power U).Survives (Layout.pi fun u => L.map (f u))
+      (fun x => ∀ u, P (x u)) (fun x y => ∀ u, r (x u) (y u))
+
+variable [Fintype X] {T : Table I J X} {r : X → X → Prop} {P : X → Prop}
+
+theorem Plan.power (h : T.Plan L P c α β)
+    {U : Type} [Fintype U] [DecidableEq U] (f : U → Plane → Plane) {s : ℝ}
+    (hs : 0 ≤ s) (hf : ∀ u x y, dist (f u x) (f u y) = s * dist x y) :
+    (T.power U).Plan (Layout.pi fun u => L.map (f u)) (fun x => ∀ u, P (x u))
+      (s * (Fintype.card U * c)) (s * α) (s * β) where
+  total x := by simp_rw [power_total, h.total, ind_forall]
+  divisible := h.divisible.power _
+  priced := h.priced.map_power f hs hf
+
+theorem Plan.push (h : T.Plan L P c α β) (hs : T.Survives L P r)
+    [Fintype Z] [Nonempty Z] {Q d} (hk : CanRoute L P r M Q d)
+    (hr : ∀ x y, P x → P y → r x y) :
+    ∃ A : Table I J Z, A.Arch ∧ A.Plan M Q (c + d + α * (bits I + bits Z)) α β := by
+  obtain ⟨ok, hok⟩ := hk
+  obtain ⟨S, hp, hrow⟩ := hs hok h
+  let A := { S.push ok with a := fun i => S.a i - (bits I + bits Z) }
+  refine ⟨A, ?_, push_total_route hp.total hok hr, hp.divisible.push _, ?_⟩
+  · intro i z
+    simpa only [row, A, sub_eq_add_neg, neg_add, neg_neg] using hrow i z
+  · intro i j
+    refine ((hp.priced.push hok.tp) i j).mono ?_
+    simp only [price, A, Table.push]
+    exact le_of_eq (by ring)
+
+theorem Controlled.ready (h : T.Controlled r) : T.Ready L P r := by
+  intro U _ _ _ Z _ _ _ _ _ _ hk _ _ _ hp
+  exact ⟨_, hp, fun i z =>
+    ((h.power U).push_arch hk i z).trans <| Real.rpow_le_rpow_of_exponent_le (by norm_num)
+      (le_add_of_nonneg_right (add_nonneg (bits_nonneg _) (bits_nonneg _)))⟩
+
+end Table
+
+open Filter
+
+private theorem target_ind {Y : X → ℂ} {w : ℝ}
+    (hY : IsTarget L Y w) (x : X) :
+    ind (Y x ≠ 0) = Y x := by
+  rcases hY.zero_or_one x with e|e <;> simp [e]
+
+variable [BlockObstruction]
+
+/-- For nonnegative error prices and any finite table shape,
+a ready expansion cannot have a strict saving.
+Here “saving” refers just to the base term in the affine price
+bound; there is no restriction on the size of the coefficients. -/
+theorem forbid_tile_table (I J : Type) [Fintype I] [Fintype J]
+    [Nonempty I] [Nonempty J]
+    {Y : X → ℂ} {w : ℝ} [Fintype X] {r : X → X → Prop}
+    (h : Amplifies L Y r w)
+    (hr : ∀ x y, Y x ≠ 0 → Y y ≠ 0 → r x y)
+    (hα : 0 ≤ α) (hβ : 0 ≤ β) {δ : ℝ} (hδ : 0 < δ) :
+    ∀ᶠ n : ℕ in atTop, ∀ T : Table I J (Fin n → X),
+      T.Ready (L.pow n) (fun x => tpow Y n x ≠ 0) (fun x y => ∀ i, r (x i) (y i)) →
+      ¬ T.Plan (L.pow n) (fun x => tpow Y n x ≠ 0) ((w - 3 * δ) * n) α β := by
+  classical
+  obtain ⟨W, hW⟩ := h hδ
+  -- Pick forbidden block parameters
+  obtain ⟨p, η, hη, hno⟩ : ∃ p η, 0 < η ∧ ¬ Nonempty (BlockDiscount W δ p η) := by
+    by_contra! h
+    apply BlockObstruction.forbid W δ hδ
+    exact h
+  have large (C s : ℝ) (hs : 0 < s) : ∀ᶠ n : ℕ in atTop, C ≤ n * s := by
+    obtain ⟨k, hk⟩ := exists_nat_gt (C / s)
+    filter_upwards [eventually_ge_atTop k] with n hn
+    exact (div_le_iff₀ hs).mp (hk.le.trans (by exact_mod_cast hn))
+  -- Ratio large enough to pay for precision and losses
+  obtain ⟨R, ⟨a⟩, hR, hb⟩ := (hW.and ((eventually_gt_atTop 0).and
+    (large (α * (p + 2 * η + bits W.Index) + β * p) δ hδ))).exists
+  have hR' : 0 < (R : ℝ) := by exact_mod_cast hR
+  have hcopies : 0 < Fintype.card a.H := Fintype.card_pos
+  -- Power large enough for entropy
+  filter_upwards [eventually_gt_atTop 0, large
+      (bits ((a.U → I) × (a.U → J))) (η * Fintype.card a.H) (by positivity)]
+    with n hn hsize
+  intro T hready hplan
+  have : NeZero n := ⟨hn.ne'⟩
+  let := Fintype.ofFinite W.Index
+  -- Expansion on the wires: take powers on tiles, then push
+  have hp := hplan.power a.place (by positivity) a.scale
+  obtain ⟨A, ha, ht⟩ := hp.push (hready _ _) (a.pow_route n)
+    (fun _ _ hx hy u i => hr _ _ (tpi_ne_zero.mp (hx u) i) (tpi_ne_zero.mp (hy u) i))
+  apply hno
+  refine A.discount ?_ ha ht.divisible ht.priced ?_ (by positivity) (by positivity) ?_
+  · intro z
+    rw [ht.total, ind_forall]
+    exact Finset.prod_congr rfl fun _ _ => target_ind W.isTarget _
+  · rw [← bits_le_iff, Fintype.card_prod, Fintype.card_fin, Nat.cast_mul]
+    exact hsize.trans (le_of_eq (by ring))
+  · -- Saving survives. Log of row count bounded by log of table size.
+    rw [bits_fun _ W.Index, Nat.card_eq_fintype_card, a.card, Fintype.card_prod, Fintype.card_fin]
+    simp only [Nat.cast_mul]
+    rw [mul_assoc (R : ℝ), inv_mul_cancel_left₀ hR'.ne']
+    rw [bits_prod] at hsize
+    have he := (inv_mul_le_iff₀ hR').mpr hb
+    have hi := (le_add_of_nonneg_right (bits_nonneg (a.U → J))).trans hsize
+    apply (add_le_add (add_le_add le_rfl
+      (mul_le_mul_of_nonneg_left (add_le_add hi le_rfl) (by positivity))) le_rfl).trans
+    linear_combination ((n : ℝ) * (Fintype.card a.H : ℝ)) * he
+
+omit [BlockObstruction] in
+private theorem slope {g h u v : ℝ}
+    (hg : 0 < g) (hh : 0 ≤ h) (hu : 0 ≤ u) (hgap : u * h < v * g) :
+    ∃ α β : ℝ, 0 < α ∧ 0 ≤ β ∧ g = α + β * u ∧ h = β * v - α := by
+  have hv : 0 < v := pos_of_mul_pos_left
+    ((mul_nonneg hu hh).trans_lt hgap) hg.le
+  refine ⟨(v * g - u * h) / (u + v), (g + h) / (u + v),
+    div_pos (sub_pos.mpr hgap) (by positivity), by positivity, ?_, ?_⟩ <;>
+    field_simp <;> ring
+
+
+/-- Modular approximations with a saving force failure to be
+ready (we use different error notions guaranteeing readiness
+in different contexts). -/
+theorem not_ready_of_discount [Fintype X]
+    {Y : X → ℂ} {w : ℝ} (hY : IsTarget L Y w) (htp : TP L Y w)
+    {r : X → X → Prop} (h : Amplifies L Y r w)
+    (hr : ∀ x y, Y x ≠ 0 → Y y ≠ 0 → r x y)
+    {u v : ℕ} {g h' : ℝ}
+    (hg : 0 < g) (hh : 0 ≤ h') (hgap : u * h' < v * g) :
+    ∀ᶠ n : ℕ in atTop, ∀ Z D,
+      TP (L.pow n) Z ((w - g) * n) →
+      TP (L.pow n) D ((w + h') * n) →
+      (∀ x, DivBy (Z x) (-↑(u * n))) →
+      (∀ x, DivBy (D x) (v * n)) →
+      ¬ (Table.splitTable (tpow Y n) Z D n (-↑(u * n)) (v * n)).Ready
+        (L.pow n) (fun x => tpow Y n x ≠ 0) (fun x y => ∀ i, r (x i) (y i)) := by
+  obtain ⟨a, b, ha, hb, hlow, hhigh⟩ := slope hg hh (by positivity) hgap
+  filter_upwards [eventually_ge_atTop 8,
+    forbid_tile_table Bool (Option Bool) h hr ha.le hb
+      (show 0 < a / 4 by positivity)] with n hn hno
+  intro Z D hZ hD hdZ hdD hready
+  apply hno _ hready
+  refine ⟨fun x => ?_, Table.splitTable_divisible _ _ _ _ _ _
+    (hY.pow n).zero_or_one hdZ hdD, ?_⟩
+  · rw [Table.splitTable_total, target_ind (hY.pow n)]
+  · have hy := htp.tpow n
+    rw [mul_comm] at hy
+    apply (Table.splitTable_priced hy hZ hD ha.le hlow hhigh).mono
+    have h8 : 8 ≤ (n : ℝ) := by exact_mod_cast hn
+    linarith only [mul_le_mul_of_nonneg_left h8 ha.le]
+
+theorem robustPrice (ha : HasAmplifiers)
+    (tp : ∀ {X : Type} {L : Layout Plane X} {Y : X → ℂ} {w},
+      IsTarget L Y w → TP L Y w) :
+    RobustPrice := by
+  constructor
+  intro X _ L Y w hY u v g h hg hh hgap
+  filter_upwards [not_ready_of_discount hY (tp hY) (ha hY)
+    (fun _ _ hx hy => .inr ⟨hx, hy⟩) hg hh hgap] with n hno
+  rintro ⟨Z, D, hZ, hD, hdZ, hdD, herr⟩
+  refine hno Z D hZ hD ?_ ?_ (Table.Controlled.ready ?_)
+  · intro x
+    obtain ⟨c, hc⟩ := hdZ x
+    exact ⟨c, by rw [hc, zpow_neg, zpow_natCast, div_eq_mul_inv, mul_comm]⟩
+  · intro x
+    rw [DivBy, ← Nat.cast_mul, zpow_natCast]
+    exact hdD x
+  · obtain ⟨C, fin, code, m, hc, hm⟩ := Table.splitTable_controlled _ _ _ _
+      (-↑(u * n)) (v * n) (hY.pow n).zero_or_one herr
+    refine ⟨C, fin, code, m, ?_, hm⟩
+    intro x y he i
+    rcases hc x y he with rfl | ⟨hx, hy⟩
+    · exact .inl rfl
+    · exact .inr ⟨tpi_ne_zero.mp hx i, tpi_ne_zero.mp hy i⟩
+
+end OAI.NumberTheory.Transcendence.Tensor.Robust
+end
+end
+
+end
 
 /-!
 # Robust label pricing

@@ -6,6 +6,7 @@ public import Mathlib.Algebra.MvPolynomial.Degrees
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+public import OAI.Analysis.RealBounds
 
 /-!
 # Diophantine transfer and fixed degrees
@@ -32,8 +33,6 @@ lemma le_log2 : 2⁻¹ ≤ log 2 := by
   refine le_trans ?_ (one_sub_inv_le_log_of_pos (by norm_num))
   norm_num
 
-lemma log2_pos : 0 < log 2 := log_pos one_lt_two
-
 lemma log_bounds {z : K} (hz : z ≠ 0) {B : ℝ} :
     |log ‖z‖| ≤ B ↔ exp (-B) ≤ ‖z‖ ∧ ‖z‖ ≤ exp B := by
   rw [abs_le, le_log_iff_exp_le (norm_pos_iff.mpr hz), log_le_iff_le_exp (norm_pos_iff.mpr hz)]
@@ -41,7 +40,7 @@ lemma log_bounds {z : K} (hz : z ≠ 0) {B : ℝ} :
 lemma two_pow_neg_le {M B : ℝ} (hM : 0 ≤ M) (h : 2 * M ≤ B) :
     (2 : ℝ) ^ (-B) ≤ exp (-M) := by
   rw [rpow_def_of_pos zero_lt_two, exp_le_exp, mul_neg, neg_le_neg_iff]
-  exact le_trans (by simp) (mul_le_mul le_log2 h (by positivity) log2_pos.le)
+  exact le_trans (by simp) (mul_le_mul le_log2 h (by positivity) OAI.Analysis.zero_lt_log_two.le)
 
 lemma two_pow_le (B : ℝ) (hB : 0 ≤ B) :
     (2 : ℝ) ^ B ≤ exp B := by

@@ -1,10 +1,12 @@
 module
 
+public import OAI.Analysis.RealGerm
+public import OAI.NumberTheory.Transcendence.Schanuel.ShiftedLattice.Metric
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Lattice
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Small
-public import OAI.NumberTheory.Transcendence.Schanuel.ShiftedLattice.Component
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.ThermalScale
 import OAI.NumberTheory.Transcendence.Schanuel.CAT.PointedLimit
+public import OAI.NumberTheory.Transcendence.Schanuel.ShiftedLattice.Component
 
 @[expose] public section
 noncomputable section

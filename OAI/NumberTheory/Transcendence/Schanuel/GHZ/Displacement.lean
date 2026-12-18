@@ -1,6 +1,504 @@
 module
 
-public import OAI.NumberTheory.Transcendence.Schanuel.GHZ.EndpointTests
+public import OAI.NumberTheory.Transcendence.Schanuel.GHZ.MeanAgreement
+public import OAI.NumberTheory.Transcendence.Schanuel.GHZ.Contraction
+public import OAI.NumberTheory.Transcendence.Schanuel.VolumeComparison.Deviation
+public import OAI.NumberTheory.Transcendence.Schanuel.ModeTests.HeightBounds
+
+section
+-- merged from OAI.NumberTheory.Transcendence.Schanuel.GHZ.Deficit
+
+/-!
+# Mean deficit of a switch
+-/
+
+@[expose] public section
+noncomputable section
+namespace OAI.NumberTheory.Transcendence.Schanuel.GHZ.Repeat
+
+open Presentation Circuit Filter Topology Tensor Tensor.Flat Places ShiftedLattice Figure
+
+variable {ι : Type} {s : Season ι} {v : Profile}
+
+abbrev Costs (s : Season ι) (v : Profile) := ∀ i, Sample v (s.eps i) → ℝ
+
+section mean
+variable {μ : ι → Law} {b : ∀ i, JointMean (μ i) v (s.eps i)}
+variable {u u' : Costs s v} {f f' : Batch s v → ℝ} {x y : ℝ}
+
+/-- A limiting mean, via actual costs. Cf. Presentation.Batch.Mean (which uses
+uniform finite averages rather than arithmetic means). -/
+structure Returns (b : ∀ i, JointMean (μ i) v (s.eps i))
+    (u : Costs s v) (f : Batch s v → ℝ) (x : ℝ) : Prop where
+  point (a : Batch s v) : Tendsto (fun i => u i (a i)) s.U (𝓝 (f a))
+  average : Tendsto (fun i => (b i).arch (u i)) s.U (𝓝 x)
+  bounded : ∃ C, ∀ᶠ i in (s.U : Filter ι), ∀ a, |u i a| ≤ C
+
+namespace Returns
+
+lemma const (b : ∀ i, JointMean (μ i) v (s.eps i)) (c : ℝ) :
+    Returns b (fun _ _ => c) (fun _ => c) c :=
+  ⟨fun _ => tendsto_const_nhds, by simp, |c|, .of_forall fun _ _ => le_rfl⟩
+
+lemma add (h : Returns b u f x) (k : Returns b u' f' y) :
+    Returns b (fun i a => u i a + u' i a) (fun a => f a + f' a) (x+y) := by
+  refine ⟨fun a => (h.point a).add (k.point a),
+    by simpa only [mean_add] using h.average.add k.average, ?_⟩
+  obtain ⟨c,hc⟩ := h.bounded
+  obtain ⟨d,hd⟩ := k.bounded
+  exact ⟨c+d, (hc.and hd).mono (fun _ hh a => (abs_add_le ..).trans
+    (add_le_add (hh.1 a) (hh.2 a)))⟩
+
+lemma light (h : Returns b u f x) :
+    ∀ᶠ i in (s.U : Filter ι), SampleLogBounded (u i) :=
+  let ⟨_, hc⟩ := h.bounded
+  hc.mono fun _ => SampleLogBounded.bdd _
+
+private lemma uniform (b : ∀ i, JointMean (μ i) v (s.eps i))
+    {p : ∀ i, Sample v (s.eps i) → Prop}
+    (h : ∀ a : Batch s v, ∀ᶠ i in (s.U : Filter ι), p i (a i)) :
+    ∀ᶠ i in (s.U : Filter ι), ∀ a, p i a := by
+  have := fun i => (b i).nonempty
+  filter_upwards [h (fun i => Classical.epsilon fun a => ¬ p i a)] with i hi a
+  by_contra ha
+  exact Classical.epsilon_spec (p := fun a => ¬ p i a) ⟨a,ha⟩ hi
+
+lemma le (h : Returns b u f x) (k : Returns b u' f' y) (hf : ∀ a, f a ≤ f' a) : x ≤ y := by
+  refine le_of_forall_pos_le_add fun ε he => ?_
+  have hu : ∀ᶠ i in (s.U : Filter ι), ∀ a, u i a ≤ u' i a + ε :=
+    uniform b fun a => ((h.point a).eventually_lt ((k.point a).add_const ε)
+      ((hf a).trans_lt (lt_add_of_pos_right _ he))).mono fun _ => le_of_lt
+  have k' := k.add (const b ε)
+  apply le_of_tendsto_of_tendsto h.average k'.average
+  filter_upwards [hu, h.light, k'.light] with i hi hh hk
+  exact (b i).mono hh hk hi
+
+lemma eq (h : Returns b u f x) (k : Returns b u' f' y) (hf : ∀ a, f a = f' a) : x = y :=
+  le_antisymm (h.le k (fun a => (hf a).le)) (k.le h (fun a => (hf a).ge))
+
+lemma receipt (b : ∀ i, JointMean (μ i) v (s.eps i))
+    (point : ∀ a : Batch s v, Tendsto (fun i => u i (a i)) s.U (𝓝 (f a)))
+    (c : ℝ) (bound : ∀ a, |f a| ≤ c) :
+    ∃ x, Returns b u f x := by
+  let r := c+1
+  have hu : ∀ᶠ i in (s.U : Filter ι), ∀ a, |u i a| ≤ r :=
+    uniform b fun a => (point a).abs.eventually
+      (ge_mem_nhds ((bound a).trans_lt (lt_add_one c)))
+  let g i := (b i).arch (u i)
+  have hg : ∀ᶠ i in (s.U : Filter ι), g i ∈ Set.Icc (-r) r := by
+    filter_upwards [hu] with i hi
+    have hl := SampleLogBounded.bdd r hi
+    constructor
+    · rw [← (b i).const (-r)]
+      exact (b i).mono (SampleLogBounded.const _) hl (fun a => (abs_le.mp (hi a)).1)
+    · rw [← (b i).const r]
+      exact (b i).mono hl (SampleLogBounded.const _) (fun a => (abs_le.mp (hi a)).2)
+  obtain ⟨x, -, hx⟩ := (isCompact_Icc (a := -r) (b := r)).ultrafilter_le_nhds' (s.U.map g) hg
+  exact ⟨x, point, hx, r, hu⟩
+
+end Returns
+end mean
+
+variable {X Y : ThermalReg s.thermalScale} [Sound] [Frames] [HasCellAction]
+
+/-- All the data to compare switches in one season. -/
+structure Game (s : Season ι) (v : Profile) extends Twin v s where
+  tight : v.Tight
+  conic : PeriodRelations.Score.Conic v
+  law : ι → Law
+  bath : ∀ i, JointMean (law i) v (s.eps i)
+
+namespace Game
+
+variable (t : Game s v)
+
+/-- Observable model deficit. -/
+def deficit (p q : Figure s X) (r : ℝ) (a : Batch s v) : ℝ :=
+  call (p.pt t.cold) (q.pt t.cold) r - call (p.pt (s.warm a)) (q.pt (s.warm a)) r
+
+lemma deficit_nonneg (p q : Figure s X) (r : ℝ) (a : Batch s v) :
+    0 ≤ t.deficit p q r a :=
+  sub_nonneg.mpr (t.contract_call a p q r)
+
+/-- Panel cost difference. -/
+def scan (v : Profile) (p q : Figure s X) (b : Panel p q) (r : ℝ) : Costs s v :=
+  fun i a => b.ice v r i - b.heat r i a
+
+lemma earns (p q : Figure s X) (b : Panel p q) (r : ℝ) :
+    ∃ x, Returns t.bath (scan v p q b r) (t.deficit p q r) x :=
+  Returns.receipt _ (fun a => (t.cold_calls p q b r).sub (t.warm_calls a p q b r))
+    (call (p.pt t.cold) (q.pt t.cold) r) (fun a => by
+      rw [abs_of_nonneg (t.deficit_nonneg ..)]
+      exact sub_le_self _ (call_nonneg ..))
+
+/-- The central quantity: mean deficit. -/
+def loss (p q : Figure s X) (r : ℝ) : ℝ :=
+  (t.earns p q (.box ..) r).choose
+
+lemma returns (p q : Figure s X) (r : ℝ) :
+    Returns t.bath (scan v p q (.box ..) r) (t.deficit p q r) (t.loss p q r) :=
+  (t.earns ..).choose_spec
+
+lemma panel (p q : Figure s X) (b : Panel p q) (r : ℝ) :
+    Returns t.bath (scan v p q b r) (t.deficit p q r) (t.loss p q r) := by
+  obtain ⟨x,h⟩ := t.earns p q b r
+  rwa [← h.eq (t.returns p q r) (fun _ => rfl)]
+
+lemma loss_nonneg (p q : Figure s X) (r : ℝ) : 0 ≤ t.loss p q r :=
+  (Returns.const _ 0).le (t.returns p q r) (t.deficit_nonneg p q r)
+
+/-- Zero mean deficit suffices for agreement. -/
+lemma agreement {p q : Figure s X} {r : ℝ} (h : t.loss p q r = 0) :
+    Tendsto (fun i => (t.bath i).arch fun u => min 1 |scan v p q (.box ..) r i u|)
+      s.U (𝓝 0) := by
+  have k := t.returns p q r
+  rw [h] at k
+  obtain ⟨x,u⟩ := Returns.receipt t.bath
+    (f := fun a => min 1 |t.deficit p q r a|)
+    (u := fun i u => min 1 |scan v p q (.box ..) r i u|)
+    (fun a => (tendsto_const_nhds (x := (1:ℝ))).min (k.point a).abs) 1 (fun _ => by
+      rw [abs_of_nonneg (le_min zero_le_one (abs_nonneg _))]
+      exact min_le_left ..)
+  have eq : x = 0 :=
+    le_antisymm
+      (u.le k (fun a => (min_le_right ..).trans_eq (abs_of_nonneg (t.deficit_nonneg ..))))
+      ((Returns.const _ 0).le u (fun _ => le_min zero_le_one (abs_nonneg _)))
+  exact eq ▸ u.average
+
+lemma loss_reflect (p q : Figure s X) (r : ℝ) : t.loss p q r = t.loss q p (-r) := by
+  refine (t.returns ..).eq (t.returns ..) (fun a => ?_)
+  unfold deficit
+  rw [sub_eq_sub_iff_sub_eq_sub, call_reflect, call_reflect]
+  have := t.basic_cold
+  have := t.basic_warm a
+  rw [vol_shift, vol_shift, Basic.vol_pt, Basic.vol_pt, Basic.vol_pt, Basic.vol_pt]
+
+lemma loss_prod_left (p : Figure s X) (q q' : Figure s Y) (r : ℝ) :
+    t.loss (p.prod q) (p.prod q') r = t.loss q q' r := by
+  refine (t.returns ..).eq (t.returns ..) (fun a => ?_)
+  have := t.basic_cold
+  have := t.basic_warm a
+  unfold deficit
+  rw [Basic.call_prod_left, Basic.call_prod_left]
+
+lemma loss_prod_right (p p' : Figure s X) (q : Figure s Y) (r : ℝ) :
+    t.loss (p.prod q) (p'.prod q) r = t.loss p p' r := by
+  refine (t.returns ..).eq (t.returns ..) (fun a => ?_)
+  have := t.basic_cold
+  have := t.basic_warm a
+  unfold deficit
+  rw [Basic.call_prod_right, Basic.call_prod_right]
+
+lemma loss_relabel (p q : Figure s X) (e : ∀ i, X i ≃ Y i) (r : ℝ) :
+    t.loss (p.relabel e) (q.relabel e) r = t.loss p q r := by
+  refine (t.returns ..).eq (t.returns ..) (fun a => ?_)
+  have := t.basic_cold
+  have := t.basic_warm a
+  unfold deficit
+  rw [Basic.call_relabel, Basic.call_relabel]
+
+lemma loss_congr {p q p' q' : Figure s X}
+    (hp : p.pt t.cold = p'.pt t.cold) (hq : q.pt t.cold = q'.pt t.cold) (r : ℝ) :
+    t.loss p q r = t.loss p' q' r := by
+  refine (t.returns ..).eq (t.returns ..) (fun a => ?_)
+  unfold deficit
+  rw [hp, hq, DistanceContracts.push_eq (t.contracts a) hp, DistanceContracts.push_eq (t.contracts a) hq]
+
+lemma loss_bound (p q p' q' : Figure s X) (r : ℝ) :
+    t.loss p q r ≤ t.loss p' q' r +
+      2 * (dist (p.pt t.cold) (p'.pt t.cold) + dist (q.pt t.cold) (q'.pt t.cold)) := by
+  refine (t.returns ..).le ((t.returns ..).add (Returns.const ..)) (fun a => ?_)
+  have h (m : Model s) :
+      |call (p.pt m) (q.pt m) r - call (p'.pt m) (q'.pt m) r| ≤
+      dist (p.pt m) (p'.pt m) + dist (q.pt m) (q'.pt m) := by
+    simpa only [Real.dist_eq, sub_self, abs_zero, add_zero] using
+      dist_call_le (p.pt m) (q.pt m) (p'.pt m) (q'.pt m) r r
+  unfold deficit
+  linear_combination (abs_le.mp (h t.cold)).2 + (abs_le.mp (h (s.warm a))).1 +
+    t.contracts a p p' + t.contracts a q q'
+
+open scoped unitInterval in
+/-- Deficits accumulate along a cold chord. -/
+lemma loss_chain {p q k : Figure s X} {u : I}
+    (hk : k.pt t.cold = CAT.chord (p.pt t.cold) (q.pt t.cold) u) (r : ℝ) :
+    t.loss p k (u*r) + t.loss k q ((1-(u:ℝ))*r) ≤ t.loss p q r := by
+  refine ((t.returns ..).add (t.returns ..)).le (t.returns ..) (fun a => ?_)
+  have H := call_from_chord (q.pt t.cold) (p.pt t.cold) r (σ u)
+  rw [CAT.chord_symm, unitInterval.coe_symm_eq] at H
+  unfold deficit
+  rw [hk, call_to_chord, H]
+  have tri := call_triangle (p.pt (s.warm a)) (k.pt (s.warm a)) (q.pt (s.warm a))
+    (u*r) ((1-(u:ℝ))*r)
+  rw [← add_mul, add_sub_cancel, one_mul] at tri
+  linear_combination tri
+
+lemma loss_slide (hX : X.Warm) (c : ∀ i, Config (X i)) (x y z g r : ℝ) :
+    t.loss (signed hX c (x+g) (y+g)) (signed hX c (x+g) (z+g)) r =
+      t.loss (signed hX c x y) (signed hX c x z) r := by
+  let p a := signed hX c x a
+  let q a := signed hX c (x+g) (a+g)
+  let k i := g * s.eps i
+  have mk : s.Mild (fun i => |k i + 0| / s.eps i) := by
+    refine (s.mild_const |g|).of_le (fun i => ?_)
+    rw [add_zero, div_le_iff₀ (s.eps_pos i)]
+    rw [show k i = g * s.eps i from rfl]
+    rw [abs_mul, abs_of_pos (s.eps_pos i)]
+  let b : Panel (q y) (q z) := Board.std _ _ _ mk
+  have eq (a i) : (q a).tile i = ((p a).tile i).slide (k i) := by
+    change Tile.signed (c i) _ _ = (Tile.signed (c i) _ _).slide _
+    rw [Tile.slide_signed, show k i = g * s.eps i from rfl]
+    rw [add_mul, add_mul, add_comm (x * _), add_comm (a * _)]
+  apply tendsto_nhds_unique (t.panel _ _ b r).average
+  refine (t.returns (p y) (p z) r).average.congr' ?_
+  filter_upwards [(t.returns (p y) (p z) r).light] with i hi
+  refine ((t.bath i).stationary (wall (k i)) hi).symm.trans ?_
+  congr 1
+  ext a
+  symm
+  change ((q y).tile i).ice ((q z).tile i) (k i + 0) r v (s.side i) -
+    ((q y).tile i).heat ((q z).tile i) (k i + 0) r ⟨_, a.P, s.side i⟩ = _
+  rw [eq, eq, Tile.ice_slide _ _ _ _ _ t.tight t.conic, Tile.heat_slide _ _ _ _ _ (t.bath i)]
+  rfl
+
+end Game
+
+end OAI.NumberTheory.Transcendence.Schanuel.GHZ.Repeat
+end
+end
+
+end
+
+section
+-- merged from OAI.NumberTheory.Transcendence.Schanuel.GHZ.EndpointTests
+
+/-!
+# Height bounds for balanced endpoints
+-/
+
+@[expose] public section
+noncomputable section
+namespace OAI.NumberTheory.Transcendence.Schanuel.GHZ.Repeat
+
+open Presentation Circuit Filter Topology Tensor Tensor.Flat Places ShiftedLattice Figure
+
+variable {ι : Type} {s : Season ι} {v : Profile}
+
+open ModeTests
+
+/-! ## Stamp condition -/
+
+section stamp
+
+variable {X Y : Type}
+
+/-- A single full labeling of ports. -/
+def Labelled (p : Tile X) : Prop :=
+  ∃ e : X ≃ p.gen.portLayout.port, p.gen.mat = probe e
+
+namespace Labelled
+variable {p : Tile X} {q : Tile Y}
+
+lemma wire [Fintype X] [Nonempty X] (x : ℝ) : Labelled (Tile.wire X x) := by
+  classical
+  refine ⟨.refl _, ?_⟩
+  ext i j
+  simp [Tile.wire, Gen.wire_mat, probe_apply, Matrix.one_apply]
+
+lemma rows (h : Labelled p) (e : Y ≃ X) : Labelled (p.rows e) := by
+  obtain ⟨l,hl⟩ := h
+  refine ⟨e.trans l, ?_⟩
+  ext i j
+  change p.gen.mat (e i) j = _
+  rw [hl]
+  rfl
+
+lemma prod (hp : Labelled p) (hq : Labelled q) : Labelled (p.prod q) := by
+  classical
+  obtain ⟨l,hl⟩ := hp
+  obtain ⟨m,hm⟩ := hq
+  refine ⟨l.prodCongr m, ?_⟩
+  ext ⟨i,j⟩ ⟨r,s⟩
+  change p.gen.mat i r * q.gen.mat j s = probe (l.prodCongr m) _ _
+  rw [hl, hm]
+  simp [probe_apply, ite_and]
+  split_ifs <;> rfl
+
+lemma fixed (h : Labelled p) (σ : Arch) (i j) : σ (p.gen.mat i j) = p.gen.mat i j := by
+  classical
+  obtain ⟨l,hl⟩ := h
+  rw [hl, probe_apply]
+  split <;> simp
+
+private lemma heightBound_probe [Fintype X] [Fintype Y] (μ : Law)
+    {f : X → Y} (hf : Function.Injective f) :
+    HeightBound μ 0 (probe f) := by
+  classical
+  exact HeightBound.one.submatrix hf Function.injective_id
+
+lemma heightBound [Fintype X] (h : Labelled p) (μ : Law) : HeightBound μ 0 p.gen.mat := by
+  obtain ⟨l,hl⟩ := h
+  rw [hl]
+  exact heightBound_probe μ l.injective
+
+end Labelled
+end stamp
+
+section
+
+variable {X Y : ThermalReg s.thermalScale} [Sound]
+
+/-- Both tiles labelled, sharing portLayout. -/
+structure Stamped (p q : Figure s X) : Prop where
+  same (i) : (p.tile i).gen.portLayout = (q.tile i).gen.portLayout
+  lp (i) : Labelled (p.tile i)
+  lq (i) : Labelled (q.tile i)
+
+namespace Stamped
+
+variable [Frames] {p p' : Figure s X}
+
+lemma wire (hX : X.Warm) (x : ℝ) : Stamped (Figure.wire hX x) (Figure.wire hX x) :=
+  ⟨fun _ => rfl, fun _ => Labelled.wire _, fun _ => Labelled.wire _⟩
+
+lemma relabel_right (h : Stamped p p') (e : ∀ i, X i ≃ X i) :
+    Stamped p (p'.relabel e) :=
+  ⟨h.same, h.lp, fun i => (h.lq i).rows _⟩
+
+lemma prod {q q' : Figure s Y} (h : Stamped p p') (k : Stamped q q') :
+    Stamped (p.prod q) (p'.prod q') :=
+  ⟨fun i => congrArg₂ PortLayout.prod (h.same i) (k.same i),
+    fun i => (h.lp i).prod (k.lp i), fun i => (h.lq i).prod (k.lq i)⟩
+
+end Stamped
+end
+
+/-! ## VolumeComparison applied to switch rows -/
+
+section judge
+
+variable {X : Type} {p q : Tile X} (b : Bin p.gen.portLayout q.gen.portLayout)
+
+@[implicit_reducible] def test (t r : ℝ) : RowTest X :=
+  ⟨b.gen p q, fun j => b.score p q r j / t⟩
+
+lemma eval_test (hp : Labelled p) (hq : Labelled q) (t r : ℝ) (σ : Arch) :
+    (test b t r).eval σ = b.thaw p q r t := by
+  apply Gen.mk.injEq .. |>.mpr
+  refine ⟨rfl, heq_of_eq ?_⟩
+  ext i j
+  rw [Matrix.of_apply, Matrix.of_apply, mul_comm]
+  apply congrArg
+  change σ (b.fill p.gen.mat q.gen.mat i j) = b.fill p.gen.mat q.gen.mat i j
+  by_cases hj : j ∈ Set.range b.ports
+  · obtain ⟨(j|j),rfl⟩ := hj
+    · rw [show b.ports (.inl j) = b.inL j from rfl, Bin.fill_inL]
+      exact hp.fixed ..
+    · rw [show b.ports (.inr j) = b.inR j from rfl, Bin.fill_inR]
+      exact hq.fixed ..
+  rw [b.fill_void _ _ i hj, map_zero]
+
+lemma score_test (t r : ℝ) : PeriodRelations.Score.IsScore b.dst.net (test b t r).score :=
+  (PeriodRelations.Score.IsScore.atom b.y (fun a => (bif a then q.pay + -r else p.pay) / t)).pull
+    b.tagAt.local_atom
+
+variable [Fintype X]
+
+lemma heightBound_test (hp : Labelled p) (hq : Labelled q) (μ : Law) (t r : ℝ) :
+    HeightBound μ 1 (test b t r).g.mat := by
+  have m := ((hp.heightBound μ).mul (Labelled.heightBound_probe _ b.injL)).add
+    ((hq.heightBound μ).mul (Labelled.heightBound_probe _ b.injR))
+  simp only [add_zero] at m
+  exact m
+
+lemma bound_test [VolumeComparison.DeviationBound] (hv : v.Tight) (hc : PeriodRelations.Score.Conic v)
+    [Nonempty X] (hp : Labelled p) (hq : Labelled q)
+    (size : (Fintype.card b.dst.port : ℝ) = 2 * Fintype.card X)
+    {t : ℝ} {μ : Law} (β : JointMean μ v t) (side : Side) (r : ℝ) {g : ℝ} (hg : 0 < g)
+    (C : ℝ)
+    (hcst : ∀ u : Sample v t,
+      |b.ice p q r v side - b.heat p q r ⟨_,u.P,side⟩| ≤ C) :
+    β.arch (fun u => b.ice p q r v side - b.heat p q r ⟨_,u.P,side⟩) ≤
+      2000000 * (t + g + t^2 * Real.log (2 * Fintype.card X)/g + t + b.dst.rad) := by
+  let n : ℝ := Fintype.card X
+  have hn : 0 < n := by unfold n; positivity
+  have he := VolumeComparison.DeviationBound.compare hv hc β side (test b t r)
+    (d := Fintype.card b.dst.port) (by exact_mod_cast Fintype.card_pos)
+    hg (score_test ..) (RowTest.hasRoom_port _) (heightBound_test b hp hq μ t r)
+    (fun _ => RowTest.ofPort _) (n*C)
+  let f (u : Sample v t) := b.ice p q r v side - b.heat p q r ⟨_,u.P,side⟩
+  have hl : SampleLogBounded f := SampleLogBounded.bdd C hcst
+  refine (β.mono hl hl.abs (fun _ => le_abs_self _)).trans ?_
+  apply le_of_mul_le_mul_left _ hn
+  rw [← mean_const_mul]
+  refine le_trans ?_ (he.trans ?_)
+  · apply le_of_eq; apply congrArg
+    funext u
+    have hs : (fun j => t * (test b t r).score j) = b.score p q r :=
+      funext fun j => mul_div_cancel₀ _ β.tpos.ne'
+    rw [eval_test b hp hq, hs, Gen.total, Gen.coldTotal, abs_sub_comm (_*_), ← mul_sub]
+    change n * |f u| = min _ |n * f u|
+    rw [abs_mul, abs_of_pos hn, min_eq_right (mul_le_mul_of_nonneg_left (hcst u) hn.le)]
+  · rw [VolumeComparison.error, size, show (test b t r).g.portLayout = b.dst from rfl]
+    unfold n
+    exact le_of_eq (by ring)
+
+end judge
+
+private lemma compact_bin {l r : PortLayout} (h : l = r) :
+    ∃ b : Bin l r, b.dst.rad ≤ l.rad ∧ Fintype.card b.dst.port = 2 * Fintype.card l.port := by
+  subst r
+  refine ⟨Bin.trim l 0, ?_, ?_⟩
+  · simpa [l.rad_nonneg] using Bin.rad_trim l 0
+  · change Fintype.card (l.port × Bool) = _
+    rw [Fintype.card_prod, Fintype.card_bool, mul_comm]
+
+variable {X : ThermalReg s.thermalScale} [Sound] {p q : Figure s X}
+
+private lemma stamped_board (h : Stamped p q) :
+    ∃ b : Board p.toSeries q.toSeries,
+      ∀ i, (Fintype.card (b.bin i).dst.port : ℝ) = 2 * Fintype.card (X i) := by
+  choose bin rad size using fun i => compact_bin (h.same i)
+  refine ⟨⟨bin,p.rad.of_le fun i =>
+    div_le_div_of_nonneg_right (rad i) (s.eps_pos i).le⟩, ?_⟩
+  intro i
+  obtain ⟨e,-⟩ := h.lp i
+  rw [Fintype.card_congr e]
+  exact_mod_cast size i
+
+variable [VolumeComparison.DeviationBound] [Frames] [HasCellAction]
+
+/-- Endpoint deficit at any strike bounded independently of strike,
+on the scale of the square root of the register rate. -/
+lemma Game.bridge (t : Game s v) (hX : X.Warm) (h : Stamped p q)
+    (r : ℝ) {g : ℝ} (hg : 0 < g) :
+    t.loss p q r ≤ 2000000 * (g + X.rate / g) := by
+  obtain ⟨b,hb⟩ := stamped_board h
+  have hrate : Tendsto (fun i => s.eps i ^ 2 * Real.log (2 * Fintype.card (X i)))
+      s.U (𝓝 X.rate) := by
+    have h' : Tendsto (fun i => s.eps i ^ 2 * Real.log (Fintype.card (X i)))
+        s.U (𝓝 X.rate) := hX.hasRate
+    have k := ((s.eps_zero.pow 2).mul_const (Real.log 2)).add h'
+    rw [sq, zero_mul, zero_mul, zero_add] at k
+    refine k.congr fun i => ?_
+    rw [Real.log_mul (by norm_num) (by positivity), mul_add]
+  have hrad : Tendsto (fun i => (b.bin i).dst.rad) s.U (𝓝 0) := by
+    refine (b.rad.tendsto (fun i => div_nonneg (PortLayout.rad_nonneg _) (s.eps_pos i).le)).congr
+      fun i => mul_div_cancel₀ _ (s.eps_pos i).ne'
+  have he := ((((s.eps_zero.add_const g).add (hrate.div_const g)).add s.eps_zero).add
+    hrad).const_mul 2000000
+  rw [zero_add, add_zero, add_zero] at he
+  have k := t.panel p q b r
+  refine le_of_tendsto_of_tendsto k.average he ?_
+  obtain ⟨C,hC⟩ := k.bounded
+  filter_upwards [hC] with i hi
+  exact bound_test (b.bin i) t.tight t.conic (h.lp i) (h.lq i) (hb i)
+    (t.bath i) (s.side i) r hg C hi
+
+end OAI.NumberTheory.Transcendence.Schanuel.GHZ.Repeat
+end
+end
+
+end
 
 /-!
 # Repeated displacement with shear handoffs

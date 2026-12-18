@@ -7,6 +7,7 @@ import OAI.NumberTheory.Transcendence.Tensor.Robust.TargetPrice
 import OAI.NumberTheory.Transcendence.Tensor.Dual.SplitPowerStep
 import OAI.NumberTheory.Transcendence.Arith.Adelic.Often
 import OAI.NumberTheory.Transcendence.Arith.AlgHeight.Basic
+public import OAI.NumberTheory.Transcendence.Schanuel.PolynomialGap.Gap
 
 /-!
 # Proof of one-step transfer
@@ -23,11 +24,6 @@ open Arith Arith.Emb
 
 variable {X : Type} {L : Layout Plane X} {B : ℝ} {n : ℕ}
     {f : (Fin n → X) → ℤ} {θ : ℝ}
-
-lemma pow_le_exp {r : ℝ} (hr : 0 ≤ r) : (2 : ℝ)^r ≤ exp r := by
-  rw [Real.rpow_def_of_pos (by norm_num : (0:ℝ)<2), Real.exp_le_exp]
-  have : Real.log 2 ≤ 1 := by linarith [Real.log_le_sub_one_of_pos (show (0:ℝ)<2 by norm_num)]
-  simpa using mul_le_mul_of_nonneg_right this hr
 
 lemma pow_neg_le_exp {r : ℝ} (hr : 0 ≤ r) : (2 : ℝ)^(-r) ≤ exp (-(r/2)) := by
   rw [Real.rpow_def_of_pos (by norm_num : (0:ℝ)<2), Real.exp_le_exp]
@@ -112,10 +108,10 @@ public theorem Transfer.assemblyStep [Multiplicity] : Transfer where
       (hX.trans (Real.rpow_le_rpow_of_exponent_le (by norm_num) (by linarith))) hg (by linarith)
       (by linarith) (by linarith) (fun T => (hexp T).mono (by linarith)) hθ.le (by linarith)
       (transfer_rate hd hθ hθ' hrate)).and (Filter.eventually_gt_atTop 0)).exists
-    have hf' i := (hf i).trans (pow_le_exp (mul_nonneg (div_nonneg (mul_nonneg (mul_nonneg
+    have hf' i := (hf i).trans (Arith.Dioph.two_pow_le _ (mul_nonneg (div_nonneg (mul_nonneg (mul_nonneg
       (by norm_num) (by linarith)) (by linarith)) hg.le) n.cast_nonneg))
     have hD : (Fintype.card X : ℝ) ≤ exp B :=
-      Nat.card_eq_fintype_card (α := X) ▸ hX.trans (pow_le_exp (by linarith))
+      Nat.card_eq_fintype_card (α := X) ▸ hX.trans (Arith.Dioph.two_pow_le _ (by linarith))
     have hc := transfer_cost (h := h) hB (by linarith) hg hg'
     have hv : PairVanishes f (θ/2) U (fun x => (y x : ℂ)) := by
       refine PairVanishes.of_zcl_left hU ?_

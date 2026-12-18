@@ -31,20 +31,6 @@ variable {σ : Type*}
 
 namespace Finsupp
 
-/-- Induct on multi-indices one coordinate increment at a time. -/
-@[elab_as_elim] theorem induction_add_single_one {motive : (σ →₀ ℕ) → Prop}
-    (n : σ →₀ ℕ) (zero : motive 0)
-    (add_single : ∀ n i, motive n → motive (n + single i 1)) : motive n := by
-  induction n using Finsupp.induction₂ with
-  | zero => exact zero
-  | add_single i m n _ hm ih =>
-    clear hm
-    induction m with
-    | zero => simpa
-    | succ m hm =>
-      rw [single_add, ← add_assoc]
-      exact add_single _ _ hm
-
 /-- The product of the coordinatewise binomial coefficients.
 In particular, zero unless `k ≤ n`. -/
 def choose (n k : σ →₀ ℕ) : ℕ := k.prod fun i => (n i).choose
@@ -142,13 +128,13 @@ theorem hasse_mul_X (i : σ) :
 theorem hasse_monomial (a : R) :
     hasse k (monomial n a) = monomial (n - k) (n.choose k * a) := by
   classical
-  induction n using Finsupp.induction_add_single_one generalizing k with
+  induction n using Finsupp.induction_single_one generalizing k with
   | zero =>
     rw [← C_apply, hasse_C]
     split_ifs with h
     · simp [h]
     · rw [Finsupp.choose_eq_zero_iff.mpr (by simpa), Nat.cast_zero, zero_mul, map_zero]
-  | add_single n i ih =>
+  | step n i ih =>
     rw [monomial_add_single, pow_one, hasse_mul_X, ih, ih, Finsupp.choose_add_single,
       Nat.cast_add, add_mul, map_add]
     congr 1

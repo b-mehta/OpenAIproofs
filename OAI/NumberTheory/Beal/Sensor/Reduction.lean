@@ -7,7 +7,6 @@ public import OAI.NumberTheory.Beal.Profile.LogHaar
 public import OAI.NumberTheory.Beal.Profile.Radial
 public import OAI.NumberTheory.Beal.Sensor.Curve
 public import OAI.NumberTheory.Beal.Sensor.NoiseProfile
-public import OAI.NumberTheory.Beal.Sensor.Regions
 public import OAI.NumberTheory.Beal.Sensor.Slots
 
 

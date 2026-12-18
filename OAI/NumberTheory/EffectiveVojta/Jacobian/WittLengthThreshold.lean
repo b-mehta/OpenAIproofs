@@ -5,8 +5,8 @@ public import OAI.NumberTheory.Vojta.Geometry.JetCounting.TypicalMonomials
 import all OAI.NumberTheory.Vojta.Geometry.JetCounting.SimplexConcentration
 import all OAI.NumberTheory.Vojta.Geometry.JetCounting.DimensionEstimate
 import Mathlib.NumberTheory.Harmonic.Bounds
-import OAI.NumberTheory.Vojta.Geometry.JetCounting.ExponentialMoment
-import OAI.NumberTheory.Vojta.Geometry.JetCounting.UniformConcentration
+import OAI.NumberTheory.Vojta.Geometry.JetCounting.SimplexConcentration
+import OAI.NumberTheory.Vojta.Geometry.JetCounting.DimensionEstimate
 import OAI.NumberTheory.Transcendence.Arith.Scl
 
 /-!

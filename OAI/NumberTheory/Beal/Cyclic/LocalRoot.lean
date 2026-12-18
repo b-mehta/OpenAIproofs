@@ -5,9 +5,6 @@ public import OAI.NumberTheory.Beal.Cyclic.Shape
 public import OAI.NumberTheory.Beal.Jets.Peel
 public import OAI.NumberTheory.Beal.Cyclic.Cover
 public import OAI.NumberTheory.Beal.Jets
-public import OAI.NumberTheory.Beal.Jets.Algebra
-public import OAI.NumberTheory.Beal.Jets.Cast
-public import OAI.NumberTheory.Beal.Jets.Valuation
 
 @[expose] public section
 noncomputable section

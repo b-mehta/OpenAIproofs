@@ -1,16 +1,20 @@
 module
 
-public import OAI.NumberTheory.Transcendence.Shared.LinearNormalization
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+import Mathlib.Algebra.MvPolynomial.Funext
+import Mathlib.Algebra.Polynomial.BigOperators
 public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 public import Mathlib.RingTheory.Polynomial.UniqueFactorization
 import OAI.NumberTheory.Transcendence.Shared.MvPolynomial.RootGrid
 import Mathlib.Analysis.Polynomial.MahlerMeasure
 import Mathlib.Topology.Algebra.MvPolynomial
-import Mathlib.Algebra.MvPolynomial.Funext
 public import OAI.NumberTheory.Transcendence.Shared.MvPolynomial.Coefficient
 public import Mathlib.Algebra.MvPolynomial.Monad
 public import Mathlib.Data.Finsupp.Weight
 public import OAI.NumberTheory.Transcendence.Arith.Scl
+public import OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Local
+public import OAI.NumberTheory.Transcendence.Shared.LinearNormalization
 
 /-!
 # Bounds on polynomials on polydiscs, in bits
@@ -25,14 +29,9 @@ namespace OAI.NumberTheory.Transcendence.PeriodRelations.Specialization.Polydisc
 
 scoped notation "bit(" x ")" => (2:ℝ) ^ (x : ℝ)
 
-lemma bit_mono {a b : ℝ} (h : a ≤ b) : bit(a) ≤ bit(b) :=
-  Real.rpow_le_rpow_of_exponent_le (by norm_num) h
-
-lemma up {x a b : ℝ} (h : x ≤ bit(a)) (hab : a ≤ b) : x ≤ bit(b) := h.trans (bit_mono hab)
+lemma up {x a b : ℝ} (h : x ≤ bit(a)) (hab : a ≤ b) : x ≤ bit(b) := h.trans (Schanuel.TensorHeight.two_mono hab)
 
 lemma bit_pos (a : ℝ) : 0 < bit(a) := by positivity
-
-lemma bit_add (a b : ℝ) : bit(a + b) = bit(a) * bit(b) := Real.rpow_add (by norm_num) _ _
 
 lemma bit_pow (a : ℝ) (n : ℕ) : bit(a) ^ n = bit(a * n) := (Real.rpow_mul_natCast (by norm_num) _ _).symm
 
@@ -48,7 +47,7 @@ section
 variable {A : Type*} [NormedField A] {a b : ℝ} {x y : A}
 
 lemma bitmul (h : ‖x‖ ≤ bit(a)) (k : ‖y‖ ≤ bit(b)) : ‖x * y‖ ≤ bit(a+b) := by
-  rw [norm_mul, bit_add]
+  rw [norm_mul, Schanuel.TensorHeight.two_add]
   exact mul_le_mul h k (norm_nonneg _) (bit_pos _).le
 
 lemma bitpow (n : ℕ) (h : ‖x‖ ≤ bit(a)) : ‖x ^ n‖ ≤ bit(a*n) := by
@@ -63,7 +62,7 @@ lemma bitprod {s : Finset I} {c : I → ℝ} {f : I → A}
 
 lemma bitadd (h : ‖x‖ ≤ bit(a)) (k : ‖y‖ ≤ bit(a)) : ‖x + y‖ ≤ bit(a+1) := by
   refine ((norm_add_le ..).trans (add_le_add h k)).trans ?_
-  rw [bit_add, Real.rpow_one, mul_two]
+  rw [Schanuel.TensorHeight.two_add, Real.rpow_one, mul_two]
 
 lemma bitsub (h : ‖x‖ ≤ bit(a)) (k : ‖y‖ ≤ bit(a)) : ‖x - y‖ ≤ bit(a+1) :=
   by rw [sub_eq_add_neg]; exact bitadd h (by simpa using k)
@@ -72,7 +71,7 @@ lemma bitsum {s : Finset I} {f : I → A} (size : (s.card : ℝ) ≤ bit(b))
     (h : ∀ i ∈ s, ‖f i‖ ≤ bit(a)) :
     ‖∑ i ∈ s, f i‖ ≤ bit(b+a) := by
   refine (norm_sum_le ..).trans ((Finset.sum_le_sum h).trans ?_)
-  rw [Finset.sum_const, nsmul_eq_mul, bit_add]
+  rw [Finset.sum_const, nsmul_eq_mul, Schanuel.TensorHeight.two_add]
   exact mul_le_mul_of_nonneg_right size (bit_pos _).le
 
 end
@@ -149,11 +148,11 @@ lemma sync [Fintype I] (p : I → Polynomial ℂ) (x : I → ℂ) (hx : ∀ i, �
   let m : Polynomial ℂ →* ℝ :=
     ⟨⟨mahlerMeasure, mahlerMeasure_one⟩, mahlerMeasure_mul⟩
   have em : (∏ i, (p i).mahlerMeasure) = q.mahlerMeasure := (map_prod m p _).symm
-  rw [Finset.prod_mul_distrib, ← bit_sum, em, ← norm_prod, ← eval_prod, two_mul, bit_add, mul_assoc]
+  rw [Finset.prod_mul_distrib, ← bit_sum, em, ← norm_prod, ← eval_prod, two_mul, Schanuel.TensorHeight.two_add, mul_assoc]
   have hqd : (q.natDegree : ℝ) ≤ d :=
     le_trans (by exact_mod_cast natDegree_prod_le _ p) hd
-  exact mul_le_mul (bit_mono hd)
-    (he.trans (mul_le_mul_of_nonneg_right (bit_mono hqd) (norm_nonneg _)))
+  exact mul_le_mul (Schanuel.TensorHeight.two_mono hd)
+    (he.trans (mul_le_mul_of_nonneg_right (Schanuel.TensorHeight.two_mono hqd) (norm_nonneg _)))
     q.mahlerMeasure_nonneg (bit_pos _).le
 
 end Uni
@@ -338,9 +337,9 @@ lemma factors_eval_aux (p : I → MvPolynomial ι R)
         · rw [hj', syn i k]
         · rw [out i j hj', out k j hj', hs i k j (by simp [hj, hj'])]
       refine (he.trans (mul_le_mul_of_nonneg_left (ih y hy hs') (bit_pos _).le)).trans ?_
-      rw [← bit_add, Finset.card_insert_of_notMem hc]
+      rw [← Schanuel.TensorHeight.two_add, Finset.card_insert_of_notMem hc]
       push_cast
-      apply bit_mono
+      apply Schanuel.TensorHeight.two_mono
       exact le_of_eq (by ring)
 
 lemma factors_eval [Finite ι] (p : I → MvPolynomial ι R)

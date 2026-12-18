@@ -1,8 +1,128 @@
 module
 
-public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Span
-public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.SingularValues
+public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.MatrixIso
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import OAI.NumberTheory.Transcendence.Schanuel.ShiftedLattice.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+
+section
+-- merged from OAI.NumberTheory.Transcendence.Schanuel.Presentation.SingularValues
+
+/-!
+# Unitary gates and scaled singular value criterion
+-/
+
+@[expose] public section
+noncomputable section
+namespace OAI.NumberTheory.Transcendence.Schanuel.Presentation.MatrixIso
+
+open Filter Matrix Circuit
+open scoped BigOperators Topology Kronecker Matrix.Norms.L2Operator
+
+variable {ι : Type} {w : ThermalScale ι} {A B : ThermalReg w}
+
+lemma Tight.unitary (A : ThermalReg w) (M : Mats A.toFrame A)
+    (h : ∀ i, M i * (M i)ᴴ = 1) :
+    Tight w.U w.temp M :=
+  .of_norm_le (fun i => (w.temp_pos i).le) (.of_forall fun i =>
+    (CStarRing.norm_of_mem_unitary (U := M i) ⟨mul_eq_one_comm.mp (h i), h i⟩).le)
+
+def unitary (A : ThermalReg w) (M : Mats A.toFrame A)
+    (h : ∀ i, M i * (M i)ᴴ = 1) : A ⇝ A :=
+  ⟨M, fun i => (M i)ᴴ, .tight h (fun i => mul_eq_one_comm.mp (h i))
+    (.unitary _ _ h) (.unitary _ _ fun i => by simpa using mul_eq_one_comm.mp (h i))⟩
+
+@[simp] lemma mat_unitary (A : ThermalReg w) (M : Mats A.toFrame A) (h) :
+    (unitary A M h).mat = M := rfl
+
+lemma phase_rot (A : ThermalReg w) (f : ∀ i, A i → ℂ) (h : ∀ i j, ‖f i j‖ = 1) (i : ι) :
+    diagonal (f i) * (diagonal (f i))ᴴ = 1 := by
+  rw [diagonal_conjTranspose, diagonal_mul_diagonal, ← diagonal_one]
+  congr 1
+  funext j
+  change _ * starRingEnd ℂ (f i j) = 1
+  rw [Complex.mul_conj', h, Complex.ofReal_one, one_pow]
+
+abbrev phase (A : ThermalReg w) (f : ∀ i, A i → ℂ) (h : ∀ i j, ‖f i j‖ = 1) : A ⇝ A :=
+  unitary A _ (phase_rot A f h)
+
+@[simp] lemma mat_phase (A : ThermalReg w) (f : ∀ i, A i → ℂ) (h) (i : ι) :
+    (phase A f h).mat i = diagonal (f i) := rfl
+end OAI.NumberTheory.Transcendence.Schanuel.Presentation.MatrixIso
+end
+end
+
+end
+
+section
+-- merged from OAI.NumberTheory.Transcendence.Schanuel.Presentation.Span
+
+/-!
+# Tropical span and origin inequalities
+
+Two elementary laws of the action of matrix isomorphisms; we will prove them on the thermal
+model and its stabilization, and derive stronger formulae abstractly.
+-/
+
+@[expose] public section
+noncomputable section
+namespace OAI.NumberTheory.Transcendence.Schanuel.Presentation.MatrixIso
+
+open Filter Matrix Circuit ShiftedLattice
+open scoped BigOperators Topology Kronecker Matrix.Norms.L2Operator
+
+variable {ι : Type} {w : ThermalScale ι} {A B : ThermalReg w}
+    (X : ThermalReg w → Type*) [Wiring X] [∀ a, Lattice (X a)] [∀ a, Book (X a)]
+
+def SpanLaw : Prop :=
+  ∀ {A B : ThermalReg w} (d g h k : A ⇝ B) (r s t : ℝ),
+    (∀ᶠ i in w.U, ∃ α β γ : ℂ,
+      ‖α‖ ≤ Real.exp (r / w.temp i) ∧
+      ‖β‖ ≤ Real.exp (s / w.temp i) ∧
+      ‖γ‖ ≤ Real.exp (t / w.temp i) ∧
+      d.mat i = α • g.mat i + β • h.mat i + γ • k.mat i) →
+    ∀ x : X A, run d x ≤ shift (run g x) r ⊔ shift (run h x) s ⊔ shift (run k x) t
+
+def OriginLaw (o : ∀ a, X a) : Prop :=
+  ∀ {A B : ThermalReg w} (d : A ⇝ B) (r : ℝ),
+    (∀ ε : ℝ, 0 < ε → ∀ᶠ i in w.U, ‖d.mat i‖ ≤ Real.exp ((r + ε) / w.temp i)) →
+    run d (o A) ≤ shift (o B) r
+
+variable {X}
+
+lemma SpanLaw.two (hX : SpanLaw X) (d g h : A ⇝ B) (r s : ℝ)
+    (H : ∀ᶠ i in w.U, ∃ α β : ℂ,
+      ‖α‖ ≤ Real.exp (r / w.temp i) ∧
+      ‖β‖ ≤ Real.exp (s / w.temp i) ∧
+      d.mat i = α • g.mat i + β • h.mat i)
+    (x : X A) : run d x ≤ shift (run g x) r ⊔ shift (run h x) s := by
+  refine (hX d g h h r s s ?_ x).trans (sup_le le_rfl le_sup_right)
+  filter_upwards [H] with i h
+  obtain ⟨a, b, ha, hb, he⟩ := h
+  exact ⟨a, b, 0, ha, hb, by rw [norm_zero]; positivity, by simpa⟩
+
+lemma SpanLaw.congr_le (hX : SpanLaw X) (d g : A ⇝ B)
+    (H : ∀ᶠ i in w.U, d.mat i = g.mat i) (x : X A) :
+    run d x ≤ run g x := by
+  refine (hX.two d g g 0 0 ?_ x).trans (by simp)
+  exact H.mono fun i hi => ⟨1, 0, by simp, by simp, by simpa⟩
+
+lemma SpanLaw.congr (hX : SpanLaw X) (d g : A ⇝ B)
+    (H : ∀ᶠ i in w.U, d.mat i = g.mat i) (x : X A) :
+    run d x = run g x :=
+  (hX.congr_le d g H x).antisymm (hX.congr_le _ _ (H.mono fun _ hi => hi.symm) x)
+
+lemma OriginLaw.tight {o : ∀ a, X a} (hX : OriginLaw X o) (d : A ⇝ B)
+    (H : Tight w.U w.temp d.mat) :
+    run d (o A) ≤ o B := by
+  simpa using (hX d 0 fun ε he => by simpa using H ε he)
+end OAI.NumberTheory.Transcendence.Schanuel.Presentation.MatrixIso
+end
+end
+
+end
 
 /-!
 # Phase invariance and exact matching

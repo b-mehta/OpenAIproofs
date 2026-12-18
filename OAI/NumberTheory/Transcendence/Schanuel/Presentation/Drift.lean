@@ -1,5 +1,7 @@
 module
 
+public import OAI.NumberTheory.Transcendence.Schanuel.ShiftedLattice.Metric
+public import Mathlib.Algebra.BigOperators.Expect
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.ActionLaws
 public import OAI.NumberTheory.Transcendence.Schanuel.ShiftedLattice.Moments
 

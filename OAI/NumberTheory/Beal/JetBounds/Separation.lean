@@ -3,8 +3,7 @@ module
 public import OAI.NumberTheory.Beal.JetBounds.Aligned
 public import OAI.NumberTheory.Beal.Band
 public import OAI.NumberTheory.Beal.Cone.Sector
-public import OAI.NumberTheory.Beal.JetBounds.BoundedProbes
-public import OAI.NumberTheory.Beal.JetBounds.Curved
+public import OAI.NumberTheory.Beal.JetBounds.FullRank
 public import OAI.NumberTheory.Beal.JetBounds.Frame
 public import OAI.NumberTheory.Beal.JetBounds.Jet
 public import OAI.NumberTheory.Beal.JetBounds.Strip

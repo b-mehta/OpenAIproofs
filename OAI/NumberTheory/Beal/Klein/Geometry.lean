@@ -4,7 +4,6 @@ import OAI.NumberTheory.Beal.Klein.GeometryLift
 import OAI.NumberTheory.Beal.Klein.GeometrySaturation
 import OAI.NumberTheory.Beal.Klein.RealGeometry
 public import OAI.NumberTheory.Beal.Klein.Definitions
-import OAI.NumberTheory.Beal.Klein.GeometryCanonical
 import OAI.NumberTheory.Beal.Klein.Lattice
 
 /-!

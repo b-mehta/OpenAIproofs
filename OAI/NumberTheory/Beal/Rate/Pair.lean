@@ -3,7 +3,6 @@ module
 import Mathlib.Algebra.Order.Floor.Semifield
 public import OAI.NumberTheory.Beal.Rate.Upper
 public import OAI.NumberTheory.Beal.Rate
-public import OAI.NumberTheory.Beal.Rate.Ladder
 
 /-! Internal interval arithmetic lemmas for the rates tactic. -/
 
@@ -404,15 +403,7 @@ end Fits
 
 namespace Helper
 
-theorem nToLe (x y : ℕ) (h : x ≤ y) : (x:ℝ) ≤ y := Nat.cast_le.mpr h
-theorem nToEq (x y : ℕ) (h : x = y) : (x:ℝ) = y := congrArg _ h
-theorem nOfLe (x y : ℕ) (h : (x:ℝ) ≤ y) : x ≤ y := Nat.cast_le.mp h
-theorem nOfLt (x y : ℕ) (h : (x:ℝ) < y) : x < y := Nat.cast_lt.mp h
 theorem nOfEq (x y : ℕ) (h : (x:ℝ) = y) : x = y := Nat.cast_inj.mp h
-theorem toLe (x y : ℝ) (h : x < y) : x ≤ y := h.le
-theorem eqToLe (x y : ℝ) (h : x = y) : x ≤ y := h.le
-theorem eqToGe (x y : ℝ) (h : x = y) : y ≤ x := h.ge
-theorem eqOfLe (x y : ℝ) : x ≤ y → y ≤ x → x = y := le_antisymm
 
 end Helper
 end OAI.NumberTheory.Beal.Rate.Ladder

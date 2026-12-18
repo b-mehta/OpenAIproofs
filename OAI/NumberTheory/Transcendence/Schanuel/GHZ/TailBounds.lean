@@ -1,9 +1,19 @@
 module
 
+public import OAI.NumberTheory.Transcendence.Schanuel.CAT.Tail
+public import OAI.NumberTheory.Transcendence.Schanuel.ShiftedLattice.Interpolation
+public import OAI.NumberTheory.Transcendence.Schanuel.Circuit.Lattice
+public import OAI.NumberTheory.Transcendence.Schanuel.Leakage.RowMaps
+public import OAI.NumberTheory.Transcendence.Schanuel.Circuit.CenterMap
+public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.ActionLaws
+import OAI.NumberTheory.Transcendence.Schanuel.Leakage.Interpolation
+import OAI.NumberTheory.Transcendence.Schanuel.Leakage.Growth
+public import OAI.NumberTheory.Transcendence.Schanuel.CAT.TailLimit
+import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Perturbation
 public import OAI.NumberTheory.Transcendence.Schanuel.GHZ.CoreStates
 public import OAI.NumberTheory.Transcendence.Schanuel.StateSpace.TailBounds
-public import OAI.NumberTheory.Transcendence.Schanuel.Circuit.CoreTail
 import OAI.NumberTheory.Transcendence.Schanuel.ShiftedLattice.TailDecay
+public import OAI.NumberTheory.Transcendence.Schanuel.Circuit.CoreTail
 
 /-!
 # Tail estimates for thermal systems

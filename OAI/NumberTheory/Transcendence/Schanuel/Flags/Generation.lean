@@ -186,7 +186,7 @@ lemma impulse (p : Pole) (hn : 1 ≤ n) (b : Pair m → K) :
   · intro r
     exact ((take r).inv (one_mul 1)).diag _ |>.trans (one_pow _)
   intro r
-  rw [invAux, show letter hn = short hn from rfl, (take r).inv_short hn (one_mul 1),
+  rw [invAux, show letter hn = letter hn from rfl, (take r).inv_short hn (one_mul 1),
     one_mul, drive1_short_empty]
   have e : φ (slope b r) = if r.2 then (b r.1 : ℂ) else 1 := by
     rw [slope]

@@ -12,11 +12,8 @@ public import OAI.NumberTheory.Beal.Profile.Covers
 public import OAI.NumberTheory.Beal.Profile.Definitions
 public import OAI.NumberTheory.Beal.Profile.Energy
 public import OAI.NumberTheory.Beal.Profile.Radial
-import OAI.NumberTheory.Beal.Profile.Saturation
 public import OAI.NumberTheory.Beal.Profile.Shape
 import OAI.NumberTheory.Beal.Profile.ZoomApply
-import OAI.NumberTheory.Beal.Profile.ZoomBasic
-import OAI.NumberTheory.Beal.Profile.ZoomScale
 public import OAI.NumberTheory.Beal.ScaledModel
 public import OAI.NumberTheory.Beal.ScaledModel.Series
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs

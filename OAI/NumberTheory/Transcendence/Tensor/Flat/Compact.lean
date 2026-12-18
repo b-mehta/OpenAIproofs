@@ -57,7 +57,7 @@ lemma compact (u : Ultrafilter ι) (w : ι → Profile)
           fun i => (w i).sum hL T).frequently
         refine ⟨j, le_of_tendsto_of_tendsto_of_frequently (lim _ _)
           ((lim _ _).mul tendsto_const_nhds) ?_⟩
-        have hg : TP (sh s I) (shared _ _ ℂ) (c * bits I) := hc.tp _ (fun a => a.property) _
+        have hg : TP (OAI.NumberTheory.Transcendence.Tensor.broadcast s I) (shared _ _ ℂ) (c * bits I) := hc.tp _ (fun a => a.property) _
         refine (hj.and_eventually (h hg)).mono fun i hi =>
           hi.1.trans (mul_le_mul_of_nonneg_left ?_ ((w i).nonneg ..))
         exact ((w i).sh_eq_exp _ _).symm.trans_le hi.2 }
@@ -70,7 +70,7 @@ lemma overhead_bounded (s : Finset Plane) :
     ∃ c, 0 ≤ c ∧ ∀ v : Profile, v.Good → v.overhead s ≤ c := by
   obtain ⟨c, hc⟩ := exists_width s.finite_toSet
   refine ⟨c, hc.nonneg, fun v hv => ?_⟩
-  have hg : TP (sh s Bool) (shared _ _ ℂ) (c * bits Bool) := hc.tp _ (fun a => a.property) _
+  have hg : TP (OAI.NumberTheory.Transcendence.Tensor.broadcast s Bool) (shared _ _ ℂ) (c * bits Bool) := hc.tp _ (fun a => a.property) _
   have hp := hv.tp hg
   rwa [v.sh_eq_exp, bits_bool, mul_one, mul_one,
     Real.rpow_le_rpow_left_iff (by norm_num : (1:ℝ)<2)] at hp

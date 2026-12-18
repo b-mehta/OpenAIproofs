@@ -1,11 +1,332 @@
 module
 
-public import OAI.NumberTheory.Transcendence.Schanuel.Places.Evaluation
-public import OAI.NumberTheory.Transcendence.Schanuel.Places.HeightBound
+public import OAI.NumberTheory.Transcendence.Schanuel.Places.ProductFormula
+public import OAI.NumberTheory.Transcendence.Schanuel.PolynomialGap.Sheets
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+import OAI.NumberTheory.Transcendence.Fields.Automorphism
+import OAI.NumberTheory.Transcendence.Shared.MvPolynomial.RootGrid
+import Mathlib.Analysis.Complex.Polynomial.Basic
+public import OAI.NumberTheory.Transcendence.Schanuel.Places.Height
+import OAI.NumberTheory.Transcendence.Arith.AlgHeight.Roots
+import OAI.NumberTheory.Transcendence.Schanuel.PolynomialGap.Root
+import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
+import OAI.NumberTheory.Transcendence.Shared.MvPolynomial.Norm
 import OAI.NumberTheory.Transcendence.Schanuel.Places.Valuations
 import OAI.NumberTheory.Transcendence.Schanuel.Places.Extension
-import OAI.NumberTheory.Transcendence.Fields.Automorphism
 import Mathlib.RingTheory.Norm.Transitivity
+
+section
+-- merged from OAI.NumberTheory.Transcendence.Schanuel.Places.Evaluation
+
+/-!
+# Evaluation on a transcendence basis
+
+Extend a weighted polynomial estimate to a full transcendence basis. Finite Fourier projection
+first bounds a coefficient by an evaluation, then gives a bound at an algebraically independent
+tuple.
+-/
+
+namespace OAI.NumberTheory.Transcendence.Schanuel.Places
+
+open PolynomialGap Metric IntermediateField MvPolynomial
+
+@[expose] public section
+variable {ι : Type}
+
+structure Window (a : ι → ℂ) (B : Set (ι → ℂ)) (C p : ℝ) where
+  cost : 0 ≤ C
+  frac : p ∈ Set.Icc 0 1
+  I : Type
+  b : I → ℂ
+  tb : IsTranscendenceBasis ℚ b
+  sub : Set.range a ⊆ Set.range b
+  test (P : MvPolynomial I ℤ) (hp : P ≠ 0) :
+    ∃ σ τ : Arch, (∀ i, ‖σ (b i)‖ ≤ Real.exp C) ∧ (∀ i, ‖τ (b i)‖ ≤ Real.exp C) ∧
+      (σ ∘ a) ∈ B ∧
+      0 ≤ p * (Place.arch σ).log (aeval b P) + (1-p) * (Place.arch τ).log (aeval b P)
+end
+
+namespace Window
+
+variable {ι κ : Type}
+
+-- Enlarge from coefficients to points recovering chosen independent variables.
+lemma thicken (P : MvPolynomial ι ℂ) (d : ι →₀ ℕ) (b : ι → ℂ) :
+    ∃ x : ι → ℂ, (∀ i, ‖x i‖ ≤ 2) ∧ ‖coeff d P‖ ≤ ‖eval x P‖ ∧
+      ∀ i, b i ∈ (ℚ⟮x i⟯).acl := by
+  obtain ⟨z,hz,hle⟩ := P.exists_root_norm_ge_coeff d LinearMap.id
+  choose n hn using fun i => exists_nat_gt ‖b i‖
+  let r i := b i / (n i : ℂ)
+  let u i := Polynomial.C (z i) + Polynomial.X * Polynomial.C (r i)
+  let q : Polynomial ℂ := aeval u P
+  have e t : q.eval t = eval (fun i => z i + t * r i) P := by
+    change ((Polynomial.aeval t).comp (aeval u)) P = _
+    simp [comp_aeval, u, aeval_eq_eval, mul_comm _ t]
+  obtain ⟨t, ht, hh⟩ := q.exists_root_norm_ge_coeff 0 LinearMap.id
+  let x i := z i + t * r i
+  have pn i : (0:ℝ) < n i := lt_of_le_of_lt (norm_nonneg _) (hn i)
+  refine ⟨x, fun i => ?_, hle.trans ?_, fun i => ?_⟩
+  · have hr : ‖r i‖ ≤ 1 := by
+      simpa [r] using (div_le_one (pn i)).mpr (hn i).le
+    exact (norm_add_le ..).trans <| by
+      rw [(hz i).norm_eq_one, norm_mul, ht.norm_eq_one, one_mul, ← one_add_one_eq_two]
+      exact add_le_add le_rfl hr
+  · simpa [Polynomial.coeff_zero_eq_eval_zero, e] using hh
+  · let K := (ℚ⟮x i⟯).acl
+    have m {w : ℂ} (h : IsOfFinOrder w) : w ∈ K := mem_acl.mpr
+      (IsAlgebraic.of_pow h.orderOf_pos (by rw [pow_orderOf_eq_one]; exact isAlgebraic_one))
+    have hx : x i ∈ K := le_acl (ℚ⟮x i⟯) (mem_adjoin_simple_self ℚ _)
+    have ht0 : t ≠ 0 := norm_pos_iff.mp (by rw [ht.norm_eq_one]; norm_num)
+    have en : (n i : ℂ) ≠ 0 := by exact_mod_cast (pn i).ne'
+    have eb : (x i - z i) / t * (n i : ℂ) = b i := by
+      simp [x, r, ht0, en]
+    rw [← eb]
+    exact K.mul_mem (K.div_mem (K.sub_mem hx (m (hz i))) (m ht)) (K.natCast_mem _)
+
+lemma point_conjugacy {b : ι → ℂ} (h : IsTranscendenceBasis ℚ b)
+    (σ : Arch) (x : ι → ℂ) (hx : ∀ i, σ (b i) ∈ (ℚ⟮x i⟯).acl) :
+    ∃ τ : Arch, ∀ i, τ (b i) = x i := by
+  have hσ : IsTranscendenceBasis ℚ (σ ∘ b) := by
+    apply IsTranscendenceBasis.of_comp σ.symm.toAlgHom σ.symm.injective
+    simpa [Function.comp_def]
+  refine Fields.exists_equiv_tb h (tb_iff.mpr ⟨hσ.1.replace_singletons (fun i =>
+    mem_acl.mp (hx i)), top_unique ?_⟩)
+  rw [← (tb_iff.mp hσ).2, acl_le_acl, adjoin_le_iff]
+  rintro _ ⟨i,rfl⟩
+  exact acl_mono (adjoin.mono ℚ _ (Set.range x)
+    (Set.singleton_subset_iff.mpr (Set.mem_range_self i))) (hx i)
+
+lemma sum_eval {b : κ → ℂ} {a : ι → ℂ} (P : MvPolynomial (κ ⊕ ι) ℤ)
+    (x : κ → ℂ) (s : ι → ℂ) (τ : Arch)
+    (hτ : ∀ i, τ (Sum.elim b a i) = Sum.elim x s i) :
+    eval x (MvPolynomial.map (aeval s).toRingHom (sumRingEquiv ℤ κ ι P)) =
+      τ (aeval (Sum.elim b a) P) := by
+  induction P using MvPolynomial.induction_on with
+  | C c => simp
+  | add p q ih jh => rw [map_add, map_add, map_add, ih, jh, map_add, map_add]
+  | mul_X p i ih =>
+    rw [map_mul, map_mul, map_mul, ih, map_mul, map_mul]
+    rw [aeval_X, hτ]
+    cases i <;> simp
+
+lemma extend_test [Finite ι] {a : ι → ℂ} (ha : AlgebraicIndependent ℚ a)
+    {b : κ → ℂ} (hb : IsTranscendenceBasis ℚ (Sum.elim b a))
+    (P : MvPolynomial (κ ⊕ ι) ℤ) (hp : P ≠ 0) {R : ℝ} (hR : 2 ≤ R) :
+    ∃ Q : MvPolynomial ι ℤ, Q ≠ 0 ∧
+      ∀ s : ι → ℂ, AlgebraicIndependent ℚ s → (∀ i, ‖s i‖ ≤ R) →
+        ∃ τ : Arch, τ ∘ a = s ∧ (∀ i, ‖τ (Sum.elim b a i)‖ ≤ R) ∧
+          Real.log ‖aeval s Q‖ ≤ (Place.arch τ).log (aeval (Sum.elim b a) P) := by
+  let P' := sumRingEquiv ℤ κ ι P
+  have hP' : P' ≠ 0 := by simpa [P']
+  obtain ⟨d,hd⟩ := (support_nonempty.mpr hP')
+  have hn := mem_support_iff.mp hd
+  refine ⟨_,hn,fun s hs hR' => ?_⟩
+  obtain ⟨σ,hσ⟩ := Fields.exists_auto_ai ha hs
+  obtain ⟨x,hx,hle,hb'⟩ := thicken (MvPolynomial.map (aeval s).toRingHom P') d (σ ∘ b)
+  obtain ⟨τ,hτ⟩ := point_conjugacy hb σ (Sum.elim x s) (fun
+    | .inl i => hb' i
+    | .inr i => by
+      simpa [hσ] using le_acl _ (mem_adjoin_simple_self ℚ (s i)))
+  refine ⟨τ, funext fun i => hτ (.inr i), fun i => ?_, ?_⟩
+  · rw [hτ]
+    cases i with
+    | inl i => exact (hx i).trans hR
+    | inr i => exact hR' i
+  have hs' : AlgebraicIndependent ℤ s := hs.restrictScalars (Int.cast_injective (α := ℚ))
+  refine Real.log_le_log (norm_pos_iff.mpr ((map_ne_zero_iff _ hs').mpr hn)) ?_
+  exact ((congrArg norm (coeff_map (aeval s).toRingHom P' d)).symm.le.trans hle).trans
+    (congrArg norm (sum_eval P x s τ hτ)).le
+
+public theorem of_family {t : Type} [Fintype t] {x : t → ℂ} {m : ℕ} {idx : Fin m → t}
+    (S : Family x idx) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ n,
+      Nonempty (Window (x ∘ idx) (ball (x ∘ idx) (S.r n)) C ((S.k n : ℝ)^(-(1-S.ξ)))) := by
+  obtain ⟨T,hT⟩ := exists_tb_sum S.indep
+  have hb : IsTranscendenceBasis ℚ (Sum.elim ((↑) : T → ℂ) (x ∘ idx)) := by
+    refine (isTranscendenceBasis_equiv' (Equiv.sumComm ..) ?_).mpr hT
+    funext i
+    cases i <;> rfl
+  let C := max (‖x‖+1) S.R
+  have hnear : ‖x‖ + 1 ≤ C := le_max_left ..
+  have hfar : S.R ≤ C := le_max_right ..
+  have hC : 0 ≤ C := (zero_le_one.trans S.hR).trans hfar
+  have hCe := Real.add_one_le_exp C
+  have ce : C ≤ Real.exp C := (le_add_of_nonneg_right zero_le_one).trans hCe
+  refine ⟨C, hC, fun n => ?_⟩
+  let p := (S.k n : ℝ)^(-(1-S.ξ))
+  have hp : p ∈ Set.Icc (0:ℝ) 1 :=
+    ⟨Real.rpow_nonneg (Nat.cast_nonneg _) _, Real.rpow_le_one_of_one_le_of_nonpos
+      (by exact_mod_cast (S.k_large n).trans' (by decide : 1 ≤ 2))
+      (neg_nonpos.mpr (sub_nonneg.mpr S.hξ.2.le))⟩
+  refine ⟨⟨hC, hp, _, _, hb,
+    Set.range_subset_iff.mpr (fun i => ⟨.inr i,rfl⟩), fun P hP => ?_⟩⟩
+  obtain ⟨Q,hQ,h⟩ := extend_test S.indep hb P hP
+    (show 2 ≤ Real.exp C by linarith only [hCe,hfar,S.hR])
+  obtain ⟨s,hs,asi,u,hu,aui,hQ'⟩ := (S.sheet n).test Q hQ
+  have sb : ‖S.w n s‖ ≤ Real.exp C := by
+    have le : dist (S.w n s) x ≤ 1 := ((S.sheet n).close s hs).trans
+      (Real.exp_le_one_iff.mpr (neg_nonpos.mpr (Real.rpow_nonneg (Nat.cast_nonneg _) _)))
+    linarith only [le, norm_sub_norm_le (S.w n s) x, dist_eq_norm_sub (S.w n s) x,
+      hnear,ce]
+  obtain ⟨σ,eσ,hσ,lσ⟩ := h s asi (fun i => by
+    rw [← (S.sheet n).base s hs]
+    exact (norm_le_pi_norm _ (idx i)).trans sb)
+  obtain ⟨τ,_,hτ,lτ⟩ := h u aui (fun i =>
+    (norm_le_pi_norm _ _).trans ((mem_ball_zero_iff.mp hu).le.trans (hfar.trans ce)))
+  exact ⟨σ,τ,hσ,hτ,eσ.symm ▸ hs,
+    ((Nat.cast_nonneg _).trans hQ').trans (add_le_add
+      (mul_le_mul_of_nonneg_left lσ hp.1)
+      (mul_le_mul_of_nonneg_left lτ (sub_nonneg.mpr hp.2)))⟩
+
+end Window
+end OAI.NumberTheory.Transcendence.Schanuel.Places
+
+end
+
+section
+-- merged from OAI.NumberTheory.Transcendence.Schanuel.Places.HeightBound
+
+/-!
+# Height bounds from bounds on generators
+
+A polynomial equation for an element algebraic over a family of bounded generators gives a bound
+at each place. Applying the product formula to the leading coefficient bounds the height of the
+element.
+-/
+
+namespace OAI.NumberTheory.Transcendence.Schanuel.Places
+
+variable {ι : Type} {b : ι → ℂ} {C : ℝ}
+
+@[expose] public def Box (b : ι → ℂ) (C : ℝ) (v : Place) : Prop :=
+  ∀ i, v.abv (b i) ≤ Real.exp (C * v.a)
+
+@[expose] public def Supports (μ : Law) (b : ι → ℂ) (C : ℝ) : Prop :=
+  ∀ {f}, Light f → (∀ v, Box b C v → 0 ≤ f v) → 0 ≤ μ.mean f
+
+namespace Box
+
+open scoped MvPolynomialNorm
+open MvPolynomial
+
+noncomputable def bill (C : ℝ) (P : MvPolynomial ι ℤ) :=
+  ‖P‖ * Real.exp (P.totalDegree * C)
+
+lemma abv_aeval (hc : 0 ≤ C) {v : Place} (hv : Box b C v)
+    {P : MvPolynomial ι ℤ} {r : ℝ} (hr : bill C P ≤ Real.exp r) :
+    v.abv (aeval b P) ≤ Real.exp (r * v.a) := by
+  cases v with
+  | arch σ =>
+    have hb (i) : ‖σ (b i)‖ ≤ Real.exp C := by simpa using hv i
+    rw [Place.a_arch, mul_one, Place.abv_arch]
+    change ‖(((σ.toAlgHom.restrictScalars ℤ).comp (aeval b)) P)‖ ≤ _
+    rw [comp_aeval]
+    refine (norm_eval₂Hom_le_pow (φ := algebraMap ℤ ℂ) ?_
+      (Real.one_le_exp hc) hb P).trans ?_
+    · intro z
+      simpa using norm_zsmul_le z (1 : ℂ)
+    · rwa [← Real.exp_nat_mul]
+  | fin v =>
+    rw [Place.a_fin, mul_zero, Real.exp_zero, Place.abv_fin]
+    clear hr
+    induction P using MvPolynomial.induction_on with
+    | C z => simpa using (Place.fin v).int_le z
+    | add P Q ih jh =>
+      rw [map_add]
+      exact (v.nonarch ..).trans (max_le ih jh)
+    | mul_X P i ih =>
+      rw [map_mul, map_mul, aeval_X]
+      exact (mul_le_of_le_one_left (v.abv.nonneg _) ih).trans (by simpa using hv i)
+
+-- As Arith.Emb.abv_root_le; the final subtraction pays by product formula.
+lemma root (v : Place) {P : Polynomial ℂ} (hp : P ≠ 0) {x : ℂ}
+    (hx : P.IsRoot x) {r : ℝ} (h : ∀ i, v.abv (P.coeff i) ≤ Real.exp r) :
+    max (v.log x) 0 ≤ v.a + (r - v.log P.leadingCoeff) := by
+  have hl := Polynomial.leadingCoeff_ne_zero.mpr hp
+  have hm : 0 ≤ r - v.log P.leadingCoeff := sub_nonneg.mpr ((v.abv_le_exp_iff hl r).mp (h _))
+  apply v.max_log_le (add_nonneg v.a_nonneg hm)
+  have hb i : v.abv (P.coeff i) ≤
+      Real.exp (r - v.log P.leadingCoeff) * v.abv P.leadingCoeff := by
+    rw [Place.log, Real.exp_sub, Real.exp_log (v.abv.pos hl),
+      div_mul_cancel₀ _ (v.abv.pos hl).ne']
+    exact h i
+  cases v with
+  | arch σ =>
+    rw [Place.a_arch, Real.exp_add, ← Place.norm_hom]
+    refine le_trans ?_ (mul_le_mul_of_nonneg_right (show 2 ≤ Real.exp 1 by
+      simpa [one_add_one_eq_two] using Real.add_one_le_exp 1) (Real.exp_nonneg _))
+    let f := (Place.arch σ).hom
+    refine Arith.norm_root_le (P := P.map f) (by simpa) (hx.map _) (fun i => ?_)
+    rw [Polynomial.coeff_map, Polynomial.leadingCoeff_map]
+    exact hb i
+  | fin v =>
+    rw [Place.a_fin, zero_add]
+    exact Arith.abv_root_le _ v.nonarch hp hx hb
+
+open Arith.Elim
+
+lemma pay (hc : 0 ≤ C) {P : MvPolynomial (Option ι) ℤ} {x : ℂ}
+    (h : Holds b P x) {r : ℝ}
+    (hr : ∀ i, bill C ((optionEquivLeft ℤ ι P).coeff i) ≤ Real.exp r) :
+    ∃ y : ℂ, y ≠ 0 ∧ ∀ v : Place, Box b C v →
+      max (v.log x) 0 ≤ (1+r) * v.a - v.log y := by
+  refine ⟨_,Polynomial.leadingCoeff_ne_zero.mpr h.1, fun v hv => ?_⟩
+  rw [add_mul, one_mul, add_sub_assoc]
+  refine root v h.1 h.2 (fun i => ?_)
+  rw [coeff_atTuple]
+  exact abv_aeval hc hv (hr i)
+
+public theorem order_unit (tb : IsTranscendenceBasis ℚ b) (hc : 0 ≤ C) (x : ℂ) :
+    ∃ r : ℝ, ∃ y : ℂ, y ≠ 0 ∧ ∀ v : Place, Box b C v →
+      v.log y ≤ r * v.a - |v.log x| := by
+  by_cases hx : x = 0
+  · exact ⟨0,1,one_ne_zero,fun _ _ => by simp [hx]⟩
+  have := (IsFractionRing.isAlgebraic_iff' ℤ ℤ ℚ).mp inferInstance
+  have tb' := (Algebra.IsAlgebraic.isTranscendenceBasis_iff ℤ ℚ).mpr tb
+  obtain ⟨P,h⟩ := exists_holds_of_ring b (tb'.isAlgebraic.1 x)
+  obtain ⟨r,hr⟩ :=
+    ((optionEquivLeft ℤ ι P).finite_range_coeff.image (bill C)).bddAbove
+  obtain ⟨y,hy,hp⟩ := pay hc h (fun i =>
+    (hr ⟨_, Set.mem_range_self i, rfl⟩).trans (Real.le_exp_log _))
+  refine ⟨2 * (1+Real.log r), y*y*x, mul_ne_zero (mul_ne_zero hy hy) hx, fun v hv => ?_⟩
+  rw [v.log_mul (mul_ne_zero hy hy) hx, v.log_mul hy hy,
+    le_sub_comm, abs_le']
+  obtain ⟨h₁,h₂⟩ := max_le_iff.mp (hp v hv)
+  constructor
+  · linarith only [h₁]
+  · linarith only [h₂]
+
+-- As in Arith.norm_aeval_le
+lemma bill_le [Finite ι] (hc : 0 ≤ C) {P : MvPolynomial ι ℤ} {d : ℝ}
+    (h : Arith.IntMvSize d d P) :
+    bill C P ≤ Real.exp ((Nat.card ι + 1 + C) * d) := by
+  rw [add_mul, add_mul, one_mul, mul_comm C, Real.exp_add]
+  refine mul_le_mul ?_ (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right h.deg hc))
+    (Real.exp_nonneg _) (Real.exp_nonneg _)
+  rw [norm_eq_sum, Real.exp_add]
+  refine (Finset.sum_le_card_nsmul _ _ _ (fun i _ => h.coeff i)).trans ?_
+  rw [nsmul_eq_mul]
+  exact mul_le_mul_of_nonneg_right (Arith.card_support_exp h.deg) (Real.exp_nonneg _)
+
+open PolynomialGap
+
+public theorem height {m : ℕ} {a : Fin m → ℂ} {μ : Law} (hs : Supports μ a C)
+    (hc : 0 ≤ C) (ha : AlgebraicIndependent ℚ a) {H : ℕ} {x : ℂ}
+    (hx : SizedRoot a H x) :
+    μ.h x ≤ 1 + (m + 1 + C) * H := by
+  obtain ⟨P,d,bp,pn,e⟩ := hx
+  have hp : Holds a P x := ⟨atTuple_ne ha pn, by rw [Polynomial.IsRoot,eval_atTuple]; exact e⟩
+  have sz : Arith.IntMvSize H H P := ⟨Nat.cast_le.mpr d, bp⟩
+  obtain ⟨y,_,hy⟩ := pay hc hp (fun i => bill_le hc (sz.optionCoeff i))
+  have hn := hs
+    (LogBoundedOn.sub (.sub (.const_mul _ .a) (.log y)) (.max (.log x) .zero))
+    (fun v hv => sub_nonneg.mpr (hy v hv))
+  simpa [mean_sub, mean_const_mul, Law.h] using hn
+
+end Box
+end OAI.NumberTheory.Transcendence.Schanuel.Places
+
+end
 
 /-!
 # Means with prescribed mass

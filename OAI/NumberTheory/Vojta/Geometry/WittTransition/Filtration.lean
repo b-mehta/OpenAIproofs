@@ -6,6 +6,7 @@ public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Data.Finsupp.Weight
 public import Mathlib.RingTheory.MvPolynomial.Basic
+public import OAI.NumberTheory.ABC.Witt.Ops
 
 @[expose] public section
 noncomputable section
@@ -132,7 +133,7 @@ private theorem witt_rees {x : W p s R} :
     (∀ j : Fin s, F.has (d * p ^ j.val) (x.slot j)) ↔
     W.teich (single d (1 : R)) * W.map (singleZeroRingHom (M := ℝ)) x ∈
       (W.map F.rees.subtype).range := by
-  rw [WittDifferential.witt_mem]
+  rw [ABC.Witt.mem_witt_subring]
   refine forall_congr' fun j => ?_
   rw [W.slot_teich_mul, single_pow, one_pow, W.slot_map]
   change _ ↔ single _ 1 * single 0 _ ∈ _

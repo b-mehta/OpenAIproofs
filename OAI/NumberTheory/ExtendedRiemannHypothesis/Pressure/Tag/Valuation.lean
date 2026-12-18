@@ -4,6 +4,7 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Tag.Data
 public import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 public import Mathlib.Algebra.Order.AbsoluteValue.Basic
 public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import OAI.NumberTheory.LegendreDefect
 
 /-!
 # Legendre estimates for local comparison
@@ -58,21 +59,18 @@ variable [hp : Fact p.Prime]
 
 /-! ## Legendre defect -/
 
-/-- The digit sum divided by `p-1`, in charge units. -/
-def defect (p j : ℕ) : ℝ := (j : ℝ) / ((p : ℝ) - 1) - padicValNat p j.factorial
-
-lemma defect_nonneg (j : ℕ) : 0 ≤ defect p j := by
+lemma defect_nonneg (j : ℕ) : 0 ≤ OAI.NumberTheory.legendreDefect p j := by
   by_cases hj : j = 0
-  · simp [hj, defect, Nat.padicValNat_def]
-  unfold defect
+  · simp [hj, OAI.NumberTheory.legendreDefect, Nat.padicValNat_def]
+  unfold OAI.NumberTheory.legendreDefect
   rw [sub_nonneg, le_div_iff₀' (sub_pos.mpr (by exact_mod_cast hp.out.one_lt) :
     0 < (p : ℝ) - 1)]
   rw [← Nat.cast_one (R := ℝ), ← Nat.cast_sub hp.out.one_lt.le, Nat.padicValNat_def]
   exact_mod_cast (sub_one_mul_multiplicity_factorial_lt_of_ne_zero p hj).le
 
 lemma defect_div (j : ℕ) :
-    defect p j = defect p (j / p) + ((j % p : ℕ) : ℝ) / ((p : ℝ) - 1) := by
-  unfold defect
+    OAI.NumberTheory.legendreDefect p j = OAI.NumberTheory.legendreDefect p (j / p) + ((j % p : ℕ) : ℝ) / ((p : ℝ) - 1) := by
+  unfold OAI.NumberTheory.legendreDefect
   simp only [Nat.padicValNat_def]
   rw [← multiplicity_mul_div_factorial (p := p) j, multiplicity_factorial_mul,
     Nat.cast_add]
@@ -84,7 +82,7 @@ lemma defect_div (j : ℕ) :
 
 /-- Sub-linearity; no explicit logarithmic estimate needed. -/
 lemma defect_le (ε : ℝ) (hε : 0 < ε) (j : ℕ) :
-    defect p j ≤ ε * j + 2 / ε := by
+    OAI.NumberTheory.legendreDefect p j ≤ ε * j + 2 / ε := by
   have hp2 : (2 : ℝ) ≤ p := by exact_mod_cast hp.out.two_le
   induction j using Nat.strong_induction_on with
   | ind j ih =>
@@ -129,10 +127,10 @@ lemma log_s (v : AbsoluteValue K ℝ) :
 
 lemma log_coeff [CharZero K] {v : AbsoluteValue K ℝ} (hv : IsNonarchimedean v) (hv' : v p < 1)
     (j : ℕ) :
-    Real.log (v (D.coeff j)) = defect p j * Real.log (v p) := by
+    Real.log (v (D.coeff j)) = OAI.NumberTheory.legendreDefect p j * Real.log (v p) := by
   rw [coeff, map_div₀, Real.log_div (v.pos (pow_ne_zero _ D.pi_ne_zero)).ne'
     (v.pos (Nat.cast_ne_zero.mpr j.factorial_ne_zero)).ne', map_pow,
-    av_natCast hv hv' j.factorial_ne_zero, Real.log_pow, Real.log_pow, log_pi, defect]
+    av_natCast hv hv' j.factorial_ne_zero, Real.log_pow, Real.log_pow, log_pi, OAI.NumberTheory.legendreDefect]
   ring
 
 lemma av_coeff [CharZero K] {v : AbsoluteValue K ℝ} (hv : IsNonarchimedean v) (hv' : v p < 1)

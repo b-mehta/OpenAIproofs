@@ -1,7 +1,6 @@
 module
 
 public import OAI.NumberTheory.Beal.Mordell.Checker
-public import OAI.NumberTheory.Beal.Mordell.Tape
 import Lean.Elab.Tactic.ElabTerm
 import OAI.NumberTheory.Beal.Tactic.InlineNat
 

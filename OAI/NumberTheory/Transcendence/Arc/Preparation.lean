@@ -1,9 +1,12 @@
 module
 
+public import OAI.NumberTheory.Transcendence.Curves.Continuation.Spec
+import OAI.NumberTheory.Transcendence.Curves.Continuation.System
+import Mathlib.Topology.Subpath
 public import OAI.NumberTheory.Transcendence.Arc.Defs
-public import OAI.NumberTheory.Transcendence.Curves.Continuation.Tracing
 public import OAI.NumberTheory.Transcendence.MatrixApprox.Height
 public import OAI.NumberTheory.Transcendence.MatrixApprox.Route
+public import OAI.NumberTheory.Transcendence.Curves.Continuation.Tracing
 
 /-!
 # Preparing an arc

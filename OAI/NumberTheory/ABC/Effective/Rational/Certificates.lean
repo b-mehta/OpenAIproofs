@@ -6,17 +6,11 @@ public import OAI.NumberTheory.ABC.Certificate
 import OAI.NumberTheory.ABC.Vanishing.Stability
 import OAI.NumberTheory.ABC.Rational.Residual
 import OAI.NumberTheory.ABC.Rational.Split
+public import OAI.Algebra.ZModCast
 
 namespace OAI.NumberTheory.ABC.Effective.Rational
 
 open ABC ABC.Rational ABC.Witt Filter MvPolynomial
-
-private lemma eventual_nonzero {x : ℤ} (hx : x ≠ 0) :
-    ∀ᶠ p : ℕ in atTop, (x : ZMod p) ≠ 0 := by
-  filter_upwards [eventually_gt_atTop x.natAbs] with p hp h
-  have := Int.natAbs_dvd_natAbs.mpr ((ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp h)
-  rw [Int.natAbs_natCast] at this
-  exact hp.not_ge (Nat.le_of_dvd (Int.natAbs_pos.mpr hx) this)
 
 -- For standard coordinates x,y; swapped coordinates y,x; and x+y,y.
 private lemma direction_ne {p s : ℕ} [Fact p.Prime] [NeZero s] (v : Fin 3 → ℤ)
@@ -51,7 +45,7 @@ public lemma certificates (line : Line.Nonvanishing) (P : Param)
   let v i ℓ := eval (z i) (F.a ℓ)
   have hu : ∀ᶠ p : ℕ in atTop, ∀ i ℓ, (v i ℓ : ZMod p) ≠ 0 :=
     eventually_all.mpr fun i =>
-      eventually_all.mpr fun ℓ => eventual_nonzero ((hz i).2 ℓ)
+      eventually_all.mpr fun ℓ => OAI.Algebra.eventually_intCast_ne_zero ((hz i).2 ℓ)
   filter_upwards [eventually_gt_atTop P.E, hn, hu] with p hp haux hne
   intro inst i
   obtain ⟨f, hf, hhit⟩ := haux fromDir fromDir_rightInverse

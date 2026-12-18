@@ -5,7 +5,6 @@ public import OAI.NumberTheory.Beal.SectorTap.SweepDefinitions
 public import OAI.NumberTheory.Beal.Angle
 public import OAI.NumberTheory.Beal.Asymptotic
 public import OAI.NumberTheory.Beal.Calibration.SweepDefinitions
-public import OAI.NumberTheory.Beal.Calibration.SweepPrime
 public import OAI.NumberTheory.Beal.Calibration.SweepProtocol
 public import OAI.NumberTheory.Beal.Calibration.SweepSetup
 public import OAI.NumberTheory.Beal.Cone.Sector

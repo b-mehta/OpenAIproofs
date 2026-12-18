@@ -15,7 +15,6 @@ import OAI.NumberTheory.Transcendence.Curves.Cover.Descent
 import OAI.NumberTheory.Transcendence.Curves.Cover.Perfect
 import OAI.NumberTheory.Transcendence.Curves.Localization.Carrier
 import OAI.NumberTheory.Transcendence.Curves.Localization.Packet
-import OAI.NumberTheory.Transcendence.Curves.Localization.Trace
 import OAI.NumberTheory.Transcendence.Curves.Paths.Affine
 import OAI.NumberTheory.Transcendence.Curves.Paths.Riemann
 import OAI.NumberTheory.Transcendence.Curves.Paths.SheetBounds
@@ -29,15 +28,11 @@ import OAI.NumberTheory.Transcendence.Curves.Taylor.WindowProof
 
 public section
 
-theorem OAI.NumberTheory.Transcendence.Curves.Kernel.SeparatorClaim.assembled.{«u»} :
-    OAI.NumberTheory.Transcendence.Curves.Kernel.SeparatorClaim.{«u»} :=
-  @OAI.NumberTheory.Transcendence.Curves.Kernel.SeparatorClaim.assemblyStep.{«u»}
-
 theorem OAI.NumberTheory.Transcendence.Curves.Cover.RET.assembled :
     OAI.NumberTheory.Transcendence.Curves.Cover.RET :=
   @OAI.NumberTheory.Transcendence.Curves.Cover.RET.assemblyStep
     (@OAI.NumberTheory.Transcendence.Curves.Bipartite.assemblyStepFreeLine)
-    (@OAI.NumberTheory.Transcendence.Curves.Kernel.SeparatorClaim.assembled.{0})
+    (@OAI.NumberTheory.Transcendence.Curves.Kernel.SeparatorClaim.assemblyStep.{0})
 
 theorem OAI.NumberTheory.Transcendence.Curves.CurveTopo.assembled :
     OAI.NumberTheory.Transcendence.Curves.CurveTopo :=

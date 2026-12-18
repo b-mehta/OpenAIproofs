@@ -22,6 +22,4 @@ theorem bose [Cone.Costs] : Bose where
   tends_μ L I hb _ hf := tends_μ I L hb hf
   tends_seed_loss := tends_seed_loss
 
-theorem univBose [Cone.Costs] : UnivBose := universality
-
 end OAI.NumberTheory.Beal

@@ -50,14 +50,10 @@ theorem OAI.NumberTheory.Transcendence.Exponential.Displacement.CancelToChar.ass
   @OAI.NumberTheory.Transcendence.Exponential.Displacement.CancelToChar.assemblyStep
     (@OAI.NumberTheory.Transcendence.Exponential.Displacement.CharacterInputs.assemblyStep)
 
-theorem OAI.NumberTheory.Transcendence.Exponential.Probe.Windows.assembled :
-    OAI.NumberTheory.Transcendence.Exponential.Probe.Windows :=
-  @OAI.NumberTheory.Transcendence.Exponential.Probe.Windows.assemblyStep
-
 theorem OAI.NumberTheory.Transcendence.Exponential.Probe.Supply.assembled :
     OAI.NumberTheory.Transcendence.Exponential.Probe.Supply :=
   @OAI.NumberTheory.Transcendence.Exponential.Probe.Supply.assemblyStep
-    (@OAI.NumberTheory.Transcendence.Exponential.Probe.Windows.assembled)
+    (@OAI.NumberTheory.Transcendence.Exponential.Probe.PrimeArgument.windows)
 
 theorem OAI.NumberTheory.Transcendence.Tensor.Dual.Transfer.assembled :
     OAI.NumberTheory.Transcendence.Tensor.Dual.Transfer :=

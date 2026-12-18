@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.EffectiveVojta.Obstruction.JetAgreement
 public import OAI.NumberTheory.EffectiveVojta.Obstruction.CertifiedProbes
 import OAI.NumberTheory.EffectiveVojta.Obstruction.ProbeCongruences
-import OAI.NumberTheory.EffectiveVojta.Obstruction.ProbeBounds
 import OAI.NumberTheory.EffectiveVojta.Obstruction.ProbeDimensions
 import OAI.NumberTheory.EffectiveVojta.Obstruction.ColumnRestrictions
 import OAI.NumberTheory.EffectiveVojta.Obstruction.FullProbeCertificate

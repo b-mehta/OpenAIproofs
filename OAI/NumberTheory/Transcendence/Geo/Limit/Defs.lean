@@ -1,7 +1,9 @@
 module
 
-public import OAI.NumberTheory.Transcendence.Geo.Scheme.FP
+public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
+import OAI.NumberTheory.Transcendence.Deep.Primitive.ValPair
 public import Mathlib.AlgebraicGeometry.Morphisms.Affine
+public import OAI.NumberTheory.Transcendence.Geo.Scheme.FP
 
 /-!
 # Inverse limits for spreading

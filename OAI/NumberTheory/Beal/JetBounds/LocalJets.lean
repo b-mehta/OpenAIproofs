@@ -5,14 +5,12 @@ public import OAI.NumberTheory.Beal.Profile.Rules
 import OAI.NumberTheory.Beal.Jets.PrismConstruction
 import OAI.NumberTheory.Beal.Jets.Lower
 import OAI.NumberTheory.Beal.JetBounds.Taper
-import OAI.NumberTheory.Beal.JetBounds.Sweep
 import OAI.NumberTheory.Beal.JetBounds.FlagOverlap
 import OAI.NumberTheory.Beal.JetBounds.Cover
 public import OAI.NumberTheory.Beal.Band
 public import OAI.NumberTheory.Beal.Cone.Sector
 public import OAI.NumberTheory.Beal.Cut
 public import OAI.NumberTheory.Beal.Frobenius
-import OAI.NumberTheory.Beal.JetBounds.Frobenius
 import OAI.NumberTheory.Beal.JetBounds.Lower
 public import OAI.NumberTheory.Beal.Packet
 public import OAI.NumberTheory.Beal.ProbeCalculus.Definitions

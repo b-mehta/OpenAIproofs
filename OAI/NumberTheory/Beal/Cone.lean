@@ -4,10 +4,8 @@ public import OAI.NumberTheory.Beal.Cone.Costs
 import OAI.NumberTheory.Beal.Cone.Entropy
 import OAI.NumberTheory.Beal.Cone.Shear
 import OAI.NumberTheory.Beal.Cone.Slide
-public import OAI.NumberTheory.Beal.Cone.Body
-import OAI.NumberTheory.Beal.Cone.Concentration
+public import OAI.NumberTheory.Beal.Cone.AtSite
 public import OAI.NumberTheory.Beal.Cone.Environment
-public import OAI.NumberTheory.Beal.Cone.Family
 public import OAI.NumberTheory.Beal.Cone.Leg
 import OAI.NumberTheory.Beal.Cone.Limit
 import OAI.NumberTheory.Beal.Cone.Ordinary
@@ -15,8 +13,7 @@ public import OAI.NumberTheory.Beal.Cone.Price
 public import OAI.NumberTheory.Beal.Cone.PriceModel
 import OAI.NumberTheory.Beal.Cone.Projection
 public import OAI.NumberTheory.Beal.Cone.Sector
-public import OAI.NumberTheory.Beal.Cone.Separation
-import OAI.NumberTheory.Beal.Cone.Wire
+import OAI.NumberTheory.Beal.Cone.Back
 public import OAI.NumberTheory.Transcendence.Tensor.Price
 
 namespace OAI.NumberTheory.Beal.Cone

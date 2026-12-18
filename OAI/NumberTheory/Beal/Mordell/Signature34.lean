@@ -7,7 +7,6 @@ import OAI.NumberTheory.Beal.Mordell.Descent
 import OAI.NumberTheory.Beal.Mordell.Certificate
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Tactic.Linarith
-import OAI.NumberTheory.Beal.Mordell.Cubic
 import OAI.NumberTheory.Beal.Mordell.Equations
 import OAI.NumberTheory.Beal.PrimitiveSum
 

@@ -3,6 +3,7 @@ module
 public import OAI.NumberTheory.Transcendence.Schanuel.Holonomy.Connection
 public import OAI.NumberTheory.Transcendence.Curves.Integrals.FormalHol
 import Mathlib.RingTheory.PowerSeries.Inverse
+public import OAI.NumberTheory.Transcendence.Schanuel.Flags.Quotient
 
 /-!
 # Formal path transport along lines
@@ -99,12 +100,12 @@ lemma drive1_zero :
     drive1 p n x y 0 0 = 1 := by simp [drive1, blade_zero, ← Prod.one_eq_mk]
 
 lemma drive1_short_empty (hn : 1 ≤ n) :
-    (drive1 p n x y 0 b).val (short hn) emptyW =
+    (drive1 p n x y 0 b).val (Flags.letter hn) emptyW =
       FormalHol.prim (C b * Ring.inverse (line y b)) := by
   rw [drive1, switch_val]
   simp only [blade_zero, inv_one, Submonoid.coe_one, rightMatrix_one, mul_one]
   rw [Series.leftMatrix_apply]
-  simp [emptyW, short, blade_short _ _ _ _ hn]
+  simp [emptyW, Flags.letter, blade_short _ _ _ _ hn]
 
 end
 
@@ -113,25 +114,25 @@ variable {n}
 variable {R : Type*} [CommRing R] {x : R}
 
 lemma GradedScaling.short_row {M : Matrix (W n) (W n) R} (h : GradedScaling len x M) (hn : 1 ≤ n) (w) :
-    M (short hn) w = (if w = emptyW then M (short hn) emptyW else 0) +
-      (if short hn = w then x else 0) := by
+    M (Flags.letter hn) w = (if w = emptyW then M (Flags.letter hn) emptyW else 0) +
+      (if Flags.letter hn = w then x else 0) := by
   by_cases e : w = emptyW
-  · simp [e, short_ne_empty]
-  rw [ite_eq_right e, zero_add, h (short hn) w, len_short, pow_one]
+  · simp [e, Flags.letter_ne]
+  rw [ite_eq_right e, zero_add, h (Flags.letter hn) w, len_short, pow_one]
   rw [len_short, Nat.one_le_iff_ne_zero]
   exact mt (len_eq_zero _).mp e
 
 lemma GradedScaling.short_mulVec {M : Matrix (W n) (W n) R} (h : GradedScaling len x M) (hn : 1 ≤ n) (v) :
-    (M *ᵥ v) (short hn) = M (short hn) emptyW * v emptyW + x * v (short hn) := by
-  change ∑ j, M (short hn) j * v j = _
+    (M *ᵥ v) (Flags.letter hn) = M (Flags.letter hn) emptyW * v emptyW + x * v (Flags.letter hn) := by
+  change ∑ j, M (Flags.letter hn) j * v j = _
   conv => lhs; arg 2; ext; rw [h.short_row]
   simp [add_mul, Finset.sum_add_distrib]
 
 lemma GradedScaling.inv_short {M : GL (W n) R} (h : GradedScaling len x M.val)
     (hn : 1 ≤ n) {y} (hy : x*y = 1) :
-    (M⁻¹).val (short hn) emptyW = -(y * M.val (short hn) emptyW) := by
+    (M⁻¹).val (Flags.letter hn) emptyW = -(y * M.val (Flags.letter hn) emptyW) := by
   have k := (h.inv hy).short_mulVec hn (M.val *ᵥ Pi.single emptyW 1)
-  rw [mulVec_mulVec, M.inv_mul, one_mulVec, mulVec_single_one, Pi.single_eq_of_ne (short_ne_empty _)] at k
+  rw [mulVec_mulVec, M.inv_mul, one_mulVec, mulVec_single_one, Pi.single_eq_of_ne (Flags.letter_ne _)] at k
   apply eq_neg_of_add_eq_zero_left
   simpa [h.diag] using k.symm
 

@@ -21,7 +21,6 @@ public import OAI.NumberTheory.Beal.Spectral
 public import OAI.NumberTheory.Beal.SpectralBound.Comparison
 public import OAI.NumberTheory.Beal.SpectralBound.Discriminant
 import OAI.NumberTheory.Beal.SpectralBound.Evaluation
-public import OAI.NumberTheory.Beal.SpectralBound.Test
 import OAI.NumberTheory.Beal.WindowPrice.Standard
 public import OAI.NumberTheory.Beal.WindowPrice.Test
 public import OAI.NumberTheory.Beal.WindowPrice.TestPrice

@@ -5,10 +5,7 @@ public import OAI.NumberTheory.Beal.Angle
 public import OAI.NumberTheory.Beal.Cone.Environment
 public import OAI.NumberTheory.Beal.Packet
 public import OAI.NumberTheory.Beal.Rate
-public import OAI.NumberTheory.Beal.Width.Algebra
 public import OAI.NumberTheory.Beal.Width.Laws
-public import OAI.NumberTheory.Beal.Width.Low
-public import OAI.NumberTheory.Beal.Width.Setup
 public import OAI.NumberTheory.Beal.Width.Shape
 public import OAI.NumberTheory.Beal.WindowPrice.Test
 

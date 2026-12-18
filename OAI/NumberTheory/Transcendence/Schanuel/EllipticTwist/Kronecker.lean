@@ -1,9 +1,15 @@
 module
 
-public import OAI.NumberTheory.Transcendence.Schanuel.EllipticTwist.ThetaNorm
+public import OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Theta
+import Mathlib.FieldTheory.KummerExtension
+import Mathlib.RingTheory.RootsOfUnity.Complex
+import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
+public import Mathlib.Data.ZMod.Units
+public import OAI.NumberTheory.Transcendence.Schanuel.EllipticTwist.Lattice
+import Mathlib.Analysis.Complex.AbsMax
 public import OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Fay
 public import OAI.NumberTheory.Transcendence.PeriodRelations.KugaSato.Siegel
-import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
+public import OAI.NumberTheory.Transcendence.Schanuel.EllipticTwist.ThetaNorm
 
 /-! # Kronecker–Lamé matrix -/
 

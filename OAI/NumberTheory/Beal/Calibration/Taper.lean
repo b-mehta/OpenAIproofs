@@ -12,8 +12,6 @@ public import OAI.NumberTheory.Beal.Calibration.Move
 public import OAI.NumberTheory.Beal.Calibration.State
 import OAI.NumberTheory.Beal.Calibration.StateBounds
 import OAI.NumberTheory.Beal.Calibration.StateIdentities
-import OAI.NumberTheory.Beal.Calibration.TaperAuxPlace
-import OAI.NumberTheory.Beal.Calibration.TaperRamp
 public import OAI.NumberTheory.Beal.Cone.Environment
 public import OAI.NumberTheory.Beal.Packet
 public import OAI.NumberTheory.Beal.Rate
@@ -24,7 +22,6 @@ public import OAI.NumberTheory.Beal.Spectral
 public import OAI.NumberTheory.Beal.WindowPrice.Read
 public import OAI.NumberTheory.Beal.WindowPrice.Test
 public import OAI.NumberTheory.Beal.WindowPrice.TestPrice
-public import OAI.NumberTheory.Beal.WindowPrice.Transfer
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 import Lean.Elab.Tactic.ElabTerm
 import OAI.NumberTheory.Beal.Rate.Tactic

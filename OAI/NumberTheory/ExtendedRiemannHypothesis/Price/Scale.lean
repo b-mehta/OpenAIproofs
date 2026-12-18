@@ -9,14 +9,6 @@ namespace OAI.NumberTheory.Transcendence.Tensor.Flat
 open MeasureTheory
 open scoped Classical
 
-lemma width_image_smul (s : Finset Plane) {a : ℝ} (ha : 0 ≤ a) :
-    width (s.image (a • ·)) = a * width s := by
-  rcases s.eq_empty_or_nonempty with rfl | hs
-  · simp [width]
-  rw [width, width, dite_eq_left hs, dite_eq_left (hs.image _), mul_left_comm a,
-    ← integral_const_mul a]
-  simp only [Finset.sup'_image, Finset.mul₀_sup' ha, Function.comp_def, real_inner_smul_right]
-
 end OAI.NumberTheory.Transcendence.Tensor.Flat
 
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis

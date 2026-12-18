@@ -18,8 +18,6 @@ public theorem coprime_coord {α : Eisenstein} (h : IsCoprime α (star α)) :
 
 variable {x y z : ℤ} {n : ℕ}
 
-private theorem p3 : Prime (3:ℤ) := Int.prime_ofNat_iff.mpr Nat.prime_three
-
 /-- The cube pair gives an Eisenstein integer α, after removing possible
 common factor `sqrtm3`. We place ω on both sides of the pair to simplify trace. -/
 public theorem pair (hc : IsCoprime x y) :
@@ -38,7 +36,7 @@ public theorem pair (hc : IsCoprime x y) :
     refine ⟨1,α,le_rfl,by simp [hk], ?_, hα, hα.of_isCoprime_of_dvd_right ⟨k,hk⟩⟩
     ext <;> simp [sqrtm3, sq, α] <;> ring
   refine ⟨0,ω * (x : Eisenstein) + ω^2 * (y : Eisenstein),by decide, by simp [hd], by simp, ?_⟩
-  have hc3 := p3.coprime_iff_not_dvd.mpr hd
+  have hc3 := Int.prime_three.coprime_iff_not_dvd.mpr hd
   have he : (ω * (x : Eisenstein) + ω^2 * (y : Eisenstein)).norm =
       -(3*(x*y)) + (x+y)*(x+y) := by simp [norm_def,sq]; ring
   rw [he]
@@ -135,7 +133,7 @@ private theorem splitRest {w : ℤ} {e : ℕ}
     rcases (show e = 0 ∨ e = 1 by omega) with rfl|rfl
     · simp
     · rw [pow_one] at h' ⊢
-      exact p3.dvd_of_dvd_pow ⟨_, h'.symm⟩
+      exact Int.prime_three.dvd_of_dvd_pow ⟨_, h'.symm⟩
   have hp : 0 < (3:ℤ)^e := pow_pos (by decide) _
   refine ⟨hw',s,pos_of_mul_pos_right hk hp.le, mul_comm .., ?_⟩
   apply mul_left_cancel₀ hp.ne'
@@ -144,8 +142,8 @@ private theorem splitRest {w : ℤ} {e : ℕ}
 private theorem three_z (hn : n ≠ 0) (he : x^3+y^3 = z^n) :
     3 ∣ x+y ↔ 3 ∣ z := by
   have h : (x+y)^3 = z^n + 3*(x*y*(x+y)) := by rw [← he]; ring
-  rw [← p3.dvd_pow_iff_dvd hn (a := z),
-    ← p3.dvd_pow_iff_dvd (by decide : 3 ≠ 0), h, dvd_add_left (dvd_mul_right ..)]
+  rw [← Int.prime_three.dvd_pow_iff_dvd hn (a := z),
+    ← Int.prime_three.dvd_pow_iff_dvd (by decide : 3 ≠ 0), h, dvd_add_left (dvd_mul_right ..)]
 
 /-- Eisenstein power factorization for a primitive two-cube solution, up to sign. -/
 public theorem split_pm (hn : ¬3 ∣ n) (hc : IsCoprime x y) (hz : 0 < z)

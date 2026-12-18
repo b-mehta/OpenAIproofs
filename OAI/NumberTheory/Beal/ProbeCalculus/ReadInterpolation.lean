@@ -1,26 +1,265 @@
 module
-public import OAI.NumberTheory.Beal.ProbeCalculus.ReadModel
-public import OAI.NumberTheory.Beal.ProbeCalculus.ReadRaise
+
+public import OAI.NumberTheory.Beal.ProbeCalculus.ReadTap
 public import OAI.NumberTheory.Beal.Asymptotic
-public import OAI.NumberTheory.Beal.Cone.Body
+public import OAI.NumberTheory.Beal.Cone.AtSite
 public import OAI.NumberTheory.Beal.Cone.Costs
 public import OAI.NumberTheory.Beal.Cone.Environment
-public import OAI.NumberTheory.Beal.Cone.Price
 public import OAI.NumberTheory.Beal.Cone.Sector
-public import OAI.NumberTheory.Beal.Cone.Separation
-public import OAI.NumberTheory.Beal.Cone.Tap
+public import OAI.NumberTheory.Beal.Cone.Price
 public import OAI.NumberTheory.Beal.ProbeCalculus.Attachment
-public import OAI.NumberTheory.Beal.ProbeCalculus.Constructors
-public import OAI.NumberTheory.Beal.ProbeCalculus.Context
 public import OAI.NumberTheory.Beal.ProbeCalculus.RawProbes
-public import OAI.NumberTheory.Beal.ProbeCalculus.ReadBounds
-public import OAI.NumberTheory.Beal.ProbeCalculus.ReadEvaluation
-public import OAI.NumberTheory.Beal.ProbeCalculus.ReadLogic
-public import OAI.NumberTheory.Beal.ProbeCalculus.ReadRealization
-public import OAI.NumberTheory.Beal.ProbeCalculus.ReadTap
-public import OAI.NumberTheory.Beal.ProbeCalculus.SaturationWorld
+public import OAI.NumberTheory.Beal.ProbeCalculus.ReadComap
+public import OAI.NumberTheory.Beal.ProbeCalculus.SaturationAssignments
 public import OAI.NumberTheory.Beal.ProbeCalculus.Series
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.Defs
 public import OAI.NumberTheory.Transcendence.Tensor.Price
+public import OAI.NumberTheory.Beal.ProbeCalculus.SaturationSupplies
+
+section
+-- merged from OAI.NumberTheory.Beal.ProbeCalculus.ReadModel
+
+@[expose] public section
+noncomputable section
+
+namespace OAI.NumberTheory.Beal.ProbeCalculus.Internal
+open OAI.NumberTheory.Beal.Cone Filter
+set_option autoImplicit false
+
+variable {ι : Type} {u : Ultrafilter ι} {L : Series u} {W : World L}
+variable {X Y Z : ι → Type}
+variable {A : ∀ i, Env (X i)} {B : ∀ i, Env (Y i)} {C : ∀ i, Env (Z i)}
+variable {I J K : Sector} {a b c : Plane} {s t : ι → Plane}
+variable {D : ι → Type} [∀ i, Finite (D i)] [∀ i, Nonempty (D i)]
+variable {H : ι → Type} [∀ i, Finite (H i)] [∀ i, Nonempty (H i)]
+variable {Γ : Ctx L D} {Δ : Ctx L H}
+
+structure Rig (L : Series u) (X : ι → Type)
+    [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
+    {Y : ι → Type} [∀ i, Finite (Y i)] [∀ i, Nonempty (Y i)]
+    (B : ∀ i, Env (Y i)) where
+  b : ∀ i, Body (L.lab i) (X i × Y i)
+  fee : Asymptotic u
+  enc : ∀ᶠ i in u, (b i).Encodes Prod.snd
+
+variable [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
+variable [∀ i, Finite (Y i)] [∀ i, Nonempty (Y i)]
+variable [∀ i, Finite (Z i)] [∀ i, Nonempty (Z i)]
+variable {R S : Read L A} {x : ∀ i, D i → X i}
+
+@[simps]
+def Ctx.run (Γ : Ctx L D) (r : Rig L X B) (x : ∀ i, D i → X i) :
+    Ctx L (fun i => D i × Y i) where
+  A i := (Γ.A i).prod (B i)
+  b i := (Γ.b i).comap Prod.fst + (r.b i).comap (fun p => (x i p.1,p.2))
+  sep := by
+    filter_upwards [Γ.sep, r.enc] with i hs he
+    exact ((hs.encodes_comap _).add_right _).pair
+      ((he.comap (fun p : D i × Y i => (x i p.1,p.2))).add_left _)
+
+theorem Ctx.run_ext (Γ : Ctx L D) (r : Rig L X B) (x : ∀ i, D i → X i) :
+    Γ.Ext (Γ.run r x) (fun _ => Prod.fst) :=
+  ⟨.of_forall fun _ => Env.local_fst, .of_forall fun _ => ⟨_,rfl⟩⟩
+
+def Read.Models (R : Read L A) (r : Rig L X B) : Prop :=
+  ∀ ⦃D : ι → Type⦄ [∀ i, Finite (D i)] [∀ i, Nonempty (D i)]
+    ⦃Γ : Ctx L D⦄ ⦃x : ∀ i, D i → X i⦄, Γ.Assigns A x →
+    Γ.eval R x = (Γ.run r x).price - Γ.price - r.fee
+
+namespace Rig
+
+@[simps]
+def basic (b : ∀ i, Body (L.lab i) (X i)) :
+    Rig L X (fun _ => Env.atom default Unit) where
+  b i := (b i).comap Prod.fst
+  fee := 0
+  enc := .of_forall fun _ => ⟨⊥, by simp, fun _ _ _ => rfl⟩
+
+@[simps]
+def ticket (p : ProbeRequest L X) : Rig L X p.P.B where
+  b i := (p.P.b i).comap (fun z => (p.f i z.1,z.2))
+  fee := p.P.seed.price
+  enc := p.P.sep.mono fun _ hs => (hs.encodes_comap _).mono (fun _ _ e => (Prod.mk.inj e).2)
+
+@[simps]
+def join (r : Rig L X B) (s : Rig L X C) : Rig L X (fun i => (B i).prod (C i)) where
+  b i := (r.b i).comap (fun p => (p.1,p.2.1)) + (s.b i).comap (fun p => (p.1,p.2.2))
+  fee := r.fee + s.fee
+  enc := by
+    filter_upwards [r.enc,s.enc] with i hr hs
+    exact ((hr.comap (fun p : X i × Y i × Z i => (p.1,p.2.1))).add_right _).pair
+      ((hs.comap (fun p : X i × Y i × Z i => (p.1,p.2.2))).add_left _)
+
+end Rig
+
+namespace Ctx
+
+theorem run_ticket (Γ : Ctx L D) (p : ProbeRequest L X) (x : ∀ i, D i → X i) :
+    Γ.run (.ticket p) x = Γ.request p x :=
+  Ctx.ext (by funext; simp [request]) (by funext; simp [request, Function.comp_def])
+
+theorem run_swap (Γ : Ctx L D) (r : Rig L X B) (p : ProbeRequest L X) (x : ∀ i, D i → X i) :
+    ((Γ.run r x).request p (fun i z => x i z.1)).Iso
+      ((Γ.request p x).run r (fun i z => x i z.1)) (fun _ => swap3 ..) where
+  env := .of_forall fun _ _ _ _ => and_right_comm
+  body := .of_forall fun _ => by
+    simp only [run_b, request, att_b, Body.comap_add, Body.comap_comap]
+    exact add_right_comm ..
+
+theorem run_join (Γ : Ctx L D) (r : Rig L X B) (s : Rig L X C) (x : ∀ i, D i → X i) :
+    (Γ.run (r.join s) x).Iso ((Γ.run r x).run s (fun i z => x i z.1))
+      (fun _ => Equiv.prodAssoc ..) where
+  env := .of_forall fun _ _ _ _ => and_assoc
+  body := .of_forall fun _ => by
+    simp only [run_b, Rig.join_b, Body.comap_add, Body.comap_comap]
+    exact add_assoc ..
+
+theorem Free.run {b : ∀ i, Body (L.lab i) (D i)} (h : Γ.Free b)
+    (r : Rig L X B) (x : ∀ i, D i → X i) :
+    ((Γ.more b).run r x).price = (Γ.run r x).price := by
+  have e : (Γ.more b).run r x = (Γ.run r x).more (fun i => (b i).comap Prod.fst) := by
+    refine Ctx.ext (by funext; simp) ?_
+    funext i
+    simp only [run_b, more_b, Body.comap_add]
+    exact add_right_comm ..
+  rw [e]
+  exact h (Γ.run_ext r x)
+
+end Ctx
+
+namespace Read
+open Ctx
+
+variable [Costs] {r : Rig L X B}
+
+theorem models_basic {b : ∀ i, Body (L.lab i) (X i)} :
+    R.Models (.basic b) ↔ R.Realizes b := by
+  unfold Models Realizes
+  refine forall_congr' fun D => forall_congr' fun _ => forall_congr' fun _ =>
+    forall_congr' fun Γ => forall_congr' fun x => imp_congr_right fun hx => ?_
+  have e : (Γ.more (fun i => (b i).comap (x i))).Iso (Γ.run (.basic b) x)
+      (fun _ => Equiv.prodPUnit _) :=
+    ⟨.of_forall fun _ _ _ _ => ⟨And.left, fun h => ⟨h, Env.rel_refl⟩⟩,
+      .of_forall fun _ => by
+        simp only [run_b, Rig.basic_b, more_b, Body.comap_add, Body.comap_comap]
+        rfl⟩
+  rw [e.price, Rig.basic_fee, sub_zero]
+
+theorem models_ticket (p : ProbeRequest L X) : (mk A p).Models (.ticket p) := by
+  intro D _ _ Γ x hx
+  rw [eval_mk hx, run_ticket]
+  rfl
+
+/-- Telescope with a rig. -/
+theorem Models.eval_sup (h : R.Models r) (hx : Γ.Assigns A x) (S : Read L A) :
+    Γ.eval (R ⊔ S) x =
+      Γ.eval R x + (Γ.run r x).eval S (fun i z => x i z.1) := by
+  rw [sup_comm, Ctx.eval_sup hx, h hx, h (hx.ext (Γ.request_ext S.rep x))]
+  rw [(Γ.run_swap r S.rep x).price]
+  change ((Γ.request S.rep x).price - Γ.price - S.rep.P.seed.price) + _ =
+    _ + (((Γ.run r x).request S.rep (fun i z => x i z.1)).price -
+      (Γ.run r x).price - S.rep.P.seed.price)
+  abel
+
+theorem Models.sup {s : Rig L X C} (h : R.Models r) (k : S.Models s) :
+    (R ⊔ S).Models (r.join s) := by
+  intro D _ _ Γ x hx
+  rw [h.eval_sup hx, h hx, k (hx.ext (Γ.run_ext r x)), (Γ.run_join r s x).price,
+    Rig.join_fee]
+  abel
+
+end Read
+
+end OAI.NumberTheory.Beal.ProbeCalculus.Internal
+end
+end
+
+end
+
+section
+-- merged from OAI.NumberTheory.Beal.ProbeCalculus.ReadRaise
+
+@[expose] public section
+noncomputable section
+
+namespace OAI.NumberTheory.Beal.ProbeCalculus.Internal
+open OAI.NumberTheory.Beal.Cone Filter
+set_option autoImplicit false
+
+variable {ι : Type} {u : Ultrafilter ι} {L : Series u} {W : World L}
+variable {X Y Z : ι → Type}
+variable {A : ∀ i, Env (X i)} {B : ∀ i, Env (Y i)} {C : ∀ i, Env (Z i)}
+variable {I J K : Sector} {a b c : Plane} {s t : ι → Plane}
+variable {D : ι → Type} [∀ i, Finite (D i)] [∀ i, Nonempty (D i)]
+variable {H : ι → Type} [∀ i, Finite (H i)] [∀ i, Nonempty (H i)]
+variable {Γ : Ctx L D} {Δ : Ctx L H}
+
+abbrev ProbeRequest.shift [Costs] (p : ProbeRequest L X) (s : ι → Plane) : ProbeRequest L X :=
+  ⟨_, p.P.shift s, p.f⟩
+
+variable [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
+variable {R S T R' S' : Read L A} {d e : Asymptotic u}
+variable {x : ∀ i, D i → X i}
+variable [Costs]
+
+/-- Raise the ticket and at the same time raise the letter. -/
+def Read.raise (R : Read L A) (t : ℝ) : Read L A :=
+  tap (up t) (fun _ => id) ⊔ mk A (R.rep.shift (fun _ => up t))
+
+namespace World
+open Read
+
+variable {x : W.Val X}
+
+theorem sees_tap_sup_shift {t : ℝ} (ht : 0 ≤ t) (p : ProbeRequest L X) :
+    W.Sees (tap (up t) (fun _ => id) ⊔ Read.mk A (p.shift (fun _ => up t))) x ↔
+      (W.shift (-up t)).Sees (Read.mk A p) x := by
+  let s : ι → Plane := fun _ => up t
+  have e : (W.shift (-up t)).Assigns A x ↔ W.Assigns A x ∧ W.At (up t) x := by
+    change (W.shiftSeq (-s)).Assigns A x ↔ _
+    rw [assigns_shift, neg_neg, assigns_iff, and_assoc]
+    exact and_congr_right (fun _ => ⟨fun h => ⟨At.cool h (fun _ => by simpa), h⟩, And.right⟩)
+  rw [sees_sup, sees_tap, sees_mk, sees_mk, e, and_and_and_comm, and_self, ← and_assoc]
+  refine and_congr Iff.rfl ?_
+  change _ ↔ (W.shiftSeq (-s)).Supplies _ _
+  rw [← supplies_shift (W := W.shiftSeq _) (s := s),
+    shiftSeq_shiftSeq, neg_add_cancel, shiftSeq_zero]
+
+theorem sees_raise {t : ℝ} (ht : 0 ≤ t) :
+    W.Sees (R.raise t) x ↔ (W.shift (-up t)).Sees R x := by
+  rw [raise, sees_tap_sup_shift ht, mk_rep]
+
+end World
+
+namespace Read
+open Ctx World
+
+theorem cost_raise (R : Read L A) {t : ℝ} (ht : 0 ≤ t) :
+    (R.raise t).cost = R.cost + (tap (up t) (fun _ => id) : Read L A).cost := by
+  let Γ := base L A
+  let s : ι → Plane := fun _ => up t
+  have hx := assigns_base L A
+  let b i := Body.tap (L.lab i) (up t) (id : X i → X i)
+  have he : Γ.more b = (Γ.shift s).more Γ.b :=
+    Ctx.ext (by funext; simp) (by funext; simp [b,Γ,s,add_comm])
+  have hf : (Γ.shift s).Free Γ.b := by
+    change (Γ.shift s).At 0 (fun _ => id)
+    rw [at_shift]
+    exact hx.2.cool (.of_forall fun _ _ => by simpa [s])
+  have hy : (Γ.more b).Assigns A (fun _ => id) := hx.ext (Γ.more_ext b)
+  rw [raise, cost, (realizes_tap ..).eval_sup hx, add_comm]
+  simp only [Body.comap_id]
+  refine congrArg₂ _ ?_ rfl
+  rw [eval_mk hy, he, hf.charge]
+  exact Γ.inc_shift R.rep.P R.rep.f s
+
+end Read
+
+end OAI.NumberTheory.Beal.ProbeCalculus.Internal
+end
+end
+
+end
 
 @[expose] public section
 noncomputable section

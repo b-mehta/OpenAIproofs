@@ -1,8 +1,252 @@
 module
 
-public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Semiring
-public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Support
-public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Coordinates
+public import OAI.NumberTheory.Transcendence.Tensor.Layout.Basic
+public import OAI.NumberTheory.Transcendence.Tensor.Layout.Restrictions
+public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Basic
+public import OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Tensor
+
+section
+-- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Layout
+
+@[expose] public noncomputable section
+
+namespace OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate
+
+open OAI.NumberTheory.Transcendence
+
+open Tensor
+
+variable {S X Y K : Type}
+
+structure Factors (K : Type) (L : Layout S X) where
+  entry : S → X → K
+  at_leg (s : S) : L.At s (entry s)
+
+variable {L : Layout S X} {M : Layout S Y}
+
+/-- Their product. -/
+def Factors.val [Fintype S] [CommMonoid K] (f : Factors K L) (x : X) : K :=
+  ∏ s, f.entry s x
+
+/-- One matrix per site. -/
+abbrev LegMaps (K : Type) (L : Layout S X) (M : Layout S Y) :=
+  Factors K (L.prod M)
+
+/-- Applying matrices: restriction X→Y. -/
+def send [Fintype S] [Fintype X] [CommSemiring K]
+    (f : LegMaps K L M) (t : X → K) (y : Y) :=
+  ∑ x, t x * f.val (x,y)
+
+/-- One leg at each site. -/
+abbrev cart (A : S → Type) := Layout.pi (fun s => Layout.atom s (A s))
+
+end OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate
+end
+
+end
+
+section
+-- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Coordinates
+
+/-!
+# Layout dictionary checked
+
+We use the leg, support, locality and restriction calculus of the
+tensor library throughout.
+-/
+
+public section
+
+namespace OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate
+
+open OAI.NumberTheory.Transcendence
+
+open Tensor Function
+
+variable {S T X Y K : Type} {L : Layout S X} {M : Layout S Y}
+  {A B : S → Type} {e : X → ∀ s, A s} {f : Y → ∀ s, B s}
+
+theorem Factors.pure [Fintype S] [CommMonoid K] (f : Factors K L) :
+    L.Pure f.val := Layout.pure_prod (fun s _ => (f.at_leg s).pure)
+
+theorem LegMaps.res [Fintype S] [Fintype X] [CommSemiring K]
+    (f : LegMaps K L M) (t : X → K) : L.Res t M (send f t) :=
+  Layout.res_kernel t f.pure
+
+theorem pure_factors [Fintype S] [Nonempty S] [CommMonoid K] (L : Layout S X) (t : X → K) :
+    L.Pure t ↔ ∃ f : Factors K L, t = f.val := by
+  constructor
+  · intro h
+    obtain ⟨f,hf,h⟩ := h.factor_all
+    exact ⟨⟨f,hf⟩,funext h⟩
+  · rintro ⟨f,rfl⟩
+    exact f.pure
+
+theorem res_legMaps [Fintype S] [Nonempty S] [Fintype X] [CommSemiring K]
+    (L : Layout S X) (M : Layout S Y) (t : X → K) (u : Y → K) :
+    L.Res t M u ↔ ∃ f : LegMaps K L M, u = send f t := by
+  constructor
+  · intro h
+    obtain ⟨k,hk,h⟩ := (L.res_iff M ..).mp h
+    obtain ⟨f,rfl⟩ := (pure_factors _ k).mp hk
+    exact ⟨f,funext h⟩
+  · rintro ⟨f,rfl⟩
+    exact f.res t
+
+end OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate
+end
+
+end
+
+section
+-- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Semiring
+
+/-!
+# The tensor semiring
+
+Encoding "up to mutual restriction" and the spectrum definition.
+Tokens are tensors up to that relation.
+-/
+
+@[expose] public noncomputable section
+
+namespace OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate
+
+open OAI.NumberTheory.Transcendence
+
+open Tensor
+open Schanuel TensorPrice
+open scoped Classical
+
+variable {K S : Type} [Field K]
+
+def mutualSetoid (K S : Type) [Field K] : Setoid (Obj K S) where
+  r x y := x.Res y ∧ y.Res x
+  iseqv := ⟨fun _ => ⟨.refl _,.refl _⟩, And.symm,
+    fun h h' => ⟨h.1.trans h'.1,h'.2.trans h.2⟩⟩
+
+def TensorClass (K S : Type) [Field K] := Quotient (mutualSetoid K S)
+
+def tensorClass : Obj K S → TensorClass K S := Quotient.mk _
+
+section Disjoint
+
+/-! The literal direct sum on coordinate arrays:
+alphabet at each site the tagged disjoint union of alphabets.
+Data `block`: the special case with tags all j.
+-/
+
+variable {J : Type} (A : J → S → Type)
+
+def embedBlock (j : J) (x : ∀ s, A j s) : ∀ s, Σ j, A j s :=
+  fun s => ⟨j, x s⟩
+
+def block (j : J) (t : (∀ s, A j s) → K) :
+    (∀ s, Σ j, A j s) → K :=
+  Function.extend (embedBlock A j) t 0
+
+end Disjoint
+
+/-- Blocking distinct summands gives readable pieces; padding a summand
+doesn't change its token. -/
+structure ReadingRules (K S : Type) [Field K] [Finite S] : Prop where
+  embed {J : Type} (A : J → S → Type) (j : J) (t : (∀ s, A j s) → K) :
+    (∀ x, block A j t (embedBlock A j x) = t x) ∧
+    (∀ y ∉ Set.range (embedBlock A j), block A j t y = 0)
+  pad {J : Type} [Finite J] (A : J → S → Type) [∀ j s, Finite (A j s)]
+    (j : J) (t : (∀ s, A j s) → K) :
+    tensorClass (Raw.of (cart _) (block A j t)).obj = tensorClass (Raw.of (cart _) t).obj
+  reads {J : Type} (A : J → S → Type) (t : ∀ j, (∀ s, A j s) → K) (s : S) :
+    Reads (cart _) (fun j => block A j (t j)) s
+  exists_rep {J : Type} [Finite J] (x : J → TensorClass K S) :
+    ∃ (X : Type) (_ : Finite X) (L : Layout S X) (t : J → X → K),
+      (∀ s, Reads L t s) ∧ ∀ j, tensorClass (Raw.of L (t j)).obj = x j
+
+/-- Zero, unit, direct sums and products are the semiring operations. -/
+structure TensorClassOps (K S : Type) [Field K] [Finite S] [CommSemiring (TensorClass K S)] : Prop where
+  zero : tensorClass 0 = (0 : TensorClass K S)
+  one : tensorClass 1 = (1 : TensorClass K S)
+  mul (x y : Obj K S) : tensorClass (x*y) = tensorClass x * tensorClass y
+  direct {J X : Type} [Fintype J] [Finite X]
+    (L : Layout S X) (t : J → X → K) (_ : ∀ s, Reads L t s) :
+    tensorClass (Raw.of L (∑ j, t j)).obj = ∑ j, tensorClass (Raw.of L (t j)).obj
+  diag (A : Type) [Fintype A] :
+    tensorClass (Raw.label K id A).obj = (Fintype.card A : TensorClass K S)
+
+  copies (x : Obj K S) (n : ℕ) :
+    tensorClass ((Raw.label K id (Fin n)).obj * x) = n • tensorClass x
+
+open scoped NNReal
+
+def tensorRank [Finite S] (x : Obj K S) : ℕ :=
+  sInf {n | (Raw.label K id (Fin n)).obj.Res x}
+
+end OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate
+end
+
+end
+
+section
+-- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Support
+
+/-!
+# Support calculus for TensorPrice objects
+
+We use the TensorPrice library and its layout support calculus.
+-/
+
+public section
+
+namespace OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate
+
+open OAI.NumberTheory.Transcendence
+
+open Tensor Schanuel TensorPrice
+
+variable {S T K X : Type} [Field K]
+
+theorem obj_range (f : S → T) (x : Obj K T) :
+    x ∈ Set.range (Obj.map f) ↔ x.supp ⊆ Set.range f := by
+  constructor
+  · rintro ⟨y,rfl⟩
+    rw [Obj.supp_map]
+    exact Set.image_subset_range ..
+  intro h
+  cases isEmpty_or_nonempty S
+  · by_cases hx : x = 0
+    · exact ⟨0,(map_zero _).trans hx.symm⟩
+    obtain ⟨r,rfl⟩ := x.exists_rep
+    rw [Obj.supp_obj hx] at h
+    have : Subsingleton r.X :=
+      Layout.subsingleton_of_supp (L := r.lay)
+        (Set.eq_empty_of_forall_notMem fun i hi => isEmptyElim (h hi).choose)
+    refine ⟨(Raw.of (.subsingle S r.X) r.val).obj, ?_⟩
+    rw [← Raw.map_obj, Raw.obj_eq]
+    refine .inl ⟨Equiv.refl _, ?_, fun _ => rfl⟩
+    intro i a b _
+    rw [Subsingleton.elim (α := r.X) b a]
+  · refine ⟨Obj.map (Function.invFun f) x, ?_⟩
+    rw [Obj.map_map, Obj.map_congr (g := id), Obj.map_id]
+    intro y hy
+    exact Function.invFun_eq (h hy)
+
+/-- Literal Cartesian representatives including the empty site set. -/
+theorem obj_cart [Finite S] (x : Obj K S) :
+    ∃ (A : S → Type) (_ : ∀ s, Finite (A s)) (t : (∀ s, A s) → K),
+      x = (Raw.of (cart A) t).obj := by
+  by_cases hx : x = 0
+  · exact ⟨fun _ => Unit, fun _ => inferInstance, 0, hx.trans (Raw.obj_zero.mpr rfl).symm⟩
+  obtain ⟨r,rfl⟩ := x.exists_rep
+  have : Nonempty r.X := (Raw.exists_ne hx).nonempty
+  refine ⟨_,fun _ => inferInstance,r.val ∘ r.lay.legEquiv.symm, ?_⟩
+  rw [Raw.obj_eq]
+  exact .inl ⟨_,r.lay.local_legEquiv, fun i =>
+    congrArg r.val (r.lay.legEquiv.symm_apply_apply i).symm⟩
+
+end OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate
+end
+
+end
 
 /-!
 # Separation into blocks
