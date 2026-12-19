@@ -40,45 +40,9 @@ functions. Gaussian smoothing recovers even moments on hemispheres and shows tha
 integrals determine a finite measure.
 -/
 
-namespace OAI.NumberTheory.Transcendence.Schanuel.ExteriorCost.SphereMoments
-
-open MeasureTheory Filter Set ProbabilityTheory
-open scoped Topology ContDiff
-
-section
-
-open scoped RealInnerProductSpace
-
-end
-
-end OAI.NumberTheory.Transcendence.Schanuel.ExteriorCost.SphereMoments
-
 /-! # Moment determinacy for measures concentrated on a bounded interval -/
 
-namespace OAI.NumberTheory.Transcendence.Schanuel.ExteriorCost.SphereMoments
-
-open MeasureTheory ProbabilityTheory Set Filter
-open scoped Topology
-
-end OAI.NumberTheory.Transcendence.Schanuel.ExteriorCost.SphereMoments
-
 /-! # Determining a sphere measure from half-line projections -/
-
-namespace OAI.NumberTheory.Transcendence.Schanuel.ExteriorCost.SphereMoments
-
-open MeasureTheory Metric Set
-open scoped InnerProductSpace
-
-section
-
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-  [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
-
-local notation "S" => sphere (0 : E) 1
-
-end
-
-end OAI.NumberTheory.Transcendence.Schanuel.ExteriorCost.SphereMoments
 
 /-! # Recovery of a sphere measure from even moments on hemispheres
 
@@ -87,43 +51,9 @@ the projection by the negative square root. Its law is compactly supported, so
 its moments determine its law. The scalar projections then determine the measure.
 -/
 
-namespace OAI.NumberTheory.Transcendence.Schanuel.ExteriorCost.SphereMoments
-
-open MeasureTheory Set
-open scoped RealInnerProductSpace
-
-section
-
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-  [MeasurableSpace E] [BorelSpace E]
-
-end
-
-end OAI.NumberTheory.Transcendence.Schanuel.ExteriorCost.SphereMoments
-
 /-! # Hemisphere projections determined by triangle supports -/
 
-namespace OAI.NumberTheory.Transcendence.Schanuel.ExteriorCost.SphereMoments
-
-open MeasureTheory Filter Set
-open scoped Topology RealInnerProductSpace
-section
-
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-  [MeasurableSpace E] [BorelSpace E]
-local notation "Sph" => Metric.sphere (0 : E) 1
-
-end
-
-end OAI.NumberTheory.Transcendence.Schanuel.ExteriorCost.SphereMoments
-
 /-! # Decomposition of a real continuous functional into positive functionals -/
-
-namespace OAI.NumberTheory.Transcendence.Schanuel.ExteriorCost.SphereMoments
-
-variable {X : Type*} [TopologicalSpace X] [CompactSpace X]
-
-end OAI.NumberTheory.Transcendence.Schanuel.ExteriorCost.SphereMoments
 
 /-! # Uniform density from separation of finite Borel measures -/
 
@@ -131,13 +61,6 @@ namespace OAI.NumberTheory.Transcendence.Schanuel.ExteriorCost.SphereMoments
 
 open Set MeasureTheory
 open scoped CompactlySupported
-
-section
-
-variable {X : Type*} [TopologicalSpace X] [T2Space X] [CompactSpace X]
-  [MeasurableSpace X] [BorelSpace X]
-
-end
 
 section
 open scoped RealInnerProductSpace

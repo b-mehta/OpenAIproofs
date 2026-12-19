@@ -247,37 +247,6 @@ structure Map (A : LogFam S) (B : LogFam T) (u : S ⟶ T) where
 variable {A A' : LogFam S} {B B' : LogFam T} {C : LogFam U}
 variable {u : S ⟶ T} {v : T ⟶ U}
 
-attribute [reassoc] Map.w
-
-def Map.comp (g : B.Map C v) (f : A.Map B u) : A.Map C (u ≫ v) :=
-  ⟨f.hom ≫ g.hom, by rw [Category.assoc, g.w, f.w_assoc]⟩
-
-def Map.castBase (f : A.Map B u) {u' : S ⟶ T} (e : u = u') : A.Map B u' :=
-  ⟨f.hom, e ▸ f.w⟩
-
-instance : LargeCategory (LogFam S) where
-  Hom A B := A.Map B (𝟙 _)
-  id _ := ⟨𝟙 _, by simp⟩
-  comp f g := (g.comp f).castBase (Category.id_comp _)
-  id_comp _ := Map.ext (Category.id_comp _)
-  comp_id _ := Map.ext (Category.comp_id _)
-  assoc _ _ _ := Map.ext (Category.assoc ..)
-
-section Diagram
-
-variable {J I : Type*} [Category* J] [Category* I]
-
-/-- Natural family morphism over a map of bases. -/
-@[ext]
-structure DMap (F : J ⥤ LogFam S) (G : J ⥤ LogFam T) (u : S ⟶ T) where
-  app (i : J) : (F.obj i).Map (G.obj i) u
-  naturality {i j : J} (a : i ⟶ j) :
-    (F.map a).hom ≫ (app j).hom = (app i).hom ≫ (G.map a).hom
-
-attribute [reassoc] DMap.naturality
-
-end Diagram
-
 end LogFam
 
 end OAI.NumberTheory.Transcendence

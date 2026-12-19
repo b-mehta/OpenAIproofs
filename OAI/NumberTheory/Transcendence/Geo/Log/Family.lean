@@ -1,7 +1,8 @@
 module
 
 public import OAI.NumberTheory.Transcendence.Deep.TraySh.PLDiagram
-public import OAI.NumberTheory.Transcendence.Geo.Log.Chart
+public import OAI.NumberTheory.Transcendence.Geo.Log.LogSch
+public import OAI.NumberTheory.Transcendence.Geo.Point.Local
 public import Mathlib.Algebra.Module.Prod
 public import Mathlib.Algebra.Ring.NegOnePow
 public import Mathlib.LinearAlgebra.BilinearMap

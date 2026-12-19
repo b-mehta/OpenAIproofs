@@ -44,8 +44,6 @@ def HasCoordinates {R : Type} [CommRing R] (x : (PSpace ι).pt R) (v : ι → R)
 
 end AlgebraicGeometry.PSpace
 
-run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}
-
 namespace OAI.NumberTheory.EffectiveVojta
 
 open AlgebraicGeometry CategoryTheory OAI.NumberTheory.Transcendence.Arith

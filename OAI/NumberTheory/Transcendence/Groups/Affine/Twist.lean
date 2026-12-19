@@ -66,8 +66,6 @@ class TwistMul (X : Type) [HasSigma X] [Mul X] : Prop where
 export TwistMul (twist_mul)
 export TwistAdd (twist_add)
 
-attribute [simp] twist_mul twist_add
-
 /-- The multiplicative equivalence induced by an automorphism of ℂ. -/
 @[to_additive /-- The additive equivalence induced by an automorphism of ℂ. -/]
 def twistMulEquiv [Mul X] [TwistMul X] (σ : GalC) : X ≃* X where

@@ -146,8 +146,6 @@ abbrev Answer := Cut × ℕ
 def issue (u : Input) (m : Mode) : Query :=
   (u.1, (u.1.1.length * u.2.1, u.2.2), m)
 
-attribute [local irreducible] Partrec Primrec
-
 open Primrec in
 theorem primrec_issue : Primrec₂ issue :=
   .mk (pair (fst.comp fst) (pair (pair

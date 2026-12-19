@@ -154,8 +154,6 @@ private def compC (n : ℕ) (c d : Clause) : Clause :=
   (d.1 + (arity d.2 + c.1), wire k (first k d.2) (last k c.2))
 
 -- Avoid expanding the Primcodable encoding in unification
-attribute [local irreducible] Primrec
-
 private theorem mem_eval_compC (hx : xs.length = n) {c d : Clause} :
     zs ∈ (compC n c d).eval β xs ↔ ∃ ys ∈ d.eval β xs, zs ∈ c.eval β ys := by
   rcases c with ⟨i, a⟩
@@ -214,7 +212,6 @@ def compile (n : ℕ) (R : Routes) : Recipe :=
   Recipe.union (R.map fun p => Recipe.comp n p.2 p.1)
 
 -- Avoid expensive unification; Primcodable on large products
-attribute [local irreducible] Primrec
 variable {X Y : Scheme.{0}} {K : Type} [Field K] {π : X ⟶ Sp K} {ρ : Y ⟶ Sp K}
 
 def Lift (f : Y ⟶ X) (a : Patch π) (α : K) (b : Patch ρ) (r : Recipe) : Prop :=

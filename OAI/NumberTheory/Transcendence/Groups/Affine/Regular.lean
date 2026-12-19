@@ -240,9 +240,7 @@ class RegularSMul (X Y : Type) [Preaffine X] [Preaffine Y] [SMul X Y] : Prop whe
   regular_smul : Regular (fun p : X × Y => p.1 • p.2)
 
 export RegularMul (regular_mul)
-export RegularAdd (regular_add)
 export RegularInv (regular_inv)
-export RegularNeg (regular_neg)
 export RegularSMul (regular_smul)
 
 @[to_additive (attr := fun_prop)] theorem Regular.mul [Mul Y] [RegularMul Y]

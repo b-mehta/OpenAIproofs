@@ -34,8 +34,6 @@ lemma omega_induction {P : Ω[A⁄k] → Prop} (w : Ω[A⁄k])
   | tmul a b => rw [Derivation.tensorProductTo_tmul]; exact term a b
   | add w v hw hv => rw [map_add]; exact add _ _ hw hv
 
-attribute [local instance] SMulCommClass.of_commMonoid
-
 section
 variable (K : Type*) [CommRing K] [Algebra k K] [Algebra K B] [IsScalarTower k K B]
 
@@ -131,8 +129,6 @@ section Pushout
 variable (k K A B : Type*) [Field k] [Field K] [CommRing A] [CommRing B]
   [Algebra k K] [Algebra k A] [Algebra k B] [Algebra K B] [Algebra A B]
   [IsScalarTower k K B] [IsScalarTower k A B]
-
-attribute [local instance] SMulCommClass.of_commMonoid
 
 namespace HdR
 

@@ -349,7 +349,6 @@ def compile (m : ℕ) (v : Via) : Recipe :=
   Routes.compile m (routes m v)
 
 -- Avoid expensive unification; Primcodable on large products
-attribute [local irreducible] Primrec
 set_option synthInstance.maxSize 512
 variable {a : Patch π} {α : K} {e : Fin n ≃ ι} {v : Via}
 

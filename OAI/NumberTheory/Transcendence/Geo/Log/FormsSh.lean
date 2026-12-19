@@ -64,10 +64,6 @@ def constants (P : PrelogSh A) (c : ∀ p, A p → Prop) (l : ∀ p, P.M p → P
   chain_repr h := False.elim h
 
 @[implicit_reducible]
-def abs (P : PrelogSh A) : DiffSh P :=
-  constants P _ _ (Sheets.open_false _) (Sheets.open_false _)
-
-@[implicit_reducible]
 def overRing (Q : PrelogSh B) (a : RingSh.Map f A B) : DiffSh Q :=
   constants Q (fun p => (· ∈ Set.range (a p))) _ a.good.open_range (Sheets.open_false _)
 

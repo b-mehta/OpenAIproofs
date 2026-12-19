@@ -312,17 +312,11 @@ def extractMulHom : G A p →* A p where
   map_one' := extract_one
   map_mul' := extract_mul
 
-@[to_additive (attr := simp)] theorem extractMulHom_apply (a : G A p) :
-    extractMulHom a = a.extract := rfl
-
 @[to_additive]
 def dupMulHom : G A p →* G (G A) p where
   toFun := dup
   map_one' := dup_one
   map_mul' := dup_mul
-
-@[to_additive (attr := simp)] theorem dupMulHom_apply (a : G A p) :
-    dupMulHom a = a.dup := rfl
 
 @[to_additive]
 def mapMulHom (f : ∀ q, A q →* B q) : G A p →* G B p where
@@ -331,9 +325,6 @@ def mapMulHom (f : ∀ q, A q →* B q) : G A p →* G B p where
   map_mul' a b := by
     induction a, b using inductionOn₂
     simp [← germ_mul]
-
-@[to_additive] theorem mapMulHom_apply (f : ∀ q, A q →* B q) (a : G A p) :
-    mapMulHom f a = G.map (fun q => f q) a := rfl
 
 @[to_additive (attr := simp)] theorem mapMulHom_germ (f : ∀ q, A q →* B q)
     (s : S.Fam A U) (x : S.ptOver U p) :
@@ -513,10 +504,6 @@ def gOverMulHom [∀ q, MulOneClass (A q)] [∀ p, MulOneClass (X p)]
   map_one' := by rw [← G.global_one, gOver_global]; simp
   map_mul' := f.gOver_map₂ (fun p => h p) (fun p => h p) (fun p => h p)
     (fun _ => (· * ·)) (fun _ => (· * ·)) (fun p x y => map_mul (h p) x y)
-
-@[to_additive] theorem gOverMulHom_apply [∀ q, MulOneClass (A q)] [∀ p, MulOneClass (X p)]
-    (h : ∀ p, A (f p) →* X p) (a : G A (f p)) :
-    f.gOverMulHom h a = f.gOver (fun p => h p) a := rfl
 
 def gOverRingHom [∀ q, Semiring (A q)] [∀ p, Semiring (X p)]
     (h : ∀ p, A (f p) →+* X p) : G A (f p) →+* G X p where

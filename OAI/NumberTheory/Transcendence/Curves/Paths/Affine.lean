@@ -23,7 +23,8 @@ public import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 public import Mathlib.GroupTheory.FreeAbelianGroup
 public import Mathlib.Algebra.Ring.NegOnePow
 public import Mathlib.LinearAlgebra.BilinearMap
-public import OAI.NumberTheory.Transcendence.Geo.Cx.Basic
+public import Mathlib.Algebra.Category.Grp.Preadditive
+public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import Mathlib.Algebra.Module.RingHom
 public import Mathlib.Algebra.Module.Equiv.Basic
 public import Mathlib.Algebra.Module.Prod

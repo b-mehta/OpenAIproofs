@@ -112,8 +112,6 @@ structure Layout extends Config where
 
 namespace Layout
 
-attribute [instance] finB finJ decB decJ nonemptyJ
-
 variable (e : Layout)
 
 variable {e} {R : Type}

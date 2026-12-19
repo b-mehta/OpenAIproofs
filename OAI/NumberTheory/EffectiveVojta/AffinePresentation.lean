@@ -460,7 +460,6 @@ def GoodContact (c : Contact π D) (a : Patch π) (α : K) (v : ModelInput ⊕ H
 def compileContact (n : ℕ) (v : ModelInput ⊕ HomInput) : ContactCode :=
   Sum.casesOn v (ModelInput.compile n) (HomInput.compile n)
 
-attribute [local irreducible] Primrec
 private theorem contact_sound {c : Contact π D} {a : Patch π} {α : K}
     {v : ModelInput ⊕ HomInput} (h : GoodContact c a α v) :
     c.Presented α a (compileContact a.n v) := by

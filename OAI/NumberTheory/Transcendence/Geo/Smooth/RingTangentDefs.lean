@@ -134,9 +134,6 @@ def map (e : k →+* ℓ) : f.Tangent x →ₛₗ[e] f.Tangent (e.comp x) where
   map_add' u v := ext fun a ↦ map_add e (u a) (v a)
   map_smul' c u := ext fun a ↦ map_mul e c (u a)
 
-@[simp]
-lemma map_apply (e : k →+* ℓ) (a : A) : map e v a = e (v a) := rfl
-
 variable {S B : Type*} [CommRing S] [CommRing B] {g : S →+* B} {y : B →+* k}
 
 /-- Functoriality under morphisms. -/

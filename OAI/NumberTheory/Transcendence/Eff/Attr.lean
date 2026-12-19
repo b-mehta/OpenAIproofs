@@ -11,10 +11,6 @@ namespace OAI.NumberTheory.Transcendence.Effective.Tactic
 
 open Lean Meta
 
-initialize
-  registerTraceClass `Eff
-  registerTraceClass `EffMatch
-
 initialize ruleExt : SimpleScopedEnvExtension Entry RuleTree ←
   registerSimpleScopedEnvExtension {
     initial := {}

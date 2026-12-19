@@ -28,8 +28,6 @@ open Set Function
 
 variable {X Y : Type} [Preaffine X] [Preaffine Y]
 
-attribute [local instance] RingHom.ker_isPrime
-
 section
 
 variable [Affine X] [ZFiniteType Y]

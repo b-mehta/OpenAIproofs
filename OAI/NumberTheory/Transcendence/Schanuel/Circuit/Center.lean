@@ -306,8 +306,6 @@ namespace CoreState
 
 variable {X} {A B : R}
 
-instance : CoeOut (CoreState X A) (X A) := ⟨val⟩
-
 theorem val_injective : Function.Injective (val : CoreState X A → X A) :=
   fun _ _ => CoreState.ext
 

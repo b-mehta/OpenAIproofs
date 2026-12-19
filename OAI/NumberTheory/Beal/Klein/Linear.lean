@@ -183,10 +183,6 @@ namespace Mat
 @[simp] lemma one_b [Zero R] [One R] : (1 : Mat R).b = .e2 := rfl
 @[simp] lemma one_c [Zero R] [One R] : (1 : Mat R).c = .e3 := rfl
 
-@[simp] lemma add_a [Add R] (A B : Mat R) : (A + B).a = A.a + B.a := rfl
-@[simp] lemma add_b [Add R] (A B : Mat R) : (A + B).b = A.b + B.b := rfl
-@[simp] lemma add_c [Add R] (A B : Mat R) : (A + B).c = A.c + B.c := rfl
-
 @[simp] lemma mul_a [Add R] [Mul R] (A B : Mat R) : (A * B).a = A.mulVec B.a := rfl
 @[simp] lemma mul_b [Add R] [Mul R] (A B : Mat R) : (A * B).b = A.mulVec B.b := rfl
 @[simp] lemma mul_c [Add R] [Mul R] (A B : Mat R) : (A * B).c = A.mulVec B.c := rfl

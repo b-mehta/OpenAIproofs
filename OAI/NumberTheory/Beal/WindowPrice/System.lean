@@ -71,11 +71,6 @@ private def solveAffine (g : MVarId) : ℕ → MetaM Unit
       withReducibleAndInstances <| g.applyConst rule
     for h in goals do solveAffine h k
 
-/-- Recognizes affine expressions in prices, with constants, sums,
-differences, products or quotients by constants, and finset sums.
-Can unfold definitions when necessary. -/
-elab "pf_affine" : tactic => liftMetaFinishingTactic fun g => solveAffine g 256
-
 /-- For `h : b.Transfer c`, reduce an affine inequality (or equality) in
 prices for oracle `b`, to showing it with each oracle `c i`.
 

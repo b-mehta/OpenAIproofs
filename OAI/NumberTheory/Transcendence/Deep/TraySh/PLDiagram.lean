@@ -17,8 +17,6 @@ namespace OAI.NumberTheory.Transcendence
 
 open CategoryTheory
 
-attribute [local implicit_reducible] Geom.comp Geom.id
-
 namespace PLRingSh
 
 variable {S : Site} {T : Site} {U : Site} {V : Site}

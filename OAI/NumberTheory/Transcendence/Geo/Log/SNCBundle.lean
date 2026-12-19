@@ -12,7 +12,7 @@ public import Mathlib.RingTheory.TensorProduct.Maps
 public import Mathlib.RingTheory.Localization.Basic
 public import OAI.NumberTheory.Transcendence.Geo.Log.LogSch
 public import Mathlib.RingTheory.DividedPowers.DPMorphism
-public import OAI.NumberTheory.Transcendence.Geo.Log.Chart
+public import OAI.NumberTheory.Transcendence.Geo.Point.Local
 public import OAI.NumberTheory.Transcendence.Geo.Smooth.Defs
 import OAI.NumberTheory.Transcendence.Geo.Smooth.NilLift
 public import OAI.NumberTheory.Transcendence.Geo.Ideal.Sp

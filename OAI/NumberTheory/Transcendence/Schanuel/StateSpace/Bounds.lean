@@ -358,8 +358,6 @@ open scoped unitInterval NNReal Topology
 
 open Equiv
 
-attribute [local instance] proveReading proveDefectLaw
-
 section
 variable {A : StateSpace} {X Y Z W : Type}
 

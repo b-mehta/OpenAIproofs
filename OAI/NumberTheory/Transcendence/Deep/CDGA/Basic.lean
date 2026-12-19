@@ -248,8 +248,6 @@ def comp (ψ : Hom B C) (φ : Hom A B) : Hom A C where
   map_mem h := ψ.map_mem (φ.map_mem h)
   map_sign _ := by simp
 
-@[simp] lemma id_f : (id A).f = .id _ := rfl
-
 @[simp] lemma comp_f (ψ : Hom B C) (φ : Hom A B) :
     (ψ.comp φ).f = ψ.f.comp φ.f := rfl
 

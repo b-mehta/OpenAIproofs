@@ -172,8 +172,6 @@ lemma qbar_algClosure [Algebra ℚ Qbar] : IsAlgClosure ℚ Qbar := by
 lemma qbar_alg [Algebra ℚ Qbar] : Algebra.IsAlgebraic ℚ Qbar :=
   qbar_algClosure.isAlgebraic
 
-attribute [local instance] qbar_alg
-
 /-- Finite number field version. It suffices to take roots lying in K. -/
 theorem cyclic_framed [IsGalois ℚ K]
     (s : Shape) (f : K →+* Qbar) (R : Finset Qbar) (w : K)

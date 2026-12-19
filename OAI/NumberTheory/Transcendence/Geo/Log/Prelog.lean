@@ -148,9 +148,6 @@ def Hom.push {P : Prelog A} {Q : Prelog B} {f : A →+* B} (φ : P.Hom Q f) :
     Hom (P.push f) Q (RingHom.id B) :=
   ⟨φ.map, φ.comm⟩
 
-@[simp] lemma Hom.push_map {P : Prelog A} {Q : Prelog B} {f : A →+* B} (φ : P.Hom Q f) :
-    φ.push.map = φ.map := rfl
-
 end Prelog
 
 /-- A pre-log ring. -/

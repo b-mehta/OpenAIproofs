@@ -291,7 +291,3 @@ public theorem windows : Windows := by
   exact Int.natCast_dvd_natCast.mpr hn
 
 end OAI.NumberTheory.Transcendence.Exponential.Probe.PrimeArgument
-
-namespace OAI.NumberTheory.Transcendence.Exponential.Probe
-
-end OAI.NumberTheory.Transcendence.Exponential.Probe

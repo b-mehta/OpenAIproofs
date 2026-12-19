@@ -20,8 +20,6 @@ namespace OAI.NumberTheory.Beal.Cyclic
 
 open Bridge Spectral Real OAI.NumberTheory.Transcendence.Arith NumberField
 
-attribute [local instance] Bridge.qbar_alg Bridge.qbar_algClosure
-
 private lemma exists_field {S : Set Qbar} (h : S.Finite) :
     ∃ (K : Type) (_ : Field K) (_ : NumberField K) (_ : IsGalois ℚ K)
       (f : K →+* Qbar), S ⊆ Set.range f := by

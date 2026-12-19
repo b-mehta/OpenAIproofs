@@ -143,9 +143,6 @@ def id (M : ModSh R) : M.Hom M where
   stalk _ := LinearMap.id
   good _ _ h := h
 
-@[simp] theorem id_stalk (p : S.pt) :
-    id M p = LinearMap.id := rfl
-
 def comp (g : N.Hom P) (f : M.Hom N) : M.Hom P where
   stalk p := (g p).comp (f p)
   good _ _ h := g.good (f.good h)
@@ -184,7 +181,6 @@ variable {M : ModSh R} {N : ModSh R}
 
 instance : Zero (M.Hom N) := ⟨⟨0, fun _ _ _ ↦ N.good_zero⟩⟩
 
-@[simp] theorem zero_stalk (p : S.pt) : (0 : M.Hom N) p = 0 := rfl
 end ModSh.Hom
 
 @[ext] structure ModSh.Equiv (M : ModSh R) (N : ModSh R) where

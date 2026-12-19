@@ -32,8 +32,6 @@ structure PrelogSh {X : Site.{u}} (A : RingSh.{u,v} X) where
   hasMul : sheets.HasMul
   good : sheets.Map A.sheets (fun p => (stalk p).α)
 
-attribute [instance] PrelogSh.hasMul
-
 namespace PrelogSh
 
 variable {X : Site} {Y : Site} {Z : Site}

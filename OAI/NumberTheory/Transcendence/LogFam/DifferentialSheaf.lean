@@ -7,7 +7,8 @@ import OAI.NumberTheory.Transcendence.Geo.Log.Kaehler
 public import OAI.NumberTheory.Transcendence.RingSh.SchemeModules
 public import Mathlib.Algebra.Category.ModuleCat.Differentials.Presheaf
 public import OAI.NumberTheory.Transcendence.Deep.TraySh.PLDiagram
-public import OAI.NumberTheory.Transcendence.Geo.Log.Chart
+public import OAI.NumberTheory.Transcendence.Geo.Log.LogSch
+public import OAI.NumberTheory.Transcendence.Geo.Point.Local
 
 section
 -- merged from OAI.NumberTheory.Transcendence.DiffSh.Universal

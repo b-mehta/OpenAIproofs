@@ -4,13 +4,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Soft
 
 public section
 
-namespace OAI.NumberTheory.Transcendence.Tensor.Flat
-
-open MeasureTheory
-open scoped Classical
-
-end OAI.NumberTheory.Transcendence.Tensor.Flat
-
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis
 
 /-- Homogeneity of the soft maximum under positive scaling. -/

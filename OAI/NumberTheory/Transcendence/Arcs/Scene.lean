@@ -226,8 +226,6 @@ open Matrix
 
 variable {ι : Type*}
 
-attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEquiv_symm
-
 variable {σ τ : Groups.GalC} {U V : Submodule ℂ (ι → ℂ)} {x : ι → ℂ}
 
 /-- The subspace is real, meaning defined over ℝ. -/
@@ -363,15 +361,10 @@ structure Scene (ι I : Type) [Fintype ι] [DecidableEq ι] [Fintype I] [Decidab
 
 namespace Scene
 
-attribute [instance] metric meas borel second group countable deck multi radial deck_iso
-  deck_proper multi_cont radial_cont comm_deck_multi comm_deck_radial comm_multi_radial
-
 variable (S : Scene ι I)
 
 
 /-! ### Diagonal actions -/
-
-attribute [simp] p_deck p_multi p_radial agy_deck
 
 /-! ### Periods -/
 

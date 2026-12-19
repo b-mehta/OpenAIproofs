@@ -141,7 +141,8 @@ import OAI.NumberTheory.Transcendence.Deep.Et.Map
 import OAI.NumberTheory.Transcendence.Deep.TraySh.PLDiagram
 import OAI.NumberTheory.Transcendence.Geo.An.Eval
 import OAI.NumberTheory.Transcendence.Geo.An.HolFamily
-import OAI.NumberTheory.Transcendence.Geo.Log.Chart
+import OAI.NumberTheory.Transcendence.Geo.Log.LogSch
+import OAI.NumberTheory.Transcendence.Geo.Point.Local
 import OAI.NumberTheory.Transcendence.Geo.Log.FormsSh
 import OAI.NumberTheory.Transcendence.Geo.Proj.LinePull
 import OAI.NumberTheory.Transcendence.Geo.Topos.AbStep

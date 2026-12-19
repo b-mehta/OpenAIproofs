@@ -783,8 +783,6 @@ variable {σ : R →+* S} [Algebra R A]
 def ev (x : (Sp S).GeomPt) (s : Sol σ A) : Sol (spMap σ x).rv A :=
   (s.map x.rv).ofEq (x.rv_push σ).symm
 
-attribute [local instance] sp_etale
-
 theorem triangle (s : Sol σ A) :
     Sp.map s.toRingHom ≫ Sp.map (algebraMap R A) = Sp.map σ := by
   rw [← Sp.map_comp]

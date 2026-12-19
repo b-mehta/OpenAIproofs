@@ -526,8 +526,6 @@ structure ExprApprox (e : Seats f E) (w : Waist p) (X : Rack) (x : Family f E X)
 
 variable {e : Seats f E} {x : Family f E X}
 
-attribute [local irreducible] Term.interp
-
 namespace Shadow
 
 variable {u : Expr f w X} {δ ε : ℝ}
@@ -682,8 +680,6 @@ def Readers (f : SelectedScales p) (w : Waist p) :=
   ∀ (X : Rack), p.Sized X → ∀ u v : Expr f w X, ∃ r, Sync f r ∧ Reads u v r
 
 variable {δ : ℝ}
-
-attribute [local irreducible] Term.interp
 
 /-- From an afterglow disk approximated at phases, obtain a fit. -/
 lemma Seat.exists_fit {i : f.I} {s : p.P} (e : Seat (f.env i s) (E i s))

@@ -34,8 +34,6 @@ structure Enlargement where
 
 namespace Enlargement
 
-attribute [simp] send_vac send_run send_pack dist_send
-
 variable {X Y} (e : Enlargement X Y) {A B : R}
 
 theorem isometry_send : Isometry (e.send : X A → Y A) :=

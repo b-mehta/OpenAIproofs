@@ -917,8 +917,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Bose
 
-attribute [local implicit_reducible] addRows addTaps shift
-
 variable {R K L X Y I J : Type} [CommRing R] [Field K] [Fintype Y]
 
 private lemma shift_lin (z : Y → Signal R L X) (c : Y → R) :

@@ -312,35 +312,6 @@ lemma spCoord_comp_map (f : X ⟶ Sp R) (g : A →+* R) (a : A) :
   rw [spCoord_apply, spCoord_apply, pt.pt_comp, Sp.map_pt, Sp.toRingHom_pt,
     RingHom.comp_apply]
 
-lemma spCoord_toSpecΓ (s : Γ(X, ⊤)) (x : X) :
-    X.toSpecΓ.spCoord s x = X.germOs ⊤ x trivial s := by
-  have h : X.toSpecΓ.pt (X.ptOs x) = Sp.pt (X.germOs ⊤ x trivial) :=
-    Scheme.pt.ext (X.fromSpecStalk_toSpecΓ x)
-  rw [spCoord_apply, h, Sp.toRingHom_pt]
-
-lemma exists_spCoord (r : R →+* X.Raw) (h : ∀ a, X.RegOn Set.univ (r a)) :
-    ∃ f : X ⟶ Sp R, f.spCoord = r := by
-  have h' (a : R) : ∃ s, X.toSpecΓ.spCoord s = r a := by
-    obtain ⟨s, hs⟩ := RegOn.exists_section (U := ⊤) (h a)
-    exact ⟨s, funext fun x => (spCoord_toSpecΓ s x).trans (hs x trivial)⟩
-  have hi : Function.Injective X.toSpecΓ.spCoord := by
-    intro s t e
-    apply X.germOs_ext
-    intro x _
-    rw [← spCoord_toSpecΓ, ← spCoord_toSpecΓ, e]
-  choose s hs using h'
-  let g : R →+* Γ(X, ⊤) :=
-    { toFun := s
-      map_zero' := hi (by simp only [hs, map_zero])
-      map_add' := fun a b => hi (by simp only [map_add, hs])
-      map_one' := hi (by simp only [hs, map_one])
-      map_mul' := fun a b => hi (by simp only [map_mul, hs]) }
-  exact ⟨X.toSpecΓ ≫ Sp.map g,
-    RingHom.ext fun a => (spCoord_comp_map _ _ a).trans (hs a)⟩
-
-def ofSpCoord (r : R →+* X.Raw) (h : ∀ a, X.RegOn Set.univ (r a)) : X ⟶ Sp R :=
-  (exists_spCoord r h).choose
-
 end Scheme.Hom
 
 namespace Scheme.pt

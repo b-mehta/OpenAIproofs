@@ -14,7 +14,6 @@ section
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
-local notation "S" => sphere (0 : E) 1
 /-- Translation adds a linear function to the support. Its Gaussian expectation vanishes. -/
 theorem meanWidth_translate [DecidableEq E] (T : Finset E) (hT : T.Nonempty) (a : E) :
     meanWidth (T.image (· + a)) (hT.image _) = meanWidth T hT := by

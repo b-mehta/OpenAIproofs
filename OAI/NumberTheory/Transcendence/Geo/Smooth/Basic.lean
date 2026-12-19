@@ -116,9 +116,6 @@ lemma Coord.smoothAt (h : f.Coord x z) : f.SmoothAt x :=
 lemma Chart.coord (h : f.Chart x z) : f.Coord x z :=
   ⟨h.fpAt, h.formal.formalCoord⟩
 
-lemma Chart.smoothAt (h : f.Chart x z) : f.SmoothAt x :=
-  h.coord.smoothAt
-
 lemma Coord.restrict (h : f.Coord x z) {e : κ → ι} (he : Function.Injective e) :
     f.Coord x (z ∘ e) :=
   ⟨h.fpAt, h.formal.restrict he⟩

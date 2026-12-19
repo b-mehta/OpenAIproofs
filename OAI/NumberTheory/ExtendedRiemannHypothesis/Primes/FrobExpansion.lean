@@ -37,8 +37,6 @@ open OAI.NumberTheory.Transcendence Arith Local PeriodRelations.Frobenius Chebot
 open scoped Classical
 
 -- For elaboration speed over intermediate fields.
-attribute [local instance high] Algebra.toModule
-
 variable {K L : IntermediateField ℚ ℂ} [NumberField K] [IsGalois ℚ K]
 
 open IntermediateField in

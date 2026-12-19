@@ -17,9 +17,6 @@ variable {p : ℕ} [Fact p.Prime] {m n : ℕ}
 
 /-! ## Truncated operations -/
 
-@[simp] lemma trunc_ofFull (h : m ≤ n) (x : WittVector p R) :
-    trunc h (ofFull x) = ofFull x := rfl
-
 lemma trunc_surjective (h : m ≤ n) :
     Function.Surjective (trunc (p := p) (R := R) h) := by
   rintro x
@@ -28,9 +25,6 @@ lemma trunc_surjective (h : m ≤ n) :
 
 @[simp] lemma trunc_teich (h : m ≤ n) (x : R) :
     trunc (p := p) h (teich x) = teich x := rfl
-
-@[simp] lemma trunc_refl (x : W p n R) :
-    trunc le_rfl x = x := rfl
 
 /-- Embedding into the final coordinate of W of length n+1. -/
 def final : R →+ W p (n+1) R where

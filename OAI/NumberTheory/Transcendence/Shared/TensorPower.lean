@@ -21,8 +21,6 @@ noncomputable section
 namespace OAI.NumberTheory.Transcendence.TPower
 
 open Matrix Function MatrixApprox
-export MatrixApprox (piKVec piKVec_apply)
-
 variable {R S d β ι κ μ : Type*}
 
 /-- Tensor-power matrix for slots indexed by `d`. -/

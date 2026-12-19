@@ -652,35 +652,6 @@ theorem can_semi_test_nat :
 
 /-! ### Parallel cases -/
 
-theorem can_or_cases :
-    Can (ALL (p q : Prop) (_ : p ∨ q) (A : ETask),
-      semi p ⟶ₑ semi q ⟶ₑ (ALL _ : p, A) ⟶ₑ (ALL _ : q, A) ⟶ₑ A) := by
-  classical
-  eff_intro p q h A _ _ left right
-  eff_obtain u hu := can_semi_test p
-  · eff
-  eff_obtain v hv := can_semi_test q
-  · eff
-  have hex : ∃ n, u n ∨ v n := by rw [exists_or, ← hu, ← hv]; exact h
-  eff_cases h' : u (Nat.find hex)
-  · eff
-  · eff_apply left (hu.mpr ⟨_, h'⟩)
-  · eff_apply right (hv.mpr ⟨_, (Nat.find_spec hex).resolve_left h'⟩)
-
-/-- Branch by two semidecisions. Leaves goals: prove disjunction,
-semidecide left, semidecide right, two algorithm branches. -/
-macro &"eff_or " x:Lean.binderIdent " : " p:term " | "
-    y:Lean.binderIdent " : " q:term : tactic =>
-  `(tactic|
-    (eff_apply can_or_cases ($p) ($q) _ _ eff_arrow eff_arrow eff_arrow eff_arrow eff_stop
-     rotate_left 3
-     eff_intro $x:binderIdent
-     swap
-     eff_intro $y:binderIdent
-     swap
-     rotate_right 3))
-
-
 /-! ### Effective enumeration -/
 
 /-- Constructor via slots with merely semidecidable occupancy. -/

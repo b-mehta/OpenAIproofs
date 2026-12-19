@@ -41,8 +41,6 @@ namespace Build
 variable {K : Type} [Field K] [NumberField K] [IsGalois ℚ K]
 variable {v : FinPlace K} {κ : ℝ}
 
-local notation "p" => v.resPrime.val
-
 private def reindex (v : FinPlace K) : Gal(K/ℚ) ≃ (K →+* ℂ_[v.resPrime]) :=
   Equiv.ofBijective (emb v) (by
     classical

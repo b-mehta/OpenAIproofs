@@ -96,7 +96,6 @@ variable (g d : ℝ) (hd : 0 < d)
 @[simp] theorem base_scale (i : D) :
     (P.scale g d hd).base i = (P.base i).scale d hd := rfl
 @[simp] theorem start_scale : (P.scale g d hd).start = P.start := rfl
-@[simp] theorem page_scale : (P.scale g d hd).page = P.page := rfl
 @[simp] theorem top_scale (i : D) (j : Fin N) :
     (P.scale g d hd).top i j = g * P.top i j := rfl
 

@@ -51,8 +51,6 @@ lemma exists_lift (f : X ⟶ Y) [IsSchemeTheoreticallyDominant f] (g : Y ⟶ Z)
     ∃ j : Y ⟶ W, j ≫ i = g :=
   ⟨_, IsClosedImmersion.lift_fac _ _ (ker_le f g h i e)⟩
 
-attribute [local simp] pullback.lift_fst pullback.lift_snd
-
 /-- Uniqueness of extensions when the codomain is separated. -/
 lemma ext {f g : X ⟶ Y} (s : Y ⟶ Z) [IsSeparated s] (e : f ≫ s = g ≫ s)
     (i : W ⟶ X) [IsSchemeTheoreticallyDominant i] (h : i ≫ f = i ≫ g) : f = g := by

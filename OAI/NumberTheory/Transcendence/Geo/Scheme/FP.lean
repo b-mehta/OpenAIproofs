@@ -23,8 +23,6 @@ variable {X Y Z : Scheme.{u}}
 class IsFP (f : X ⟶ Y) : Prop extends
     QuasiCompact f, QuasiSeparated f, LocallyOfFinitePresentation f
 
-attribute [instance 100] IsFP.toQuasiCompact IsFP.toQuasiSeparated IsFP.toLocallyOfFinitePresentation
-
 namespace IsFP
 
 lemma eq_inf : @IsFP =

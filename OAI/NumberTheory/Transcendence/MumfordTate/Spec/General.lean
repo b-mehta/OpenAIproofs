@@ -48,7 +48,8 @@ public import OAI.NumberTheory.Transcendence.Deep.Et.Map
 public import OAI.NumberTheory.Transcendence.Deep.TraySh.PLDiagram
 public import OAI.NumberTheory.Transcendence.Geo.An.Eval
 public import OAI.NumberTheory.Transcendence.Geo.An.HolFamily
-public import OAI.NumberTheory.Transcendence.Geo.Log.Chart
+public import OAI.NumberTheory.Transcendence.Geo.Log.LogSch
+public import OAI.NumberTheory.Transcendence.Geo.Point.Local
 public import OAI.NumberTheory.Transcendence.Geo.Log.FormsSh
 public import OAI.NumberTheory.Transcendence.Geo.Point.SFT
 public import OAI.NumberTheory.Transcendence.Geo.QC.BaseChange

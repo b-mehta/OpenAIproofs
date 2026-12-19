@@ -18,8 +18,6 @@ open Geometry (logMeaning)
 
 variable {X Y : Scheme.{0}}
 
-attribute [local instance] IsProjective.isProper
-
 lemma projective_iff (f : Y ⟶ X) :
     OAI.NumberTheory.Vojta.Projective f ↔ IsProjective f := by
   unfold OAI.NumberTheory.Vojta.Projective
