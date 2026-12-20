@@ -496,8 +496,6 @@ in the signed count computed by our host.
 noncomputable section
 namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal.Host
 
-set_option exponentiation.threshold 6000
-
 open Codec
 variable (s : Scale)
 

@@ -24,13 +24,13 @@ Even when using very large *concrete* budget indices in Lean we intend
 namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal
 
 /-- Top index of interest (cable volume). -/
-def peak : ℕ := 10^1000
+@[irreducible] def peak : ℕ := 10^1000
 
 /-- Exponent budget to gain by sparsification. -/
-def gap : ℕ := 10^900
+@[irreducible] def gap : ℕ := 10^900
 
 /-- A faraway constant; convenience for generic order-of-growth estimates. -/
-def horizon : ℕ := 10^5000
+@[irreducible] def horizon : ℕ := 10^5000
 
 structure Scale where
   T : ℕ
