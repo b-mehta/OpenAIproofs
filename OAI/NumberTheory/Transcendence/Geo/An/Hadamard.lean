@@ -40,7 +40,7 @@ def intervalCLM (a b : ℝ) : C(uIcc a b, F) →L[ℂ] F :=
       rw [mul_comm]
       exact intervalIntegral.norm_integral_le_of_norm_le_const (fun _ _ => f.norm_coe_le_norm _)
 
-set_option backward.isDefEq.respectTransparency false in
+attribute [local implicit_reducible] Set.uIcc in
 theorem intervalCLM_eq {a b : ℝ} (f : C(uIcc a b, F)) (g : ℝ → F)
     (h : ∀ t, f t = g t) : intervalCLM a b f = ∫ t in a..b, g t := by
   refine intervalIntegral.integral_congr (f := fun t => f (projIcc _ _ inf_le_sup t)) fun t ht => ?_
