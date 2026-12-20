@@ -19,8 +19,6 @@ namespace Scale
 
 open Codec
 
-set_option exponentiation.threshold 6000
-
 variable (s : Scale) {w : ℕ}
 
 theorem pid_len : s.pidCodec.len = s.L := by simp [pidCodec]

@@ -23,8 +23,6 @@ compute the score because of the uniqueness of trace certificates.
 noncomputable section
 namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal.Host
 
-set_option exponentiation.threshold 6000
-
 open Codec
 
 variable (s : Scale)

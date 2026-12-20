@@ -26,8 +26,6 @@ namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal
 
 open Codec
 
-set_option exponentiation.threshold 6000
-
 abbrev Scale.loomBudget (s : Scale) := s.B (10^20)
 
 namespace Loom
@@ -191,8 +189,6 @@ structure Small (B : Bus s) : Prop where
 variable {B : Bus s}
 
 open Codec
-
-set_option exponentiation.threshold 6000
 
 abbrev recordCodec (B : Bus s) : Codec B.Record :=
   s.headerCodec.prod (tiny _)

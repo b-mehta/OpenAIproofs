@@ -18,8 +18,6 @@ namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal
 
 open Graded
 
-set_option exponentiation.threshold 6000
-
 namespace Separator.Fast
 variable [Numeric]
 

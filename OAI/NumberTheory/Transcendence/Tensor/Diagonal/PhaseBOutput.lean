@@ -46,8 +46,6 @@ namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal.Recut
 
 open Classical
 
-set_option exponentiation.threshold 6000
-
 variable {s : Scale}
 
 /-- Anchor position in every slot. -/
@@ -416,8 +414,6 @@ noncomputable section
 namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal.Recut
 
 open Classical
-
-set_option exponentiation.threshold 6000
 
 /-! ### Row statistics -/
 

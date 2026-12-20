@@ -31,8 +31,6 @@ open Classical
 
 variable {s : Scale}
 
-set_option exponentiation.threshold 6000
-
 abbrev p := (10:ℕ)^1300
 abbrev z := peak + 10^10
 

@@ -34,8 +34,6 @@ lemma log_close {M B : ℕ} (m : 0 < (M:ℝ)) (b : 0 < (B:ℝ)) (h : 31*M ≤ 32
   rw [log_div m.ne' b.ne'] at l
   linarith only [hh,l]
 
-set_option exponentiation.threshold 300
-
 lemma bound (d6 : Cyclic.DegreeSix) (d12 : Cyclic.DegreeTwelve) {T N Q : ℕ}
     (h : PrimitiveSum T N Q) (t : Full 3 T) (n : Full 4 N) (q : Full 5 Q) :
     max T (max N Q) ≤ 2^270 := by

@@ -181,7 +181,6 @@ variable (N : NameScheme M) (S : SumScheme M 5)
 
 abbrev alphabet (b : ℕ) := N.alphabet × Tags M b × S.alphabet × S.alphabet
 
-set_option exponentiation.threshold 1100 in
 theorem card : Nat.card (alphabet N S b) ≤ (M+b+2)^1000 := by
   simp only [alphabet, Tags, Runs.Label, Nat.card_prod, Nat.card_fun, Nat.card_fin,
     show Nat.card (Option (Fin b)) = b+1 by simp [Nat.card_eq_fintype_card], Port]

@@ -198,7 +198,6 @@ lemma cast_height {z y : ℤ} (hZ : Z P = z) (hY : Y P = y) :
     (height (z,y) : ℝ) = size P := by
   simp only [height, size, hZ, hY, Nat.cast_max, Nat.cast_pow, Nat.cast_natAbs, Int.cast_abs]
 
-set_option exponentiation.threshold 300 in
 lemma last (h : Good P Q) (sh : ShortPair P Q)
     {v : Form ℤ} (hv : v.map Int.cast = polar P Q) :
     Last v := by

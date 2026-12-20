@@ -587,7 +587,6 @@ theorem pow (hx : Cost d x) (n : ℕ) : Cost (d+1) (fun s => x s ^ n) :=
 theorem powT (hx : Cost d x) : Cost (d+1) (fun s => x s ^ s.T) :=
   hx.pow_aux (by simp)
 
-set_option exponentiation.threshold 5000 in
 theorem below (h : d ≤ 1000) : s.T^d < s.B 1 :=
   lt_of_le_of_lt
     (Nat.pow_le_pow_right s.T_pos (h.trans

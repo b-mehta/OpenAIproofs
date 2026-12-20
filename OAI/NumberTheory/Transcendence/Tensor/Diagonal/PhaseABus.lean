@@ -615,8 +615,6 @@ theorem sparsity_le {G : Map V} {r : V → P.Row}
         Nat.add_le_add le_rfl (Nat.add_le_add le_rfl (Nat.add_le_add (load_le_card _) le_rfl))
       _ = _ := by ac_rfl
 
-set_option exponentiation.threshold 6000
-
 theorem sparse_result (hL : L.Regular) (hd : Nat.card L.D ≤ s.B 1)
     {m : Multiset P.Row} (hv : P.soup.Valid x m) :
     P.soup.sparsity m ≤ s.N * s.B (peak-gap) ∧

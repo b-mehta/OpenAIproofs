@@ -38,8 +38,6 @@ We define a universal signed count for the diagonalizing host.
 noncomputable section
 namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal.Host
 
-set_option exponentiation.threshold 6000
-
 open Codec
 
 variable (s : Scale)

@@ -48,8 +48,6 @@ namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal.Recut
 
 open Classical
 
-set_option exponentiation.threshold 6000
-
 /-! ## Canonical serialization of sparse vectors -/
 
 namespace Sparse
@@ -528,8 +526,6 @@ noncomputable section
 namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal.Recut
 
 open Classical
-
-set_option exponentiation.threshold 6000
 
 variable {s : Scale}
 
