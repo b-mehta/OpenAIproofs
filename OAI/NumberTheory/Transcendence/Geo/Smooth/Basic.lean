@@ -36,7 +36,7 @@ variable {x : X}
 lemma fpAt (f : X ⟶ Y) [LocallyOfFinitePresentation f] (x : X) : f.FPAt x :=
   ⟨⊤, trivial, inferInstance⟩
 
-set_option backward.isDefEq.respectTransparency.types false in
+attribute [local implicit_reducible] CategoryTheory.MorphismProperty in
 lemma fp_iff_forall_fpAt : LocallyOfFinitePresentation f ↔ ∀ x, f.FPAt x := by
   refine ⟨fun _ ↦ fpAt f, fun h ↦ ?_⟩
   choose U hx hU using h

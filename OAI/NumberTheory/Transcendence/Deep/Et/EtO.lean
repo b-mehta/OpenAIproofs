@@ -713,7 +713,7 @@ lemma cover_iff {V : ι → X.EtChart} (f : ∀ i, V i ⟶ U) :
     obtain ⟨s⟩ := (nonempty_lift_iff ..).mpr hi
     exact ⟨i, ⟨s.hom, by rw [← (f i).w, s.fac_assoc]; exact t.fac⟩, Lift.ext s.fac⟩
 
-set_option backward.isDefEq.respectTransparency false in
+attribute [local implicit_reducible] CategoryTheory.MorphismProperty in
 lemma glue_hom {V : ι → X.EtChart} (f : ∀ i, V i ⟶ U)
     (h : ∀ u, ∃ i, u ∈ Set.range (f i).left)
     (g : ∀ i, (V i).left ⟶ Y)

@@ -33,7 +33,7 @@ universe u
 
 namespace AlgebraicGeometry
 
-set_option backward.isDefEq.respectTransparency.types false in
+attribute [local implicit_reducible] CategoryTheory.MorphismProperty in
 lemma LocallyOfFinitePresentation.of_comp
     {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     [hfg : LocallyOfFinitePresentation (f ≫ g)] [hg : LocallyOfFiniteType g] :
