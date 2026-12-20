@@ -688,7 +688,6 @@ lemma dim_ge :
   simpa only [Module.finrank_pi_fintype,Finset.sum_const,Finset.card_univ,smul_eq_mul]
     using! L.finrank_le_finrank_of_injective h
 
-set_option backward.isDefEq.respectTransparency false in
 theorem scalar (h : A.Irred) (hp : A.Primitive) (hχ : 0 < χ.toArtin.pair (A.restrict N))
     (g : N) : A.Acts g (χ g) := by
   let H := MulAction.stabilizer G χ
@@ -699,7 +698,7 @@ theorem scalar (h : A.Irred) (hp : A.Primitive) (hχ : 0 < χ.toArtin.pair (A.re
       exact this⟩
   let B := (A.restrict H).subrep W
   have he : (B.pushSub).dim = H.index * Module.finrank qbar ((A.restrict N).weight χ) := by
-    rw [pushSub, fromOpen, dim_coind _ _ _ H.subtype_injective, range_subtype]
+    rw [pushSub, dim_fromOpen]
     rfl
   have hm : A.mult ≤ B.pushSub.mult := by
     rw [mult_le_iff, ← h.pair_pos_iff, pair_comm, pushSub, pair_push_left]

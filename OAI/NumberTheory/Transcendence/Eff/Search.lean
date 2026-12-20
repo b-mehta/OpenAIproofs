@@ -558,9 +558,8 @@ theorem can_semi_test :
   · eff
   · exact h ()
 
-set_option backward.isDefEq.respectTransparency false in
 theorem can_semi_of_test : Can (INPUT p : ℕ → Prop, semi (∃ k, p k)) := by
-  let test (i k : ℕ) := (feedNat (ueval i 0) k).map (fun n => decide (n = 1))
+  let test (i : ℕ) : ℕ →. Bool := fun k => (feedNat (ueval i 0) k).map (fun n => decide (n = 1))
   have ht : Partrec₂ test :=
     ((partrec_feedNat (partrec_ueval.comp .fst (.const 0)) .snd).map
       (Primrec.eq.decide.to_comp.comp .snd (.const 1)).to₂).to₂
