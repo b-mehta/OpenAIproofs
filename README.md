@@ -26,7 +26,7 @@ Seven comparator targets covering five families:
 | Beal and Fermat | Beal, FermatLastTheorem |
 
 The import closure of those targets, trimmed to the declarations they use, is
-2820 Lean modules, carved out of the 211584 in the upstream library, and every
+2817 Lean modules, carved out of the 211584 in the upstream library, and every
 one of them is checked into this repository. Mathlib is the only dependency:
 upstream's 27 third-party packages and their compatibility patches sit outside
 this closure, so neither appears here, and building this repository fetches
@@ -56,10 +56,10 @@ the import closure of the target's solution and challenge modules.
 The "here" columns are measured on this commit (the wall, CPU and peak columns before the deletion of options that the lakefile already sets); the all-six row does not include
 HeckeArtin.
 
-The whole upstream library is 211584 modules and about 37.8 million lines; this repository is
-2820 modules and 590087 lines.
+The whole upstream library (at `d8a83e95f`) is 211584 modules and about 37.8 million lines; this repository is
+2817 modules and 589207 lines.
 
-Measured on one machine with 32 logical CPUs and 123 GB of RAM. Original: openai/math on
+Measured on m7i.8xlarge machines (32 logical CPUs, 123 GB of RAM); separate machines of this type differ by a few percent in CPU time, so the ratios carry that uncertainty. Original: openai/math on
 Lean 4.34.1, commit `0a7d702ba` for EffectiveABC, ExtendedRiemannHypothesis, HeckeArtin,
 Schanuel and EffectiveVojta, and `d8a83e95f` for Beal and FermatLastTheorem (HeckeArtin's
 original was measured at `0a7d702ba` on a dedicated m7i.8xlarge, 2 runs). Here: Lean 4.36.0, on a dedicated machine of the same instance type (m7i.8xlarge) running
