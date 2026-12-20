@@ -65,11 +65,6 @@ variable (X)
   ext x
   simp [mem_unitOpen, IsUnit.mul_iff, eventually_and]
 
-lemma unitOpen_pow (s : X.Raw) {n : ℕ} (hn : n ≠ 0) :
-    X.unitOpen (s ^ n) = X.unitOpen s := by
-  ext x
-  simp [mem_unitOpen, isUnit_pow_iff hn]
-
 variable {X}
 
 @[simp]
@@ -99,18 +94,6 @@ variable (f : X ⟶ Y)
 @[simp] lemma isUnit_rawMap (s : Y.Raw) (x : X) :
     IsUnit (f.rawMap s x) ↔ IsUnit (s (f x)) :=
   isUnit_map_iff (f.mapOs x) _
-
-lemma preimage_unitOpen_le (s : Y.Raw) :
-    f ⁻¹ᵁ Y.unitOpen s ≤ X.unitOpen (f.rawMap s) :=
-  le_unitOpen.mpr fun x hx => (f.isUnit_rawMap s x).mpr
-    (isUnit_of_mem_unitOpen (f.mem_preimage.mp hx))
-
-lemma preimage_unitOpen_of_open (s : Y.Raw) (ho : IsOpenMap f) :
-    f ⁻¹ᵁ Y.unitOpen s = X.unitOpen (f.rawMap s) := by
-  refine le_antisymm (f.preimage_unitOpen_le s) (fun x hx => ?_)
-  rw [f.mem_preimage, mem_unitOpen]
-  refine Eventually.filter_mono (ho.nhds_le x) (eventually_map.mpr ?_)
-  exact (mem_unitOpen.mp hx).mono fun y => (f.isUnit_rawMap s y).mp
 
 /-! Additional API for restriction along open immersions. -/
 

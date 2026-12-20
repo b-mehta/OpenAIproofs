@@ -74,34 +74,10 @@ private theorem liftable {M : DigitScale ι} {x : FullRegister M Unit} (hb : Lim
 
 variable [DigitScale.Facts] (M : DigitScale ι)
 
-private theorem scalar_marker :
-    Liftable (marker M Unit) := by
-  refine liftable (band_marker M Unit) _ (.of_forall fun i => (M.microstates i).caps_cold _) ?_
-    M.tested_cold
-  let e (i : ι) := ComplexDigits.chart (n := M.width i) (M.N i) (M.N i) rfl Unit
-  have he : M.toScaledFamily.QuasiAdditiveEquiv e := M.qiso_chart M.width M.N M.N (fun _ => rfl) Unit
-  rw [← StateFamily.sq_run e]
-  apply (marker ..).represents.close_run he
-  let anchor := StateFamily.anchor M.toScaledFamily (fun i => ComplexDigits (M.N i) Unit)
-  have h : StateFamily.run e (M.addHot fun i => (M.microstates i).cold _) =
-      StateFamily.pack (anchor 0) (anchor 1) := by
-    funext i
-    simp only [StateFamily.run, e, DigitScale.addHot, addTop, splice, cold, StateSpace.run_anchor]
-    exact Circuit.run_inv (X := (M.arena i).S) (e i).symm _
-  erw [h, marker_split M Unit]
-  exact (StateFamily.represents_anchor ..).pack (StateFamily.represents_anchor ..)
-
-private theorem all_marker (α : Type) [Finite α] : Liftable (marker M α) := by
-  obtain ⟨z, hz, hm⟩ := scalar_marker M
-  rw [← lineup_marker]
-  exact ⟨_, Pairs.lineup (fun _ => hz), fun _ => (maxwell_tensorScalars_iff _).mpr fun _ => hm _⟩
-
 end
 
 theorem Seed.of_estimates [DigitScale.Facts] [GLAction] [RepDistance] : Seed where
-  any_maxwell := Microstates.any_maxwell
   tested := liftable
-  mark := all_marker
 
 end Microstates
 

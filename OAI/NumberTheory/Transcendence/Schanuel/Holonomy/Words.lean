@@ -5,6 +5,8 @@ public import OAI.NumberTheory.Transcendence.Shared.Matrix.Shift
 public import OAI.NumberTheory.Transcendence.Shared.TensorPower
 public import Mathlib.Algebra.Group.Pi.Units
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 /-!
 # Matrix conventions for endpoint frames
 

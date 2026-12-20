@@ -61,10 +61,6 @@ class Facts : Prop where
   spark_ok (C₀ : ℝ) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ {A k} (T : MatrixAction A k C₀) s lo hi {n} (h : n = lo + hi),
       ExtremalBounds T s lo hi h B (T.spark s lo hi h)
-  dist_step_gain {A k C₀} (T : MatrixAction A k C₀) (lo hi : ℕ) {n} (h : n = lo + hi)
-      (hk : k ≤ 2^lo) {τ : ℂ} (hτ : ‖τ‖ ≤ 4)
-      {x : A (Line n)} (hx : Lower 0 x) :
-    √(Real.log k) ≤ dist x (step A lo hi h) + 64 * (1 + T.pay x (tone lo τ))
   pair_gain {A k C₀} (T : MatrixAction A k C₀) (lo hi : ℕ) {n} (h : n = lo + hi)
       (hk : k ≤ 2^lo) {τ τ' : ℂ} (hτ : ‖τ‖ ≤ 4) (hτ' : ‖τ'‖ ≤ 4)
       {x : A (Line n × Line n)} (hx : Lower 0 x) :

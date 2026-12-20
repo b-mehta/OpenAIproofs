@@ -80,14 +80,6 @@ lemma UnramCoord.ext_nil (hu : f.UnramCoord z) (ft : f.EssFiniteType)
     (hz : ∀ i, a (z i) = b (z i)) : a = b :=
   hu.ext_jacobson ft (hp.trans Ideal.radical_le_jacobson) he hab hz
 
-lemma UnramCoord.ext_local [IsLocalRing B] [Nontrivial C]
-    (hu : f.UnramCoord z) (ft : f.EssFiniteType)
-    (he : p.comp a = p.comp b) (hab : a.comp f = b.comp f)
-    (hz : ∀ i, a (z i) = b (z i)) : a = b :=
-  hu.ext_jacobson ft (by
-    rw [IsLocalRing.jacobson_eq_maximalIdeal _ bot_ne_top]
-    exact IsLocalRing.le_maximalIdeal (ker_ne_top _)) he hab hz
-
 end uniqueness
 
 open MvPolynomial
@@ -177,7 +169,7 @@ private lemma localization_lift [Algebra R A] (M : Submonoid R) [IsLocalization 
     rw [← isUnit_map_iff p, ← comp_apply, h]
     exact (IsLocalization.map_units _ x).map a
   let b : A →+* B := IsLocalization.lift hr
-  have hb : b.comp (algebraMap R A) = r := RingHom.ext (IsLocalization.lift_eq hr)
+  have hb : b.comp (algebraMap R A) = r := RingHom.ext (IsLocalization.lift_eq (S := A) hr)
   exact ⟨b, IsLocalization.ringHom_ext M (by rw [RingHom.comp_assoc, hb, h]), hb⟩
 
 end RingHom
@@ -241,34 +233,6 @@ open Scheme.pt
 
 variable {B C : Type u} [CommRing B] [CommRing C] [IsLocalRing B] [IsLocalRing C]
   {p : B →+* C}
-
-omit [IsLocalRing B] in
-private lemma ptOs_map (r : X.Os x →+* B) :
-    f.pt ((X.ptOs x).map r) = (S.ptOs (f x)).map (r.comp (f.mapOs x)) := by
-  rw [pt_map, pt_ptOs, map_map]
-
-lemma pt_ext_of_unramCoord_local (z : ι → X.Raw)
-    (hf : (f.mapOs x).UnramCoord (fun i ↦ z i x))
-    (ft : (f.mapOs x).EssFiniteType) [IsLocalHom p]
-    {a b : X.pt B} (hx : a.support = x) (hp : a.map p = b.map p)
-    (he : f.pt a = f.pt b) (hz : ∀ i, a.eval (z i) = b.eval (z i)) :
-    a = b := by
-  have hy : b.support = x := by rw [← support_map b p, ← hp, support_map, hx]
-  apply eq_of_evalOs' _ _ x hx hy
-  apply hf.ext_local (p := p) ft
-  · apply ptOs_map_injective
-    rw [← map_map, ptOs_map_evalOs', ← map_map, ptOs_map_evalOs', hp]
-  · apply ptOs_map_injective
-    rw [← ptOs_map, ptOs_map_evalOs', ← ptOs_map, ptOs_map_evalOs', he]
-  · intro i
-    simpa only [eval_def' a _ hx, eval_def' b _ hy] using hz i
-
-lemma Chart.ext_local (z : ι → X.Raw) (hf : f.Chart x (fun i ↦ z i x))
-    [IsLocalHom p]
-    {a b : X.pt B} (hx : a.support = x) (hp : a.map p = b.map p)
-    (he : f.pt a = f.pt b) (hz : ∀ i, a.eval (z i) = b.eval (z i)) :
-    a = b :=
-  pt_ext_of_unramCoord_local z hf.formal.unramCoord hf.fpAt.essFiniteType hx hp he hz
 
 end Scheme.Hom
 

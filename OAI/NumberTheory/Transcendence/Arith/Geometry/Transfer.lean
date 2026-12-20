@@ -34,13 +34,6 @@ theorem I_mem_gaussian : Complex.I ∈ gaussian :=
 
 /-- Transference principles (assembly node). -/
 class TransferLaws : Prop where
-  /-- Inhomogeneous approximation in Euclidean space. -/
-  euclidean {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-      [FiniteDimensional ℝ E]
-      (Γ : Submodule ℤ E) (x : E) (H : ℝ) (hH : 0 < H)
-      (hx : ∀ y : E, ‖y‖ ≤ H →
-        (∀ z ∈ Γ, ∃ n : ℤ, ⟪y,z⟫_ℝ = n) → ∃ n : ℤ, |⟪y,x⟫_ℝ - n| ≤ 1/8) :
-      ∃ z ∈ Γ, ‖z - x‖ ≤ (finrank ℝ E : ℝ)^2 / H
   /-- Coordinate formulation (sup norm). -/
   real {ι : Type} [Fintype ι]
       (Γ : Submodule ℤ (ι → ℝ)) (x : ι → ℝ) (H : ℝ) (hH : 0 < H)

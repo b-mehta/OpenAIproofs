@@ -569,9 +569,6 @@ theorem iff_isUnit_det [Fintype I] [DecidableEq I] (b : Basis I L.R A)
 
 include h
 
-theorem injective [Nontrivial S] : Function.Injective x :=
-  fun _ _ e => h.sol.injective (congrArg _ e)
-
 theorem idempotent_zero [Nontrivial S] {a : A}
     (ha : IsIdempotentElem a) (hx : ∀ i, (x i).val a = 0) : a = 0 :=
   h.sol.idempotent_zero ha hx
@@ -627,12 +624,6 @@ theorem IsSplitting.of_injective [Fintype I] {x : I → A.Fiber τ z}
     (hi : Function.Injective x) (hc : Fintype.card I = A.deg) :
     A.IsSplitting x :=
   ⟨hz.isUnit, .of_injective ((A.fiberEquiv z hz.isUnit).injective.comp hi) hc⟩
-
-theorem IsSplitting.bijective [Fintype I] {x : I → A.Fiber τ z}
-    (h : A.IsSplitting x) : Function.Bijective x := by
-  refine (Fintype.bijective_iff_injective_and_card x).mpr ⟨h.injective,
-    le_antisymm (Fintype.card_le_of_injective x h.injective) ?_⟩
-  rw [h.card]; exact A.card_fiber_le ..
 
 theorem isSplitting_of_card (hz : L.d.eval₂ τ z ≠ 0)
     (hc : Fintype.card (A.Fiber τ z) = A.deg) :

@@ -41,12 +41,6 @@ theorem Regular.map_range_pull {f : X → Y} (hf : Regular f) :
   change ((functionPull f).comp (coords Y).val).range = _
   rw [AlgHom.range_comp, Subalgebra.range_val]
 
-theorem ZInducing.of_comp {f : X → Y} {g : Y → Z}
-    (h : ZInducing (g ∘ f)) (hf : Regular f) (hg : Regular g) :
-    ZInducing f :=
-  hf.zInducing_iff.mpr <| Function.Surjective.of_comp
-    (show Function.Surjective (hf.pull ∘ hg.pull) from h.surjective_pull)
-
 theorem ZInducing.restrict {f : X → Y} (hf : ZInducing f) (s : Set X) :
     ZInducing (s.domRestrict f) :=
   hf.comp zInducing_subtype_val
@@ -143,48 +137,9 @@ theorem zInducing_coord_iff {f : ι → coords X} :
   rw [adjoin_eq_top_iff, ← range_comp, zInducing_pi_complex_iff]
   rfl
 
-/-- Evaluating polynomials into the coordinate ring is surjective iff the
-chosen presentation is inducing. -/
-theorem zInducing_iff_surjective_aeval {f : ι → coords X} :
-    ZInducing (fun x i => (f i).val x) ↔
-      Function.Surjective (MvPolynomial.aeval (R := ℂ) f) := by
-  rw [zInducing_coord_iff, ← MvPolynomial.aeval_range, AlgHom.range_eq_top]
-
-theorem ZInducing.surjective_aeval {g : X → ι → ℂ} (hg : ZInducing g) :
-    Function.Surjective
-      (MvPolynomial.aeval (R := ℂ) fun i => (hg.regular.apply i).coord) :=
-  zInducing_iff_surjective_aeval.mp hg
-
 /-! ## Polynomials -/
 
 variable {R : Type*} [CommSemiring R] [Algebra R ℂ]
-
-theorem coord_mv_aeval_apply (g : ι → coords X) (p : MvPolynomial ι R) (x : X) :
-    (MvPolynomial.aeval g p).val x = MvPolynomial.aeval (fun i => (g i).val x) p :=
-  MvPolynomial.comp_aeval_apply g ((point x).restrictScalars R) p
-
-theorem ZInducing.regular_iff_polynomial {g : X → ι → ℂ} (hg : ZInducing g) {f : X → ℂ} :
-    Regular f ↔ ∃ p : MvPolynomial ι ℂ, ∀ x, MvPolynomial.eval (g x) p = f x := by
-  constructor
-  · intro hf
-    obtain ⟨p, hp⟩ := hg.surjective_aeval hf.coord
-    exact ⟨p, fun x => (coord_mv_aeval_apply _ p x).symm.trans
-      (congrFun (congrArg Subtype.val hp) x)⟩
-  · rintro ⟨p, hp⟩
-    exact (hg.regular.mv_eval p).congr hp
-
-/-- Coordinates of `ι → ℂ` are precisely multivariate polynomials. -/
-def mvPolyEquivCoords (ι : Type) : MvPolynomial ι ℂ ≃ₐ[ℂ] coords (ι → ℂ) :=
-  AlgEquiv.ofBijective
-    (MvPolynomial.aeval fun i => (regular_apply i).coord)
-    ⟨by
-      intro p q h
-      apply MvPolynomial.funext
-      intro x
-      have hx := congrFun (congrArg Subtype.val h) x
-      rw [coord_mv_aeval_apply, coord_mv_aeval_apply] at hx
-      exact hx,
-    zInducing_iff_surjective_aeval.mp zInducing_id⟩
 
 theorem adjoin_complex_coord :
     Algebra.adjoin ℂ {(regular_id (X := ℂ)).coord} = ⊤ := by
@@ -317,9 +272,6 @@ instance : ZSeparated ℂ :=
 instance [∀ i, ZSeparated (A i)] : ZSeparated (∀ i, A i) :=
   ⟨fun _ _ h => funext fun i => (regular_apply i).congr_of_point_eq h⟩
 
-instance [ZSeparated X] {p : X → Prop} : ZSeparated (Subtype p) :=
-  regular_subtype_val.zSeparated Subtype.val_injective
-
 /-! ## Algebra points and affineness -/
 
 section
@@ -415,9 +367,6 @@ variable {ι : Sort*} {u : ι → Set X}
 theorem zClosed_iInter (hu : ∀ i, ZClosed (u i)) : ZClosed (⋂ i, u i) :=
   isClosed_iInter hu
 
-theorem zClosed_iUnion [Finite ι] (hu : ∀ i, ZClosed (u i)) : ZClosed (⋃ i, u i) :=
-  isClosed_iUnion_of_finite hu
-
 theorem zClosed_setOf_forall {p : X → ι → Prop} (hp : ∀ i, ZClosed {x | p x i}) :
     ZClosed {x | ∀ i, p x i} := by
   rw [Set.ofPred_forall]
@@ -491,21 +440,6 @@ theorem mem_zClosure_iff :
     obtain ⟨f, hf, hf'⟩ := zClosed_zClosure.exists_coord hx
     exact hf' (h f fun y hy => hf y (subset_zClosure hy))
 
-theorem mem_zClosure_iff_regular :
-    x ∈ zClosure s ↔
-      ∀ f : X → ℂ, Regular f → (∀ y ∈ s, f y = 0) → f x = 0 :=
-  mem_zClosure_iff.trans
-    ⟨fun h _ hf => h hf.coord, fun h f => h f.val (regular_coord f)⟩
-
-theorem ZInducing.mem_zClosure_iff_polynomial {ι : Type} {g : X → ι → ℂ}
-    (hg : ZInducing g) :
-    x ∈ zClosure s ↔ ∀ p : MvPolynomial ι ℂ,
-      (∀ y ∈ s, MvPolynomial.eval (g y) p = 0) → MvPolynomial.eval (g x) p = 0 := by
-  rw [mem_zClosure_iff_regular]
-  refine ⟨fun h p => h _ (hg.regular.mv_eval p), fun h f hf hz => ?_⟩
-  obtain ⟨p, hp⟩ := hg.regular_iff_polynomial.mp hf
-  exact (hp x).symm.trans (h p fun y hy => (hp y).trans (hz y hy))
-
 /-! ## Continuity and inducing -/
 
 theorem Regular.continuous {f : X → Y} (hf : Regular f) : Continuous f := by
@@ -550,24 +484,6 @@ theorem zClosure_eq_univ_subtype_iff {v : Set s} :
     zClosure v = univ ↔ s ⊆ zClosure (Subtype.val '' v) := by
   rw [zClosure_subtype, preimage_eq_univ_iff]
   simp
-
-theorem Regular.injective_pull_iff {f : X → Y} (hf : Regular f) :
-    Function.Injective hf.pull ↔ zClosure (range f) = univ := by
-  rw [injective_iff_map_eq_zero]
-  constructor
-  · intro hi
-    apply eq_univ_of_forall
-    intro y
-    apply mem_zClosure_iff.mpr
-    intro p hp
-    have h := hi p (Subtype.ext (funext fun x => hp _ (mem_range_self x)))
-    rw [h]
-    rfl
-  · intro hd p hp
-    refine Subtype.ext (funext fun y => ?_)
-    refine mem_zClosure_iff.mp (show y ∈ zClosure (range f) by rw [hd]; trivial) p ?_
-    rintro _ ⟨x, rfl⟩
-    exact congrFun (congrArg Subtype.val hp) x
 
 /-! ## Products -/
 
@@ -621,11 +537,6 @@ theorem ZClosed.affine [Affine X] (h : ZClosed s) : Affine s :=
 
 /-! ## Inducing maps with dense range -/
 
-/-- A dense inducing map gives an isomorphism on coordinates. -/
-def ZInducing.coordsEquiv {f : X → Y} (hf : ZInducing f) (hd : zClosure (range f) = univ) :
-    coords Y ≃ₐ[ℂ] coords X :=
-  AlgEquiv.ofBijective hf.regular.pull ⟨hf.regular.injective_pull_iff.mpr hd, hf.surjective_pull⟩
-
 /-! ## Fields of definition -/
 
 variable [HasSigma X]
@@ -649,26 +560,10 @@ theorem zClosureOver_minimal (h : s ⊆ t) (hc : ZClosed t) (hd : DefinedOver K 
   zClosure_minimal (iUnion₂_subset fun σ hσ => image_subset_iff.mpr fun _ hx =>
     hd σ hσ (h hx)) hc
 
-theorem zClosureOver_mono (h : s ⊆ t) : zClosureOver K s ⊆ zClosureOver K t :=
-  zClosure_mono (iUnion_mono fun _ => iUnion_mono fun _ => image_mono h)
-
 theorem DefinedOver.zClosureOver_eq (hs : DefinedOver K s) :
     zClosureOver K s = zClosure s :=
   Subset.antisymm (zClosure_mono (iUnion₂_subset fun σ hσ => (hs σ hσ).image_subset))
     zClosure_subset_zClosureOver
-
-theorem ZClosed.zClosureOver_eq (hs : ZClosed s) (hd : DefinedOver K s) :
-    zClosureOver K s = s :=
-  hd.zClosureOver_eq.trans hs.zClosure_eq
-
-theorem zClosureOver_anti_of_fixes (h : ∀ σ : GalC, Fixes σ L → Fixes σ K) :
-    zClosureOver L s ⊆ zClosureOver K s :=
-  zClosure_mono (iUnion_mono fun σ => iUnion_subset fun hσ => subset_iUnion
-    (fun _ => twist σ '' s) (h σ hσ))
-
-theorem zClosureOver_anti [Algebra K L] [IsScalarTower K L ℂ] :
-    zClosureOver L s ⊆ zClosureOver K s :=
-  zClosureOver_anti_of_fixes fun _ hσ => hσ.of_tower K
 
 variable [RationalFrame X]
 
@@ -680,16 +575,6 @@ theorem zariski_continuous_twist (σ : GalC) : Continuous (twist σ : X → X) :
   rw [e]
   exact ((regular_coord p).conjugate_scalar σ.symm).zOpen_ne_zero
 
-/-- The permutation induced by an automorphism is a
-homeomorphism for the Zariski topology. -/
-def zariskiTwist (σ : GalC) : X ≃ₜ X where
-  toEquiv := twistEquiv σ
-  continuous_toFun := zariski_continuous_twist σ
-  continuous_invFun := zariski_continuous_twist σ.symm
-
-theorem ZClosed.image_twist (hs : ZClosed s) (σ : GalC) : ZClosed (twist σ '' s) :=
-  (zariskiTwist σ).isClosedMap s hs
-
 theorem DefinedOver.zClosure (hs : DefinedOver K s) : DefinedOver K (zClosure s) :=
   fun σ h => (hs σ h).closure (zariski_continuous_twist _)
 
@@ -698,13 +583,5 @@ theorem definedOver_zClosureOver : DefinedOver K (zClosureOver K s) := by
   intro σ hσ x hx
   obtain ⟨τ, hτ, y, hy, rfl⟩ := mem_iUnion₂.mp hx
   exact mem_iUnion₂.mpr ⟨_, hτ.trans hσ, y, hy, twist_trans _ _ _⟩
-
-theorem zClosureOver_singleton_eq_of_twist {σ : GalC} (h : Fixes σ K) :
-    zClosureOver K {twist σ x} = zClosureOver K {x} := by
-  apply Subset.antisymm <;>
-    apply zClosureOver_minimal _ zClosed_zClosureOver definedOver_zClosureOver <;>
-    apply singleton_subset_iff.mpr
-  · exact twist_mem_zClosureOver h (mem_singleton _)
-  · simpa only [twist_symm_twist] using twist_mem_zClosureOver h.symm (mem_singleton (twist σ x))
 
 end OAI.NumberTheory.Transcendence.Groups

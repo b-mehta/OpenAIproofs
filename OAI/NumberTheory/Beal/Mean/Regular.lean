@@ -12,7 +12,6 @@ taking a descending limit of continuous functions. Used to do the monotone
 convergence step with rear prices.
 -/
 
-set_option autoImplicit false
 
 noncomputable section
 namespace OAI.NumberTheory.Beal.Mean

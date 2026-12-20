@@ -340,7 +340,6 @@ theorem fast_turn_pair (hw : Modest M s) (ha : M.WideGL A A')
   exact fast_across hw ha (padded_pair.mpr ⟨hx, hy⟩) h
 
 private theorem theStage : Stage M s α where
-  fast_turn hw ha := fast_turn_pair hw ha
   fast_push hw ha hx hy h := by
     rw [← turn_eq_push ha hx, ← turn_eq_push ha hy]
     exact fast_turn_pair hw ha.wide hx hy h
@@ -465,8 +464,6 @@ private theorem theStudio : ProjectionLaws M s n α where
   firm_highBits h := firm_above h
   pair_fit hs hr he hx :=
     (pair_fit_iff M ..).mpr (fast_reflect hs he (hr.presses hx).1 (hr.presses hx).2)
-  fast_reindex := MetricFixed.reindex
-  fast_braid := MetricFixed.braid
   fast_pair := MetricFixed.hpair
 
 omit [StateSpace.Facts] in

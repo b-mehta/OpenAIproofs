@@ -14,7 +14,6 @@ projection estimate (§3). In particular no characteristic-zero hypothesis.
 
 @[expose] public section
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.ABC.Zero
 

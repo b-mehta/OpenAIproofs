@@ -63,11 +63,9 @@ structure Lambda (l : ℍ → ℂ) : Prop where
   hol : DifferentiableOn ℂ (l ∘ ofComplex) {z | 0 < z.im}
   ne_zero (τ : ℍ) : l τ ≠ 0
   ne_one (τ : ℍ) : l τ ≠ 1
-  surj (z : ℂ) : z ≠ 0 → z ≠ 1 → ∃ τ, l τ = z
   fiber (τ υ : ℍ) : l τ = l υ ↔ ∃ g : Deck, g • τ = υ
   cusp (g : SL(2, ℤ)) : ∃ a : ℝ, 0 < a ∧ ∃ C : ℝ, ∀ τ : ℍ,
     1/2 ≤ τ.im → a * τ.im ≤ Real.log (high (l (g • τ))) + C
-  free (g : Deck) (τ : ℍ) : g • τ = τ → g = 1
   der_ne (τ : ℍ) : deriv (l ∘ ofComplex) (τ : ℂ) ≠ 0
   qcov (S : Set ℂ) (hS : ∀ z, z ∈ S ↔ z ≠ 0 ∧ z ≠ 1) :
     IsQuotientCoveringMap

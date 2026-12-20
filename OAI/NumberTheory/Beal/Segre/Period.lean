@@ -9,7 +9,6 @@ public import OAI.NumberTheory.Beal.Profile.Band
 public import OAI.NumberTheory.Beal.Profile.Radial
 
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Segre
 open Profile Real

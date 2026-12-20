@@ -52,7 +52,6 @@ section
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Calibration.Taper
 
@@ -290,7 +289,6 @@ section
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Calibration.Taper
 
@@ -376,7 +374,6 @@ section
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Calibration.Taper
 
@@ -476,7 +473,6 @@ section
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Calibration.Taper
 
@@ -588,7 +584,6 @@ section
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Calibration.Taper
 
@@ -666,7 +661,6 @@ end
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Calibration.Taper
 

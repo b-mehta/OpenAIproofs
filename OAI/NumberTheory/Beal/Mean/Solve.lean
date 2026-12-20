@@ -5,7 +5,6 @@ import Mathlib.Analysis.Convex.Cone.Extension
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.Tactic.Linarith
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Mean
 

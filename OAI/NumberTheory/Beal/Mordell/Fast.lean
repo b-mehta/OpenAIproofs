@@ -16,7 +16,6 @@ a function boundary (using a trivial identity fence) but break up
 the form argument into its six naturals to enable more sharing.
 -/
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section

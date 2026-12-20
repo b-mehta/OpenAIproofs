@@ -7,6 +7,8 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
 import Mathlib.Analysis.Convex.Topology
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 section
 -- merged from OAI.NumberTheory.Vojta.Geometry.InvariantTheory.Matrices
 
@@ -129,14 +131,6 @@ private lemma right_mem_glInt (O : ValuationSubring K) {A : Mat n n K} {i j : Fi
     right A i j ∈ glInt n O :=
   tinv_mem_glInt ((glInt n O).inv_mem (left_mem_glInt O (A := Aᵀ) (i := j) (j := i) h0 h))
 
-lemma iwasawa (O : ValuationSubring K) (g : Gn n K) :
-    ∃ x ∈ par K id, ∃ y ∈ glInt n O, g = x * y := by
-  have piv : Pivotable (Gn.N n K) (glInt n O) :=
-    pivotable_N (fun A i j => O.valuation (A i j)) (fun _ _ _ => right_mem_glInt O)
-  obtain ⟨x, hx, y, hy, u, p, rfl⟩ := piv.decomp g
-  exact ⟨_, (par K id).mul_mem (N_le_par monotone_id hx) (diag_mem_levi u).1,
-    _, (glInt n O).mul_mem (perm_mem_glInt O p) hy, mul_assoc ..⟩
-
 private lemma elim_mem_levi {w : Fin n → α} {g : Gn n K} (h : g ∈ levi K w)
     {i j : Fin n} (hij : g i j ≠ 0) :
     left g.val i j ∈ levi K w ∧ right g.val i j ∈ levi K w := by
@@ -205,10 +199,6 @@ def changeMatrix (e b : Basis (Fin n) K E) : Gn n K :=
     by rw [Basis.toMatrix_mul_toMatrix, Basis.toMatrix_self],
     by rw [Basis.toMatrix_mul_toMatrix, Basis.toMatrix_self]⟩
 
-lemma changeMatrix_mul (a b c : Basis (Fin n) K E) :
-    changeMatrix a b * changeMatrix b c = changeMatrix a c :=
-  Units.ext (Basis.toMatrix_mul_toMatrix ..)
-
 lemma changeMatrix_surj (e : Basis (Fin n) K E) (g : Gn n K) :
     ∃ b, changeMatrix e b = g := by
   let A := g.val
@@ -219,16 +209,6 @@ lemma changeMatrix_surj (e : Basis (Fin n) K E) (g : Gn n K) :
   ext i j
   rw [Basis.toMatrix_apply, Basis.map_apply, LinearMap.toMatrix_apply]
   rfl
-
-lemma triangulate (O : ValuationSubring K) (e b : Basis (Fin n) K E) :
-    ∃ c : Basis (Fin n) K E, Upper e c ∧
-      (∀ j k, c.repr (b j) k ∈ O) ∧ (∀ j k, b.repr (c j) k ∈ O) := by
-  obtain ⟨x, hx, y, hy, he⟩ := iwasawa O (changeMatrix e b)
-  obtain ⟨c, rfl⟩ := changeMatrix_surj e x
-  obtain rfl : changeMatrix c b = y :=
-    mul_left_cancel ((changeMatrix_mul e c b).trans he)
-  rw [mem_glInt] at hy
-  exact ⟨c, fun _ _ h => mem_par.mp hx h, fun j k => hy.1 k j, fun j k => hy.2 k j⟩
 
 end
 
@@ -611,10 +591,6 @@ lemma monos_apply (m : ℕ) (x : J → A) (w : Fin m → J) :
 lemma monos_vecMul [Fintype J] (m : ℕ) (x : J → R) (B : Matrix J J R) :
     monos m (x ᵥ* B) = monos m x ᵥ* tmat (Fin m) B :=
   (piKronecker_vecMul (fun _ => x) (fun _ => B)).symm
-
-lemma monos_smul (m : ℕ) (c : R) (x : J → R) :
-    monos m (c • x) = c ^ m • monos m x := by
-  simpa only [monos, Fintype.card_fin] using piKVec_smul_const c (fun _ : Fin m => x)
 
 end
 

@@ -7,7 +7,6 @@ import OAI.NumberTheory.Beal.Tactic.InlineNat
 
 /-! Kernel evaluation of the local checker in `Klein/InitialScan.lean`. -/
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Klein.Initial
 

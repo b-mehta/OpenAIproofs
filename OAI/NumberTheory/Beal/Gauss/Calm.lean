@@ -7,7 +7,6 @@ public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 
 /-! Calm comparison consequences for integral trials. -/
 
-set_option autoImplicit false
 public section
 
 namespace OAI.NumberTheory.Beal.Gauss

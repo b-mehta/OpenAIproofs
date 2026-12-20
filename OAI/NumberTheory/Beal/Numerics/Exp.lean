@@ -11,7 +11,6 @@ Raw fractions for the `beal_num` tactic.
 -/
 
 @[expose] public section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Numerics
 
@@ -140,7 +139,6 @@ Interval rules for `beal_num`.
 -/
 
 @[expose] public section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Numerics
 
@@ -296,7 +294,6 @@ primitives. For log we verify guesses using exp.
 -/
 
 @[expose] public section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Numerics
 

@@ -4,7 +4,6 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Algebra.BigOperators.Pi
 public import Mathlib.Algebra.Module.LinearMap.Basic
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section

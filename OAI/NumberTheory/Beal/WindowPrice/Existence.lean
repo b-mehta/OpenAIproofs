@@ -71,7 +71,6 @@ surcharge, and approximate exact taps by residue ones via the shadow
 results.
 -/
 
-set_option autoImplicit false
 
 noncomputable section
 namespace OAI.NumberTheory.Beal.WindowPrice
@@ -272,7 +271,6 @@ end
 section
 -- merged from OAI.NumberTheory.Beal.WindowPrice.Solo
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section
@@ -444,7 +442,6 @@ end
 section
 -- merged from OAI.NumberTheory.Beal.WindowPrice.Grid
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section
@@ -604,7 +601,6 @@ end
 section
 -- merged from OAI.NumberTheory.Beal.WindowPrice.ProtocolBounds
 
-set_option autoImplicit false
 
 noncomputable section
 namespace OAI.NumberTheory.Beal.WindowPrice
@@ -748,7 +744,6 @@ end
 
 end
 
-set_option autoImplicit false
 namespace OAI.NumberTheory.Beal.WindowPrice
 open OAI.NumberTheory.Transcendence.Arith
 

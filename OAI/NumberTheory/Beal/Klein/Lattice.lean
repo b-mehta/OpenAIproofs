@@ -13,7 +13,6 @@ public section
 noncomputable section
 
 namespace OAI.NumberTheory.Beal.Klein
-set_option autoImplicit false
 open scoped Classical
 
 lemma delta_pos : 0 < delta := Real.sqrt_pos_of_pos (by norm_num)

@@ -5,6 +5,8 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import Mathlib.LinearAlgebra.Dimension.Constructions
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 /-!
 # Routing boundary flows and a minor sparsity estimate
 

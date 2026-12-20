@@ -831,7 +831,7 @@ theorem promise {i} (hi : Promise i) :
   obtain ⟨⟨q, r⟩, hq, hr⟩ := hu.mem hp
   have he : 0 < u.2.2.val := hu.2.2.1.symm ▸ P.eps_pos
   exact ⟨q, r, hq, P.K, inferInstance, inferInstance, P.X, inferInstance, P.π, inferInstance,
-    p, α, hu.1, hr.1, hne, fun _ _ _ h _ => h P hp hr _ he hm⟩
+    p, α, hu.1, hr.1, hne, fun _ _ _ h _ => h P hp hr _ (by exact he) hm⟩
 
 end OAI.NumberTheory.EffectiveVojta.Algorithm
 end

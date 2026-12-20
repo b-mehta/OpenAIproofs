@@ -63,7 +63,7 @@ theorem shifted (t u δ : ℝ) (ht : 0 < t) (hu : 0 < u)
   · rw [card_channel, Fintype.card_coe]
   · funext ⟨⟨i,j⟩,a,b⟩
     by_cases he : a = b <;> by_cases he' : i = j <;>
-      simpa [W, wire, Cut.eval, rev, Factors.entry, he, he'] using congrArg (Int.cast : ℤ → ℂ) (hF i j a b).symm
+      simpa [W, wire, Cut.eval, rev, Factors.entry, he, he', -Finset.univ_eq_empty] using congrArg (Int.cast : ℤ → ℂ) (hF i j a b).symm
 
 public theorem nonempty_of_bits_eq {x : ℝ} {n : ℕ} (hn : 0 < n) (hx : 0 < x)
     (he : bits X = x * n) : Nonempty X := by

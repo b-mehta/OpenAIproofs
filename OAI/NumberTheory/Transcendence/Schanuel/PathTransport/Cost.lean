@@ -672,7 +672,7 @@ noncomputable def node (m : Port P ι) : Node f P ι where
   tendsto := Vertex.tendsto_eval ((m.cont.tendsto _).comp v.limits.1) v.tendsto_zf
   inner := by
     filter_upwards [v.sees_center m, v.limits.2] with i hi ti
-    exact hi.cont.tendsto.comp (((m.cont.tendsto _).comp ti).prodMk_nhds (v.tendsto_z_inner i))
+    exact (hi.cont.tendsto.comp (((m.cont.tendsto _).comp ti).prodMk_nhds (v.tendsto_z_inner i)) :)
 
 theorem root : (v.node Port.origin).ref = v.X.site := by
   simp [node, Port.post_origin]

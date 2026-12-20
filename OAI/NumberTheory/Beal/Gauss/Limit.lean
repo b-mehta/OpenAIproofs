@@ -16,7 +16,6 @@ Modification: relax the "tracks" hypothesis to convergence (or just boundedness
 for existence of limits), with a kernel inequality to handle the transition.
 -/
 
-set_option autoImplicit false
 
 noncomputable section
 namespace OAI.NumberTheory.Beal.Gauss

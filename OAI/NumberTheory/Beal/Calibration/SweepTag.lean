@@ -39,7 +39,6 @@ section
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 open NumberField Real Module Matrix
 open scoped BigOperators
@@ -141,7 +140,6 @@ end
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 open NumberField Real Module Matrix
 open scoped BigOperators

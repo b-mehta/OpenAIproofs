@@ -78,17 +78,11 @@ structure Laws : Prop where
   zero {A} (x y : E A) :
     P.leak x y (fun _ => 0) = 0
 
-  neg {A} (x y : E A) (f : PostMat A) :
-    P.leak x y (fun i => -f i) = P.leak x y f
-
   add {A} (x y : E A) {f g : PostMat A} (hf : Moderate w f) (hg : Moderate w g) :
     P.leak x y (fun i => f i + g i) ≤ P.leak x y f + P.leak x y g
 
   mul {A} (x y z : E A) {g f : PostMat A} (hg : Moderate w g) (hf : Moderate w f) :
     P.leak x z (fun i => g i * f i) ≤ 2 * (P.leak x y f + P.leak y z g)
-
-  scale {A} (x y : E A) {f : PostMat A} (hf : Moderate w f) (r : ℝ) :
-    P.leak x y (scale w r f) ≤ P.leak x y f + |r|
 
   equiv {A B} (s t : A ⇝ B) (x y : E A)
     {f : PostMat A} {g : PostMat B} (hf : Moderate w f) (hg : Moderate w g)
@@ -102,10 +96,6 @@ structure Laws : Prop where
   pre {A} (s : A ⇝ A) (x y : E A)
     (hs : Moderate w s.mat) {f : PostMat A} (hf : Moderate w f) :
     P.leak x y (fun i => f i * s.mat i) = P.leak (run s x) y f
-
-  par {A B} (x y : E A) (z : E B) {f : PostMat A} (hf : Moderate w f) :
-    P.leak (x ⊠ z) (y ⊠ z) (fun i => f i ⊗ₖ (1 : Matrix (B i) (B i) ℂ)) =
-      P.leak x y f
 
   par' {A B} (z : E B) (x y : E A) {f : PostMat A} (hf : Moderate w f) :
     P.leak (z ⊠ x) (z ⊠ y) (fun i => (1 : Matrix (B i) (B i) ℂ) ⊗ₖ f i) =

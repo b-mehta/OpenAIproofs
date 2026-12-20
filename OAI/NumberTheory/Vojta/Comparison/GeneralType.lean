@@ -1,7 +1,19 @@
 module
 
 public import OAI.NumberTheory.Vojta.Comparison.Variety
-public import OAI.NumberTheory.Vojta.Geometry.Birational.Resolution
+public import OAI.NumberTheory.Vojta.Geometry.Birational.Morphism
+public import OAI.NumberTheory.Vojta.Geometry.Logarithmic.NormalCrossings
+public import OAI.NumberTheory.Transcendence.Geo.Point.Basic
+public import OAI.NumberTheory.Transcendence.Geo.Proj.Defs
+public import Mathlib.AlgebraicGeometry.AffineScheme
+public import Mathlib.AlgebraicGeometry.AffineSpace
+public import Mathlib.AlgebraicGeometry.Geometrically.Integral
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import Mathlib.AlgebraicGeometry.OpenImmersion
+public import Mathlib.AlgebraicGeometry.QuasiAffine
+public import Mathlib.AlgebraicGeometry.Restrict
+public import OAI.NumberTheory.Transcendence.Geo.Proj.LinePull
+public import OAI.NumberTheory.Transcendence.Geo.Scheme.Sheaf
 import OAI.NumberTheory.Vojta.Geometry.Logarithmic.BundleProperties
 import OAI.NumberTheory.Vojta.KrullDimension
 

@@ -5,7 +5,6 @@ public import OAI.NumberTheory.Beal.Asymptotic
 public section
 noncomputable section
 
-set_option autoImplicit false
 
 open Filter
 

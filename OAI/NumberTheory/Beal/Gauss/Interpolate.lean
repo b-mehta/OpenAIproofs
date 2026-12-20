@@ -17,7 +17,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Price
 section
 -- merged from OAI.NumberTheory.Beal.Gauss.Generic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace OAI.NumberTheory.Beal.Gauss
@@ -144,7 +143,6 @@ end
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 namespace OAI.NumberTheory.Beal.Gauss

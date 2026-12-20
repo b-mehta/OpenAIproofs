@@ -13,7 +13,6 @@ import OAI.NumberTheory.Beal.Jets.Peel
 public import OAI.NumberTheory.Beal.PrimitiveSum
 
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Cyclic
 

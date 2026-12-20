@@ -107,7 +107,6 @@ structure Limit (H : M.R) (φ : E →+* M.ty N) where
   G : OAI.NumberTheory.Vojta.Geometry.GloballyValuedField E V
   spot : V → M.Place N
   scl : M.Cost N
-  scl_nonneg : 0 ≤ scl
   scl_pos (v) : 0 < scl (spot v)
   τ : V → ℝ
   τ_meas : Measurable τ

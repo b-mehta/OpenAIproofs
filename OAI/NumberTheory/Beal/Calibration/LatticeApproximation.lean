@@ -4,7 +4,6 @@ public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.ArchApprox
 open NumberField Module Filter

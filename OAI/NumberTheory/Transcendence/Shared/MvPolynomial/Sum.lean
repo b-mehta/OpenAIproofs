@@ -36,8 +36,8 @@ lemma coeff_coeff_sumAlgEquiv :
 
 lemma coeff_coeff_commAlgEquiv :
     coeff a (coeff b (commAlgEquiv R σ τ q)) = coeff b (coeff a q) := by
-  exact AddMonoidAlgebra.coeff_domCongr (R := R) AddEquiv.prodComm
-    ((AddMonoidAlgebra.curryAlgEquiv R).symm q) (b, a)
+  exact (AddMonoidAlgebra.coeff_domCongr (R := R) AddEquiv.prodComm
+    ((AddMonoidAlgebra.curryAlgEquiv R).symm q) (b, a) :)
 
 lemma eval₂Hom_sumAlgEquiv (f : R →+* S) (x : σ → S) (y : τ → S) :
     eval₂Hom (eval₂Hom f y) x (sumAlgEquiv R σ τ p) = eval₂Hom f (Sum.elim x y) p := by

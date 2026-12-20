@@ -26,15 +26,12 @@ structure Device (U : ℕ) (I : Type) [Fintype I] where
   C : Type
   [finC : Fintype C]
   [addC : AddCommGroup C]
-  binary : ∀ x : C, x + x = 0
   Branch : Type
   [fin : Fintype Branch]
   [ne : Nonempty Branch]
   size : bits Branch ≤ (U : ℝ) ^ 2
   T : Branch → (I × I) × (C × C) → ℤ
   sum : ∑ i, T i = tmul (wire I ℤ) (wire C ℤ)
-  energy (i) : ∑ x, ‖(T i x : ℂ)‖ ^ 2 ≤
-    (2 : ℝ) ^ ((U : ℝ) ^ 100) * Fintype.card C
   price (i) (u : Bool → Plane) (y : Plane)
     (mid : ∀ b, dist (u b) y = dist (u false) (u true) / 2)
     (diam : dist (u false) (u true) ≤ 10) :

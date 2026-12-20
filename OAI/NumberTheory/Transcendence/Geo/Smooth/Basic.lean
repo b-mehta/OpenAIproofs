@@ -86,13 +86,6 @@ lemma FPAt.of_open (h : (f ≫ g).FPAt x) [IsOpenImmersion f] : g.FPAt (f x) := 
 
 variable {X' Y' : Scheme.{u}} {f' : X' ⟶ Y'} {i : X' ⟶ X} {j : Y' ⟶ Y} {x' : X'}
 
-lemma FPAt.baseChange (sq : IsPullback i f' f j) (hf : f.FPAt (i x')) :
-    f'.FPAt x' := by
-  obtain ⟨U, hx, hU⟩ := hf
-  exact ⟨i ⁻¹ᵁ U, hx, MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation)
-    ((isPullback_morphismRestrict i U).paste_vert sq) hU⟩
-
-
 lemma smoothAt (f : X ⟶ Y) [Smooth f] (x : X) : f.SmoothAt x :=
   ⟨f.fpAt x, mem_smoothLocus.mp ((f.smoothLocus_eq_top).ge (show x ∈ (⊤ : X.Opens) from trivial))⟩
 
@@ -134,10 +127,6 @@ lemma SmoothAt.comp (hf : f.SmoothAt x) (hg : g.SmoothAt (f x)) :
     (f ≫ g).SmoothAt x :=
   ⟨hf.fpAt.comp hg.fpAt, by rw [comp_mapOs]; exact hg.formal.comp hf.formal⟩
 
-lemma Coord.comp (hf : f.Coord x z) (hg : g.Coord (f x) t) :
-    (f ≫ g).Coord x (Sum.elim (f.mapOs x ∘ t) z) :=
-  ⟨hf.fpAt.comp hg.fpAt, by rw [comp_mapOs]; exact hg.formal.comp hf.formal⟩
-
 lemma Coord.postcomp (hf : f.Coord x z) (hg : g.SmoothAt (f x)) :
     (f ≫ g).Coord x z :=
   ⟨hf.fpAt.comp hg.fpAt, by rw [comp_mapOs]; exact hf.formal.precomp hg.formal⟩
@@ -160,10 +149,6 @@ lemma Coord.smoothAt_of_comp (h : (f ≫ g).Coord x (f.mapOs x ∘ t))
 
 lemma EtaleAt.comp (hf : f.EtaleAt x) (hg : g.EtaleAt (f x)) :
     (f ≫ g).EtaleAt x :=
-  ⟨hf.fpAt.comp hg.fpAt, by rw [comp_mapOs]; exact hg.formal.comp hf.formal⟩
-
-lemma Chart.comp (hf : f.Chart x z) (hg : g.Chart (f x) t) :
-    (f ≫ g).Chart x (Sum.elim (f.mapOs x ∘ t) z) :=
   ⟨hf.fpAt.comp hg.fpAt, by rw [comp_mapOs]; exact hg.formal.comp hf.formal⟩
 
 lemma Chart.precomp (hg : g.Chart (f x) t) (hf : f.EtaleAt x) :
@@ -254,8 +239,8 @@ lemma _root_.AlgebraicGeometry.IsAffineOpen.formallyEtale_germOs
 lemma comp_germOs_appLE (f : X ⟶ Y) (e : V ≤ f ⁻¹ᵁ U) (hx : x ∈ V) :
     (f.mapOs x).comp (Y.germOs U (f x) (e hx)) =
       (X.germOs V x hx).comp (f.appLE U V e).hom :=
-  RingHom.ext fun a ↦ (f.mapOs_germOs _ _ _ _).trans
-    (X.germOs_res (CategoryTheory.homOfLE e) x hx (f.app U a)).symm
+  RingHom.ext fun a ↦ ((f.mapOs_germOs _ _ _ _).trans
+    (X.germOs_res (CategoryTheory.homOfLE e) x hx (f.app U a)).symm :)
 
 lemma exists_affine_pair_nhds (f : X ⟶ Y) (x : X) :
     ∃ (U : Y.Opens) (V : X.Opens), IsAffineOpen U ∧ IsAffineOpen V ∧

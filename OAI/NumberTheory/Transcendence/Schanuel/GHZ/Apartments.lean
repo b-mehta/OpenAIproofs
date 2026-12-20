@@ -150,12 +150,6 @@ lemma FullMetric.ridge (g : FullMetric m) : Ridge m where
   dist_signed_sq hX c a b a' b' := by
     have h := (g.full hX c).single (a,b) (a',b')
     rwa [mul_add]
-  dist_chart_sq {X} hX c a b a' b' hx hy u v u' v' := by
-    let x : Four := ((a,u),(b,v))
-    let y : Four := ((a',u'),(b',v'))
-    refine ((g.full hX c).roof (x := x) (y := y) hx hy).trans ?_
-    simp only [Tent.volume_d, Tent.area_d, x, y, wallMap]
-    ring
   chord_signed hX c a b a' b' p :=
     ((g.coldMetric.cold hX c).single (a,b) (a',b') p).symm
   chord_chart {X} hX c a b a' b' hx hy u v u' v' p := by

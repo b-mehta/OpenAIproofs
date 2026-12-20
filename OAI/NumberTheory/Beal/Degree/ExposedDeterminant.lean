@@ -29,6 +29,8 @@ public import OAI.NumberTheory.Beal.Asymptotic
 public import OAI.NumberTheory.Beal.Bose.Cost
 public import OAI.NumberTheory.Beal.Degree.DegreeBound
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 section
 -- merged from OAI.NumberTheory.Beal.Degree.Span
 

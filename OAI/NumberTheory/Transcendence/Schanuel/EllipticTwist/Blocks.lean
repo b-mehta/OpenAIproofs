@@ -348,12 +348,9 @@ theorem build (g : Gate) {C : ℝ} (n : ℕ)
     rw [chart_modular g γ τ legal hx]
   refine ⟨{
     D := fun τ => M.d (θ τ)
-    nonneg := fun _ => M.nonneg _
     upper := fun _ => M.upper _
     lower := fun _ => M.lower _
-    convex := fun _ => M.convex _
     disk := ?_
-    rough := ?_
     exacting := ?_
   }⟩
   · intro t tc td u
@@ -361,13 +358,6 @@ theorem build (g : Gate) {C : ℝ} (n : ℕ)
     dsimp only [θ]
     simp_rw [← hv, ← w]
     exact ⟨M.cont.comp (v.continuous.prodMk u.continuous), M.center v u⟩
-  · intro τ γ ht
-    obtain ⟨hp,hz⟩ := guarded n hd hx lev γ ht
-    have H := (depth_lower hd n).1
-    rw [mov τ γ,M.tied _ tied]
-    apply (l.rough g ht H hp hz).trans
-    exact mul_le_mul_of_nonneg_right (by linarith [toll_ge g l.budget])
-      (add_nonneg (div_nonneg (by linarith) (by linarith [l.one_le])) (Real.sqrt_nonneg _))
   · intro τ γ ht R large B ε P
     obtain ⟨hp,hz⟩ := guarded n hd hx lev γ ht
     have rel :

@@ -26,7 +26,6 @@ import OAI.NumberTheory.Beal.Edwards.Klein
 * The reduced frame gives an obstruction in the sense of Spec.
 -/
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Edwards
 

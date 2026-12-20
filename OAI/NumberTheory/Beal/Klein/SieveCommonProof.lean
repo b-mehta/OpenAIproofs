@@ -9,7 +9,6 @@ public import OAI.NumberTheory.Beal.Pair.Sieve
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Klein.Sieve
 open OAI.NumberTheory.Beal.Pair

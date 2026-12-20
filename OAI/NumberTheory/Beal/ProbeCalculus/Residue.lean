@@ -12,7 +12,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Price
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.ProbeCalculus
 open NumberField Cone Filter Matrix

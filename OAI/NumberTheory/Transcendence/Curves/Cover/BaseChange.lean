@@ -316,9 +316,6 @@ variable {k K E : Type} [Field k] [Field K] [Field E]
 
 namespace Line
 
-@[ext] theorem ext {L M : Line k} (h : L.d = M.d) : L = M := by
-  cases L; cases M; cases h; rfl
-
 structure Change (σ : k →+* K) (L : Line k) (M : Line K) : Prop where
   d : M.d = L.d.map σ
 
@@ -335,8 +332,6 @@ theorem comp (h' : Change τ M N) (h : Change σ L M) : Change (τ.comp σ) L N 
 
 variable (h : Change σ L M)
 include h
-
-theorem eq : M = L.map σ := ext h.d
 
 theorem eval₂_d (g : K →+* S) (z : S) : M.d.eval₂ g z = L.d.eval₂ (g.comp σ) z := by
   rw [h.d, eval₂_map]
@@ -380,10 +375,6 @@ theorem Change.hom_id (L : Line k) : (Change.id L).hom = RingHom.id L.R :=
 @[simp] theorem poles_map (L : Line k) (σ : k →+* K) (ι : K →+* ℂ) :
     (L.map σ).poles ι = L.poles (ι.comp σ) :=
   (L.change σ).poles ι
-
-theorem map_map (L : Line k) (σ : k →+* K) (τ : K →+* E) :
-    (L.map σ).map τ = L.map (τ.comp σ) :=
-  (((L.map σ).change τ).comp (L.change σ)).eq
 
 end Line
 

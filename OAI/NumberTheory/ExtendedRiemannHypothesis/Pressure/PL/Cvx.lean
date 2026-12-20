@@ -136,7 +136,7 @@ lemma exists_inf'_cvx (f : PL) :
     · rw [le_sub_comm, Finset.sup'_le_iff]
       intro p hp
       rw [le_sub_comm]
-      exact Finset.inf'_le (fun p => g - p.pl) hp
+      exact (Finset.inf'_le (fun p => g - p.pl) hp :)
 
 /-- Induction by convex generators and min. -/
 @[elab_as_elim]

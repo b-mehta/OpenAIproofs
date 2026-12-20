@@ -6,7 +6,6 @@ public import OAI.NumberTheory.Beal.Band
 public import OAI.NumberTheory.Beal.Cone.Sector
 public import OAI.NumberTheory.Beal.Segre.Roof
 
-set_option autoImplicit false
 noncomputable section
 namespace OAI.NumberTheory.Beal.Segre
 open Real Set Filter

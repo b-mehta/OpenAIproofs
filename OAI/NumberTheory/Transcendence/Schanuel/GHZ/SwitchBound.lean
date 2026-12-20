@@ -907,7 +907,6 @@ theorem Model.OK.basic [Frames] [HasInterchange] [HasCellAction] (hm : m.OK) : B
   pt_relabel_prod _ _ _ _ := rfl
   pt_swap _ _ := pt_eq m hm (Series.lat_swap ..)
   pt_assoc _ _ _ := pt_eq m hm (Series.lat_assoc ..)
-  pt_unit_right _ := pt_eq m hm (Series.lat_unit_right ..)
   pt_signed_le _ c d _ _ h :=
     pt_eq m hm (congrArg (·.lat m) (Series.signed_le c d h))
   pt_wing_signed _ _ _ _ := pt_eq m hm (Series.lat_wing_signed ..)

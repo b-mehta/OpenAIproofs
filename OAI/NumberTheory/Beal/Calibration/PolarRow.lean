@@ -19,7 +19,6 @@ public import OAI.NumberTheory.Beal.Spectral
 
 
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Calibration.PolarAux
 open ProbeCalculus Cone Spectral

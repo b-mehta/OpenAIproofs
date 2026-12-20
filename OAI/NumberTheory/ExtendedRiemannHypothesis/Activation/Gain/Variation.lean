@@ -189,7 +189,7 @@ private lemma derivative_bound
   have hf₁ := (deriv_cost hD b).const_mul M
   have hf₂ : HasDerivAt (fun t : ℝ => ∑ v ∈ s, w v * B (x - t • a v) + t * U)
       (∑ v ∈ s, w v * (-D (a v)) + 1 * U) 0 := by
-    refine HasDerivAt.add ?_ ((hasDerivAt_id' _).mul_const U)
+    refine HasDerivAt.add ?_ ((hasDerivAt_id' (0 : ℝ)).mul_const U)
     exact HasDerivAt.fun_sum fun v _ => (deriv_cost hD (a v)).const_mul _
   have hd := deriv_le hf₁ hf₂ (by simp [← Finset.sum_mul, hw]) (by
     filter_upwards [hPF, (nearby hx b).filter_mono nhdsWithin_le_nhds, self_mem_nhdsWithin]

@@ -38,6 +38,8 @@ closure property. We'll apply to tight profiles. Conclude here all the rules.
 @[expose] public section
 noncomputable section
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 namespace OAI.NumberTheory.Transcendence.PeriodRelations.TensorCost
 
 open Tensor Tensor.Flat

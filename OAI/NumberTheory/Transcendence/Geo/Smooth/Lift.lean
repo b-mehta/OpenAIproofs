@@ -94,22 +94,6 @@ lemma Coord.lift (z : ι → X.Raw) (hf : f.Coord x (fun i ↦ z i x))
   exact ⟨_, hm, by rw [ptOs_pt_map, hb, ptOs_map_evalOs'],
     fun i ↦ (eval_ptOs_map b hs' (z i)).trans (hz i)⟩
 
-lemma pt_ext_of_unramCoord (z : ι → X.Raw)
-    (hf : (f.mapOs x).UnramCoord (fun i ↦ z i x))
-    {p : B →+* A} [IsLocalHom p] (nilp : IsNilpotent (RingHom.ker p))
-    {a b : X.pt B} (hx : a.support = x) (hp : a.map p = b.map p)
-    (he : f.pt a = f.pt b) (hz : ∀ i, a.eval (z i) = b.eval (z i)) :
-    a = b := by
-  have hy : b.support = x := by rw [← support_map b p, ← hp, support_map, hx]
-  apply eq_of_evalOs' _ _ x hx hy
-  apply hf.ext nilp
-  · apply ptOs_map_injective
-    rw [← map_map, ptOs_map_evalOs', ← map_map, ptOs_map_evalOs', hp]
-  · apply ptOs_map_injective
-    rw [← ptOs_pt_map, ptOs_map_evalOs', ← ptOs_pt_map, ptOs_map_evalOs', he]
-  · intro i
-    simpa only [eval_def' a _ hx, eval_def' b _ hy] using hz i
-
 lemma Coord.of_lift (z : ι → X.Raw) (fp : f.FPAt x)
     (h : ∀ ⦃A B : Type u⦄ [CommRing A] [CommRing B] [IsLocalRing A] [IsLocalRing B]
       (p : B →+* A) [IsLocalHom p], Function.Surjective p → RingHom.ker p ^ 2 = ⊥ →
@@ -161,57 +145,5 @@ lemma SmoothAt.lift (hf : f.SmoothAt x)
 
 variable {X' S' : Scheme.{u}} {f' : X' ⟶ S'} {i : X' ⟶ X}
   {j : S' ⟶ S} {x' : X'}
-
-omit [IsLocalRing A] in
-private lemma pt_sq (sq : IsPullback i f' f j) (a : X'.pt A) :
-    f.pt (i.pt a) = j.pt (f'.pt a) := by
-  rw [← pt_comp, ← pt_comp, sq.w]
-
-omit [IsLocalRing A] in
-private lemma pt_sq_exists (sq : IsPullback i f' f j) {a : X.pt A} {r : S'.pt A}
-    (he : f.pt a = j.pt r) : ∃ b, i.pt b = a ∧ f'.pt b = r :=
-  ⟨⟨sq.lift a.hom r.hom (congrArg Scheme.pt.hom he)⟩,
-    Scheme.pt.ext (sq.lift_fst ..), Scheme.pt.ext (sq.lift_snd ..)⟩
-
-omit [IsLocalRing A] in
-private lemma pt_sq_ext (sq : IsPullback i f' f j) {a b : X'.pt A}
-    (he : i.pt a = i.pt b) (he' : f'.pt a = f'.pt b) : a = b :=
-  Scheme.pt.ext (sq.hom_ext (congrArg Scheme.pt.hom he) (congrArg Scheme.pt.hom he'))
-
-private lemma extend_raw (w : ι → X.Os x) :
-    ∃ z : ι → X.Raw, (fun k ↦ z k x) = w := by
-  choose z _ hz using (fun k ↦ X.exists_regAt (w k))
-  exact ⟨z, funext hz⟩
-
-lemma Coord.baseChange (sq : IsPullback i f' f j) {w : ι → X.Os (i x')}
-    (hf : f.Coord (i x') w) :
-    f'.Coord x' (i.mapOs x' ∘ w) := by
-  obtain ⟨z, rfl⟩ := extend_raw w
-  apply of_lift (fun k ↦ i.rawMap (z k)) (hf.fpAt.baseChange sq)
-  intro A B _ _ _ _ p _ surj sq0 r a hx hr v hv
-  obtain ⟨b, hp, hb, hz⟩ := hf.lift z surj ⟨2, sq0⟩ (a := i.pt a) (r := j.pt r)
-    (show i a.support = _ by rw [hx]) (by rw [pt_sq sq, ← pt_map, hr]) v
-    (fun k ↦ by rw [hv, eval_pt])
-  obtain ⟨c, hc, hc'⟩ := pt_sq_exists sq hb
-  refine ⟨c, pt_sq_ext sq (by rw [pt_map, hc, hp]) (by rw [pt_map, hc', hr]), hc',
-    fun k ↦ ?_⟩
-  rw [← eval_pt, hc, hz]
-
-lemma unramCoord_baseChange (sq : IsPullback i f' f j) {w : ι → X.Os (i x')}
-    (hf : (f.mapOs (i x')).UnramCoord w) :
-    (f'.mapOs x').UnramCoord (i.mapOs x' ∘ w) := by
-  obtain ⟨z, rfl⟩ := extend_raw w
-  apply unramCoord_of_pt_ext (fun k ↦ i.rawMap (z k))
-  intro A B _ _ _ _ p _ _ sq0 a b hx hp he hz
-  refine pt_sq_ext sq (pt_ext_of_unramCoord z hf ⟨2, sq0⟩ ?_ ?_ ?_ ?_) he
-  · rw [support_pt, hx]
-  · rw [← pt_map, ← pt_map, hp]
-  · rw [pt_sq sq, pt_sq sq, he]
-  · intro k; rw [eval_pt, eval_pt, hz]
-
-lemma Chart.baseChange (sq : IsPullback i f' f j) {w : ι → X.Os (i x')}
-    (hf : f.Chart (i x') w) :
-    f'.Chart x' (i.mapOs x' ∘ w) :=
-  chart_iff.mpr ⟨hf.coord.baseChange sq, unramCoord_baseChange sq hf.formal.unramCoord⟩
 
 end AlgebraicGeometry.Scheme.Hom

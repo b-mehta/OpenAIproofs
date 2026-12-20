@@ -10,8 +10,9 @@ public import OAI.NumberTheory.Beal.Spectral
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 public import OAI.NumberTheory.Beal.Width.Shape
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Calibration
 open Matrix NumberField Real Module Filter

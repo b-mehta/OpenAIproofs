@@ -12,7 +12,6 @@ Polynomial identities by Kronecker packing.
 
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.Beal.Klein.Phys

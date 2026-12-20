@@ -22,7 +22,6 @@ of the candidates.
 -/
 
 @[expose] public section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Klein.Initial
 

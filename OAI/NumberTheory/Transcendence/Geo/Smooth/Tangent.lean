@@ -102,21 +102,6 @@ lemma dPt_dualPt (a : X ⟶ Y) (b : S ⟶ T) (h : a ≫ g = f ≫ b)
   intro s
   rw [Tangent.eval_dualPt, eval_pt, dPt_raw, eval_pt, Tangent.eval_dualPt]
 
-omit [IsLocalRing k] in
-private lemma pb_ext {a : X ⟶ Y} {b : S ⟶ T} (sq : IsPullback a f g b)
-    {p q : X.pt k} (h : a.pt p = a.pt q) (h' : f.pt p = f.pt q) : p = q :=
-  Scheme.pt.ext (sq.hom_ext (congrArg Scheme.pt.hom h) (congrArg Scheme.pt.hom h'))
-
-omit [IsLocalRing k] in
-private lemma pb_dual {a : X ⟶ Y} {b : S ⟶ T} (sq : IsPullback a f g b)
-    {p : Y.pt k[ε]} {q : S.pt k[ε]} (hp : p.map (red k) = a.pt x)
-    (hq : q.map (red k) = f.pt x) (he : g.pt p = b.pt q) :
-    ∃ d : X.pt k[ε], d.map (red k) = x ∧ a.pt d = p ∧ f.pt d = q := by
-  let d : X.pt k[ε] := ⟨sq.lift _ _ (congrArg Scheme.pt.hom he)⟩
-  have ha : a.pt d = p := Scheme.pt.ext (sq.lift_fst ..)
-  have hf : f.pt d = q := Scheme.pt.ext (sq.lift_snd ..)
-  exact ⟨d, pb_ext sq (by rw [pt_map, ha, hp]) (by rw [pt_map, hf, hq]), ha, hf⟩
-
 /-- Differential with the identity as base map. -/
 def relD (a : X ⟶ Y) {f : X ⟶ S} {g : Y ⟶ S} (h : a ≫ g = f)
     (hx : a.pt x = w) : f.Tangent x →ₗ[k] g.Tangent w :=
@@ -132,30 +117,6 @@ lemma relD_dualPt (a : X ⟶ Y) {g : Y ⟶ S} (h : a ≫ g = f)
     (hx : a.pt x = w) (v : f.Tangent x) :
     (a.relD h hx v).dualPt = a.pt v.dualPt :=
   dPt_dualPt ..
-
-lemma bijective_prod_relD {a : X ⟶ Y} {b : X ⟶ T} {g : Y ⟶ S} {q : T ⟶ S}
-    (sq : IsPullback a b g q)
-    (ha : a ≫ g = f) (hb : b ≫ q = f) {z : T.pt k}
-    (hw : a.pt x = w) (hz : b.pt x = z) :
-    Function.Bijective ((a.relD ha hw).prod (b.relD hb hz)) := by
-  subst w z
-  constructor
-  · intro u v e
-    apply Tangent.dualPt_injective
-    simp only [LinearMap.prod_apply, Function.prod, Prod.mk.injEq] at e
-    exact pb_ext sq
-      (by simpa only [relD_dualPt] using congrArg Tangent.dualPt e.1)
-      (by simpa only [relD_dualPt] using congrArg Tangent.dualPt e.2)
-  · rintro ⟨u, v⟩
-    obtain ⟨d, hd, h1, h2⟩ := pb_dual sq u.map_red_dualPt v.map_red_dualPt
-      (by rw [Tangent.pt_dualPt, Tangent.pt_dualPt, ← pt_comp, ← pt_comp, sq.w])
-    have hf : f.pt d = (f.pt x).map (algebraMap k _) := by
-      rw [← ha, pt_comp, h1, Tangent.pt_dualPt, pt_comp]
-    obtain ⟨t, rfl⟩ := Tangent.exists_dualPt d hd hf
-    refine ⟨t, ?_⟩
-    rw [LinearMap.prod_apply, Function.prod, Prod.mk.injEq]
-    exact ⟨Tangent.dualPt_injective (by rw [relD_dualPt, h1]),
-      Tangent.dualPt_injective (by rw [relD_dualPt, h2])⟩
 
 lemma SmoothAt.surjective_relD {a : X ⟶ Y} {g : Y ⟶ S} (h : a ≫ g = f)
     (hx : a.pt x = w) (ha : a.SmoothAt x.support) :

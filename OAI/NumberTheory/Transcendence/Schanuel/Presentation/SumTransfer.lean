@@ -7,6 +7,8 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Cell
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.ColumnCost
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.TensorSolution
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 section
 -- merged from OAI.NumberTheory.Transcendence.Schanuel.Presentation.DirectSum
 
@@ -210,7 +212,7 @@ lemma push (h : Laced J X p q) (e : W.Fits X.bulk Y.bulk)
     simp_rw [eye_block]
     have H := (h.fromEye j).rescale (fits_more J e)
     rw [rescale_rescale] at H
-    exact (Rep.lit_push _ Y _ (fun i => hs i (j i))).comp H
+    exact ((Rep.lit_push _ Y _ (fun i => hs i (j i))).comp H :)
   viaPin j := by
     have H := (Rep.lit_push _ (J.prod Y) _ hs').comp ((h.viaPin j).rescale (fits_more J e))
     simp only [block_pin] at H

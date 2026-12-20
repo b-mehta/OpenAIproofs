@@ -12,7 +12,6 @@ base band `B`, each shifted by `B.len` in log frequency.
 @[expose] public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Sensor
 

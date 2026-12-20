@@ -32,7 +32,6 @@ To go higher when that fails:
   Hessian metric. We use three witnesses well spread out so that doesn't work.
 -/
 
-set_option autoImplicit false
 
 @[expose] public section
 
@@ -164,7 +163,6 @@ with witness (1,0) already handles large discriminants. We do the estimate
 symbolically to save most of the enumeration in this family.
 -/
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Mordell
 

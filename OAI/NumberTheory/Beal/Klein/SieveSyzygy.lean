@@ -21,7 +21,6 @@ At fixed (q,h), we take a row of 262144 bits for the full t range.
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Klein.Sieve
 open OAI.NumberTheory.Beal.Pair

@@ -7,7 +7,6 @@ public import Mathlib.Algebra.MvPolynomial.Eval
 public import OAI.NumberTheory.Beal.Cone.PriceModel
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Defs
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section

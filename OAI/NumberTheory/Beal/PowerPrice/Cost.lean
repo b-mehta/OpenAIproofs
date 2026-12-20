@@ -13,7 +13,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.Basic
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.Defs
 public import OAI.NumberTheory.Transcendence.Tensor.Price
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section

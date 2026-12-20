@@ -252,7 +252,7 @@ private theorem project (hh : 0 < h) (ih : Claim h n) (hn : finrank ℝ E = n+1)
     intro z hz
     rw [← inner_orthogonalProjectionOnto_eq_of_mem_left]
     exact hu _ ⟨_, hz, rfl⟩
-  obtain ⟨_, ⟨z, hz, rfl⟩, hb⟩ := ih (finrank_orthogonal_span_singleton hw) _ _ h₁
+  obtain ⟨_, ⟨z, hz, rfl⟩, hb⟩ := ih (finrank_orthogonal_span_singleton (𝕜 := ℝ) (n := n) hw :) _ _ h₁
   change ‖P x - P z‖^2 * _ ≤ _ at hb
   rcases he with ⟨hwΓ, hwh⟩ | he
   · let r := ⟪w, x-z⟫ / ‖w‖^2
@@ -398,7 +398,7 @@ private theorem main (hh : 0 < h) (N : ℕ) : Claim h N := by
         obtain ⟨l, hl⟩ := hu _ (Γ.smul_mem m hz)
         exact ⟨k-l, by dsimp [x']; rwa [inner_sub_right, hl, Int.cast_sub,
           sub_sub_sub_cancel_right]⟩
-      obtain ⟨u, hu, hb⟩ := ih (finrank_orthogonal_span_singleton hw0) _ _
+      obtain ⟨u, hu, hb⟩ := ih (finrank_orthogonal_span_singleton (𝕜 := ℝ) (n := n) hw0 :) _ _
         (restrict hx' hw hs hd hz ho)
       refine ⟨m • z + (u:E), Γ.add_mem (Γ.smul_mem m hz) hu, ?_⟩
       rw [← sub_sub]
@@ -607,7 +607,6 @@ private theorem torus (X : Matrix ι κ ℂ) (y : ι → ℂ) (B ε : ℝ)
 end TransferProof
 
 theorem TransferLaws.assemblyStep : TransferLaws where
-  euclidean := TransferProof.euclidean
   real := TransferProof.sup_norm
   torus := TransferProof.torus
 

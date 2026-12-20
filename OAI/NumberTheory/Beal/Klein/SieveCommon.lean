@@ -21,7 +21,6 @@ In both cases we build the mask for a single modulus from a small tile.
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Klein.Sieve
 open OAI.NumberTheory.Beal.Pair

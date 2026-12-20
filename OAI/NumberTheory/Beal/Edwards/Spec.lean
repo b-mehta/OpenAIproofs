@@ -18,7 +18,6 @@ We arrange a height bound of 2^270 via cyclic inequalities.
 
 @[expose] public section
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Edwards
 

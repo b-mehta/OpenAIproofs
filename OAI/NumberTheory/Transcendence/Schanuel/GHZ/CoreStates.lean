@@ -32,11 +32,6 @@ theorem play_wire (hX : X.Warm) (a : ℝ) :
   simp only [← Gen.wire_pulse]
   exact ⟨(Rep.wire W X _ (mildPos W a)).rad, (T.val_wire hX a).symm⟩
 
-theorem ghz_unit {b t : ℝ} (h : b ≤ t) : T.ghz unitR b t = vac := by
-  have d := T.dist_ghz_sq ThermalReg.warm_unit h (le_refl 0)
-  rw [T.ghz_zero, ThermalReg.hasRate_unit.rate, zero_div, zero_mul] at d
-  exact dist_eq_zero.mp (sq_eq_zero_iff.mp d)
-
 variable [Stabilize.{1,1}]
 
 /-- The stabilized GHZ, as a core state. -/
@@ -64,14 +59,10 @@ def motor : ThermalSystem W.thermalScale where
   cold := origin _
   pack_cold X Y := (origin_pair X Y).symm
   run_cold e := val_injective (MatrixIso.run_perm_base (Stable (Cell W)) e)
-  cold_unit := origin_unit
   ghz_zero X := by
     apply CoreState.ext
     rw [val_coreGHZ, T.ghz_zero, val_origin, ← Stable.pure_basePt]
     rfl
-  ghz_unit h := by
-    apply CoreState.ext
-    rw [val_coreGHZ, T.ghz_unit h, val_vac, Stable.pure_vac]
   pack_ghz hX hY _ _ h := by
     apply CoreState.ext
     simp only [val_pack, val_coreGHZ, ← Stable.pure_pack, T.pack_ghz hX hY h]

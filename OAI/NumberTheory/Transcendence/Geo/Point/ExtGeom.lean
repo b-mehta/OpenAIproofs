@@ -28,7 +28,6 @@ namespace Scheme.Hom
 
 variable [IsAlgClosed K]
 
-set_option maxHeartbeats 800000 in
 lemma exists_geom_of_locallyClosed (π : X ⟶ Sp k) [LocallyOfFiniteType π]
     (i : (Sp k).pt K) {U : Set X} (hne : U.Nonempty) (hc : IsLocallyClosed U) :
     ∃ p : π.fiberPt i, p.val.support ∈ U := by
@@ -44,8 +43,8 @@ lemma exists_geom_of_locallyClosed (π : X ⟶ Sp k) [LocallyOfFiniteType π]
   refine ⟨⟨⟨pointOfClosedPoint (pullback.snd π i.hom) y hy' ≫ pullback.fst ..⟩,
     Scheme.pt.ext ?_⟩, ?_⟩
   · change (_ ≫ _) ≫ _ = _
-    erw [Category.assoc, pullback.condition, ← Category.assoc, pointOfClosedPoint_comp,
-      Category.id_comp]
+    rw [Category.assoc, pullback.condition, ← Category.assoc,
+      pointOfClosedPoint_comp (pullback.snd π i.hom) y hy', Category.id_comp]
   · change (_ ≫ _ : Sp K ⟶ X) (IsLocalRing.closedPoint K) ∈ U
     erw [comp_apply, pointOfClosedPoint_apply]
     exact hy

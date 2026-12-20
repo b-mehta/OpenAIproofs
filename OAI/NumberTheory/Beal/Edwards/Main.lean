@@ -10,7 +10,6 @@ import OAI.NumberTheory.Beal.Edwards.Form
 import OAI.NumberTheory.Beal.Edwards.Spec
 
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Edwards
 

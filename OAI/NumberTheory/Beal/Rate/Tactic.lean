@@ -28,7 +28,6 @@ provided inequalities. Proof terms consist of interval certificates (`Fits`
 lemmas).
 -/
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Rate.Ladder
 

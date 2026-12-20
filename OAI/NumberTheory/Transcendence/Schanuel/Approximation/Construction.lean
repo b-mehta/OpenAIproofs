@@ -224,8 +224,6 @@ private theorem finish [Fintype ι] (adv : Counterexample y z K.val.toRingHom)
     pos := fun n => (C.day n).pos
     W := fun n => (C.day n).W
     pivot := col C.J
-    pivot_injective := Option.map_injective Subtype.val_injective
-    pivot_none := ⟨none,rfl⟩
     diag := fun n => (C.day n).pivot
     offdiag := fun n => (C.day n).offdiag
     p_small := ps

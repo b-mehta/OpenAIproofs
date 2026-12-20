@@ -453,7 +453,7 @@ private theorem install (grip : Grips S n) (L : Logs S z y n)
     simp only [Finset.card_univ, Fintype.card_option, Fintype.card_coe, nsmul_eq_mul]
     gcongr
     exact_mod_cast Nat.add_le_add_right J.card_le_univ 2
-  refine ⟨J, p.p, p.pos, p.even, p.bound, p.W, p.height, p.pivot, p.offdiag, L.L,
+  refine ⟨J, p.p, p.pos, p.bound, p.W, p.height, p.pivot, p.offdiag, L.L,
     L.analytic, L.ex, L.period, L.close, fun h i => (both h i).1, fun h i => (both h i).2, ?_⟩
   intro u d
   obtain ⟨σ, hσ⟩ := p.shift u d

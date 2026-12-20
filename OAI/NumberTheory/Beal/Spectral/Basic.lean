@@ -13,7 +13,6 @@ Basic lemmas on spectral input data (`OAI.NumberTheory.Beal.Spectral`).
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Spectral
 

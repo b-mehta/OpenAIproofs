@@ -149,9 +149,6 @@ theorem ZInducing.comp {f : X → Y} {g : Y → Z}
   refine (hg.regular.comp hf.regular).zInducing_iff.mpr ?_
   exact hf.surjective_pull.comp hg.surjective_pull
 
-theorem zInducing_id : ZInducing (id : X → X) :=
-  regular_id.zInducing_iff.mpr (fun x => ⟨x, rfl⟩)
-
 theorem zInducing_subtype_val {p : X → Prop} : ZInducing (@Subtype.val X p) := rfl
 
 @[fun_prop] theorem regular_subtype_val {p : X → Prop} : Regular (@Subtype.val X p) :=
@@ -259,10 +256,6 @@ variable [CommSemiring Y] [RegularAdd Y] [RegularMul Y]
   | C r => simpa only [MvPolynomial.aeval_C] using regular_const
   | add _ _ hp hq => simpa only [map_add] using hp.add hq
   | mul_X _ i hp => simpa only [map_mul, MvPolynomial.aeval_X] using hp.mul (hf.apply i)
-
-@[fun_prop] theorem Regular.mv_eval {f : X → n → Y} (hf : Regular f)
-    (p : MvPolynomial n Y) : Regular fun x => MvPolynomial.eval (f x) p :=
-  hf.mv_aeval p
 
 end
 

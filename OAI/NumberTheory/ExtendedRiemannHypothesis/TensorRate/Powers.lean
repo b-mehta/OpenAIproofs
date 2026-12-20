@@ -4,6 +4,8 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Blocks
 public import OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Labels
 public import OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Mask
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 section
 -- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Spectrum
 

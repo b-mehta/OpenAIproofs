@@ -6,6 +6,8 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Band
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Extraction.Cover
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.LowSignal
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 section
 -- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Low.Net
 

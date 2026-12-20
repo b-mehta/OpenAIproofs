@@ -5,6 +5,8 @@ public import OAI.NumberTheory.Transcendence.LinearAlgebra.SpanMap
 import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 import Mathlib.Algebra.Polynomial.Basis
 import OAI.NumberTheory.Transcendence.Fields.Automorphism
+
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
 /-!
 # Existence of frames
 

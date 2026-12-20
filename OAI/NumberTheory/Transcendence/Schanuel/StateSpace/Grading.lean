@@ -97,10 +97,6 @@ lemma tendsto_flip (x : A (Q × K)) :
 
 end
 
-lemma ok_split_proj {A : StateSpace} {Q K : Type} (x : A (Q × K)) (q : A Q) (k : A K) :
-    dist x (splitState x) ^ 2 + dist (splitState x) (q ⊠ k) ^ 2 ≤ dist x (q ⊠ k) ^ 2 :=
-  (projection x).sq_le (product q k)
-
 lemma ok_dist_split {A : StateSpace} {Q K : Type} (x y : A (Q × K)) :
     dist (splitState x) (splitState y) ≤ dist x y :=
   (projection x).contract (projection y)
@@ -129,26 +125,6 @@ lemma ok_split_swap {A : StateSpace} {Q K : Type} (x : A (Q × K)) :
     exact product ..
   · rintro _ ⟨k,q,rfl⟩
     exact ⟨_, product q k, swap_run ..⟩
-
-lemma shift_products {A : StateSpace} {Q K : Type} (s : ℝ) :
-    Set.MapsTo (fun x : A (Q × K) => A.shift x s) products products := by
-  rintro _ ⟨q,k,rfl⟩
-  dsimp only
-  rw [A.shift_pack q k]
-  exact product ..
-
-lemma ok_split_shift {A : StateSpace} {Q K : Type} (x : A (Q × K)) (t : ℝ) :
-    splitState (A.shift x t) = A.shift (splitState x) t := by
-  refine split_map _ (A.isometry_shift t) (shift_products t) ?_ x
-  intro y hy
-  exact ⟨_, shift_products (-t) hy, by simp⟩
-
-lemma ok_split_length {A : StateSpace} {Q K : Type} (x : A (Q × K)) :
-    A.length (splitState x) = A.length x := by
-  have ht (t : ℝ) := (projection x).sq_le (shift_products t (split_product x))
-  simp only [dist_comm _ (A.shift _ _), dist_shift_sq, dist_self] at ht
-  rw [dist_comm x (splitState x)] at ht
-  linarith [ht 1, ht (-1)]
 
 lemma ok_split_preserves {A : StateSpace} {Q K : Type}
     {s : Set (A (Q × K))} (hc : IsClosed s) (hg : Geoconvex s)
@@ -253,11 +229,8 @@ lemma ok_split_tensor {A : StateSpace} {Q K R L : Type} (x : A (Q × K)) (y : A 
       (pow_le_pow_left₀ dist_nonneg ((projection y).dist_le hp.2) 2)
 
 theorem proveSplitLaw : SplitLaw where
-  split_proj := @ok_split_proj
   dist_split := @ok_dist_split
   split_pack := @ok_split_pack
-  split_length := @ok_split_length
-  split_shift := @ok_split_shift
   split_run := @ok_split_run
   split_tensor := @ok_split_tensor
   split_swap := @ok_split_swap
@@ -644,13 +617,6 @@ lemma ok_entropy_gradeQuotient {A : StateSpace} {X Q K R : Type} (e : X ≃ Q ×
   refine h.trans_eq (entropy_congr _ .fst ?_)
   exact fun _ _ hp => Prod.ext hp rfl
 
-lemma ok_entropy_gradeKernel {A : StateSpace} {X Q K R : Type} (e : X ≃ Q × K) (x : A X) (f : K → R) :
-    entropy (gradeKernel e x) f ≤ entropy x (fun p => f (e p).2) := by
-  have h := ok_entropy_grade e x (fun _ => ()) f
-  rw [entropy_const, zero_add] at h
-  refine h.trans_eq (entropy_congr _ .snd ?_)
-  exact fun _ _ hp => Prod.ext rfl hp
-
 theorem proveGradeLaw : GradeLaw where
   tendsto_grade := @ok_tendsto_grade
   grade_pack := @ok_grade_pack
@@ -674,6 +640,5 @@ theorem proveGradeLaw : GradeLaw where
   raise_pack := @ok_raise_pack
   entropy_grade := @ok_entropy_grade
   entropy_gradeQuotient := @ok_entropy_gradeQuotient
-  entropy_gradeKernel := @ok_entropy_gradeKernel
 
 end OAI.NumberTheory.Transcendence.Schanuel.StateSpace.Proof

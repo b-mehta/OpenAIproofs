@@ -25,7 +25,6 @@ over assignments is the polynomial tensor used at a finite rear stage.
 For batches take products first and sum only over prescribed assignment words.
 -/
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section

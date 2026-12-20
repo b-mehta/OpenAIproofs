@@ -57,10 +57,4 @@ def canonical (f : X ⟶ S) : X.Line :=
 /-- The line `K_X + D` for a reduced boundary. -/
 def logCanonical (f : X ⟶ S) (D : Set X) : X.Line :=
   canonical f * boundaryLine D
-
-/-- Relative logarithmic differentials for the Zariski divisorial log structure.
-For use principally with simple normal crossings over a field. -/
-def logCotangent (f : X ⟶ S) (D : Set X) : ModSh.{0, 0, 0} X.𝒪 :=
-  (DiffSh.rel ((LogSch.divisorial X Dᶜ).toUnits f).log).omega
-
 end OAI.NumberTheory.Vojta.Geometry

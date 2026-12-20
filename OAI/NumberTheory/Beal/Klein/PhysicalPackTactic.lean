@@ -16,7 +16,6 @@ public import OAI.NumberTheory.Beal.Klein.Definitions
 section
 -- merged from OAI.NumberTheory.Beal.Klein.PhysicalPackPositive
 
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.Beal.Klein.Pack
@@ -453,7 +452,6 @@ field to two differences of unsigned polynomials, divided by one common
 denominator. Use direct recursors for kernel reduction.
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.Beal.Klein.Pack
@@ -720,7 +718,6 @@ end
 # Reification helper for the packing trick
 -/
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Klein.Pack
 

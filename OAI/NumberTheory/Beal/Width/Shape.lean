@@ -13,11 +13,12 @@ public import OAI.NumberTheory.Beal.Packet
 import OAI.NumberTheory.Transcendence.Arith.Place.Padic
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 section
 -- merged from OAI.NumberTheory.Beal.Width.Sphere
 
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Width
 open NumberField Module Matrix Filter MeasureTheory Real
@@ -312,7 +313,6 @@ end
 end
 
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Width
 

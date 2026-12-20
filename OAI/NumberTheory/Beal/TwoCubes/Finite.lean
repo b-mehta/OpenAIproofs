@@ -13,7 +13,6 @@ Correctness and application of the split-modulus sieve;
 see `OAI.NumberTheory.Beal.TwoCubes.Sieve` for background.
 -/
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.TwoCubes
 

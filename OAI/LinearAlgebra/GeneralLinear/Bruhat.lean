@@ -220,7 +220,6 @@ reduce any rectangular matrix to a weighted partial permutation matrix.
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 open Matrix
 

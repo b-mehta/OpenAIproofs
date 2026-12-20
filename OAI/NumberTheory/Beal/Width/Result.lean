@@ -33,7 +33,6 @@ public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 public import OAI.NumberTheory.Transcendence.Tensor.Price
 
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Width
 open ProbeCalculus Cone NumberField OAI.NumberTheory.Transcendence.Arith WindowPrice

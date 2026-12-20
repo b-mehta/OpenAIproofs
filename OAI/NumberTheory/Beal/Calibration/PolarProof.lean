@@ -30,7 +30,6 @@ public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 
 
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Calibration
 open ProbeCalculus Cone WindowPrice Spectral PolarAux

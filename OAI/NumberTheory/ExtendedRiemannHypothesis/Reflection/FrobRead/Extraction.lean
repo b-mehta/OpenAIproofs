@@ -150,7 +150,8 @@ public lemma press_copy_le_tap (T : Bose k L X) (P : Pricing k K)
     change (T.map P.map).score t e ≤
       ((T.map P.map).addTap ⟨v, -A⟩ (Signal.C (P.map ∘ z))).score t
         (splitTap.symm (e, n)) + _
-    erw [score_addTap, add_assoc, le_add_iff_nonneg_right]
+    erw [score_addTap (T := T.map P.map) (a := ⟨v, -A⟩) (z := Signal.C (P.map ∘ z)) t e n,
+      add_assoc, le_add_iff_nonneg_right]
     change 0 ≤ n * -A / t + _
     rw [mul_neg, neg_div, add_comm, ← sub_eq_add_neg, sub_nonneg, mul_comm (n : ℝ)]
     exact div_le_div_of_nonneg_right

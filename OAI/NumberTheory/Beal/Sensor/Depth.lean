@@ -23,7 +23,6 @@ signal depth.
 public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Sensor.Trajectory
 

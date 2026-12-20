@@ -10,7 +10,6 @@ import OAI.NumberTheory.Beal.Pair.SieveProof
 
 /-! # Soundness of the box sieve -/
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Klein.Sieve.Boxes
 open OAI.NumberTheory.Beal.Pair

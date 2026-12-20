@@ -11,6 +11,8 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Bose.ShiftBasi
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Bose.Face
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Bose.Gates
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 section
 -- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Bose.Mono
 

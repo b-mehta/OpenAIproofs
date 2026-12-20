@@ -135,6 +135,7 @@ public theorem saturation [CharZero K] [Algebra.EssFiniteType K F] {s : Set F}
       x ∈ W^(n+1) := by
   let R := Algebra.adjoin K ((fun y => C y * X) '' s)
   let S := integralClosure R F[X]
+  letI : Module R S := inferInstance
   have : Module.Finite R S := finite_normalization R
     (Subalgebra.fg_def.mpr ⟨_, hs.image _, rfl⟩)
   obtain ⟨m, p, hp⟩ := Module.Finite.exists_fin (R := R) (M := S)

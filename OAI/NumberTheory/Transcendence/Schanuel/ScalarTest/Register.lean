@@ -174,14 +174,6 @@ theorem Wave.length (h : W.Wave x (fun _ => color s)) (hL : Broad M L)
   filter_upwards [hL,hx] with i hL hx
   exact ((W.actionFamily i).peel.color_gain hL s hx.lower).length
 
-theorem Wave.sq (h : W.Wave x (fun _ => color s)) (hL : Broad M L)
-    (hx : x.Caps 0 1) : 1 ≤ x.sq (StateFamily.anchor _ _ 0) := by
-  rw [← M.eval_r]
-  apply eval_absorb 0 (((h.negligible.add (negligible_const M 10)).add (negligible_const M 4)).const_mul 2)
-  filter_upwards [hL,hx] with i hL hx
-  rw [add_zero]
-  exact ((W.actionFamily i).peel.color_gain hL s hx.lower).dist_sq
-
 theorem double_length (hL : Broad M L) (hx : x.Caps 0 1)
     (h : W.Wave x (fun _ => color true)) (g : W.Wave x (fun _ => color false)) :
     2 ≤ x.length := by
@@ -316,13 +308,6 @@ theorem ray_length : (W.ray s L).length = 1 := by
   refine le_antisymm ?_ ((W.rawTest_wave s L).length hL (W.rawTest_caps s L))
   refine (M.eval_mono (g := fun i => M.r i + B)
     (.of_forall fun i => (hb i).length)).trans_eq ?_
-  rw [Scale.eval_add, DigitScale.eval_const, DigitScale.eval_r, add_zero]
-
-theorem rawTest_sq : (W.rawTest s L).sq (StateFamily.anchor _ _ 0) = 1 := by
-  obtain ⟨B,hb⟩ := W.rawTest_lit s L
-  refine le_antisymm ?_ ((W.rawTest_wave s L).sq hL (W.rawTest_caps s L))
-  refine (M.eval_mono (g := fun i => M.r i + B)
-    (.of_forall fun i => (hb i).dist_sq)).trans_eq ?_
   rw [Scale.eval_add, DigitScale.eval_const, DigitScale.eval_r, add_zero]
 
 theorem ray_le {x : StateFamily M.toScaledFamily (fun i => Line (L i))} {a}

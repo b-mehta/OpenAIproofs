@@ -71,8 +71,8 @@ lemma table_pressure [Finite L] [Finite X] :
     (T.table P t w).pressure P.price = T.press P t w := by
   have h : T.table P t w = (T.map P.map).graded t w := by
     refine Graded.ext rfl rfl rfl rfl (funext fun l => funext fun d => ?_)
-    exact congrArg (fun z : Signal K L X =>
-      MvPowerSeries.coeff d.1 (w l * (z l : MvPowerSeries X K))) (T.powers_map P.map d.2).symm
+    exact (congrArg (fun z : Signal K L X =>
+      MvPowerSeries.coeff d.1 (w l * (z l : MvPowerSeries X K))) (T.powers_map P.map d.2).symm :)
   rw [h]
   rfl
 

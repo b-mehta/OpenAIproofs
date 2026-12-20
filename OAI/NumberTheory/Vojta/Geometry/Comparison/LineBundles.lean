@@ -50,13 +50,6 @@ def eval (L : X.Line) {U : X.Opens} (s : Γ(sheaf L, U)) (x : X) (hx : x ∈ U) 
     X.Os x :=
   trivialization L x ((sheaf L).presheaf.germ U x hx s)
 
-/-- The stalk isomorphisms are multiplication by the given units, in our bases. -/
-def MulBy {L K : X.Line} (e : sheaf L ≅ sheaf K) (u : X.Rawˣ) : Prop :=
-  ∀ (x : X) (a : (sheaf L).presheaf.stalk x),
-    trivialization K x
-      ((TopCat.Presheaf.stalkFunctor _ x).map e.hom.mapPresheaf a) =
-        u.val x * trivialization L x a
-
 open MonoidalCategory in
 def tensor (M N : X.Modules) : X.Modules :=
   (PresheafOfModules.sheafification (𝟙 X.ringCatSheaf.obj)).obj (OAI.NumberTheory.Vojta.presheaf M ⊗ OAI.NumberTheory.Vojta.presheaf N :)
@@ -80,12 +73,6 @@ structure LineMeaning : Prop where
     Nonempty (sheaf (L * K) ≅ Bridge.tensor (sheaf L) (sheaf K))
   unitOpen {X : Scheme.{0}} (L : X.Line) (s : X.Raw) (hs : L.Reg s) (x : X) :
     x ∈ X.unitOpen s ↔ IsUnit (s x)
-  at_iff {X : Scheme.{0}} (L : X.Line) (s : X.Raw) (x : X) :
-    L.RegAt x s ↔ ∃ U : X.Opens, x ∈ U ∧ L.RegOn U s
-  from_unit {X : Scheme.{0}} (L K : X.Line) (u : X.Rawˣ) (hu : (K / L).Reg (u : X.Raw)) :
-    ∃ e : sheaf L ≅ sheaf K, MulBy e u
-  to_unit {X : Scheme.{0}} (L K : X.Line) (e : sheaf L ≅ sheaf K) :
-    ∃ u : X.Rawˣ, (K / L).Reg (u : X.Raw) ∧ MulBy e u
   pullback {X Y : Scheme.{0}} (f : X ⟶ Y) (L : Y.Line) :
     ∃ e : (Scheme.Modules.pullback f).obj (sheaf L) ≅ sheaf (f.lineMap L),
       ∀ (U : Y.Opens) (s : Γ(sheaf L, U)) (x : X) (hx : f x ∈ U),

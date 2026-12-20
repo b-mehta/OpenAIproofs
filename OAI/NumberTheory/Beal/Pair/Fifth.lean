@@ -6,7 +6,6 @@ import OAI.NumberTheory.Beal.Pair.Divisibility
 import Mathlib.Tactic.Ring
 import OAI.NumberTheory.Beal.Pair.FifthBase
 
-set_option autoImplicit false
 namespace OAI.NumberTheory.Beal.Pair.Fifth
 
 private lemma div_le {p n : ℤ} (hn : n ≠ 0) (hd : p ∣ n) : p.natAbs ≤ n.natAbs :=

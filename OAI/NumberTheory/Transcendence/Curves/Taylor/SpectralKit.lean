@@ -31,9 +31,6 @@ variable {Ω : Type*} [NormedField Ω] (ι : k →+* Ω) (c : Ω) (r : ℝ)
 def spectralAt (x : A) : ℝ :=
   max 0 (⨆ p : {p : A.Pt ι // ‖A.z p - c‖ ≤ r}, ‖p.1 x‖)
 
-/-- Sup norm on the unit disk. -/
-def spectral : A → ℝ := A.spectralAt ι 0 1
-
 theorem spectralAt_nonneg (x : A) : 0 ≤ A.spectralAt ι c r x := le_max_left ..
 
 private theorem poly_bdd (f : k[X]) :
@@ -119,8 +116,6 @@ variable {Ω : Type} [NormedField Ω] (ι : k →+* Ω)
 of power sums. On sections with controlled poles at infinity we have growth control too.
 `traceLoss` is the degree at complex places and 1 at finite places. -/
 structure SpectralBounds (traceLoss : ℝ) : Prop where
-  posAt {x : A} (hx : x ∈ A.reg) (hne : x ≠ 0) (c : Ω) {r : ℝ} (hr : 0 < r) :
-    0 < A.spectralAt ι c r x
   testAt {x : A} (hx : x ∈ A.reg) {c : Ω} {r : ℝ} (hr : 0 < r)
       {M : ℝ} (hM : 0 ≤ M) :
     A.spectralAt ι c r x ≤ M ↔
@@ -178,8 +173,6 @@ structure DiskBounds (c : Ω) (R S W : ℝ) (loss : ℕ → ℝ) : Prop where
       (h : ∀ p : A.Pt ι, ‖A.z p - c‖ < R → ‖p x‖ ≤ M)
       (p : A.Fiber ι c) (i : ℕ) :
     ‖coeff i (A.taylor p.1 x)‖ * S ^ i ≤ M
-  coeff_le {x : A} (hx : x ∈ A.reg) (p : A.Fiber ι c) (i : ℕ) :
-    ‖coeff i (A.taylor p.1 x)‖ * S ^ i ≤ A.spectralAt ι c S x
   window {n : ℕ} {x : A} (hx : x ∈ A.W n) {M : ℝ} (hM : 0 ≤ M)
       (h : ∀ (p : A.Fiber ι c) (i : ℕ), i ≤ n → ‖coeff i (A.taylor p.1 x)‖ * W ^ i ≤ M) :
     A.spectralAt ι c W x ≤ loss n * M
@@ -193,11 +186,6 @@ class SpectralKit : Prop where
       {Ω : Type} [NontriviallyNormedField Ω] [IsUltrametricDist Ω] [IsAlgClosed Ω]
       (A : Cover L) (ι : k →+* Ω) :
     A.SpectralBounds ι 1
-  gauss {k : Type} [Field k] [CharZero k] {L : Line k}
-      {Ω : Type} [NontriviallyNormedField Ω] [IsUltrametricDist Ω] [IsAlgClosed Ω]
-      {A : Cover L} {ι : k →+* Ω} {z : Ω} (hz : IsGauss ι z)
-      {x : A} (hx : x ∈ A.reg) {M : ℝ} (hM : 0 ≤ M) :
-    A.spectral ι x ≤ M ↔ ∀ p : A.Fiber ι z, ‖p.1 x‖ ≤ M
   diskComplex {k : Type} [Field k] [CharZero k] {L : Line k}
       (A : Cover L) (ι : k →+* ℂ) {c : ℂ} {R : ℝ} (hR : 0 < R)
       (hd : ∀ z, ‖z - c‖ < R → L.d.eval₂ ι z ≠ 0) :

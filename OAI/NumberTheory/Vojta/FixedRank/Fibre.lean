@@ -44,7 +44,7 @@ lemma pull_rep (f : Y ⟶ X) (e : M ≅ sheaf L) :
   refine Eq.trans ?_ (hp _ _ _ hy)
   erw [Adjunction.homEquiv_unit]
   change Geometry.Bridge.eval _ (p.hom.app _ (((pullback f).map e.hom).app _ (pull f s))) y hy = _
-  erw [pull_app]
+  erw [pull_app f e.hom s]
   rfl
 
 variable [IsLocalRing R]

@@ -14,7 +14,6 @@ import OAI.NumberTheory.Transcendence.Tensor.Layout.Restrictions
 public import OAI.NumberTheory.Transcendence.Tensor.Price
 import OAI.NumberTheory.Transcendence.Tensor.Price.Sums
 
-set_option autoImplicit false
 
 open OAI.NumberTheory.Transcendence Tensor PeriodRelations.Score OAI.NumberTheory.ExtendedRiemannHypothesis
 open scoped Classical

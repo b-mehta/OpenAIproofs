@@ -55,7 +55,6 @@ structure StateSpace where
   Approaching invariance under these isometries detects products. -/
   flipPair {X Y : Type} (n : ℕ) (x : S (X × Y)) : S (X × Y)
   isometry_flipPair {X Y : Type} (n : ℕ) : Isometry (flipPair (X := X) (Y := Y) n)
-  wMap_flipPair {X Y : Type} (n : ℕ) : WMap (flipPair (X := X) (Y := Y) n)
   flipPair_pack {X Y Z W : Type} (n : ℕ) (x : S (X × Y)) (z : S (Z × W)) :
     flipPair n (run (Equiv.prodProdProdComm ..) (x ⊠ z)) =
       run (Equiv.prodProdProdComm ..) (flipPair n x ⊠ flipPair n z)
@@ -154,7 +153,7 @@ theorem lipschitz_length (X : Type) :
   let := A.alphabet x
   let := A.alphabet (run e x)
   rw [length_neg, length_neg, ← A.anchorLine_map e]
-  exact Ray.bus_map (A.anchorLine X).neg (isometry_run e) x
+  exact (Ray.bus_map (A.anchorLine X).neg (isometry_run e) x :)
 
 @[simp] theorem length_chord (x y : A X) (t : I) :
     A.length (chord x y t) = (1 - (t : ℝ)) * A.length x + t * A.length y := by

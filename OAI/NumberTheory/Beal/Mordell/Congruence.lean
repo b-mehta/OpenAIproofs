@@ -20,7 +20,6 @@ and `F(p)`, with losses controlled by `H(p)` and the number 3.
 We also collect a couple necessary conditions not involving the witness.
 -/
 
-set_option autoImplicit false
 
 @[expose] public section
 

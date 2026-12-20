@@ -2,7 +2,6 @@ module
 public import Mathlib.RingTheory.Int.Basic
 
 @[expose] public section
-set_option autoImplicit false
 namespace OAI.NumberTheory.Beal.Pair.Fifth
 
 def phi {R : Type*} [CommRing R] (r : R) : R :=

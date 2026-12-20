@@ -71,14 +71,6 @@ protected lemma continuousAt (hx : x ∈ e.source) : ContinuousAt e x :=
 lemma map_nhds_eq (hx : x ∈ e.source) : Filter.map e (𝓝 x) = 𝓝 (e x) :=
   e.toOpenPartialHomeomorph.map_nhds_eq hx
 
-lemma regAt_comp_iff (le : l ≤ k) (hx : x ∈ e.source) {g : Y → Z} :
-    RegAt l (g ∘ e) x ↔ RegAt l g (e x) := by
-  refine ⟨fun h => ?_, fun h => h.comp ((e.regAt hx).mono le)⟩
-  have he := e.map_source hx
-  have h' : RegAt l (g ∘ e) (e.symm (e x)) := (e.left_inv hx).symm ▸ h
-  exact (h'.comp ((e.symm_regAt he).mono le)).congr
-    ((e.eventually_right_inv he).mono fun _ hy => congrArg g hy)
-
 section
 variable (k X)
 

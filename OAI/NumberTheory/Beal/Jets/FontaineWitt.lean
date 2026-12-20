@@ -13,7 +13,6 @@ public import OAI.NumberTheory.Transcendence.Arith.Local.Basic
 import Mathlib.RingTheory.AdicCompletion.Functoriality
 
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Jets
 

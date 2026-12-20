@@ -56,6 +56,8 @@ public import OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Kernel
 public import OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.LogPrice
 public import OAI.NumberTheory.Transcendence.Tensor.Robust.Twirl
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 section
 -- merged from OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Gain
 

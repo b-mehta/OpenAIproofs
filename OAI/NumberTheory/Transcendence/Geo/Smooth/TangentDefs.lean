@@ -49,12 +49,6 @@ variable (v w : f.Tangent x)
 lemma raw_base (s : S.Raw) : v.raw (f.rawMap s) = 0 :=
   RingHom.Tangent.base v _
 
-@[simp] lemma raw_sub (s t : X.Raw) : v.raw (s - t) = v.raw s - v.raw t :=
-  map_sub v (s _) (t _)
-lemma raw_mul (s t : X.Raw) :
-    v.raw (s * t) = x.eval s * v.raw t + x.eval t * v.raw s :=
-  RingHom.Tangent.leibniz v (s _) (t _)
-
 end Tangent
 
 /-- Differential of `a`, relative to a base map `b`. -/

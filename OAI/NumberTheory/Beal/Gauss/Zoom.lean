@@ -13,7 +13,6 @@ An abstract refinement lemma applied to all laws (thermal and cold-simulating)
 simultaneously, over an iterated-limit filter.
 -/
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Gauss
 open OAI.NumberTheory.Transcendence.Arith Filter Topology

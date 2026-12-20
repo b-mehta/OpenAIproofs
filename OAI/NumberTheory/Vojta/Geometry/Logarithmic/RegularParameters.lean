@@ -41,24 +41,6 @@ section
 
 variable {ι : Type} [Fintype ι]
 
-lemma IsLogChart.of_open (p : Y ⟶ X) [IsOpenImmersion p] {y : Y}
-    {z : ι → X.Os (p y)}
-    (h : IsLogChart (p ≫ f) (p ⁻¹' D) y (p.mapOs y ∘ z)) :
-    IsLogChart f D (p y) z := by
-  constructor
-  · exact (Scheme.Hom.chart_iff_open p y z).mpr h.chart
-  · apply ideal_map_injective p y
-    rw [← stalk_comap, ← boundaryIdeal_comap, h.eqn,
-      Ideal.map_span, Set.image_singleton, map_prod]
-    rfl
-
-lemma exists_logChart_of_open (p : Y ⟶ X) [IsOpenImmersion p] {y : Y}
-    {w : ι → Y.Os y}
-    (h : IsLogChart (p ≫ f) (p ⁻¹' D) y w) :
-    ∃ z : ι → X.Os (p y), IsLogChart f D (p y) z := by
-  choose z e using fun i => (p.bijective_mapOs y).surjective (w i)
-  exact ⟨_, IsLogChart.of_open p ((show p.mapOs y ∘ z = w from funext e).symm ▸ h)⟩
-
 open IsLocalRing
 
 lemma IsLogChart.parameters {x : X} {z : ι → X.Os x} (h : IsLogChart f D x z) :
@@ -79,13 +61,6 @@ lemma IsLogChart.parameters {x : X} {z : ι → X.Os x} (h : IsLogChart f D x z)
 
 end
 
-lemma ZariskiLocallyCrossing.exists_logChart [IsReduced S]
-    (h : ZariskiLocallyCrossing f D) (x : X) :
-    ∃ (n : ℕ) (z : Fin n → X.Os x), IsLogChart f D x z := by
-  obtain ⟨U, hx, _, _, _, ha⟩ := h x
-  obtain ⟨z, hz⟩ := ha.snc.exists_logChart ⟨x, hx⟩ rfl
-  exact ⟨_, exists_logChart_of_open U.ι hz⟩
-
 variable {k : Type} [Field k] [PerfectField k] {π : X ⟶ Sp k} [CompactSpace X]
 
 theorem snc_iff_localParameters :
@@ -101,20 +76,6 @@ theorem snc_iff_localParameters :
     refine ⟨_, _, hs, fun x => ?_⟩
     rw [← mem_support_boundaryIdeal hD, e]
     simp only [mem_support_prod, Finset.mem_univ, true_and]
-
-theorem snc_iff_logChart :
-    SNC π D ↔ IsClosed D ∧ ∀ x : X, ∃ (n : ℕ) (z : Fin n → X.Os x), IsLogChart π D x z := by
-  refine ⟨fun h => ⟨h.isClosed, fun x => ⟨_, h.exists_logChart x rfl⟩⟩, ?_⟩
-  rintro ⟨hD, h⟩
-  choose n z hz using h
-  exact snc_iff_localParameters.mpr
-    ⟨Scheme.Hom.smooth_iff_forall_smoothAt.mpr (fun x => (hz x).chart.coord.smoothAt),
-      hD, fun x => (hz x).parameters⟩
-
-theorem snc_iff_zariskiLocallyCrossing :
-    SNC π D ↔ ZariskiLocallyCrossing π D :=
-  ⟨SNC.zariskiLocallyCrossing, fun h =>
-    snc_iff_logChart.mpr ⟨h.etale.nc.isClosed, h.exists_logChart⟩⟩
 
 end OAI.NumberTheory.Vojta.Geometry
 end

@@ -6,7 +6,6 @@ public import Mathlib.Topology.Algebra.Ring.Real
 import OAI.NumberTheory.Beal.Mean.Solve
 import Mathlib.Order.Filter.Curry
 
-set_option autoImplicit false
 
 noncomputable section
 namespace OAI.NumberTheory.Beal.Mean

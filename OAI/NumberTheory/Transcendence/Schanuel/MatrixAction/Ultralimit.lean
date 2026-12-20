@@ -313,15 +313,6 @@ lemma bill_spectator (x : D.A X) (y : D.A Y) (t : ℝ) (g : X → ComplexGL Q) :
   exact tendsto_nhds_unique (((h.zip h').invoice_limit t (fun p => g p.1)).congr <|
     fun _ => D.invoice_spectator _ _ t g) (h.invoice_limit ..)
 
-lemma bill_pack_sq (x : D.A X) (y : D.A Y) (t : ℝ) (g : X → ComplexGL Q) (h : Y → ComplexGL R) :
-    D.bill (x ⊠ y) t (fun p => (g p.1).kronecker (h p.2)) ^ 2 =
-      D.bill x t g ^ 2 + D.bill y t h ^ 2 := by
-  obtain ⟨_,hx⟩ := D.depicts x
-  obtain ⟨_,hy⟩ := D.depicts y
-  have i := ((hx.zip hy).invoice_limit t (fun p => (g p.1).kronecker (h p.2))).pow 2
-  exact tendsto_nhds_unique (i.congr <| fun _ => D.invoice_duo _ _ t g h)
-    (((hx.invoice_limit t g).pow 2).add ((hy.invoice_limit t h).pow 2))
-
 lemma bill_flipPair (n : ℕ) (x : D.A (X × Y)) (t : ℝ) (g : Y → ComplexGL Q) :
     D.bill (D.A.flipPair n x) t (fun p => g p.2) = D.bill x t (fun p => g p.2) := by
   obtain ⟨_,h⟩ := D.depicts x

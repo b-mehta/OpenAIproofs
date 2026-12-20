@@ -120,12 +120,6 @@ theorem map_fst (a : Sheets A) (b : Sheets B) : (a.prod b).Map a (fun _ => Prod.
 theorem map_snd (a : Sheets A) (b : Sheets B) : (a.prod b).Map b (fun _ => Prod.snd) :=
   fun _ _ h => h.2
 
-theorem Map₂.uncurry {f : ∀ p, A p → B p → C p} (hf : a.Map₂ b c f) :
-    (a.prod b).Map c (fun p x => f p x.1 x.2) := fun _ _ h => hf h.1 h.2
-
-theorem Map.curry {f : ∀ p, A p × B p → C p} (hf : (a.prod b).Map c f) :
-    a.Map₂ b c (fun p x y => f p (x, y)) := fun _ _ _ hs ht => hf (hs.pair ht)
-
 variable {ι : Type*} [Finite ι] {D : ι → S.pt → Type*}
 
 /-- Finite product. -/

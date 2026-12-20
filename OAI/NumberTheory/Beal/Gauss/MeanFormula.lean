@@ -34,7 +34,6 @@ For a bounded range of temperatures, a compact space of good lifts can
 accommodate all samples. This uses a small model in `Type`.
 -/
 
-set_option autoImplicit false
 
 noncomputable section
 namespace OAI.NumberTheory.Beal.Gauss
@@ -206,7 +205,6 @@ end
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 namespace OAI.NumberTheory.Beal.Gauss

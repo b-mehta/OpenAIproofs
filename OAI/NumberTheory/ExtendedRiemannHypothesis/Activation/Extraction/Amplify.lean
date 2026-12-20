@@ -21,6 +21,8 @@ import OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.MaskPrice.Read
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Mask.Read
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.MaskPrice.Kernels
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 section
 -- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Extraction.Box
 

@@ -1,6 +1,8 @@
 module
 public import OAI.NumberTheory.Beal.Cone.PriceModel
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 @[expose] public section
 noncomputable section
 

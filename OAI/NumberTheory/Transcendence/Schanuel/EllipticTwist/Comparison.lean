@@ -66,18 +66,13 @@ def portrait (A : StateSpace) (n : ℕ) (γ : SL(2, ℤ))
 
 structure Proxy (A : StateSpace) (k K : ℝ) (n d : ℕ) (x : X → Row) where
   D : ℍ → A (X × Screen n) → ℝ
-  nonneg (τ) (a) : 0 ≤ D τ a
   upper (τ) (a b) : D τ a ≤ D τ b + dist b a
   lower (τ) (a b) : dist a b ≤ D τ a + D τ b
-  convex (τ) (a b) (t : I) :
-    D τ (chord a b t) ≤ (1 - (t : ℝ)) * D τ a + t * D τ b
   disk (t : ℂ → ℍ) (tc : ContinuousOn (fun z => (t z : ℂ)) (closedBall 0 1))
     (td : DifferentiableOn ℂ (fun z => (t z : ℂ)) (ball 0 1))
     (u : C(Circle, A (X × Screen n))) :
     Continuous (fun z : Circle => D (t z) (u z)) ∧
       D (t 0) (wCenter u) ≤ ∫ z : Circle, D (t z) (u z) ∂circleMeasure
-  rough (τ : ℍ) (γ : SL(2, ℤ)) (ht : 1/2 ≤ (γ • τ).im) :
-    D τ (A.read Prod.snd 1) ≤ K * (tariff (γ • τ) n d / k + √(width X))
   exacting (τ : ℍ) (γ : SL(2, ℤ)) (ht : 1/2 ≤ (γ • τ).im)
     {L : ℝ} (large : K * (tariff (γ • τ) n d + k) ≤ L)
     {B ε : ℝ} (P : DiskExit.SimultaneousExit X (γ • τ) (Real.exp (-L))

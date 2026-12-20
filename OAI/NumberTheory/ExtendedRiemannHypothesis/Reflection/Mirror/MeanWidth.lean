@@ -1,5 +1,7 @@
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.WidthLaw
 import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.FlatLaw
+
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
 -- For widths of finite sets and their submodularity (`Rates.wid`):
 
 /-!

@@ -122,21 +122,6 @@ theorem DefinedOver.eq_zero_of_sum (hs : DefinedOver K s)
   simp_rw [← fun j => (hf j).twist_eq hσ hy, twist_complex,
     ← map_mul, ← map_sum, h, map_zero]
 
-theorem twist_mv_aeval {σ : GalC} (h : Fixes σ K) (x : ι → ℂ) (p : MvPolynomial ι K) :
-    twist σ (MvPolynomial.aeval x p) = MvPolynomial.aeval (twist σ x) p :=
-  MvPolynomial.comp_aeval_apply x h.algEquiv.toAlgHom p
-
-theorem EquivariantOver.mv_aeval {g : X → ι → ℂ}
-    (hg : EquivariantOver K g) (p : MvPolynomial ι K) :
-    EquivariantOver K (fun x => MvPolynomial.aeval (g x) p) := by
-  intro σ h x
-  rw [twist_mv_aeval h, hg σ h]
-
-theorem RationalOn.mv_aeval {g : s → ι → ℂ}
-    (hg : RationalOn K g) (p : MvPolynomial ι K) :
-    RationalOn K (fun x => MvPolynomial.aeval (g x) p) :=
-  (equivariantOver_id.mv_aeval p).comp_rationalOn hg
-
 /-! ## Coordinate ring over K -/
 
 variable [Preaffine X]
@@ -173,10 +158,6 @@ def rpoint (K : Type) [Field K] [Algebra K ℂ] (x : s) :
 
 @[simp] theorem rpoint_apply (x : s) (f : rcoords K s) : rpoint K x f = f.val x := rfl
 
-theorem rcoord_mv_aeval_apply (f : ι → rcoords K s) (p : MvPolynomial ι K) (x : s) :
-    (MvPolynomial.aeval f p).val x = MvPolynomial.aeval (fun i => (f i).val x) p :=
-  MvPolynomial.comp_aeval_apply f (rpoint K x) p
-
 /-! ## Descent of generators -/
 
 theorem DefinedOver.adjoin_rcoords (hs : DefinedOver K s)
@@ -197,62 +178,7 @@ theorem ZInducing.adjoin_rcoords {g : s → ι → ℂ}
   hs.adjoin_rcoords (forall_mem_range.mpr (rationalOn_pi_iff.mp hr))
     (zInducing_pi_complex_iff.mp hg)
 
-theorem ZInducing.adjoin_eq_top_rcoords {f : ι → rcoords K s}
-    (hf : ZInducing fun x i => (f i).val x) (hs : DefinedOver K s) :
-    Algebra.adjoin K (range f) = ⊤ := by
-  apply Subalgebra.map_injective (f := (rcoords K s).val) Subtype.val_injective
-  rw [AlgHom.map_adjoin, ← range_comp, Algebra.map_top, Subalgebra.range_val]
-  exact hf.adjoin_rcoords (rationalOn_pi_iff.mpr fun _ => rationalOn_rcoord _) hs
-
-theorem ZInducing.surjective_aeval_rcoords {f : ι → rcoords K s}
-    (hf : ZInducing fun x i => (f i).val x) (hs : DefinedOver K s) :
-    Function.Surjective (MvPolynomial.aeval (R := K) f) := by
-  rw [← AlgHom.range_eq_top, MvPolynomial.aeval_range]
-  exact hf.adjoin_eq_top_rcoords hs
-
-theorem ZInducing.mem_rcoords_iff {g : s → ι → ℂ}
-    (hg : ZInducing g) (hr : RationalOn K g) (hs : DefinedOver K s)
-    {f : s → ℂ} :
-    f ∈ rcoords K s ↔ ∃ p : MvPolynomial ι K, ∀ x, MvPolynomial.aeval (g x) p = f x := by
-  constructor
-  · intro hf
-    let v i := (hg.regular.apply i).rcoord (rationalOn_pi_iff.mp hr i)
-    obtain ⟨p,hp⟩ := hg.surjective_aeval_rcoords (f := v) hs ⟨f,hf⟩
-    exact ⟨p, fun x => (rcoord_mv_aeval_apply v p x).symm.trans
-      (congrFun (congrArg Subtype.val hp) x)⟩
-  · rintro ⟨p,hp⟩
-    rw [← funext hp]
-    exact (hg.regular.mv_aeval p).mem_rcoords (hr.mv_aeval p)
-
-theorem ZInducing.regular_rationalOn_iff {g : s → ι → ℂ}
-    (hg : ZInducing g) (hr : RationalOn K g) (hs : DefinedOver K s)
-    {f : s → ℂ} :
-    Regular f ∧ RationalOn K f ↔
-      ∃ p : MvPolynomial ι K, ∀ x, MvPolynomial.aeval (g x) p = f x :=
-  Groups.mem_rcoords_iff.symm.trans (hg.mem_rcoords_iff hr hs)
-
-theorem ZInducing.regular_equivariantOver_iff {g : X → ι → ℂ}
-    (hg : ZInducing g) (hr : EquivariantOver K g) {f : X → ℂ} :
-    Regular f ∧ EquivariantOver K f ↔
-      ∃ p : MvPolynomial ι K, ∀ x, MvPolynomial.aeval (g x) p = f x := by
-  constructor
-  · rintro ⟨hf,he⟩
-    obtain ⟨p,hp⟩ := ((hg.restrict univ).regular_rationalOn_iff
-      (hr.restrict _) definedOver_univ).mp ⟨hf.restrict univ, he.restrict _⟩
-    exact ⟨p, fun x => hp ⟨x,trivial⟩⟩
-  · rintro ⟨p,hp⟩
-    rw [← funext hp]
-    exact ⟨hg.regular.mv_aeval p, hr.mv_aeval p⟩
-
 variable [RationalFrame X]
-
-theorem Regular.exists_extend_equivariantOver (hs : DefinedOver K s)
-    {f : s → ℂ} (hf : Regular f) (hr : RationalOn K f) :
-    ∃ g : X → ℂ, Regular g ∧ EquivariantOver K g ∧ ∀ x : s, g x = f x := by
-  obtain ⟨ι,p,hp,hpr⟩ := exists_zInducing_rat X
-  obtain ⟨q,hq⟩ := ((hp.restrict s).regular_rationalOn_iff
-    ((hpr.of_rat K).restrict s) hs).mp ⟨hf,hr⟩
-  exact ⟨_, hp.regular.mv_aeval q, (hpr.of_rat K).mv_aeval q, hq⟩
 
 theorem DefinedOver.fg_rcoords [ZFiniteType X] (hs : DefinedOver K s) :
     (rcoords K s).FG := by
@@ -381,32 +307,6 @@ theorem mem_zClosureOver_iff :
   obtain ⟨f,hf,he,hz,hn⟩ :=
     zClosed_zClosureOver.exists_equivariantOver definedOver_zClosureOver hc
   exact hn (h f hf he fun _ hy => hz _ (subset_zClosureOver hy))
-
-theorem ZInducing.mem_zClosureOver_iff_polynomial {g : X → ι → ℂ}
-    (hg : ZInducing g) (hr : EquivariantOver K g) :
-    x ∈ zClosureOver K s ↔
-      ∀ p : MvPolynomial ι K, (∀ y ∈ s, MvPolynomial.aeval (g y) p = 0) →
-        MvPolynomial.aeval (g x) p = 0 := by
-  rw [mem_zClosureOver_iff]
-  refine ⟨fun h p => h _ (hg.regular.mv_aeval p) (hr.mv_aeval p), fun h f hf he => ?_⟩
-  obtain ⟨p,hp⟩ := (hg.regular_equivariantOver_iff hr).mp ⟨hf,he⟩
-  rw [← funext hp]
-  exact h p
-
-theorem DefinedOver.mem_zClosureOver_iff_rcoords
-    (hs : DefinedOver K s) {t : Set s} {y : s} :
-    y.val ∈ zClosureOver K (Subtype.val '' t) ↔
-      ∀ f : rcoords K s, (∀ z ∈ t, f.val z = 0) → f.val y = 0 := by
-  rw [mem_zClosureOver_iff]
-  constructor
-  · intro h f hf
-    obtain ⟨g,hg,he,e⟩ := (regular_rcoord f).exists_extend_equivariantOver hs (rationalOn_rcoord f)
-    rw [← e y]
-    apply h g hg he
-    rintro _ ⟨z,hz,rfl⟩
-    rw [e z, hf z hz]
-  · intro h f hf he hf0
-    exact h ((hf.restrict s).rcoord (he.restrict s)) (fun _ hz => hf0 _ (mem_image_of_mem _ hz))
 
 /-! ## Points and ideals -/
 

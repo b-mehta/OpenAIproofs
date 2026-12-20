@@ -16,6 +16,8 @@ three sites.
 @[expose] public section
 noncomputable section
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 namespace OAI.NumberTheory.Transcendence.Schanuel.ExteriorCost
 
 open Tensor Tensor.Flat PeriodRelations.Score Presentation

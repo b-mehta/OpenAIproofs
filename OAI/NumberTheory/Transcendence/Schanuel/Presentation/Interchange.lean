@@ -9,6 +9,8 @@ import OAI.NumberTheory.Transcendence.Schanuel.Presentation.SmallSpan
 import OAI.NumberTheory.Transcendence.Schanuel.Presentation.ColumnCost
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Dimension
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 section
 -- merged from OAI.NumberTheory.Transcendence.Schanuel.Presentation.Defect
 

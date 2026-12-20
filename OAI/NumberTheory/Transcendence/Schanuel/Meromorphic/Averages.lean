@@ -416,22 +416,6 @@ lemma trip_degree (P Q : Vertex A Z) (D M : ℕ) (a b : Fin D × Z) :
     (trip P Q D M a b).natDegree ≤ M :=
   Nat.lt_succ_iff.mp (natDegree_trunc_lt ..)
 
-lemma trip_band (P Q : Vertex A Z) (D M : ℕ) (i j : Fin D) (s : ℂ) :
-    ((trip P Q D M).map (Polynomial.eval s)).submatrix (Prod.mk i) (Prod.mk j) ∈
-      Band P.toPoint Q.toPoint := by
-  let v (n : ℕ) := mix P.toPoint Q.toPoint (fun x y => coeff n (curl P Q D j i x y))
-  have mem : ∑ n ∈ Finset.range (M+1), s^n • v n ∈ Band P.toPoint Q.toPoint :=
-    Submodule.sum_mem _ (fun _ _ => Submodule.smul_mem _ _ (mix_band _ _ _))
-  refine (Set.mem_of_eq_of_mem ?_ mem)
-  symm
-  ext a b
-  rw [Matrix.sum_apply, Matrix.submatrix_apply, Matrix.map_apply,
-    Polynomial.eval_eq_sum_range' (Nat.lt_succ_of_le (trip_degree ..))]
-  refine Finset.sum_congr rfl fun n hn => ?_
-  rw [trip_coeff P Q D M (Nat.lt_succ_iff.mp (Finset.mem_range.mp hn)),
-    Matrix.smul_apply, smul_eq_mul]
-  exact mul_comm ..
-
 lemma wave_band (p w : Point A Z) (q : ℂ) (D j i : ℕ) :
     wave p w q D j i ∈ Band p w :=
   mix_band p w _

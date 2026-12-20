@@ -470,16 +470,10 @@ universe u
 variable {X S Y : Scheme.{u}} {f : X ⟶ S} {x : X}
   {ι : Type*} {z : ι → X.Os x}
 
-lemma Coord.card_le (h : f.Coord x z) : Nat.card ι ≤ f.rdim x :=
-  h.formal.card_le h.fpAt.essFiniteType
-
 lemma Coord.exists_chart (h : f.Coord x z) :
     ∃ t : Fin (f.rdim x - Nat.card ι) → X.Os x, f.Chart x (Sum.elim z t) := by
   obtain ⟨t, ht⟩ := h.formal.exists_chart h.fpAt.essFiniteType
   exact ⟨t, h.fpAt, ht⟩
-
-lemma Chart.rdim_eq (h : f.Chart x z) : f.rdim x = Nat.card ι :=
-  h.formal.rdim_eq
 
 lemma SmoothAt.exists_chart (h : f.SmoothAt x) :
     ∃ z : Fin (f.rdim x) → X.Os x, f.Chart x z := by

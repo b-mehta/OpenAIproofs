@@ -26,7 +26,6 @@ def h0 (π : X ⟶ Sp k) (L : X.Line) : ℕ :=
 
 structure VolumeFacts (π : X ⟶ Sp k) (L : X.Line) : Prop where
   finite : letI := globalModule π L; Module.Finite k Γ(sheaf L, ⊤)
-  eff : Eff L ↔ 0 < h0 π L
   growth : ∃ d : ℕ, ↑d = topologicalKrullDim X ∧
     (Big L ↔ ∃ C : ℕ, ∃ᶠ n in atTop, n ^ d ≤ C * h0 π (L^n)) ∧
     (Big L → ∃ C : ℕ, ∀ᶠ n in atTop, n ^ d ≤ C * h0 π (L^n))

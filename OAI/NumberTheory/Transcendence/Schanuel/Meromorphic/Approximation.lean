@@ -26,12 +26,6 @@ open scoped Matrix Matrix.Norms.L2Operator
 namespace Build
 variable [Fintype Z] [DecidableEq Z]
 
-lemma analytic_exactTransport (p q : Point A Z) (D : ℕ) {z : ℂ}
-    (hz : segment ℝ q.z z ⊆ Base L) :
-    AnalyticAt ℂ (fun t => exactTransport p (q.move t) D) z := by
-  refine Leakage.analyticAt_l2.mpr fun a b => ?_
-  simpa using (jet_exactTransport p q D a b analyticAt_const analyticAt_id (seg_self p) hz).1
-
 lemma analytic_sheetTransport (p : Point A Z) (q : ℂ) (D : ℕ) (w : Point A Z)
     {z : ℂ} (hz : segment ℝ w.z z ⊆ Base L) :
     AnalyticAt ℂ (fun t => sheetTransport p q D (w.move t)) z :=
@@ -56,9 +50,7 @@ lemma laws (hA : 0 < A.deg) : TransportLaws A Z where
   jet p q D a b := by
     rw [taylorSeries_comp_const_add 0 q.z (fun t => sheetTransport p q.z D (q.move t) a.2 b), add_zero]
     exact coeff_exactTransport p q D a b
-  analytic_exactTransport := analytic_exactTransport
   exactTransport_band p q D i j := wave_band p q q.z D j i
-  trip_band := trip_band
 
 end Build
 end OAI.NumberTheory.Transcendence.Schanuel.Meromorphic

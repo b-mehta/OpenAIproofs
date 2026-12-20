@@ -34,39 +34,6 @@ def MatSmall [Norm K] (h : ℝ) (A : Matrix m n K) : Prop :=
 def LowRank [Fintype n] [Field K] (r : ℝ) (A : Matrix m n K) : Prop :=
   (A.rank : ℝ) ≤ r
 
-/-- Near up to an arbitrary low-rank error. -/
-def Near [Fintype n] [NormedField K] (r h : ℝ) (A B : Matrix m n K) : Prop :=
-  ∃ X, LowRank r X ∧ MatSmall h (A - B - X)
-
-/-- A change of coordinates carrying columns indexed by `n` to columns indexed by `m`. -/
-structure Coord (m n K : Type*) [Fintype m] [Fintype n] [Semiring K] where
-  mat : Matrix m n K
-  inv : Matrix n m K
-  mat_inv [DecidableEq m] : mat * inv = 1
-  inv_mat [DecidableEq n] : inv * mat = 1
-
-namespace Coord
-variable {p q : Type*} [Fintype m] [Fintype n] [Fintype p] [Fintype q] [Semiring K]
-
-/-- Composition of changes of coordinates; right acts first. -/
-def comp (G : Coord m n K) (H : Coord n p K) : Coord m p K where
-  mat := G.mat * H.mat
-  inv := H.inv * G.inv
-  mat_inv := by
-    intro
-    classical
-    rw [Matrix.mul_assoc, ← Matrix.mul_assoc H.mat, mat_inv, Matrix.one_mul, mat_inv]
-  inv_mat := by
-    intro
-    classical
-    rw [Matrix.mul_assoc, ← Matrix.mul_assoc G.inv, inv_mat, Matrix.one_mul, inv_mat]
-
-/-- Both directions of a change satisfy an entrywise bound. -/
-def Small [Norm K] (G : Coord m n K) (h : ℝ) : Prop :=
-  MatSmall h G.mat ∧ MatSmall h G.inv
-
-end Coord
-
 variable {ι : Type*} [Fintype ι] {μ ν : ι → Type*} [CommMonoid K]
 
 /-- Kronecker product of a finite family of rectangular matrices. -/

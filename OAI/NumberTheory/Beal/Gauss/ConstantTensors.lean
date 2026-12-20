@@ -12,7 +12,6 @@ import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.ProductFormula
 ## A Gauss system satisfying product formula on constant tensors
 -/
 
-set_option autoImplicit false
 namespace OAI.NumberTheory.Beal.Gauss
 
 public theorem exists_core {A K : Type} [Field K] [NumberField K]

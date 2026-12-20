@@ -81,7 +81,6 @@ structure PP (R : DiagramScale ι J) (P : Type) (slot : P → J) where
   /-- The related families. -/
   Related (X : Wire R) : X.States slot → Prop
   anchor (X : Wire R) (s : ℝ) : Related X (fun _ => LimitState.anchor _ _ s)
-  shift {X} {x} : Related X x → (s : ℝ) → Related X (fun p => LimitState.shift (x p) s)
   pack {X Y} {x y} (hx : Related X x) (hy : Related Y y) :
     Related (X.prod Y) (fun p => LimitState.pack (x p) (y p))
   gradeQuotient {X} {x} (hx : Related X x) (Q K : Wire R) (e : ∀ k, X k ≃+ Q k × K k) :

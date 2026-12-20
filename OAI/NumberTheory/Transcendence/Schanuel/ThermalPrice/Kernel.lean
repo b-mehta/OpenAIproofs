@@ -7,6 +7,8 @@ public import Mathlib.Topology.Algebra.MvPolynomial
 public import OAI.NumberTheory.Transcendence.Tensor.Flat.Upgrade
 public import OAI.NumberTheory.Transcendence.PeriodRelations.TensorCost.GaussianWidth
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 section
 -- merged from OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Archimedean
 

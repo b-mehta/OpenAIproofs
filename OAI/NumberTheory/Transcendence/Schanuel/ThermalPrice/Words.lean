@@ -9,6 +9,8 @@ public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 public import OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Basic
 public import OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Scale
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 section
 -- merged from OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Dyadic
 

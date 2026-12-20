@@ -250,14 +250,11 @@ lemma all : P.Laws where
   chord := chord_leak P
   congr := congr P
   zero := zero P
-  neg := neg P
   add := add P
   mul := mul P
-  scale := scale_leak P
   equiv := equiv P
   post := post P
   pre := pre P
-  par := par P
   par' := par' P
   cold := cold P
   mode := mode P

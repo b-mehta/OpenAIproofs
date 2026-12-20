@@ -4,7 +4,6 @@ public import Mathlib.Algebra.Ring.GeomSum
 public import Mathlib.Data.ZMod.Basic
 
 @[expose] public section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Pair
 

@@ -97,7 +97,6 @@ structure PathSheet (L : Line k) (a : Sol (RingHom.id k) L.R) (α : Type)
     (label b' x' u').val.coeff =
       (GeneralLinearGroup.map (ZHat.mod m)
         (b.galMatrix n b' (a.extend ι) x (a.extend ι') x' σ)).val *ᵥ (label b x u).val.coeff
-  regular {K : Type} [Field K] [IsAlgClosed K] (ι : k →+* K) : (E.map ι).Regular
   split : ∃ T : Cover L, T.Regular ∧ E.SplitBy T ∧
     T.deg ≤ m ^ (Nat.card (Word α n) ^ 2)
 

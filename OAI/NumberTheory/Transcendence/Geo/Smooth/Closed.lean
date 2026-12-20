@@ -83,7 +83,8 @@ lemma UnramCoord.ker_eq_of_quotient
     change _ = (⊥ : Ideal _)
     rw [eq, pow_two, ← Ideal.map_mul, Ideal.map_eq_bot_iff_le_ker, Ideal.mk_ker]
     exact le_sup_right
-  obtain ⟨b, hp, he, hz⟩ := hb.lift (Ideal.Quotient.lift_surjective_of_surjective _ _ hg)
+  obtain ⟨b, hp, he, hz⟩ :=
+    hb.lift (Ideal.Quotient.lift_surjective_of_surjective K _ hg : Function.Surjective q)
     nil (a := RingHom.id B) (r := p.comp f) rfl (p ∘ z) (fun _ => rfl)
   have eq : b.comp g = p := by
     refine h.ext nil (by rw [← RingHom.comp_assoc, hp, e]; rfl)
@@ -241,10 +242,6 @@ lemma FPAt.fg_ker_mapOs {z : Z} (h : i.FPAt z) : (RingHom.ker (i.mapOs z)).FG :=
 
 end FP
 end Hom
-
-lemma IdealSheafData.fg_iff_fp (I : X.IdealSheafData) :
-    I.FG ↔ LocallyOfFinitePresentation I.subschemeι := by
-  rw [Hom.fp_iff_fg_ker, I.ker_subschemeι]
 
 namespace Hom
 

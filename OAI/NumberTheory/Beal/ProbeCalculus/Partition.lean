@@ -19,7 +19,6 @@ Further properties of sectors and their partitions. In particular:
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Cone.Sector
 

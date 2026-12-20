@@ -8,7 +8,6 @@ import Mathlib.Tactic.IntervalCases
 # Elementary arithmetic helpers for the (4,4,3) signature
 -/
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.QuarticCube
 

@@ -8,6 +8,8 @@ import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
 public import Mathlib.LinearAlgebra.TensorProduct.Prod
 import Mathlib.GroupTheory.FiniteAbelian.Basic
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 /-!
 # Equivariant S-unit theorem
 

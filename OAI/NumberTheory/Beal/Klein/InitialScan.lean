@@ -15,7 +15,6 @@ of evaluations at vectors in 3-space mod n.
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Klein.Initial
 

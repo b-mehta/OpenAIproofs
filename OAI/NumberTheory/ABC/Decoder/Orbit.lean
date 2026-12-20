@@ -40,7 +40,6 @@ def centerVar (p s : ℕ) [NeZero s] :
 structure Orbit (p s : ℕ) [Fact p.Prime] [NeZero s] where
   /-- Point obtained by translating generic normal coordinates. -/
   point : G s ℤ → Slot s → MvPolynomial (Slot s) (ZMod p)
-  deg g v : Deg (carnot p) (carnot p v) (point g v)
   /-- Translation unitriangular wrt Carnot weight. -/
   tri g (n m : Slot s →₀ ℕ) :
     Finsupp.weight (carnot p) n ≤ Finsupp.weight (carnot p) m →

@@ -37,9 +37,6 @@ instance : IsReduced (coords X) := by
 /-- Restriction of coordinate functions to a subspace. -/
 def coordsRestrict (s : Set X) : coords X →ₐ[ℂ] coords s := regular_subtype_val.pull
 
-theorem coordsRestrict_surjective (s : Set X) : Function.Surjective (coordsRestrict s) :=
-  zInducing_subtype_val.surjective_pull
-
 /-- The ideal of functions vanishing on a set. -/
 def vanishingIdeal (s : Set X) : Ideal (coords X) := RingHom.ker (coordsRestrict s)
 
@@ -59,11 +56,6 @@ theorem vanishingIdeal_singleton (x : X) :
 @[simp] theorem vanishingIdeal_eq_top_iff : vanishingIdeal s = ⊤ ↔ s = ∅ := by
   rw [Ideal.eq_top_iff_one, mem_vanishingIdeal, eq_empty_iff_forall_notMem]
   simp
-
-/-- Coordinates of a subspace are the quotient by the vanishing ideal. -/
-def quotientVanishingIdealEquiv (s : Set X) :
-    ((coords X) ⧸ vanishingIdeal s) ≃ₐ[ℂ] coords s :=
-  Ideal.quotientKerAlgEquivOfSurjective (coordsRestrict_surjective s)
 
 /-! ## Zero loci -/
 
@@ -105,16 +97,6 @@ variable [ZFiniteType X]
 theorem isCompact_zariski (s : Set X) : IsCompact s :=
   noetherianSpace_iff_isCompact.mp inferInstance s
 
-theorem exists_finite_iInter_zClosed {ι : Type*} {f : ι → Set X}
-    (hf : ∀ i, ZClosed (f i)) :
-    ∃ t : Finset ι, (⋂ i ∈ t, f i) = ⋂ i, f i := by
-  obtain ⟨t, ht⟩ := (isCompact_zariski (⋂ i, f i)ᶜ).elim_finite_subfamily_closed f hf
-    (disjoint_compl_left)
-  refine ⟨t, Subset.antisymm ?_ (subset_iInter₂ fun i _ => iInter_subset f i)⟩
-  intro x hx
-  by_contra hx'
-  exact Set.disjoint_left.mp ht hx' hx
-
 end
 
 /-! ## Irreducibility -/
@@ -154,11 +136,6 @@ theorem ZIrreducible.subset_union (hs : ZIrreducible s) (ht : ZClosed t) (hu : Z
     (h : s ⊆ t ∪ u) : s ⊆ t ∨ s ⊆ u :=
   (zIrreducible_iff_union.mp hs).2 t u ht hu h
 
-theorem ZIrreducible.subset_sUnion (hs : ZIrreducible s) {S : Set (Set X)} (hf : S.Finite)
-    (hS : ∀ t ∈ S, ZClosed t) (h : s ⊆ ⋃₀ S) : ∃ t ∈ S, s ⊆ t := by
-  simpa using isIrreducible_iff_sUnion_isClosed.mp hs hf.toFinset
-    (fun t ht => hS t (by simpa using ht)) (by simpa using h)
-
 theorem ZInducing.zIrreducible_image {f : X → Y} (hf : ZInducing f) :
     ZIrreducible (f '' s) ↔ ZIrreducible s := by
   refine ⟨fun hs => zIrreducible_iff_union.mpr ⟨image_nonempty.mp hs.nonempty, ?_⟩,
@@ -169,54 +146,7 @@ theorem ZInducing.zIrreducible_image {f : X → Y} (hf : ZInducing f) :
   exact (hs.subset_union ht' hu' (image_subset_iff.mpr h)).imp
     image_subset_iff.mp image_subset_iff.mp
 
-theorem ZIrreducible.image_twist [HasSigma X] [RationalFrame X]
-    (hs : ZIrreducible s) (σ : GalC) : ZIrreducible (twist σ '' s) :=
-  hs.isIrreducible.image _ (zariski_continuous_twist σ).continuousOn
-
 /-! ## Prime ideals -/
-
-theorem zIrreducible_iff_isPrime :
-    ZIrreducible s ↔ (vanishingIdeal s).IsPrime := by
-  constructor
-  · intro hs
-    refine ⟨mt vanishingIdeal_eq_top_iff.mp hs.nonempty.ne_empty, ?_⟩
-    intro f g h
-    rw [mem_vanishingIdeal, mem_vanishingIdeal]
-    rcases hs.subset_union (zClosed_coord_eq_zero f) (zClosed_coord_eq_zero g)
-      (fun x hx => mul_eq_zero.mp (mem_vanishingIdeal.mp h x hx)) with hf|hg
-    · exact .inl fun _ hx => hf hx
-    · exact .inr fun _ hx => hg hx
-  · intro hs
-    refine ⟨nonempty_iff_ne_empty.mpr (mt vanishingIdeal_eq_top_iff.mpr hs.ne_top), ?_⟩
-    rintro u v (hu : ZOpen u) (hv : ZOpen v) ⟨x, hx, hx'⟩ ⟨y, hy, hy'⟩
-    obtain ⟨f, hfx, hf⟩ := hu.exists_coord hx'
-    obtain ⟨g, hgy, hg⟩ := hv.exists_coord hy'
-    have hfg : f * g ∉ vanishingIdeal s := fun h =>
-      (hs.mem_or_mem h).elim (fun h => hfx (mem_vanishingIdeal.mp h _ hx))
-        (fun h => hgy (mem_vanishingIdeal.mp h _ hy))
-    rw [mem_vanishingIdeal] at hfg
-    push Not at hfg
-    obtain ⟨z, hz, he⟩ := hfg
-    obtain ⟨hfz, hgz⟩ := mul_ne_zero_iff.mp (show f.val z * g.val z ≠ 0 from he)
-    exact ⟨z, hz, hf hfz, hg hgz⟩
-
-theorem zIrreducible_iff_isDomain :
-    ZIrreducible s ↔ IsDomain (coords s) := by
-  rw [zIrreducible_iff_isPrime, ← Ideal.Quotient.isDomain_iff_prime]
-  exact (quotientVanishingIdealEquiv s).toMulEquiv.isDomain_iff
-
-/-- Restricting to univ gives an equivalence on coordinates. -/
-def coordsUnivEquiv (X : Type) [Preaffine X] :
-    coords X ≃ₐ[ℂ] coords (univ : Set X) :=
-  zInducing_subtype_val.coordsEquiv (by simp)
-
-theorem zIrreducible_univ_iff_isDomain :
-    ZIrreducible (univ : Set X) ↔ IsDomain (coords X) :=
-  zIrreducible_iff_isDomain.trans (coordsUnivEquiv X).toMulEquiv.isDomain_iff.symm
-
-theorem zIrreducible_univ_pi_complex {ι : Type} : ZIrreducible (univ : Set (ι → ℂ)) :=
-  zIrreducible_univ_iff_isDomain.mpr
-    ((mvPolyEquivCoords ι).toMulEquiv.isDomain_iff.mp inferInstance)
 
 /-! ## Components -/
 
@@ -271,19 +201,6 @@ theorem ZIsComponent.exists_open [ZFiniteType X] (ht : ZIsComponent t s) :
   obtain ⟨u, hu, rfl⟩ := zInducing_subtype_val.zOpen_iff.mp hv
   obtain ⟨x, hx⟩ := hv'
   exact ⟨u, hu, ⟨x.val, x.prop, hx⟩, fun y hy => @hv'' ⟨y, hy.1⟩ hy.2⟩
-
-theorem ZIsComponent.image_twist [HasSigma X] [RationalFrame X]
-    (ht : ZIsComponent t s) (σ : GalC) :
-    ZIsComponent (twist σ '' t) (twist σ '' s) := by
-  refine ⟨ht.irreducible.image_twist σ, image_mono ht.subset, ?_⟩
-  intro u hu hus h x hx
-  have h' : twist σ.symm '' u ⊆ t := by
-    apply ht.maximal (hu.image_twist _)
-    · rintro _ ⟨y, hy, rfl⟩
-      obtain ⟨_, hz, rfl⟩ := hus hy
-      rwa [twist_symm_twist]
-    · exact fun _ hy => ⟨_, h (mem_image_of_mem _ hy), twist_symm_twist σ _⟩
-  exact ⟨_, h' (mem_image_of_mem _ hx), twist_twist_symm σ _⟩
 
 /-! ## Constructible sets -/
 

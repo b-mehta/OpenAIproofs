@@ -33,7 +33,6 @@ section
 -- merged from OAI.NumberTheory.Beal.Jets.Place
 
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Jets.Build
 
@@ -162,7 +161,6 @@ end
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Jets.Build
 

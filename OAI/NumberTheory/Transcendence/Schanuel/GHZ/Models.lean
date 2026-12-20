@@ -69,7 +69,6 @@ structure Model (s : Season ι) where
   W : Env κ
   ix : κ → ι
   eps (j) : W.eps j = s.eps (ix j)
-  side (j) : W.side j = s.side (ix j)
   follows : Tendsto ix W.U s.U
 
 namespace Season
@@ -86,7 +85,6 @@ variable (s : Season ι)
     t_le := fun _ => le_rfl }
   ix := id
   eps _ := rfl
-  side _ := rfl
   follows := tendsto_id
 
 end Season

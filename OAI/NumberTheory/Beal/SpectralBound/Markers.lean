@@ -48,7 +48,6 @@ section
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.SpectralBound
 
@@ -188,7 +187,6 @@ end
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.SpectralBound
 

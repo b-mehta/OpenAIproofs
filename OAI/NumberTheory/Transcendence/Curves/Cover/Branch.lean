@@ -294,11 +294,6 @@ theorem Unwinds.isSplitting (h : A.Unwinds ι x e) :
     A.IsSplitting (fun p : A.Branch ι x e => p) :=
   isSplitting_of_card (Line.eval₂_coord_ne x e ι L.ne) h
 
-theorem IsSplitting.unwinds {I : Type} [Fintype I] {b : I → A.Branch ι x e}
-    (h : A.IsSplitting b) : A.Unwinds ι x e := by
-  rw [Unwinds, ← Fintype.card_congr (Equiv.ofBijective b h.bijective)]
-  exact h.card
-
 theorem Unwinds.charpoly (h : A.Unwinds ι x e) (a : A) :
     (A.charpoly a).map (L.subst ι x e).toRingHom =
       ∏ p : A.Branch ι x e, (X - Polynomial.C (p.val a)) :=
@@ -322,20 +317,12 @@ theorem smul (r : L.R) (a : A) :
     p.val (r • a) = L.subst ι x e r * p.val a := by
   rw [Algebra.smul_def, map_mul, algebraMap_apply]
 
-theorem ext {p q : A.Branch ι x e} (h : ∀ a, p.val a = q.val a) : p = q :=
-  Subtype.ext (DFunLike.ext _ _ h)
-
 /-- Further ramify. -/
 def expand (d : ℕ+) : A.Branch ι x (d*e) :=
   ⟨⟨(LaurentSeries.expand d).toRingHom.comp p.val.toRingHom, by simp⟩,
     show LaurentSeries.expand d (p.val A.t) = _ by rw [p.t, Line.expand_coord]⟩
 @[simp] theorem expand_apply (d : ℕ+) (a : A) :
     (p.expand d).val a = LaurentSeries.expand d (p.val a) := rfl
-
-theorem expand_injective (d : ℕ+) :
-    Function.Injective (fun p : A.Branch ι x e => p.expand d) := fun _ _ h =>
-  ext fun a => LaurentSeries.expand_injective d
-    (DFunLike.congr_fun (congrArg Subtype.val h) a)
 
 /-- Rescale by a root of unity. -/
 def rescale (u : Kˣ) (hu : u ^ (e : ℕ) = 1) : A.Branch ι x e :=
@@ -347,21 +334,9 @@ def rescale (u : Kˣ) (hu : u ^ (e : ℕ) = 1) : A.Branch ι x e :=
 
 end Branch
 
-theorem splitting_branches_of_injective {I : Type} [Fintype I]
-    {b : I → A.Branch ι x e} (hb : Function.Injective b)
-    (h : Fintype.card I = A.deg) : A.IsSplitting b :=
-  .of_injective (Line.eval₂_coord_ne x e ι L.ne) hb h
-
 namespace Unwinds
 variable (h : A.Unwinds ι x e)
 include h
-
-theorem splitting_expand (d : ℕ+) :
-    A.IsSplitting (fun p : A.Branch ι x e => p.expand d) :=
-  splitting_branches_of_injective (Branch.expand_injective d) h
-
-theorem expand (d : ℕ+) : A.Unwinds ι x (d*e) :=
-  (h.splitting_expand d).unwinds
 
 theorem ext {a b : A} (hab : ∀ p : A.Branch ι x e, p.val a = p.val b) : a = b :=
   h.isSplitting.sol.isChange.injective (L.injective_subst ι x e) (funext hab)

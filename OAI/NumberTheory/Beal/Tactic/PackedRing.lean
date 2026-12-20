@@ -37,7 +37,6 @@ powers into LHS - RHS. To pack more tightly for (multi)homogeneous inputs the ch
 accepts linear relations on exponents; it verifies them by weighted degree bounds.
 -/
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Tactic.PackedRing
 variable {n : ℕ}
@@ -409,7 +408,6 @@ For proving polynomial identities by Kronecker substitution in the kernel.
 Useful especially for homogeneous, few-variable inputs.
 -/
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Tactic.PackedRing.Meta
 

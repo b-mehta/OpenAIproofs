@@ -20,7 +20,6 @@ Slide the tap view to its reflection; the midpoint cost is zero.
 Used for boundedness in empirical product formula.
 -/
 
-set_option autoImplicit false
 
 public section
 namespace OAI.NumberTheory.Beal.Gauss

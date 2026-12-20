@@ -87,37 +87,6 @@ lemma Hom.exterior_ext {f g : (M.exterior n).Hom N}
     ((M.wedgeSh n).postcomp f).lift = f :=
   Hom.exterior_ext fun _ _ ↦ Alt.lift_wedge ..
 
-def Hom.exterior (f : M.Hom N) (n : ℕ) : (M.exterior n).Hom (N.exterior n) where
-  stalk p := Wedge.map n (f p)
-  good := ((M.generates_wedge n).map_iff _ _).mpr (by
-    simp only [Wedge.map_wedge]
-    exact ((N.wedgeSh n).precomp f).good)
-
-section
-
-variable (M) {a b : ℕ}
-
-def exteriorZero : (M.exterior 0).Equiv R.self where
-  stalk p := Wedge.zeroEquiv (R p) (M p)
-  good := ((M.generates_wedge 0).map_iff R.self
-    (fun p ↦ (Wedge.zeroEquiv (R p) (M p)).toLinearMap)).mpr (by
-      simp only [LinearEquiv.coe_coe, Wedge.zeroEquiv_wedge]
-      exact fun _ _ _ ↦ R.good_one)
-
-def wedgeMul (h : a + b = n) : (M.exterior a).Pairing (M.exterior b) (M.exterior n) where
-  stalk p := Wedge.mul h
-  good := ((M.generates_wedge a).map₂_iff (M.generates_wedge b) _ _).mpr (by
-    simp only [Wedge.mul_wedge]
-    intro U v w hv hw
-    apply (M.wedgeSh n).good
-    intro i
-    simp only [Function.comp_apply]
-    cases Fin.cast h.symm i using Fin.addCases with
-    | left j => simpa using hv j
-    | right j => simpa using hw j)
-
-end
-
 namespace Map
 
 variable {Y : Site} {S : RingSh Y} {A : ModSh S} {f : Geom X Y} {φ : RingSh.Map f S R}

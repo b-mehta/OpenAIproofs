@@ -53,10 +53,6 @@ def proj (i : ι) : (pi M).Hom (M i) where
 
 variable {M} {N : ModSh R} {M' : ι → ModSh R}
 
-def Hom.piMap (f : ∀ i, (M i).Hom (M' i)) : (ModSh.pi M).Hom (ModSh.pi M') where
-  stalk p := LinearMap.piMap (fun i ↦ f i p)
-  good _ _ h i := (f i).good (h i)
-
 section
 
 variable (M) {D : X.pt → Type*} (d : Sheets D)
@@ -185,10 +181,6 @@ variable (f : Multi M N)
 
 variable {M' : ι → ModSh R} {N' : ModSh R}
 
-def precomp (g : ∀ i, (M' i).Hom (M i)) : Multi M' N where
-  stalk p := (f p).compLinearMap (fun i ↦ g i p)
-  good := f.good.comp (Hom.piMap g).good
-
 section
 
 variable {D : X.pt → Type*} (d : Sheets D)
@@ -231,10 +223,6 @@ def toMulti : Multi (fun _ : ι ↦ L) N where
   good := f.good
 
 variable {L' : ModSh R} {N' : ModSh R}
-
-def precomp (g : L'.Hom L) : Alt L' N ι where
-  stalk p := (f p).compLinearMap (g p)
-  good := (f.toMulti.precomp (fun _ ↦ g)).good
 
 def postcomp (g : N.Hom N') : Alt L N' ι where
   stalk p := (g p).compAlternatingMap (f p)

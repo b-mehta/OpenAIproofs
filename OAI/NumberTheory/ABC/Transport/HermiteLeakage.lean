@@ -3,6 +3,8 @@ module
 public import OAI.NumberTheory.ABC.Transport.Core
 public import OAI.NumberTheory.ABC.Transport.HermiteMatrix
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 noncomputable section
 
 namespace OAI.NumberTheory.ABC.Transport.Hermite

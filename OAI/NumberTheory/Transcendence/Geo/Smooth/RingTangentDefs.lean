@@ -82,11 +82,6 @@ def mk (g : A → k) (add : ∀ a b, g (a + b) = g a + g b)
 @[simp]
 lemma mk_apply (g add mul base) (a : A) : (mk g add mul base : f.Tangent x) a = g a := rfl
 
-def eval (a : A) : f.Tangent x →ₗ[k] k where
-  toFun v := v a
-  map_add' _ _ := rfl
-  map_smul' _ _ := rfl
-
 variable (f x) in
 def evalPi {ι : Type*} (z : ι → A) : f.Tangent x →ₗ[k] (ι → k) where
   toFun v i := v (z i)
@@ -95,11 +90,6 @@ def evalPi {ι : Type*} (z : ι → A) : f.Tangent x →ₗ[k] (ι → k) where
 
 @[simp]
 lemma evalPi_apply {ι : Type*} (z : ι → A) (i : ι) : evalPi f x z v i = v (z i) := rfl
-
-@[simp]
-lemma sum_apply {ι : Type*} (s : Finset ι) (g : ι → f.Tangent x) (a : A) :
-    (∑ i ∈ s, g i) a = ∑ i ∈ s, g i a :=
-  map_sum (eval a) _ _
 
 section
 
@@ -127,12 +117,6 @@ def derivationEquiv :
 end
 
 variable {ℓ : Type*} [CommRing ℓ]
-
-/-- Map tangent vectors along change of coefficients. -/
-def map (e : k →+* ℓ) : f.Tangent x →ₛₗ[e] f.Tangent (e.comp x) where
-  toFun v := mk (e ∘ v) (by simp) (by simp [leibniz]) (by simp)
-  map_add' u v := ext fun a ↦ map_add e (u a) (v a)
-  map_smul' c u := ext fun a ↦ map_mul e c (u a)
 
 variable {S B : Type*} [CommRing S] [CommRing B] {g : S →+* B} {y : B →+* k}
 

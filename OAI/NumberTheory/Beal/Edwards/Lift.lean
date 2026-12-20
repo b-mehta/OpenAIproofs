@@ -15,7 +15,6 @@ Let r be its nonnegative twelfth root. To realize (z,y,-x), x ≥ 0, solve
 X + r^30 x = 0 along the segment, then scale down by r.
 -/
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Edwards
 

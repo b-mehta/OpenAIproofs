@@ -7,7 +7,6 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.LocalModel.BoseImpl
 

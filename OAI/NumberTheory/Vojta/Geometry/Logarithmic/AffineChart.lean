@@ -259,9 +259,6 @@ lemma supports (h : CrossingChart f D a J) (x : X) :
   simp only [h.mem_iff, coord_closed_iff, mem_support_comap, Subtype.exists,
     exists_prop]
 
-lemma snc (h : CrossingChart f D a J) : SNC f D :=
-  ⟨_, _, h.labels, h.supports⟩
-
 end CrossingChart
 
 open Filter Topology
@@ -321,33 +318,5 @@ lemma IsLogChart.exists_crossingChart (h : IsLogChart f D x z) (hD : IsClosed D)
   exact ⟨U, hx, a, ha, fun i => congrFun (hm i) _⟩
 
 end Charts
-
-lemma SNC.zariskiLocallyCrossing [IsReduced S] (h : SNC f D) :
-    ZariskiLocallyCrossing f D := by
-  intro x
-  obtain ⟨z, hz⟩ := h.exists_logChart x rfl
-  obtain ⟨U, hx, a, ha, _⟩ := hz.exists_crossingChart h.isClosed h.isCartier
-  exact ⟨U, hx, _, a, _, ha⟩
-
-lemma EtaleLocallyCrossing.nc (h : EtaleLocallyCrossing f D) : NC f D := by
-  intro x
-  obtain ⟨_, _, hp, hx, _, _, _, ha⟩ := h x
-  exact ⟨_, _, hp, hx, ha.snc⟩
-
-lemma ZariskiLocallyCrossing.etale (h : ZariskiLocallyCrossing f D) :
-    EtaleLocallyCrossing f D := by
-  intro x
-  obtain ⟨U, hx, ha⟩ := h x
-  exact ⟨_, U.ι, inferInstance, ⟨⟨x, hx⟩, rfl⟩, ha⟩
-
-theorem nc_iff_etaleLocallyCrossing [IsReduced S] :
-    NC f D ↔ EtaleLocallyCrossing f D := by
-  refine ⟨?_, EtaleLocallyCrossing.nc⟩
-  intro h x
-  obtain ⟨_, p, _, ⟨y, rfl⟩, hs⟩ := h x
-  obtain ⟨U, hy, ha⟩ := hs.zariskiLocallyCrossing y
-  refine ⟨_, U.ι ≫ p, inferInstance, ⟨⟨y, hy⟩, rfl⟩, ?_⟩
-  rw [Category.assoc]
-  exact ha
 
 end OAI.NumberTheory.Vojta.Geometry

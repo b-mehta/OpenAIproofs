@@ -112,6 +112,7 @@ lemma normal_GKrel_iff (h : K ≤ L) :
   let := incAlg h
   let : IsScalarTower K L qbar := tower_qb h
   let f := IsScalarTower.toAlgHom K L qbar
+  letI : Algebra K f.fieldRange := inferInstance
   let e : L ≃ₐ[K] f.fieldRange := AlgEquiv.ofInjectiveField f
   have heq : GKrel K L = f.fieldRange.fixingSubgroup.comap (GKEquiv K).toMonoidHom := by
     ext g

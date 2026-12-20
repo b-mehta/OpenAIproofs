@@ -22,7 +22,6 @@ public import OAI.NumberTheory.Beal.WindowPrice.Read
 public import OAI.NumberTheory.Beal.WindowPrice.Test
 public import OAI.NumberTheory.Beal.WindowPrice.TestPrice
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Calibration
 

@@ -19,7 +19,6 @@ Purely algebraic input for the Frobenius root step (§3 high-index projection).
 
 @[expose] public section
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.ABC.Zero
 

@@ -85,14 +85,6 @@ lemma exists_germ₂ {D : Type*} [Category.{0} D] {CD : D → Type} {FD : D → 
   obtain ⟨V, i, hx', v, rfl⟩ := G.exists_le_germ_eq t hx
   exact ⟨V, hx', _, v, F.germ_res_apply (homOfLE i) x hx' u, rfl⟩
 
-lemma stalk_map {B : X → Type*} {b : TopSheets B} {G : X.Presheaf C}
-    (d : TopRealization b G) (f : F ⟶ G) (x : X) (g : A x → B x)
-    (h : ∀ U hx s, d.app U (f.app (op U) s) x hx = g (e.app U s x hx))
-    (s : ToType (F.stalk x)) :
-    d.stalk x ((TopCat.Presheaf.stalkFunctor C x).map f s) = g (e.stalk x s) := by
-  obtain ⟨U, hx, s, rfl⟩ := F.exists_germ_eq s
-  rw [TopCat.Presheaf.stalkFunctor_map_germ_apply, stalk_germ, stalk_germ, h]
-
 end TopRealization
 
 end Sheets
@@ -120,14 +112,6 @@ def topStalk (x : X) : A.topPresheaf.stalk x ≃+ A.stalk x where
 lemma topStalk_germ (U : Opens X) (x : X) (hx : x ∈ U) (s : A.sheets.Sec U) :
     A.topStalk x (A.topPresheaf.germ U x hx s) = s x ⟨hx⟩ :=
   A.topRealization.stalk_germ U x hx s
-
-variable {A} {B : AbSh.{0, 0} (TopSite X)}
-
-lemma topStalk_map (f : A.Hom B) (x : X) (s : A.topPresheaf.stalk x) :
-    B.topStalk x ((TopCat.Presheaf.stalkFunctor _ x).map
-      (f.onPresheaf) s) = f.app x (A.topStalk x s) :=
-  A.topRealization.stalk_map B.topRealization (f.onPresheaf)
-    x (f.app x) (fun _ _ _ => rfl) s
 
 end AbSh
 

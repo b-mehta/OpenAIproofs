@@ -2,6 +2,8 @@ module
 
 public import OAI.NumberTheory.Transcendence.Tensor.Dual.Symmetric
 
+attribute [-simp] IsEmpty.forall_iff Finset.univ_eq_empty Fintype.card_eq_zero
+
 /-!
 # Sharing at half the perimeter
 

@@ -323,11 +323,6 @@ lemma modStalk_germ (U : X.Opens) (x : X) (hx : x ∈ U) s :
 
 variable {M} {N : ModSh.{0, 0, 0} X.𝒪}
 
-lemma modStalk_map (f : M.Hom N) (x : X) s :
-    X.modStalk N x ((TopCat.Presheaf.stalkFunctor _ x).map
-      (X.modFunctor.map f).mapPresheaf s) = f x (X.modStalk M x s) :=
-  AbSh.topStalk_map f.toAbSh x s
-
 namespace Hom
 
 variable {X} (f : X ⟶ Y)

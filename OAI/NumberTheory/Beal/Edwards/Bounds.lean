@@ -26,7 +26,6 @@ For example: Z = -1728 t (d² - td - t²), so one can factor (d-3t)² out of
 
 @[expose] public section
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Edwards
 noncomputable section

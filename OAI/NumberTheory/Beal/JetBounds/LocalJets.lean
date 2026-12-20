@@ -22,7 +22,6 @@ public import OAI.NumberTheory.Beal.ScaledModel.Series
 public import OAI.NumberTheory.Beal.SectorTap.Definitions
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Jets
 

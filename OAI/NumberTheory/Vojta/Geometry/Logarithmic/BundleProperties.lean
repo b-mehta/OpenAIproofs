@@ -74,9 +74,6 @@ structure Facts (π : X ⟶ Sp k) : Prop where
     ParameterSNC I ↔ SNC π I.support ∧ I = boundaryIdeal I.support
   ncIdeal [Smooth π] (I : X.IdealSheafData) :
     ParameterNC I ↔ NC π I.support ∧ I = boundaryIdeal I.support
-  coordinates (D : Set X) :
-    (NC π D ↔ EtaleLocallyCrossing π D) ∧
-      (SNC π D ↔ ZariskiLocallyCrossing π D)
   subset (D : Set X) : SNC π D → NC π D
   empty [Smooth π] : SNC π ∅ ∧ (logCanonical π ∅).Isomorphic (canonical π)
   divisor (D : Set X) : NC π D →
@@ -240,7 +237,6 @@ lemma facts {k : Type} [Field k] [CharZero k] [IsIntegral X] [CompactSpace X]
   nc _ := nc_iff_parameterNC
   sncIdeal _ := parameterSNC_iff π
   ncIdeal _ := parameterNC_iff π
-  coordinates _ := ⟨nc_iff_etaleLocallyCrossing, snc_iff_zariskiLocallyCrossing⟩
   subset _ := SNC.nc
   empty := ⟨snc_empty _, ((LineBundle.Isomorphic.refl _).mul boundaryLine_empty).trans
     (by rw [mul_one])⟩

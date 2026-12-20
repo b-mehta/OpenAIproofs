@@ -13,7 +13,6 @@ avoid tracking all conjugates at once by directly using the quartic
 cofactor of `x + ζ*y`, which reduces to `5*(ζ*y)^4` modulo it.
 -/
 
-set_option autoImplicit false
 open NumberField
 namespace OAI.NumberTheory.Beal.Pair.Fifth
 

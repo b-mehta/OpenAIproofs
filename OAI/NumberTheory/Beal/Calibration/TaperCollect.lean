@@ -8,7 +8,6 @@ public import OAI.NumberTheory.Beal.ProbeCalculus.Series
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Calibration.Taper
 open ProbeCalculus Cone

@@ -5,7 +5,6 @@ public import OAI.NumberTheory.Beal.PrimeEstimate.ErrorTerm
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.NeutralSubstitution
 open Real Filter

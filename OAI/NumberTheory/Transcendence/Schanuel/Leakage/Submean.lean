@@ -163,16 +163,6 @@ lemma add (x y : E A) {f g : PostMat A} (hf : Moderate w f) (hg : Moderate w g) 
   rw [← cost_shear, ← mul_shear A hf hg]
   exact cost_seq ..
 
-lemma neg (x y : E A) (f : PostMat A) :
-    P.leak x y (fun i => -f i) = P.leak x y f := by
-  by_cases hf : Moderate w f
-  · rw [RowMaps.leak, ← dist_run (shear A f), ← run_seq,
-      mul_shear A hf hf.neg]
-    simp only [add_neg_cancel, shear_zero]
-    rw [RowMaps.leak, dist_comm, run_id]
-  · have hn : ¬ Moderate w (fun i => -f i) := fun h => hf (by simpa using h.neg)
-    rw [fallback P x y hn, fallback P x y hf]
-
 lemma paste_chord (x y x' y' : E A) (t : unitInterval) :
     P.paste (chord x x' t) (chord y y' t) = chord (P.paste x y) (P.paste x' y') t := by
   have ht : 0 ≤ 1 - (t:ℝ) := sub_nonneg.mpr t.prop.2

@@ -9,7 +9,6 @@ import Mathlib.RingTheory.Int.Basic
 public import OAI.NumberTheory.Beal.PrimitiveSum
 import OAI.NumberTheory.Beal.TwoCubes.Data
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal
 

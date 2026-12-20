@@ -17,7 +17,6 @@ Solution. See BoxGoal for what this means.
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Klein.Sieve
 open OAI.NumberTheory.Beal.Pair

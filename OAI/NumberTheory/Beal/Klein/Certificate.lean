@@ -19,7 +19,6 @@ We use `inline_nat` on a few hot functions for kernel efficiency, with associate
 -/
 
 @[expose] public section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Klein.Elimination
 

@@ -46,12 +46,6 @@ structure Certificate {ι : Type} [Fintype ι] {E : ι → Type}
   w_sum (i : ι) : ∑ j, w i j = m
   q : K
   q_ne : q ≠ 0
-  mem (O : ValuationSubring K)
-    (b : ∀ i, Basis (Fin (n i)) K (E i))
-    (_ : ∀ i, Upper (basis i) (b i))
-    (c : K)
-    (_ : ∀ j : ∀ i, Fin (n i), c * t (fun i => b i (j i)) ∈ O) :
-    c^m * q * ∏ i, ∏ j, ((basis i).repr (b i j) j)^w i j ∈ O
   le (v : AbsoluteValue K ℝ) (_ : IsNonarchimedean v)
     (b : ∀ i, Basis (Fin (n i)) K (E i))
     (_ : ∀ i, Upper (basis i) (b i))
@@ -67,10 +61,5 @@ structure TensorPrinciple : Prop where
     (n : ι → ℕ) (hdim : ∀ i, finrank K (E i) = n i)
     {t : MultilinearMap (RingHom.id K) E K} (ht : t ≠ 0) :
     Nonempty (Certificate n t)
-  triangulate {K : Type} [Field K]
-    {n : ℕ} {E : Type} [AddCommGroup E] [Module K E]
-    (O : ValuationSubring K) (e b : Basis (Fin n) K E) :
-    ∃ c : Basis (Fin n) K E, Upper e c ∧
-      (∀ j k, c.repr (b j) k ∈ O) ∧ (∀ j k, b.repr (c j) k ∈ O)
 
 end OAI.NumberTheory.Vojta.Geometry.InvariantTheory

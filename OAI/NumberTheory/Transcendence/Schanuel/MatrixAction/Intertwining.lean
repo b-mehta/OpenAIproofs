@@ -522,20 +522,6 @@ lemma gate_inner (Y : Type) [Alphabet Y] (g : X → ComplexGL Q) :
   simp [bleach_spectator, Matrix.one_apply, ite_and]
   split_ifs <;> rfl
 
-lemma gate_duo (g : X → ComplexGL Q) (h : Y → ComplexGL R) :
-    Intertwines
-      (assocG ⨟ idG ⨷ (invG assocG ⨟ swapG ⨷ idG ⨟ assocG) ⨟
-        invG assocG ⨟ P.zip X Y ⨷ P.zip Q R)
-      (P.gateIso te g ⨷ P.gateIso te h)
-      (P.gateIso te (fun z => (g z.1).kronecker (h z.2))) := by
-  permutation_intertwiner
-  intro i p q
-  rw [gateIso_mat, gateMatrix_apply, MatrixIso.mat_par, Matrix.kroneckerMap_apply,
-    gateIso_mat, gateIso_mat, gateMatrix_apply, gateMatrix_apply]
-  simp [bleach_kron, Matrix.kroneckerMap_apply, bleach_spectator, bleach_spectator',
-    Finset.prod_mul_distrib, ite_and]
-  split_ifs <;> rfl
-
 omit [Fintype Q] in
 lemma prod_ident (i : ι) (p q : P.block Q i) :
     ∏ j, (1 : Matrix Q Q ℂ) (p j) (q j) = (1 : Matrix (P.block Q i) _ ℂ) p q := by
@@ -699,18 +685,6 @@ lemma invoice_spectator (x : D.E (D.P.block X)) (y : D.E (D.P.block Y)) (t : ℝ
   unfold imageOf
   rw [run_seq, run_assoc, run_seq, run_par, run_id, run_swap, run_seq, run_inv_assoc,
     run_par, run_id]
-
-lemma invoice_duo (x : D.E (D.P.block X)) (y : D.E (D.P.block Y)) (t : ℝ)
-    (g : X → ComplexGL Q) (h : Y → ComplexGL R) :
-    D.invoice (run (D.P.zip X Y) (x ⊠ y)) t (fun p => (g p.1).kronecker (h p.2)) ^ 2 =
-      D.invoice x t g ^ 2 + D.invoice y t h ^ 2 := by
-  simp only [invoice,gate,mul_pow]
-  rw [(D.P.gate_duo D.te g h).bill (x := D.imageOf Q x t ⊠ D.imageOf R y t), run_par,
-    sq_pack, add_mul]
-  unfold imageOf
-  rw [run_seq, run_assoc, run_seq, run_par, run_id, run_seq, run_seq, run_inv_assoc, run_seq,
-    run_par, run_id, run_swap, run_assoc, run_inv_assoc, run_par,
-    D.P.ghz_prod D.E Q R le_rfl]
 
 private lemma frame_comm {R : Type*} [GateSystem R] [Coherent R]
     {X Y Z Q : R} (p : X ◇ Y ⇝ Z) (b : X ⇝ X) (c : Y ◇ Q ⇝ Y ◇ Q)

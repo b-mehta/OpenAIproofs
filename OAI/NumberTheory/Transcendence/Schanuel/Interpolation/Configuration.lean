@@ -252,7 +252,7 @@ theorem defect [StateSpace.Facts] [AddCommGroup Y] (ha : H.Plot a) (hb : H.Plot 
     (f : X → Y) :
     H.Meter (fun w => StateSpace.defect f (a w) (b w)) where
   nonneg _ := StateSpace.defect_nonneg ..
-  continuous := (StateSpace.continuous_defect f).comp (ha.continuous.prodMk hb.continuous)
+  continuous := ((StateSpace.continuous_defect f).comp (ha.continuous.prodMk hb.continuous) :)
   convex p q t := by rw [ha.map, hb.map]; exact StateSpace.defect_chord ..
   submean u := by
     rw [← (ha.halo u).eqn, ← (hb.halo u).eqn]

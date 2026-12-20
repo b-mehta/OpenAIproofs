@@ -23,7 +23,6 @@ for Zariski density on the Betti side. `joint` combines the two.
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Transcendence.PadicLogarithms.Kummer
 

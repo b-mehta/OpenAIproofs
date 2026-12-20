@@ -20,7 +20,6 @@ domain), keeping the numerator to avoid division. Estimates are immediate from
 the bracket identity.
 -/
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Mordell
 

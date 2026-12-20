@@ -32,7 +32,6 @@ See `OAI.NumberTheory.Beal.WindowPrice.Standard`.
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.SpectralBound
 

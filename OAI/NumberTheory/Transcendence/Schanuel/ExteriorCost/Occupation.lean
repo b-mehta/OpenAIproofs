@@ -14,6 +14,8 @@ import OAI.NumberTheory.Transcendence.Tensor.Flat.Upgrade
 public import OAI.NumberTheory.Transcendence.Schanuel.ExteriorCost.Configuration
 public import OAI.NumberTheory.Transcendence.Schanuel.ExteriorCost.Limit
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 section
 -- merged from OAI.NumberTheory.Transcendence.Schanuel.ExteriorCost.Midpoint
 

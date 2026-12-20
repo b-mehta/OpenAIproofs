@@ -20,7 +20,6 @@ section
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal
 open ProbeCalculus Cone Filter
@@ -332,7 +331,6 @@ section
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal
 open ProbeCalculus Cone Profile Filter NumberField
@@ -527,7 +525,6 @@ end
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Jets
 open ProbeCalculus Cone Filter NumberField

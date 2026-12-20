@@ -107,7 +107,7 @@ omit [Coherent R]
 theorem has_mass (f : Profile X A) : ∃ r, ∀ p : Particle X A,
     |r - (vol p.body - vol p.bg)| ≤ f.test p := by
   have := (f.approx zero_lt_one).nonempty
-  refine scalar_envelope (fun p => vol p.body - vol p.bg) f.test fun p q => ?_
+  refine (scalar_envelope (fun p => vol p.body - vol p.bg) f.test fun p q => ?_ :)
   refine le_trans ?_ (f.lower p q)
   unfold delta
   refine le_trans ?_ ((le_abs_self _).trans (abs_vol_sub_vol ..))

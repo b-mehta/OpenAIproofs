@@ -8,7 +8,6 @@ import Mathlib.Tactic.IntervalCases
 # Primitive sum of two squares equal to odd power
 -/
 
-set_option autoImplicit false
 namespace OAI.NumberTheory.Beal.QuarticCube
 
 open Zsqrtd

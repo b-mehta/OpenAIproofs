@@ -17,7 +17,6 @@ public import OAI.NumberTheory.Beal.Klein.Params
 -/
 
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Klein.Initial
 

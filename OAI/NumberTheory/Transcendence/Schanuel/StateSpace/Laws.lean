@@ -48,8 +48,6 @@ class Reading : Prop where
       entropy x id = - A.length x
   entropy_const {A : StateSpace} {X Y : Type} (x : A X) (c : Y) :
       entropy x (fun _ => c) = 0
-  entropy_anchor (A : StateSpace) {X Y : Type} [Alphabet X] (s : ℝ) (f : X → Y) :
-      entropy (A.anchor X s) f = -s * shannon f
   lipschitz_entropy {A : StateSpace} {X Y : Type} [Alphabet X] (f : X → Y) :
       LipschitzWith ⟨√(shannon f), Real.sqrt_nonneg _⟩ (fun x : A X => entropy x f)
   continuous_entropy {A : StateSpace} {X Y : Type} (f : X → Y) :
@@ -91,7 +89,7 @@ class Reading : Prop where
       2 * s * (entropy z Prod.snd + A.length y) + s ^ 2 * width Y
 
 export Reading (
-  entropy_congr entropy_id entropy_const entropy_anchor lipschitz_entropy continuous_entropy
+  entropy_congr entropy_id entropy_const lipschitz_entropy continuous_entropy
   entropy_shift entropy_chord entropy_wCenter entropy_pack entropy_pack_left entropy_pack_right
   entropy_run entropy_refines_lip entropy_pair_le entropy_total_le entropy_axes dist_shift_left
   dist_shift_right)
@@ -213,8 +211,6 @@ class ControlLaw : Prop where
       Caps l' u' x
   lower_pack {A : StateSpace} {X Y : Type} (l : ℝ) (x : A X) (y : A Y) :
       Lower l (x ⊠ y) ↔ Lower l x ∧ Lower l y
-  isClosed_lower {A : StateSpace} {X : Type} (t : ℝ) :
-      IsClosed {x : A X | Lower t x}
   Lower_pack {A : StateSpace} {X Y : Type}
       {t : ℝ} {x : A X} {y : A Y} (hx : Lower t x) (hy : Lower t y) :
       Lower t (x ⊠ y)
@@ -225,19 +221,12 @@ class ControlLaw : Prop where
   upper_pack {A : StateSpace} {X Y : Type} [AddCommGroup X] [AddCommGroup Y]
       (t : ℝ) (x : A X) (y : A Y) :
       Upper t (x ⊠ y) ↔ Upper t x ∧ Upper t y
-  isClosed_upper {A : StateSpace} {X : Type} [AddCommGroup X] (t : ℝ) :
-      IsClosed {x : A X | Upper t x}
   Upper_pack {A : StateSpace} {X Y : Type} [AddCommGroup X] [AddCommGroup Y]
       {t : ℝ} {x : A X} {y : A Y} (hx : Upper t x) (hy : Upper t y) :
       Upper t (x ⊠ y)
   Upper_run {A : StateSpace} {X Y : Type} [AddCommGroup X] [AddCommGroup Y]
       {t : ℝ} {x : A X} (hx : Upper t x) (e : X ≃+ Y) :
       Upper t (run e.toEquiv x)
-  Upper_shift {A : StateSpace} {X : Type} [AddCommGroup X] {t : ℝ} {x : A X} (hx : Upper t x) (s : ℝ) :
-      Upper (t+s) (A.shift x s)
-  caps_pack {A : StateSpace} {X Y : Type} [AddCommGroup X] [AddCommGroup Y]
-      (l u : ℝ) (x : A X) (y : A Y) :
-      Caps l u (x ⊠ y) ↔ Caps l u x ∧ Caps l u y
   isClosed_caps {A : StateSpace} {X : Type} [AddCommGroup X] (l u : ℝ) :
       IsClosed {x : A X | Caps l u x}
   Caps_pack {A : StateSpace} {X Y : Type} [AddCommGroup X] [AddCommGroup Y]
@@ -255,12 +244,6 @@ class ControlLaw : Prop where
   lower_wCenter {A : StateSpace} {X : Type} {v : ℝ} (x : C(Circle,A X))
       (hx : ∀ z, Lower v (x z)) :
       Lower v (wCenter x)
-  Upper_chord {A : StateSpace} {X : Type} [AddCommGroup X] {v : ℝ} {x y : A X}
-      (hx : Upper v x) (hy : Upper v y) (t : I) :
-      Upper v (chord x y t)
-  upper_wCenter {A : StateSpace} {X : Type} [AddCommGroup X] {v : ℝ} (x : C(Circle,A X))
-      (hx : ∀ z, Upper v (x z)) :
-      Upper v (wCenter x)
   Caps_chord {A : StateSpace} {X : Type} [AddCommGroup X] {l u : ℝ} {x y : A X}
       (hx : Caps l u x) (hy : Caps l u y) (t : I) :
       Caps l u (chord x y t)
@@ -303,11 +286,6 @@ class ControlLaw : Prop where
       (f g : X → Y) {l u : ℝ} {x : A X} {y : A Y}
       (hx : Lower l x) (hy : Upper u y) (hl : l ≤ u) :
       defect f x y ≤ defect g x y + 8 * (u-l) * shannon (fun p => f p - g p)
-  D_anchor (A : StateSpace) {X : Type} [AddCommGroup X] [Alphabet X] (t s : ℝ) :
-      D (A.anchor X t) (A.anchor X s) = width X * max (t-s) 0
-  Caps_eq_anchor {A : StateSpace} {X : Type} [AddCommGroup X] [Alphabet X]
-      {l : ℝ} {x : A X} (h : Caps l l x) :
-      x = A.anchor X l
   entropy_le_perturb {A : StateSpace} {X K Y : Type} [Alphabet X] [AddCommGroup Y] [Alphabet Y]
       (e : X × Y ≃ Y × K) (f : X → Y)
       {l u : ℝ} {x : A X} {y : A Y} (hx : Lower l x) (hy : Caps l u y) :
@@ -322,14 +300,12 @@ class ControlLaw : Prop where
   Caps_dist_upper {A : StateSpace} {X : Type} [AddCommGroup X] [Alphabet X]
       {x : A X} {l u : ℝ} (hx : Caps l u x) :
       dist x (A.anchor X u) ^ 2 ≤ (u-l) * (u * width X - A.length x)
-  displacement_neg {A : StateSpace} {X Y : Type} [AddCommGroup Y] (f : X → Y) (x : A X) (y : A Y) :
-      displacement (fun p => - f p) x y = displacement f x y
 
 export ControlLaw (
-  lower_pack isClosed_lower upper_pack isClosed_upper caps_pack isClosed_caps lower_wCenter
-  upper_wCenter caps_wCenter lower_iff upper_iff lower_anchor upper_anchor caps_anchor
+  lower_pack upper_pack isClosed_caps lower_wCenter
+  caps_wCenter lower_iff upper_iff lower_anchor upper_anchor caps_anchor
   lower_read displacement_sq_le fix_shear defect_eq_zero_of_caps defect_le defect_le_perturb
-  D_anchor entropy_le_perturb dist_le_displacement displacement_neg)
+  entropy_le_perturb dist_le_displacement)
 
 alias Lower.mono := ControlLaw.Lower_mono
 alias Upper.mono := ControlLaw.Upper_mono
@@ -379,16 +355,10 @@ def splitState (x : A (Q × K)) : A (Q × K) :=
 end
 
 class SplitLaw : Prop where
-  split_proj {A : StateSpace} {Q K : Type} (x : A (Q × K)) (q : A Q) (k : A K) :
-      dist x (splitState x) ^ 2 + dist (splitState x) (q ⊠ k) ^ 2 ≤ dist x (q ⊠ k) ^ 2
   dist_split {A : StateSpace} {Q K : Type} (x y : A (Q × K)) :
       dist (splitState x) (splitState y) ≤ dist x y
   split_pack {A : StateSpace} {Q K : Type} (q : A Q) (k : A K) :
       splitState (q ⊠ k) = q ⊠ k
-  split_length {A : StateSpace} {Q K : Type} (x : A (Q × K)) :
-      A.length (splitState x) = A.length x
-  split_shift {A : StateSpace} {Q K : Type} (x : A (Q × K)) (t : ℝ) :
-      splitState (A.shift x t) = A.shift (splitState x) t
   split_run {A : StateSpace} {Q K R L : Type} (x : A (Q × K)) (e : Q ≃ R) (d : K ≃ L) :
       splitState (run (e.prodCongr d) x) = run (e.prodCongr d) (splitState x)
   split_tensor {A : StateSpace} {Q K R L : Type} (x : A (Q × K)) (y : A (R × L)) :
@@ -402,7 +372,7 @@ class SplitLaw : Prop where
       Set.MapsTo splitState s s
 
 export SplitLaw (
-  split_proj dist_split split_pack split_length split_shift split_run split_tensor split_swap
+  dist_split split_pack split_run split_tensor split_swap
   split_preserves)
 
 /-! ## Grading -/
@@ -486,14 +456,12 @@ class GradeLaw : Prop where
       entropy x (fun p => (f (e p).1, g (e p).2))
   entropy_gradeQuotient {A : StateSpace} {X Q K R : Type} (e : X ≃ Q × K) (x : A X) (f : Q → R) :
       entropy (gradeQuotient e x) f ≤ entropy x (fun p => f (e p).1)
-  entropy_gradeKernel {A : StateSpace} {X Q K R : Type} (e : X ≃ Q × K) (x : A X) (f : K → R) :
-      entropy (gradeKernel e x) f ≤ entropy x (fun p => f (e p).2)
 
 export GradeLaw (
   tendsto_grade grade_pack grade_length gradeQuotient_length dist_grade gradeQuotient_allQ gradeKernel_allK
   dist_gradeQuotient gradeQuotient_shift gradeQuotient_pack gradeQuotient_anchor gradeQuotient_zip dist_gradeKernel gradeKernel_shift
   gradeKernel_pack gradeKernel_anchor gradeKernel_zip gradeQuotient_run gradeKernel_run raise_pack entropy_grade
-  entropy_gradeQuotient entropy_gradeKernel)
+  entropy_gradeQuotient)
 
 /-! ## D4 and consequences -/
 
@@ -513,14 +481,6 @@ class FlagLaw : Prop where
       {l u : ℝ} (hx : Lower l x) (hy : Caps l u y) :
       defect g (gradeQuotient e x) (gradeQuotient d y) +
       defect h (gradeKernel e x) (gradeKernel d y) ≤ defect f x y
-  displacement_grade {A : StateSpace} {X Q K Y R L : Type}
-      [AddCommGroup Y] [AddCommGroup R] [AddCommGroup L]
-      {e : X ≃ Q × K} {d : Y ≃ R × L}
-      {f : X → Y} {g : Q → R} {h : K → L} (hd : GoodChart d)
-      (H : Triangular e d f g h) {x : A X} {y : A Y}
-      {l u : ℝ} (hx : Lower l x) (hy : Caps l u y) :
-      displacement g (gradeQuotient e x) (gradeQuotient d y) ^ 2 +
-      displacement h (gradeKernel e x) (gradeKernel d y) ^ 2 ≤ displacement f x y ^ 2
   Lower_gradeQuotient {A : StateSpace} {X Q K : Type} {l : ℝ} {x : A X} (hx : Lower l x) (e : X ≃ Q × K) :
       Lower l (gradeQuotient e x)
   Lower_gradeKernel {A : StateSpace} {X Q K : Type} {l : ℝ} {x : A X} (hx : Lower l x) (e : X ≃ Q × K) :
@@ -532,28 +492,12 @@ class FlagLaw : Prop where
       {l u : ℝ} {x : A X} (hx : Caps l u x)
       {e : X ≃ Q × K} (he : GoodChart e) :
       Caps l u (gradeQuotient e x)
-  gradeQuotient_section {A : StateSpace} {X Q K Y R L : Type}
-      [AddCommGroup X] [AddCommGroup Q] [AddCommGroup K]
-      {e : X ≃ Q × K} (he : GoodChart e)
-      (d : Y ≃ R × L) (f : X ≃ Y) (g : Q ≃ R) (h : K ≃ L)
-      (H : Triangular d e f.symm g.symm h.symm)
-      {x : A X} {l u : ℝ} (hx : Caps l u x) :
-      gradeQuotient d (run f x) = run g (gradeQuotient e x)
   Caps_gradeKernel {A : StateSpace} {X Q K : Type} [AddCommGroup X] [AddCommGroup Q] [AddCommGroup K]
       {l u : ℝ} {x : A X} (hx : Caps l u x)
       {e : X ≃ Q × K} (he : GoodChart e) :
       Caps l u (gradeKernel e x)
-  gradeKernel_section {A : StateSpace} {X Q K Y R L : Type}
-      [AddCommGroup X] [AddCommGroup Q] [AddCommGroup K]
-      {e : X ≃ Q × K} (he : GoodChart e)
-      (d : Y ≃ R × L) (f : X ≃ Y) (g : Q ≃ R) (h : K ≃ L)
-      (H : Triangular d e f.symm g.symm h.symm)
-      {x : A X} {l u : ℝ} (hx : Caps l u x) :
-      gradeKernel d (run f x) = run h (gradeKernel e x)
   length_lowOut {A : StateSpace} {X : Type} [AddCommGroup X] (x y : A X) :
       A.length (lowOut x y) = A.length x - D x y
-  length_highOut {A : StateSpace} {X : Type} [AddCommGroup X] (x y : A X) :
-      A.length (highOut x y) = A.length y + D x y
   Caps_lowOut {A : StateSpace} {X : Type} [AddCommGroup X] {l u l' u' : ℝ} {x y : A X}
       (hx : Caps l u x) (hy : Caps l' u' y) :
       Caps (min l l') (min u u') (lowOut x y)
@@ -588,8 +532,8 @@ class FlagLaw : Prop where
       displacement id (A.anchor Y t) (run e x)
 
 export FlagLaw (
-  defect_grade displacement_grade upper_gradeQuotient_mix gradeQuotient_section gradeKernel_section length_lowOut
-  length_highOut dist_gradeQuotient_mix separation defect_gradeQuotient_out defect_gradeKernel_in defect_gradeQuotient_in
+  defect_grade upper_gradeQuotient_mix length_lowOut
+  dist_gradeQuotient_mix separation defect_gradeQuotient_out defect_gradeKernel_in defect_gradeQuotient_in
   defect_gradeKernel_out dist_capUpper)
 
 alias Lower.gradeQuotient := FlagLaw.Lower_gradeQuotient

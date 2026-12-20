@@ -228,7 +228,6 @@ lemma exists_limit (X : Extra M N) {E : Type} [Field E] [Countable E]
     G := G
     spot := fun v => v.place
     scl := D.d
-    scl_nonneg := D.nonneg
     scl_pos := fun v => v.pos
     τ := D.read (M.onSupport D.d f)
     τ_meas := D.measurable _

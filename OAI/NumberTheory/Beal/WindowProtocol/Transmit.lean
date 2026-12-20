@@ -40,7 +40,6 @@ public import OAI.NumberTheory.Beal.Mean.Basic
 section
 -- merged from OAI.NumberTheory.Beal.WindowProtocol.RMS
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -169,7 +168,6 @@ end
 section
 -- merged from OAI.NumberTheory.Beal.WindowProtocol.Balance
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -298,7 +296,6 @@ section
 # ε-close to a real constant
 -/
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section
@@ -369,7 +366,6 @@ end
 section
 -- merged from OAI.NumberTheory.Beal.WindowProtocol.Quote
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section
@@ -451,7 +447,6 @@ end
 
 end
 
-set_option autoImplicit false
 
 public section
 noncomputable section

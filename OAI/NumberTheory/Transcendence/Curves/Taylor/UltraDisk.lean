@@ -263,7 +263,6 @@ public theorem ultraDiskBounds
   have hS := mul_pos hR (pow_pos hg0 2)
   exact
     { cauchy := UltraDisk.cauchy hg hR hd
-      coeff_le := UltraDisk.coeff_le hg hR hd hS le_rfl
       window := fun hx _ hM h => (UltraDisk.window hg hR hd hS le_rfl hx hM h).trans
         (one_mul _).symm.le }
 

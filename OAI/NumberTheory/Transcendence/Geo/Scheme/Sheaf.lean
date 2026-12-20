@@ -76,10 +76,6 @@ def map𝒪 : RingSh.Map (TopSite.map f.cts) Y.𝒪 X.𝒪 where
   good := Sheets.map_pull_iff.mpr fun x _ hs ↦
     X.regAt_𝒪.mpr ((Y.regAt_𝒪.mp hs).map f x)
 
-lemma map𝒪_comp (g : Y ⟶ Z) :
-    (f ≫ g).map𝒪 = f.map𝒪.topComp g.map𝒪 :=
-  RingSh.Map.ext (funext (f.comp_mapOs g))
-
 end Hom
 
 variable (X)

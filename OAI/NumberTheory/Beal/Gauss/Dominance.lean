@@ -30,7 +30,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Price
 Dominance, homogeneity and convergence in mean.
 -/
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section

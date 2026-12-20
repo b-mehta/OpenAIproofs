@@ -5,7 +5,6 @@ public import OAI.NumberTheory.Beal.Cone.PriceModel
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Segre
 open Filter Polynomial

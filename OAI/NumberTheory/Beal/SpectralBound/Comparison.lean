@@ -23,12 +23,13 @@ public import OAI.NumberTheory.Beal.WindowPrice.Test
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 public import OAI.NumberTheory.Beal.WindowPrice.TestPrice
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 section
 -- merged from OAI.NumberTheory.Beal.SpectralBound.MarkerError
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal
 
@@ -181,7 +182,6 @@ section
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal
 
@@ -308,7 +308,6 @@ section
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Calibration.State
 
@@ -433,7 +432,6 @@ end
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.SpectralBound
 

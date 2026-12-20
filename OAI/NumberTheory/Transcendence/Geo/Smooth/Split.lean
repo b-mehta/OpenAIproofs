@@ -50,21 +50,6 @@ namespace Splitting
 
 variable {D : ι → X.IdealSheafData} {E : κ → X.IdealSheafData} {p : κ → ι}
 
-lemma sum_right (h : Splitting D E p) (H : μ → X.IdealSheafData) :
-    Splitting (Sum.elim H D) (Sum.elim H E) (Sum.map id p) where
-  mem_iff i x := by cases i <;> simp [h.mem_iff]
-  unique {j j' x} := by
-    cases j <;> cases j' <;> simp
-    · exact fun h _ _ => h
-    · exact h.unique
-  stalk {j x} := by cases j <;> simp; exact h.stalk
-
-lemma forall_notMem (h : Splitting D E p) (x : X) :
-    (∀ i, x ∉ (D i).support) ↔ ∀ j, x ∉ (E j).support :=
-  ⟨fun g j hx => g _ ((h.mem_iff _ x).mpr ⟨j,rfl,hx⟩), fun g i hx => by
-    obtain ⟨j,-,hj⟩ := (h.mem_iff _ x).mp hx
-    exact g j hj⟩
-
 lemma prod (h : Splitting D E p) (i : ι) (s : Finset κ)
     (hs : ∀ j, j ∈ s ↔ p j = i) :
     D i = ∏ j ∈ s, E j := by
@@ -212,16 +197,6 @@ lemma split [CompactSpace X] (h : f.SNC D) :
     have := h.smooth_label i
     ((D i).subschemeι ≫ f).isDomain_os)
   exact ⟨n,E,p,g.snc_iff.mp h,r,g⟩
-
-lemma split_right [CompactSpace X] {H : κ → X.IdealSheafData}
-    (h : f.SNC (Sum.elim H D)) :
-    ∃ (n : ℕ) (E : Fin n → X.IdealSheafData) (p : Fin n → ι),
-      f.SNC (Sum.elim H E) ∧ (∀ j, IsIrreducible ((E j).support : Set X)) ∧ Splitting D E p := by
-  have hd : f.SNC D := h.restrict Sum.inr_injective
-  have := hd.finite
-  have := (h.restrict Sum.inl_injective).finite
-  obtain ⟨n,E,p,-,r,g⟩ := hd.split
-  exact ⟨n,E,p,(g.sum_right H).snc_iff.mp h,r,g⟩
 
 end Hom.SNC
 

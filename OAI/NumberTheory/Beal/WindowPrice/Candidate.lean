@@ -19,7 +19,6 @@ public import OAI.NumberTheory.Beal.WindowPrice.Test
 public import OAI.NumberTheory.Beal.WindowPrice.TestPrice
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section

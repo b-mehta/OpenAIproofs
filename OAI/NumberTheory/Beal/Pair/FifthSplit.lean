@@ -19,7 +19,6 @@ point (this is for `u = 2`), or `x*y` must vanish (`d = u = 0`), or
 See `FifthBase.lean` for background and interface.
 -/
 
-set_option autoImplicit false
 namespace OAI.NumberTheory.Beal.Pair.Fifth
 
 private def target {R : Type*} [CommRing R] (d u : ℕ) (x y b : R) : R :=

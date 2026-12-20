@@ -15,7 +15,6 @@ At n=0 the definitions give the trivial roots and characters.
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Transcendence
 

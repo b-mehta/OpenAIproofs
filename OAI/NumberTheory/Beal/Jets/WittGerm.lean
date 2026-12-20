@@ -14,7 +14,6 @@ ring families (the stage ring varies).
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Jets
 open OAI.NumberTheory.ABC.Witt Filter

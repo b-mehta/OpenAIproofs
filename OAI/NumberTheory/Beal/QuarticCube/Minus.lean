@@ -9,7 +9,6 @@ import OAI.NumberTheory.Beal.QuarticCube.Progression
 import Mathlib.NumberTheory.FLT.Three
 import OAI.NumberTheory.Beal.QuarticCube.Common
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.QuarticCube
 

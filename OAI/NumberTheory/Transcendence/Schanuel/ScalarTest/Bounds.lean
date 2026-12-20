@@ -387,10 +387,8 @@ open ScalarTest
 theorem ScalarTest.Bounds.of_estimates [DigitScale.Facts] [DigitPhase.DecodingBounds] [MatrixAction.LocalBound] : ScalarTest.Bounds where
   fullTest_maxwell W s := W.seed_maxwell s
   fullTest_tight W s := W.fenced s
-  marker_le_fullTest W s := W.seed_above s
   fullTest_conj W s := W.day_conj s (broad_N _)
   fullTest_length W s := W.day_length s (broad_N _)
-  fullTest_sq W s := W.day_sq s (broad_N _)
   fullTest_inf W := W.day_inf (broad_N _)
   fullTest_band W s := W.seed_band s
   fullTest_edge W s := W.seed_edge s

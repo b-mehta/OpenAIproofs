@@ -7,7 +7,6 @@ public import OAI.NumberTheory.Beal.Cyclic.Cover
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Cyclic
 

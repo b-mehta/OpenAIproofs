@@ -26,7 +26,6 @@ public section
 noncomputable section
 
 namespace OAI.NumberTheory.Beal.Klein.Geo
-set_option autoImplicit false
 open scoped Classical
 
 open Phys Vec Mat
@@ -140,7 +139,6 @@ public section
 noncomputable section
 
 namespace OAI.NumberTheory.Beal.Klein.Geo
-set_option autoImplicit false
 open scoped Classical
 
 open IsLocalRing
@@ -291,7 +289,6 @@ public section
 noncomputable section
 
 namespace OAI.NumberTheory.Beal.Klein.Geo
-set_option autoImplicit false
 open scoped Classical
 
 lemma exists_val {p : ℕ} (hp : p.Prime) :
@@ -406,7 +403,6 @@ public section
 noncomputable section
 
 namespace OAI.NumberTheory.Beal.Klein.Geo
-set_option autoImplicit false
 open scoped Classical
 
 open Phys Vec Mat
@@ -592,7 +588,6 @@ public section
 noncomputable section
 
 namespace OAI.NumberTheory.Beal.Klein.Geo
-set_option autoImplicit false
 open scoped Classical
 
 open Phys Vec Mat
@@ -798,7 +793,6 @@ public section
 noncomputable section
 
 namespace OAI.NumberTheory.Beal.Klein.Geo
-set_option autoImplicit false
 open scoped Classical
 
 open Vec Mat

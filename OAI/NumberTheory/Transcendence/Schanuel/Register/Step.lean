@@ -246,11 +246,6 @@ lemma arrow_marker [Finite β] {g : Matrix β α (UltraGerm M.U ℂ)} (h : M.Sma
     Arrow g (marker M α) (marker M β) :=
   arrow_step_self M _ _ h
 
-lemma marker_split :
-    relabel (fun i => ComplexDigits.chart (M.N i) (M.N i) rfl α) (marker M α) =
-      pack (anchor _ _ 0) (anchor _ _ 1) :=
-  step_split M α (a := M.N) (b := M.N) (n := M.width) (fun _ => rfl)
-
 end
 
 /-! ### Box bounds -/

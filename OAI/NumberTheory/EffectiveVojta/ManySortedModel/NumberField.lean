@@ -46,7 +46,6 @@ class MeanLaws : Prop where
   mean_smul (r : M.R) (a : M.Cost K) : M.mean (r • a) = r * M.mean a
   mean_mono {a b : M.Cost K} : a ≤ b → M.mean a ≤ M.mean b
   mean_logAbs (x : M.ty K) : M.mean (M.logAbs x) = 0
-  mean_arch (r : M.R) : M.mean (M.arch K r) = r
   arch_spec (r : M.R) (v : M.Place K) :
     (v.IsInf → M.arch K r v = r) ∧ (¬ v.IsInf → M.arch K r v = 0)
   mask_spec (p : M.ty (K.place ⟶ₛ .prop))
@@ -56,8 +55,8 @@ class MeanLaws : Prop where
     (a v = 0 → M.onSupport a f v = 0) ∧ (a v ≠ 0 → M.onSupport a f v = f v)
   internal_cost_lt (a b : M.Cost K) : M.Internal fun v => a v < b v
 
-export MeanLaws (mean_add mean_smul mean_mono mean_logAbs mean_arch internal_cost_lt)
-attribute [simp] mean_add mean_smul mean_logAbs mean_arch
+export MeanLaws (mean_add mean_smul mean_mono mean_logAbs internal_cost_lt)
+attribute [simp] mean_add mean_smul mean_logAbs
 
 class ValueLaws : Prop where
   value_nonneg (v : M.Place K) (x) : 0 ≤ v.value x
@@ -68,7 +67,6 @@ class ValueLaws : Prop where
   logAbs_apply' (x : M.ty K) (v : M.Place K) : M.logAbs x v = M.log (v.value x)
 
 class PrimeLaws : Prop where
-  prime_eq_zero_iff (v : M.Place K) : v.prime = 0 ↔ v.IsInf
   two_le_prime (v : M.Place K) : ¬ v.IsInf → 2 ≤ v.prime
   logAbs_prime (v : M.Place K) : M.logAbs (M.ofNat v.prime) v = -v.logP
   value_ofNat (v : M.Place K) : v.IsInf → ∀ n, v.value (M.ofNat n) = M.ofNat n
@@ -77,7 +75,7 @@ class PrimeLaws : Prop where
     max (M.logAbs (M.ofNat n) v) (-M.logAbs (M.ofNat n) v) ≤ M.height (M.ofNat n : M.ty K)
 
 namespace Place
-export PrimeLaws (prime_eq_zero_iff two_le_prime logAbs_prime logAbs_ofNat_zero)
+export PrimeLaws (two_le_prime logAbs_prime logAbs_ofNat_zero)
 end Place
 
 class ChargeLaws : Prop where
@@ -100,7 +98,6 @@ class HeightLaws : Prop where
   degree_rat' : M.degree .rat = 1
   abs_logAbs_le' (v : M.Place K) (x) :
     max (M.logAbs x v) (-M.logAbs x v) ≤ M.ofNat (M.degree K) * M.height x
-  degree_pos : 0 < M.degree K
   ratHom_apply (q : M.Q) : M.ratHom K q = M.ofRat q
   mean_abs_logAbs' (x : M.ty K) :
     M.mean (M.logAbs x ⊔ -M.logAbs x) = 2 * M.height x
@@ -112,7 +109,7 @@ class HeightLaws : Prop where
   height_mul_le (x y : M.ty K) : M.height (x * y) ≤ M.height x + M.height y
   height_add_le (x y : M.ty K) : M.height (x + y) ≤ M.log 2 + (M.height x + M.height y)
 
-export HeightLaws (degree_pos ratHom_apply height_nonneg height_zero height_one height_neg
+export HeightLaws (ratHom_apply height_nonneg height_zero height_one height_neg
   height_inv height_mul_le height_add_le)
 attribute [simp] height_zero height_one height_neg height_inv
 

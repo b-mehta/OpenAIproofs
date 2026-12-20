@@ -389,15 +389,6 @@ class Laws : Prop where
     (g : I → S) (h : L.supp ⊆ Set.range g) :
     ∃ j, p (Raw.of L (∑ j, t j)).obj ≤ p (Raw.of L (t j)).obj + p.width g * bits J
 
-  wire {K S : Type} [Field K] (p : Price K S)
-    (a b : S) (X : Type) [Finite X] [Nonempty X] :
-    p (Raw.edge K a b X).obj = p.d a b * bits X
-
-  label {K S : Type} [Field K] (p : Price K S)
-    {I : Type} [Finite I] (g : I → S)
-    (X : Type) [Finite X] [Nonempty X] :
-    p (Raw.label K g X).obj = p.width g * bits X
-
   width_mono {K S : Type} [Field K] (p : Price K S)
     {I J : Type} [Finite I] [Finite J] (f : I → S) (g : J → S)
     (h : Set.range f ⊆ Set.range g) :

@@ -25,7 +25,6 @@ always be made locally from taps.
 public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.ProbeCalculus
 open OAI.NumberTheory.Beal.Cone Filter

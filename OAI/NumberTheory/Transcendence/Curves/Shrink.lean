@@ -480,7 +480,7 @@ variable [SmoothCurve k A] [Algebra k[X] A] [IsScalarTower k k[X] A]
 
 lemma open_etale (h : ∀ m : Ideal A, m.IsPrime → algebraMap k[X] A X ∈ m →
     Good k (algebraMap k[X] A X) m) :
-    ∃ L : Line k, L.d.eval 0 ≠ 0 ∧ L.d.eval 1 = 0 ∧ L.d.eval (-1) = 0 ∧
+    ∃ L : Line k, L.d.eval 0 ≠ 0 ∧
       Algebra.Etale k[X] (Localization.Away (algebraMap k[X] A L.d)) := by
   have : Algebra.FinitePresentation k[X] A :=
     Algebra.FinitePresentation.of_finiteType.mp inferInstance
@@ -499,8 +499,7 @@ lemma open_etale (h : ∀ m : Ideal A, m.IsPrime → algebraMap k[X] A X ∈ m �
   let d := p * (X ^ 2 - 1)
   have hd : d.eval 0 ≠ 0 := by simpa [d] using (show p.eval 0 ≠ 0 from hp)
   suffices he : Algebra.Etale k[X] (Localization.Away (algebraMap k[X] A d)) from
-    ⟨⟨d, fun e => hd (by rw [e, eval_zero])⟩, hd, by show d.eval _ = _; simp [d],
-      by show d.eval _ = _; simp [d], he⟩
+    ⟨⟨d, fun e => hd (by rw [e, eval_zero])⟩, hd, he⟩
   refine Algebra.basicOpen_subset_etaleLocus_iff_etale.mp fun q hq => ?_
   by_contra hn
   have hd' : d ∉ (PrimeSpectrum.comap (algebraMap k[X] A) q).asIdeal := hq
@@ -519,7 +518,7 @@ lemma projection [SmoothCurve k A] [CharZero k] (S : Finset (MaximalSpectrum A))
   have : IsScalarTower k k[X] A := .of_algebraMap_eq fun r => ((aeval z).commutes r).symm
   have : Module.Finite k[X] A := hfin
   have hz : algebraMap k[X] A X = z := aeval_X ..
-  obtain ⟨L, h0, h1, h2, het⟩ := open_etale (by simpa only [hz] using h)
+  obtain ⟨L, h0, het⟩ := open_etale (by simpa only [hz] using h)
     (k := k) (A := A)
   let B := L.R ⊗[k[X]] A
   let s := algebraMap k[X] A L.d
@@ -540,9 +539,7 @@ lemma projection [SmoothCurve k A] [CharZero k] (S : Finset (MaximalSpectrum A))
             tower := inferInstanceAs (IsScalarTower k A B)
             t_map := ?_
             away := inferInstanceAs (IsLocalization.Away s B)
-            good := h0
-            one := h1
-            neg_one := h2 }, hS⟩
+            good := h0 }, hS⟩
   rw [C.t_eq]
   change algebraMap A B z = algebraMap k[X] B X
   exact (congrArg _ hz.symm).trans (IsScalarTower.algebraMap_apply k[X] A B X).symm

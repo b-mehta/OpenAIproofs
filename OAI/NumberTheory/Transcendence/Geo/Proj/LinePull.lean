@@ -65,16 +65,6 @@ theorem reg_lineMap {s : S.Raw} (hs : L.Reg s) :
     (φ.lineMap L).Reg (φ.rawMap s) :=
   fun x => φ.regAt_lineMap (hs (f x))
 
-@[simp]
-theorem topComp_lineMap :
-    (φ.topComp ψ).lineMap = φ.lineMap.comp ψ.lineMap := by
-  apply MonoidHom.ext
-  intro L
-  exact ext_frame fun x =>
-    let ⟨u, hu⟩ := L.exists_frame (g (f x))
-    ⟨Units.map (φ.topComp ψ).rawMap.toMonoidHom u,
-      (φ.topComp ψ).regAt_lineMap hu, φ.regAt_lineMap (ψ.regAt_lineMap hu)⟩
-
 /-- Pullback comparison map. On stalks it is the ring map, so identifies
 the target with base change of the source. -/
 def mapLine (L : LineBundle S) :

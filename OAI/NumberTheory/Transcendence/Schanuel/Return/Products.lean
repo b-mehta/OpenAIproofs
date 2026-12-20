@@ -36,12 +36,6 @@ variable {s : RotationTree ι GaussianGL → Prop}
 local notation "X" => Register B n (α ⊕ α)
 local notation "Y" => Register B n (β ⊕ β)
 
-theorem MetricFixed.reindex {x : X} (hx : MetricFixed s x) (e : α ≃ β) :
-    MetricFixed s (Register.reindex (e.sumCongr e) x) := by
-  intro p hp
-  rw [paint_reindex, Register.reindex, Register.reindex, sq_relabel (.addEquiv _)]
-  exact hx p hp
-
 theorem sq_braid (x x' : X) (y y' : Y) :
     sq (braid x y) (braid x' y') = sq x x' + sq y y' := by
   rw [braid_rel, braid_rel, sq_relabel (.addEquiv _), sq_pack]

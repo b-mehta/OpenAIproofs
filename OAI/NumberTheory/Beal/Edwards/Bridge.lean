@@ -19,7 +19,6 @@ When it is very small, D6 is effective with the fifth power as short and
 fourth as long.
 -/
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Edwards
 

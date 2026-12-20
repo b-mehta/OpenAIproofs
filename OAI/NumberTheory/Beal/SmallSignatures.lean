@@ -9,7 +9,6 @@ public import OAI.NumberTheory.Beal.PrimitiveSum
 
 /-! # The first three signatures -/
 
-set_option autoImplicit false
 namespace OAI.NumberTheory.Beal
 
 private lemma nz {a n : ℕ} (h : 0 < a^n) (hn : n ≠ 0) : a ≠ 0 := by

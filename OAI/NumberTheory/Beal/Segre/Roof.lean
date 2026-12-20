@@ -6,7 +6,6 @@ public import OAI.NumberTheory.Beal.Profile.LogHaar
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Segre
 

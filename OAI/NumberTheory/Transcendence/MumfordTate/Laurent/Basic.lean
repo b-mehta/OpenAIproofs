@@ -319,7 +319,4 @@ lemma rescale_single (i : ℤ) (r : R) :
   ext; rw [coeff_rescale, coeff_single, coeff_single]
   split <;> simp [*]
 
-lemma HasOrder.rescale (hx : HasOrder x n) : HasOrder (rescale u x) n :=
-  RescaleAux.hasOrder_aux u hx
-
 end LaurentSeries

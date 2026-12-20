@@ -19,6 +19,8 @@ Also defines the other two arrows in our diagram.
 
 @[expose] public noncomputable section
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 namespace OAI.NumberTheory.Transcendence.Schanuel.Flags
 
 open Holonomy Specialization Matrix

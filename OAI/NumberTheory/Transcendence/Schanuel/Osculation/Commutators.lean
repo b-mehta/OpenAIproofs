@@ -61,7 +61,7 @@ lemma iterComm_perm {u w : List A} (h : u.Perm w) (T : Operator K n) : iterComm 
   induction h with
   | nil => rfl
   | cons => rw [iterComm_cons, iterComm_cons, ‹iterComm _ T = _›]
-  | swap => exact mulComm_comm _ _ _
+  | swap x y l => exact mulComm_comm y x (iterComm l T)
   | trans _ _ i j => exact i.trans j
 
 lemma iterComm_mulComm (u : List A) (a) (T : Operator K n) :

@@ -204,42 +204,5 @@ omit [CurveComponents] in
 abbrev FinEt.trivial (k A : Type) [Field k] [CommRing A] [Algebra k A] : FinEt k A where
   carrier := A
 
-/-- Over algebraically closed ground field, every natural transport
-on finite étale algebras comes from a profinite path.
-(In particular, it's automatically invertible.) -/
-theorem ProPath.exists_tr_of_natural [IsAlgClosed k] [SmoothCurve k A]
-    (f : (B : FinEt k A) → B.Fiber x → B.Fiber y)
-    (hn : ∀ (B D : FinEt k A) (g : D.carrier →ₐ[A] B.carrier) (u : B.Fiber x),
-      f D (u.comp g) = (f B u).comp g) :
-    ∃ p : ProPath x y, ∀ (B : FinEt k A) u, B.tr p u = f B u := by
-  have : CharZero k := ι.charZero
-  have hj (B : FinEt k A) (u : B.Fiber x) : Joined (B.point u) (B.point (f B u)) := by
-    obtain ⟨r, hr, h⟩ := CurveComponents.cut (B.point u)
-    have hu : IsUnit (u.toRingHom r) := isUnit_iff_ne_zero.mpr ((h _).mpr (.refl _))
-    let D : FinEt k A :=
-      { carrier := Localization.Away r
-        etale := Algebra.Etale.comp A B _
-        finite := .of_surjective (IsScalarTower.toAlgHom A B _).toLinearMap
-          (IsLocalization.Away.algebraMap_surjective_of_isIdempotentElem r hr) }
-    let i : B →ₐ[A] D := IsScalarTower.toAlgHom ..
-    let v : D.Fiber x := ⟨IsLocalization.Away.lift r hu,
-      fun a => by rw [← i.commutes]; exact (IsLocalization.Away.lift_eq ..).trans (u.commutes a)⟩
-    apply (h _).mp
-    rw [show u = v.comp i from Sol.ext fun a => (IsLocalization.Away.lift_eq r hu a).symm, hn]
-    exact ((IsLocalization.Away.algebraMap_isUnit r).map (f D v)).ne_zero
-  have hxy : Joined x y := by
-    let B := FinEt.trivial k A
-    let u : B.Fiber x := ⟨x.toRingHom, fun _ => rfl⟩
-    exact ⟨((hj B u).somePath.map (B.proj ι).continuous).cast
-      (B.proj_point u).symm (B.proj_point _).symm⟩
-  obtain ⟨p, hp⟩ := exists_for_rel hxy (fun B u v => f B u = v)
-    (by rintro B u _ rfl; exact hj B u)
-    (by
-      rintro B D u _ v _ rfl rfl
-      apply Sol.tensor_ext
-      · rw [← hn _ B, Sol.tensorLift_comp_left, Sol.tensorLift_comp_left]
-      · rw [← hn _ D, Sol.tensorLift_comp_right, Sol.tensorLift_comp_right])
-  exact ⟨p, fun B u => hp B u _ rfl⟩
-
 end Curves
 end OAI.NumberTheory.Transcendence

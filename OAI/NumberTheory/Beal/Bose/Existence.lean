@@ -10,7 +10,6 @@ public import OAI.NumberTheory.Beal.Cone.Sector
 public import OAI.NumberTheory.Beal.LocalModel
 public import OAI.NumberTheory.Beal.Profile.LogHaar
 
-set_option autoImplicit false
 
 public section
 namespace OAI.NumberTheory.Beal

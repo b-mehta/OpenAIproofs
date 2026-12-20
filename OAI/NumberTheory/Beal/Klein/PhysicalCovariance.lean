@@ -8,7 +8,6 @@ import Mathlib.Tactic.Ring
 public import OAI.NumberTheory.Beal.Klein.Definitions
 import OAI.NumberTheory.Beal.Klein.Linear
 
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.Beal.Klein

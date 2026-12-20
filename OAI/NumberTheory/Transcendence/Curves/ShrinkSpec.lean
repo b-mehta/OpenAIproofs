@@ -43,8 +43,6 @@ structure Projection (k A : Type) [Field k] [CommRing A] [Algebra k A] where
   t_map : algebraMap A B t = B.t
   away : IsLocalization.Away (aeval t L.d) B
   good : L.d.eval 0 ≠ 0
-  one : L.d.eval 1 = 0
-  neg_one : L.d.eval (-1) = 0
 
 attribute [instance] Projection.alg Projection.tower
 

@@ -221,7 +221,6 @@ section
 -- merged from OAI.NumberTheory.Beal.Pair.WheelProof
 
 @[expose] public section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Pair.Wheel
 
@@ -451,7 +450,6 @@ end
 end
 
 @[expose] public section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Pair.Ranges
 

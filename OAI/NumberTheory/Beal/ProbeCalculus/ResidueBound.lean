@@ -15,7 +15,6 @@ public import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.ProbeCalculus
 

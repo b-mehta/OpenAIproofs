@@ -27,7 +27,6 @@ of the three column lengths; Hadamard then does it.
 
 namespace OAI.NumberTheory.Beal.Klein.Box
 
-set_option autoImplicit false
 open Phys
 
 /-! Small check, on the list of boxes. -/
@@ -202,7 +201,6 @@ sieve goals and verification.
 
 noncomputable section
 namespace OAI.NumberTheory.Beal.Klein.Elimination
-set_option autoImplicit false
 
 open Phys
 

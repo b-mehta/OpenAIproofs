@@ -384,11 +384,6 @@ theorem rotorAct_precomp (g : GaussianGL) (f : β → α) (x : ComplexDigits n (
   let := Fintype.ofFinite β
   rw [rotorAct_eq, rotorAct_eq, spin_precomp]
 
-theorem rotorAct_reindex (g : GaussianGL) (e : α ≃ β) (x : ComplexDigits n (α ⊕ α)) :
-    ComplexDigits.reindex n (e.sumCongr e) (rotorAct n α g x) =
-      rotorAct n β g (ComplexDigits.reindex n (e.sumCongr e) x) :=
-  rotorAct_precomp g e.symm x
-
 namespace Twin
 
 /-- Slot shuffle for pairing twins: reorder
@@ -668,17 +663,6 @@ theorem RotationTree.applyObj_relabel {Γ : Type} {X Y : ι → Type}
       LimitState.relabel (fun i => (e i).toEquiv) (p.applyObj r x) :=
   (p.represents_apply s (x.represents.run e)).unique ((p.represents_apply r x.represents).run e)
     (funext fun i => p.applyStateSpace_run i _ _ (e i).toEquiv (h i) _)
-
-theorem paint_relabel {m : ι → ℕ} (e : ∀ i, ComplexDigits (n i) (α ⊕ α) ≃+ ComplexDigits (m i) (β ⊕ β))
-    (h : ∀ i g a, e i (rotorAct _ _ g a) = rotorAct _ _ g (e i a))
-    (x : Register B n (α ⊕ α)) :
-    paint p (LimitState.relabel (fun i => (e i).toEquiv) x) =
-      LimitState.relabel (fun i => (e i).toEquiv) (paint p x) :=
-  p.applyObj_relabel _ _ e h x
-
-theorem paint_reindex (e : α ≃ β) (x : Register B n (α ⊕ α)) :
-    paint p (Register.reindex (e.sumCongr e) x) = Register.reindex (e.sumCongr e) (paint p x) :=
-  paint_relabel _ _ (fun _ _ => rotorAct_reindex _ e) _
 
 /-- Pairing twin states horizontally (i.e. pairing then reshuffling).
 For products this will equal the pair of pairs. -/

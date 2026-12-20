@@ -38,21 +38,8 @@ def appLE (h : U ≤ Opens.comap f V) : S.Sec V →+* R.Sec U :=
 def app (V : Opens Y) : S.Sec V →+* R.Sec (Opens.comap f V) :=
   φ.appLE le_rfl
 
-/-- Composition, strictly over the composite continuous map. -/
-def topComp (ψ : Map (TopSite.map g) T S) : Map (TopSite.map (g.comp f)) T R where
-  stalk x := (φ x).comp (ψ (f x))
-  good := Sheets.map_pull_iff.mpr fun _ _ h ↦ φ.regAt (ψ.regAt h)
-
 end RingSh.Map
 
-namespace ModSh.Map
-
-variable (u : Map φ N M)
-
-lemma regAt {s : N.Raw} (h : N.RegAt (f x) s) : M.RegAt x (u.rawMap s) :=
-  u.good.regAt (h.pull f)
-
-end ModSh.Map
 
 namespace RingSh
 

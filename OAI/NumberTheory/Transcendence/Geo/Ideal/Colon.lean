@@ -37,10 +37,6 @@ lemma quotBy_mul_le : I.quotBy J * J ≤ I :=
 lemma le_quotBy : I ≤ I.quotBy J :=
   le_quotBy_iff.mpr mul_le_left
 
-lemma quotBy_mono {I' J' : Ideal R} (h : I ≤ I') (h' : J' ≤ J) :
-    I.quotBy J ≤ I'.quotBy J' :=
-  le_quotBy_iff.mpr ((mul_mono le_rfl h').trans (quotBy_mul_le.trans h))
-
 variable (I J K)
 
 lemma quotBy_top : I.quotBy ⊤ = I :=
@@ -97,11 +93,6 @@ lemma QCAt.quotBy {I J : IdealFamily X} (h : QCAt x I) (h' : FGAt x J) :
   obtain ⟨U,hx,A,hA⟩ := h
   obtain ⟨V,hv,hv',B,hB,hr⟩ := h'.exists_affine_nhds (U.isOpen.eventually_mem hx)
   exact ⟨V,hv,_,(hA.res (homOfLE (fun y ↦ hv' y))).quotBy V.2 hr hB⟩
-
-lemma FGAt.quotBy {I J : IdealFamily X} [IsLocallyNoetherian X]
-    (h : FGAt x I) (h' : FGAt x J) :
-    FGAt x (fun y ↦ (I y).quotBy (J y)) :=
-  (h.qcAt.quotBy h').fgAt
 
 /-- Ideal quotient (in quasi-coherent ideals); agrees stalkwise when the denominator is FG. -/
 def quotBy (I J : X.IdealSheafData) : X.IdealSheafData :=

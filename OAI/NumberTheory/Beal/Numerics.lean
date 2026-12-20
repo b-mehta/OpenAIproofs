@@ -8,7 +8,6 @@ public meta import OAI.NumberTheory.Beal.Numerics.Exp
 -/
 
 public meta section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Numerics
 

@@ -26,7 +26,6 @@ noncomputable section
 namespace OAI.NumberTheory.Beal.ProbeCalculus.Internal
 open OAI.NumberTheory.Beal.Cone Filter
 open scoped Classical
-set_option autoImplicit false
 
 variable {ι : Type} {u : Ultrafilter ι} {L : Series u} {W : World L}
 variable {X Y Z : ι → Type}
@@ -189,7 +188,6 @@ noncomputable section
 namespace OAI.NumberTheory.Beal.ProbeCalculus.Internal
 open OAI.NumberTheory.Beal.Cone Filter
 open scoped Classical
-set_option autoImplicit false
 
 variable {ι : Type} {u : Ultrafilter ι} {L : Series u} {W : World L}
 variable {X Y Z : ι → Type}
@@ -283,7 +281,6 @@ noncomputable section
 namespace OAI.NumberTheory.Beal.ProbeCalculus.Internal
 open OAI.NumberTheory.Beal.Cone Filter
 open scoped Classical
-set_option autoImplicit false
 
 variable {ι : Type} {u : Ultrafilter ι} {L : Series u} {W : World L}
 variable {X Y Z : ι → Type}
@@ -413,7 +410,6 @@ noncomputable section
 namespace OAI.NumberTheory.Beal.ProbeCalculus.Internal
 open OAI.NumberTheory.Beal.Cone Filter
 open scoped Classical
-set_option autoImplicit false
 
 variable {ι : Type} {u : Ultrafilter ι} {L : Series u} {W : World L}
 variable {X Y Z : ι → Type}

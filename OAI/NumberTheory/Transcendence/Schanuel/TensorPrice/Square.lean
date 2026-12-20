@@ -352,8 +352,6 @@ public theorem of_estimates [Arith.TransferLaws] [RobustPrice] [PriceGeometry] :
   lift := extend_field
   profile := profile
   summation p := p.summation
-  wire p a b _ := p.edge a b
-  label p := fun g _ => p.label g
   width_mono p := fun _ _ => p.width_mono
   d_width p := p.d_width
   width_star p := p.width_star

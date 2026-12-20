@@ -140,7 +140,7 @@ theorem fixed_wire {W : Env ι} {X : ThermalReg W.thermalScale} {g : X ⇝ X}
     {z : ι → ℝ} (hz : W.Mild (fun i => |z i| / W.eps i)) :
     g.act (Rep.wire W X z hz).lat = (Rep.wire W X z hz).lat := by
   apply fixed hu
-  exact Rep.wire_contraction X X (M := g.mat) hz (Pace.fits_of_eq rfl)
+  exact Rep.wire_contraction X X (M := g.mat) hz (by exact Pace.fits_of_eq rfl)
     (.of_forall fun i => unitary_bound (A := X i) (G := g.mat i) (hu i))
 
 theorem fixed_endpoint {s : Season ι} {m : Model s} {X Y : ThermalReg s.thermalScale}
@@ -369,7 +369,7 @@ lemma ghz_ctrl (ok : m.OK)
   have corner : P a d := by
     unfold P
     rw [pack_shape r hX hY ad]
-    exact run_shape (Y := X ◇ Y) r e (hX.pair hY) ad
+    exact (run_shape (Y := X ◇ Y) r e (hX.pair hY) ad :)
   have edge : P a c := by
     obtain ⟨p, rfl⟩ := exists_ray ac hc
     simpa only [ray_self] using interpolate r _ hY p (diag le_rfl ad) corner

@@ -19,7 +19,6 @@ After reduction the first-vector constraints become constraints at some
 primitive vector `t`.
 -/
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Mordell
 

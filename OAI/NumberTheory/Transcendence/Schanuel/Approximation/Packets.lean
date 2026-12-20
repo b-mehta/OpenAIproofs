@@ -7,6 +7,8 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.NumberTheory.Transcendental.Liouville.LiouvilleNumber
 import Mathlib.RingTheory.Localization.Integral
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 /-! # Single-scale packets from sheets
 
 Given a counterexample, invoke sheets (on the coordinates), stations

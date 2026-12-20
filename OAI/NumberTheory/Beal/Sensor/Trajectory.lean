@@ -23,7 +23,6 @@ section
 @[expose] public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Sensor
 
@@ -172,7 +171,6 @@ parametrized along a trajectory over `T → ∞`.
 @[expose] public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Sensor
 
@@ -239,14 +237,14 @@ theorem eventually_curve (γ : Fin (N+1) → ℝ) :
       have : (j.val : ℝ) < z.off := (Nat.cast_lt.mpr j.isLt).trans_le z.large
       exact z.eventually_nonneg (sub_pos.mpr this) _
   filter_upwards [eventually_gt_atTop 0, hl,
-    eventually_all.mpr (fun j => z.eventually_nonneg (rate_pos z.B j.val) (γ j))]
+    eventually_all.mpr (fun j => (z.eventually_nonneg (rate_pos z.B j.val) (γ j) :))]
     with T h hl hs
   exact ⟨mul_pos (mul_pos z.pos (pow_pos h _)) z.B.pos, hl, hs⟩
 
 theorem eventually_port {d : ℝ} (hd : z.off ≤ d) (σ : Fin N → ℝ) :
     ∀ᶠ T in atTop, (z.port d σ T).Valid := by
   filter_upwards [eventually_ge_atTop 0,
-    eventually_all.mpr (fun j => z.eventually_nonneg (rate_pos z.B j.val) (σ j))]
+    eventually_all.mpr (fun j => (z.eventually_nonneg (rate_pos z.B j.val) (σ j) :))]
     with T h hs
   refine ⟨fun j => ?_, hs⟩
   exact mul_nonneg (sub_nonneg.mpr ((Nat.cast_le.mpr j.isLt.le).trans (z.large.trans hd)))

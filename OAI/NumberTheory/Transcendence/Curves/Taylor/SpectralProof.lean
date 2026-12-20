@@ -81,7 +81,7 @@ private theorem coeff_le_complex {x : A} (hx : x ∈ A.reg) (p : A.Fiber ι c) (
 
 private theorem disk_complex [CharZero k] :
     A.DiskBounds ι c R R (R / 4) (fun n => 2 * (n+1 : ℝ)) := by
-  refine ⟨fun _ => cauchy_complex hR hd, coeff_le_complex hR hd, ?_⟩
+  refine ⟨fun _ => cauchy_complex hR hd, ?_⟩
   intro n x hx M hM hj
   let S := A.spectralAt ι c (R/4) x
   have hS : 0 ≤ S := spectralAt_nonneg ..
@@ -126,7 +126,6 @@ omit hR hd
 public theorem SpectralKit.assemblyStep : SpectralKit where
   complex := spectralBounds_complex
   finite := spectralBounds_ultra
-  gauss := gauss_iff
   diskComplex _ _ _ _ hr h := disk_complex hr h
   diskFinite := ultraDiskBounds
 

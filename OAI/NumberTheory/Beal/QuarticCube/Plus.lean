@@ -19,7 +19,6 @@ have b²−3a² positive). Write b=−3c. Then c(a²−3c²)=(y/3)² and again b
 factors are positive squares. Apply descent.
 -/
 
-set_option autoImplicit false
 namespace OAI.NumberTheory.Beal.QuarticCube
 
 private lemma extract {a b x : ℤ} (hx : x ≠ 0)

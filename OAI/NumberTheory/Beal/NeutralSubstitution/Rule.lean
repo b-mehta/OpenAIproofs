@@ -17,7 +17,6 @@ public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.NeutralSubstitution
 

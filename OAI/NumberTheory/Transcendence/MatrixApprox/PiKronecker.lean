@@ -28,19 +28,10 @@ variable [CommMonoid R]
 theorem piKVec_apply (v : ∀ i, μ i → R) (x : ∀ i, μ i) :
     piKVec v x = ∏ i, v i (x i) := rfl
 
-theorem piKVec_smul (c : ι → R) (v : ∀ i, μ i → R) :
-    piKVec (fun i => c i • v i) = (∏ i, c i) • piKVec v := by
-  funext
-  exact Finset.prod_mul_distrib
-
 theorem piKronecker_smul (c : ι → R) (A : ∀ i, Matrix (μ i) (ν i) R) :
     piKronecker (fun i => c i • A i) = (∏ i, c i) • piKronecker A := by
   ext
   exact Finset.prod_mul_distrib
-
-theorem piKVec_smul_const (c : R) (v : ∀ i, μ i → R) :
-    piKVec (fun i => c • v i) = (c ^ Fintype.card ι) • piKVec v := by
-  rw [piKVec_smul, Finset.prod_const, Finset.card_univ]
 
 theorem piKronecker_smul_const (c : R) (A : ∀ i, Matrix (μ i) (ν i) R) :
     piKronecker (fun i => c • A i) = (c ^ Fintype.card ι) • piKronecker A := by

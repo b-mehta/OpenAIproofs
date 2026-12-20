@@ -735,14 +735,6 @@ theorem exists_coord (h : I.IsBlowup p) (y : Y)
   obtain ⟨i,hi,w,e,hw,-⟩ := bc h y hf hc hI
   exact ⟨i,hi,w,e,hw,exceptional_of_blowCoords y hI hi e⟩
 
-theorem exists_chart (h : I.IsBlowup p) (y : Y)
-    (hf : FGAt (p y) I.stalk) {z : ι → X.Os (p y)} (hc : f.Chart (p y) z)
-    (hI : I.stalk (p y) = Ideal.span (Set.range fun j : C ↦ z j.val)) :
-    ∃ i ∈ C, ∃ w, blowCoords C i w = p.mapOs y ∘ z ∧ (p ≫ f).Chart y w ∧
-      (I.comap p).stalk y = Ideal.span {w i} := by
-  obtain ⟨i,hi,w,e,-,hw⟩ := bc h y hf hc.coord hI
-  exact ⟨i,hi,w,e,hw hc,exceptional_of_blowCoords y hI hi e⟩
-
 lemma exists_open (h : I.IsBlowup p) {y : Y} (hy : p y ∉ I.support) :
     ∃ V : Y.Opens, y ∈ V ∧ IsOpenImmersion (V.ι ≫ p) := by
   let U : X.Opens := ⟨I.support.carrierᶜ, I.support.isClosed.isOpen_compl⟩

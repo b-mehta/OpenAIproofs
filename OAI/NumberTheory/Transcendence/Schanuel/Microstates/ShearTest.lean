@@ -103,16 +103,4 @@ theorem tests_cold : d.Tests (d.cold (Line n)) 0 := by
 
 end Microstates
 
-theorem DigitScale.tested_cold {ι : Type} (M : DigitScale ι) :
-    M.Tested fun i => (M.microstates i).cold _ := by
-  intro J _ _ g _
-  refine Eq.trans ?_ M.eval_zero
-  apply congrArg
-  funext i
-  dsimp
-  have h := (M.microstates i).cold_disp (n := M.N i) (g i)
-  dsimp only at h
-  erw [h]
-  simp
-
 end OAI.NumberTheory.Transcendence.Schanuel

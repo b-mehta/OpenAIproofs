@@ -314,7 +314,6 @@ end
 structure Setup {Z : Type} [DecidableEq Z] (H K : ℝ)
     (p q : Point A Z) (band : Band Z) (a b : ℝ) : Prop where
   height : 4 ≤ H
-  depth : H+2 ≤ K
   xCore : Core L (H+1) p.z
   yCore : Core L (H+1) q.z
   one : 1 ∈ band
@@ -348,7 +347,7 @@ lemma geometry {Q : ℂ} {p q : EndpointFamily A V} {test : Bool → Mask V → 
   obtain ⟨a, ha⟩ := ex _ _ K hp hp (le_max_of_le_right (le_max_left ..))
   obtain ⟨b, h⟩ := ey _ _ K hp hq (le_max_of_le_right (le_max_right ..))
   refine ⟨a, b, ?_, ha, h⟩
-  exact ⟨ports.height, le_max_left ..,
+  exact ⟨ports.height,
     near_core ports.height ports.coreX nx', near_core ports.height ports.coreY ny',
     hb.1, (band_le hp.range_eq hp.range_eq).trans hb.2.1,
     (band_le hp.range_eq hq.range_eq).trans hb.2.2, ha.1, h.1⟩

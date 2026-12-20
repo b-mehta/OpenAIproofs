@@ -313,9 +313,6 @@ lemma Relevant.grade (hx : Relevant c x) (ha : Samples x a) (e : Chart X Q K) :
 def boundary (c : Calibration R L) : PP R (L.Tests J) Prod.fst where
   Related _ a := ∃ x, Relevant c x ∧ Samples x a
   anchor X t := ⟨_, relevant_anchor c X t, fun _ _ => StateFamily.represents_anchor _ _ _⟩
-  shift := by
-    rintro X a ⟨x, hx, ha⟩ s
-    exact ⟨_, (relevant_raise s).2 hx, samples_raise ha s⟩
   pack := by
     rintro X Y a b ⟨x, hx, ha⟩ ⟨y, hy, hb⟩
     exact ⟨_, hx.pack hy, fun j p => (ha j p).pack (hb j p)⟩

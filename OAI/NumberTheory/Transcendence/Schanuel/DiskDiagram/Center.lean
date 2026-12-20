@@ -242,19 +242,6 @@ inductive Rel (c : Calibration R L) : (X : Wire R) → X.States id → Prop
 
 variable {x : X.States id} {y : Y.States id}
 
-lemma Rel.shift (hx : Rel c X x) (s : ℝ) :
-    Rel c X (fun j => LimitState.shift (x j) s) := by
-  induction hx with
-  | seed h =>
-    obtain ⟨d, hd, h⟩ := h
-    exact .seed ⟨_, hd.shift s, fun j => (h j).shift s⟩
-  | quotient e _ ih =>
-    simp only [Chart.q, ← LimitState.gradeQuotient_shift e.tile]
-    exact .quotient e ih
-  | kernel e _ ih =>
-    simp only [Chart.k, ← LimitState.gradeKernel_shift e.tile]
-    exact .kernel e ih
-
 abbrev pair (x : X.States id) (y : Y.States id) : (X.prod Y).States id :=
   fun j => LimitState.pack (x j) (y j)
 
@@ -340,7 +327,6 @@ lemma Rel.matched (hx : Rel c X x) : Matched x := by
 def center (c : Calibration R L) : Center R where
   Related := Rel c
   anchor X t := .seed ⟨_, test_anchor c X t, fun _ => StateFamily.represents_anchor ..⟩
-  shift := Rel.shift
   pack hx hy := hx.pack hy
   gradeQuotient hx _ _ e := .quotient e hx
   gradeKernel hx _ _ e := .kernel e hx

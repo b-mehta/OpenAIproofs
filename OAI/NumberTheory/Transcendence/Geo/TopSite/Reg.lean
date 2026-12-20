@@ -156,10 +156,6 @@ theorem map_of_regAt (h : ∀ x s, a.RegAt x s → b.RegAt x (fun y => f y (s y)
   rw [← he']
   exact RegOn.good fun y hy => h y s' (hs' hy)
 
-theorem map_iff_regAt :
-    a.Map b f ↔ ∀ x s, a.RegAt x s → b.RegAt x (fun y => f y (s y)) :=
-  ⟨fun hf _ _ => hf.regAt, map_of_regAt⟩
-
 theorem eq_of_regAt {a' : TopSheets A}
     (h : ∀ x s, a.RegAt x s ↔ a'.RegAt x s) : a = a' := by
   have h1 : a.Map a' (fun _ x => x) := map_of_regAt fun x s => (h x s).mp

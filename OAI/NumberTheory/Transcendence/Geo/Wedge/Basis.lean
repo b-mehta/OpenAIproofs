@@ -46,10 +46,6 @@ def volume (b : Basis (Fin n) R M) : Wedge R n M ≃ₗ[R] R :=
     (LinearMap.ext_ring (by simp [Basis.det_self]))
     (ext_top b (by simp [Basis.det_self]))
 
-@[simp] lemma volume_wedge (b : Basis (Fin n) R M) (v : Fin n → M) :
-    volume b (wedge R n v) = b.det v :=
-  lift_wedge ..
-
 lemma volume_smul (b : Basis (Fin n) R M) (x : Wedge R n M) :
     volume b x • wedge R n b = x :=
   (volume b).symm_apply_apply x

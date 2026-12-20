@@ -90,8 +90,6 @@ variable {ι J : Type} [Fintype ι] [DecidableEq ι] [Fintype J] [DecidableEq J]
 
 /-- Multiplicity choices furnishing the gap for all measurements at η. -/
 structure Gap (P : ApproxData J y z U) (η : ℝ) (d m : ℕ) : Prop where
-  pos : 0 < d
-  le : d ≤ m
   length_lt {D : Type} {B : ScaledFamily D} (t : Focus P B.U) {k s : LogScale B.U} {N R b : ℕ}
     (F : Measurement B k s N R η)
     (hfit : t.Fits k s) (hm : m ≤ N) (hd : b + d ≤ N)
@@ -105,7 +103,7 @@ structure Gap (P : ApproxData J y z U) (η : ℝ) (d m : ℕ) : Prop where
 lemma Certificates.gap (h : Certificates) (P : ApproxData J y z U) {η : ℝ} (pos : 0 < η) :
     ∃ d m, Gap P η d m := by
   obtain ⟨d, m, hd, hm, get⟩ := h _ _ P η pos
-  refine ⟨d, m, hd, hm, ?_⟩
+  refine ⟨d, m, ⟨?_⟩⟩
   intro D B t k s N R b F hfit mn bd X hx hp
   apply Certificate.length_lt F _ pos.le mn hx
   rw [← momentMap_germ, matrixGerm_const, map_evalColumn]

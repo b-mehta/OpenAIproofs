@@ -4,7 +4,7 @@ public import OAI.NumberTheory.Vojta.Geometry.ArithmeticJacobian.FunctionField
 public import OAI.NumberTheory.Vojta.Geometry.LineBundle.Positivity
 public import OAI.NumberTheory.Vojta.Geometry.Logarithmic.CanonicalBundle
 import Mathlib.Algebra.Algebra.Hom.Rat
-import OAI.NumberTheory.Vojta.Geometry.Exceptional.ResolutionIndependence
+import OAI.NumberTheory.Vojta.Geometry.Birational.Existence
 import OAI.NumberTheory.Vojta.Geometry.LineBundle.RationalFunctions
 import OAI.NumberTheory.Vojta.Geometry.Birational.ResolutionCriteria
 import OAI.NumberTheory.Vojta.Geometry.Scheme.FunctionFieldExtension
@@ -113,18 +113,15 @@ public lemma resolve [Smooth π] (nc : NC π D) (hx : x.support = genericPoint X
       ∃ (_ : CharZero Y.Fn) (_ : Algebra.EssFiniteType ℚ Y.Fn)
         (L : Y.Line) (_ : Atlas L (f ⁻¹' D)) (s : Y.Raw),
         (L / f.lineMap (logCanonical π D)).Reg s ∧ y.eval s ≠ 0 := by
-  obtain ⟨Y, f, _, _, hf, snc⟩ := exists_resolves π nc.isClosed
-    (Set.nonempty_compl.mp nc.dense_compl.nonempty)
+  obtain ⟨Y, f, _, _, hf, snc⟩ := exists_snc π nc
   have := snc.smooth
-  have := IsProjective.isProper (f ≫ π)
   have := IsProper.of_comp f π
   obtain ⟨y, hy, he, hr⟩ := lift_birat hx hf
   refine ⟨Y, inferInstance, f, inferInstance, y, hy, he, hr, ?_⟩
   let := (f ≫ π).spFn.toAlgebra
   have h0 : CharZero Y.Fn := charZero_of_injective_ringHom (f ≫ π).spFn.injective
   have := (f ≫ π).essFiniteType_spFn
-  obtain ⟨s, hs, hs'⟩ := eff_iff_atGen.mp
-    ((canonicalSpec.discrepancy_effExceptional f nc snc).eff hf)
+  obtain ⟨s, hs, hs'⟩ := eff_iff_atGen.mp (nc.eff_discrepancy snc hf)
   obtain ⟨T⟩ := atlas snc
   refine ⟨h0, Algebra.EssFiniteType.comp ℚ k Y.Fn, _, T, s, hs, ?_⟩
   rw [← eval_atGen hy s]

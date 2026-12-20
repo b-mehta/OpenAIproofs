@@ -15,7 +15,6 @@ explicit polar and transformation formulas.
 
 @[expose] public section
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Edwards
 noncomputable section

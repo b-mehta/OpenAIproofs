@@ -6,7 +6,6 @@ import Mathlib.RingTheory.Frobenius
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 open NumberField OAI.NumberTheory.Transcendence.Arith
 

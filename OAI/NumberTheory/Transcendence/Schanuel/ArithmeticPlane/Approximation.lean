@@ -50,8 +50,6 @@ structure ApproxData {ι : Type} [Fintype ι] (J : Type) [Fintype J]
   W : ℕ → Matrix (Option ι) J ℤ
   pivot : J → Option ι
 
-  pivot_injective : Function.Injective pivot
-  pivot_none : none ∈ Set.range pivot
   diag (n j) : W n (pivot j) j = p n
   offdiag (n) {i j} : i ≠ j → W n (pivot i) j = 0
   p_small (c : ℝ) : 0 < c → ∀ᶠ n in U, (p n : ℝ) ≤ (k n : ℝ)^c

@@ -3,6 +3,8 @@ module
 public import OAI.NumberTheory.Transcendence.Schanuel.Osculation.PathTests
 import Mathlib.Algebra.Category.Grp.Injective
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 /-!
 # Integer relations among path tests
 

@@ -28,13 +28,6 @@ structure Generates (M : ModSh R) (a : Sheets A) (g : ∀ p, A p → M p) : Prop
 
 namespace Generates
 
-lemma of_surjective (hg : a.Map M.sheets g) (hs : ∀ p, Function.Surjective (g p)) :
-    Generates M a g :=
-  ⟨hg, fun p ↦ by rw [Set.range_eq_univ.mpr (hs p), Submodule.span_univ]⟩
-
-lemma self (M : ModSh R) : Generates M M.sheets (fun _ x ↦ x) :=
-  of_surjective (.id _) (fun _ ↦ Function.surjective_id)
-
 lemma pull {Y : Site} (hg : Generates M a g) (f : Geom Y X) :
     Generates (f.pullMod M) (f.pullSheets a) (fun q ↦ g (f q)) :=
   ⟨f.pull_map hg.good, fun _ ↦ hg.span _⟩
@@ -55,27 +48,6 @@ lemma map_pull_iff (hg : Generates M a g) {Y : Site} {S : RingSh Y} {f : Geom Y 
     (f.pullSheets M.sheets).Map N.sheets (fun p ↦ u p) ↔
       (f.pullSheets a).Map N.sheets (fun p x ↦ u p (g (f p) x)) :=
   (hg.pull f).map_sl_iff N σ.toHom u
-
-variable {N : ModSh R} {B : X.pt → Type*} {b : Sheets B} {k : ∀ p, B p → N p}
-
-lemma tensor (hg : Generates M a g) (hk : Generates N b k) :
-    Generates (M.tensor N) (a.prod b)
-      (fun p x ↦ g p x.1 ⊗ₜ[R p] k p x.2) where
-  good _ _ h := map₂_tmul M N (hg.good h.1) (hk.good h.2)
-  span p := by
-    have e := Submodule.map₂_span_span (R p) (TensorProduct.mk (R p) (M p) (N p))
-      (Set.range (g p)) (Set.range (k p))
-    rw [Set.image2_range, hg.span, hk.span, TensorProduct.map₂_mk_top_top_eq_top] at e
-    exact e.symm
-
-lemma map₂_iff (hg : Generates M a g) (hk : Generates N b k)
-    (P : ModSh R) (u : ∀ p, M p →ₗ[R p] N p →ₗ[R p] P p) :
-    M.sheets.Map₂ N.sheets P.sheets (fun p x y ↦ u p x y) ↔
-      a.Map₂ b P.sheets (fun p x y ↦ u p (g p x) (k p y)) := by
-  have e := (hg.tensor hk).map_iff P (fun p ↦ TensorProduct.lift (u p))
-  rw [tensor_map_iff] at e
-  simp only [TensorProduct.lift.tmul] at e
-  exact e.trans ⟨Sheets.Map.curry, Sheets.Map₂.uncurry⟩
 
 end Generates
 

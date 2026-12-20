@@ -818,11 +818,6 @@ lemma isIntegral_of_smooth [ConnectedSpace X] : IsIntegral X :=
   have := LocallyOfFiniteType.isLocallyNoetherian f
   isIntegral_of_domain f.isDomain_os
 
-lemma isClopen_component_of_smooth {s : Set X} (hs : s ∈ irreducibleComponents X) :
-    IsClopen s :=
-  have := LocallyOfFiniteType.isLocallyNoetherian f
-  isClopen_component f.isDomain_os hs
-
 lemma rdim_eq_dim [PreconnectedSpace X] (x : X) :
     (f.rdim x : WithBot ℕ∞) = topologicalKrullDim X :=
   have : ConnectedSpace X := ⟨⟨x⟩⟩

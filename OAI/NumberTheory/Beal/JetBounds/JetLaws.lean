@@ -23,7 +23,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Price
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal
 open NumberField OAI.NumberTheory.Transcendence.Arith ProbeCalculus Cone Filter Profile

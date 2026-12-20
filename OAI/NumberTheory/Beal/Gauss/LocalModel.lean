@@ -298,7 +298,6 @@ end
 Links empirical product formula prices to zoom laboratories.
 -/
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section

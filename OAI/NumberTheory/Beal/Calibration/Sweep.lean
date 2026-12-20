@@ -12,7 +12,6 @@ public import OAI.NumberTheory.Beal.Rate
 public import OAI.NumberTheory.Beal.WindowPrice.TestPrice
 
 public section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Calibration
 open Filter

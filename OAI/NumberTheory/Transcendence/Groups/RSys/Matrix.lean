@@ -42,12 +42,6 @@ section linear
 variable {m n R S : Type*} [CommRing R] [CommRing S]
 variable [DecidableEq m] [Fintype m] [DecidableEq n] [Fintype n]
 
-/-- Kronecker product of invertible matrices. -/
-def glTens : GL m R × GL n R →* GL (m × n) R where
-  toFun x := x.1.kronecker x.2
-  map_one' := Units.ext one_kronecker_one
-  map_mul' x y := Units.ext (mul_kronecker_mul x.1.val y.1.val x.2.val y.2.val)
-
 /-- Contragredient. -/
 def glDual : GL n R →* GL n R :=
   MonoidHom.toHomUnits

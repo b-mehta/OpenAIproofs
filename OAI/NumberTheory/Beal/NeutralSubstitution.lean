@@ -23,7 +23,6 @@ public import OAI.NumberTheory.Transcendence.Arith.Place.Value
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.NeutralSubstitution
 

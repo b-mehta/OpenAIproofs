@@ -11,7 +11,6 @@ Cf. also `OAI.NumberTheory.Beal.NeutralSubstitution.LocalBoxes` for analogous ga
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Weighted
 open Function OAI.NumberTheory.Transcendence.Arith

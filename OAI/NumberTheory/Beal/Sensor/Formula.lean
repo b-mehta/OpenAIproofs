@@ -29,7 +29,6 @@ section
 @[expose] public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.WindowPrice.Mux
 
@@ -73,7 +72,6 @@ section
 @[expose] public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.WindowPrice.TapList
 
@@ -108,7 +106,6 @@ section
 @[expose] public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.WindowPrice.Mux
 
@@ -145,7 +142,6 @@ end
 @[expose] public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.WindowPrice
 

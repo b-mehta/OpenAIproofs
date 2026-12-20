@@ -372,8 +372,6 @@ instance : Wires (CoreState X) where
 @[simp] theorem val_pack (x : CoreState X A) (y : CoreState X B) :
     (x ⊠ y).val = x.val ⊠ y.val := rfl
 
-@[simp] theorem val_vac : (vac (X := CoreState X)).val = vac := rfl
-
 theorem balanced_val (x y : CoreState X A) : Balanced x.val y.val :=
   x.balanced.symm.trans y.balanced
 
@@ -383,9 +381,6 @@ instance : IsometricGates (CoreState X) where
 
 instance : Nice (CoreState X) where
   sq_pack x y x' y' := (balanced_val x y).sq_pack_left x'.val y'.val
-
-theorem origin_unit : origin X unitR = vac :=
-  val_injective Anchor.base_unit
 
 theorem origin_pair (A B : R) : origin X (A ◇ B) = origin X A ⊠ origin X B :=
   val_injective (Anchor.base_pair A B)

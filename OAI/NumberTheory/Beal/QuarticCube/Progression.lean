@@ -15,7 +15,6 @@ t is a cube, and ωx+ω²y = (u+v√−3)³. Hence −t = u(u+3v)(u−3v),
 the three factors forming a smaller progression of cubes.
 -/
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.QuarticCube.AP
 

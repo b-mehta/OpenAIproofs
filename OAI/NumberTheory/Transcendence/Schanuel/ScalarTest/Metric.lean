@@ -32,15 +32,6 @@ include hL
 
 local notation "qid" => qIso_bitsChart M Unit (Eq.refl (L + M.N))
 
-omit [DigitScale.Facts] in
-theorem bandTest_sq : (W.bandTest s L).sq (anchor _ _ 0) = 1 := by
-  rw [bandTest, ← relabel_anchor (.addEquiv (fun i => (ComplexDigits.unit (L i)).symm)),
-    sq_relabel (.addEquiv _), ← (W.wick_represents s hL).sq_eq (StateFamily.represents_anchor ..)]
-  exact W.rawTest_sq s hL
-
-theorem day_sq : (W.day s L).sq boundary = 1 := by
-  rw [← sq_relabel qid, split_day, split_step, sq_pack, sq_self, add_zero, W.bandTest_sq s hL]
-
 theorem day_glint : (W.day s L).rep.sq (W.spark s L) = 0 := by
   rw [spark_eq_run, StateFamily.sq_comm]
   have h := ((W.wick_represents s hL).run (fun i => (ComplexDigits.unit (L i)).symm)).pack

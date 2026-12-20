@@ -13,7 +13,6 @@ import Mathlib.NumberTheory.FLT.Four
 import OAI.NumberTheory.Beal.Pair.SieveProof
 public import OAI.NumberTheory.Beal.PrimitiveSum
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Pair
 open Cyclic Ranges

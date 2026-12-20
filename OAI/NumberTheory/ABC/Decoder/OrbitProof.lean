@@ -214,7 +214,6 @@ public theorem orbitStatement : OrbitStatement := by
   intro p s _ _
   exact ⟨{
     point := NormalForm.point p
-    deg g := (NormalForm.hasDegree_translate p g).onSlot
     tri := NormalForm.tri p
     center := NormalForm.center p
     line := NormalForm.line p

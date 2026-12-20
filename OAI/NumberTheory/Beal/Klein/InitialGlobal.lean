@@ -14,7 +14,6 @@ public import OAI.NumberTheory.Beal.Klein.Params
 
 -/
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Klein.Initial
 open Phys

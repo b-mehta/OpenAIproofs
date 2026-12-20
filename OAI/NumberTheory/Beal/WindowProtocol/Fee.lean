@@ -10,7 +10,6 @@ public import OAI.NumberTheory.Beal.Sensor.Slots
 public import OAI.NumberTheory.Beal.WindowPrice.Test
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section

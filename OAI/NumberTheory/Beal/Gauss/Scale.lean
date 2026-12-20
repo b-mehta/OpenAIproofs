@@ -19,7 +19,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Price
 ## Scaling trials
 -/
 
-set_option autoImplicit false
 
 public section
 namespace OAI.NumberTheory.Beal.Gauss

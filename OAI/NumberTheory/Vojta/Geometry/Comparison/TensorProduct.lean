@@ -45,21 +45,6 @@ public theorem lineMeaning : LineMeaning where
       (R' := X.sheaf) L.toMod K.toMod
       (RingSh.Realization.modSheafifyAdj (X := TopSite X) X.sheaf)).symm⟩
   unitOpen _ _ hs _ := hs.mem_unitOpen
-  at_iff _ _ _ := ⟨LineBundle.RegAt.exists_regOn, by rintro ⟨U, hx, hr⟩; exact hr hx⟩
-  from_unit {X} L K u h := by
-    have h' := LineBundle.principal_mul_eq_iff.mpr h
-    let g := LineBundle.equivOfPrincipal (L := L) (K := K) u h'
-    refine ⟨X.modFunctor.mapIso g.toIso, fun x a =>
-      (X.modStalk_map g.toHom x a).trans
-        (LineBundle.equivOfPrincipal_apply (L := L) (K := K) u h' _ _)⟩
-  to_unit {X} L K e := by
-    let i : L.toMod ≅ K.toMod := X.modEquivalence.fullyFaithfulFunctor.preimageIso e
-    have eq : X.modFunctor.mapIso i = e := by ext : 1; simp [i]
-    rw [← eq]
-    obtain ⟨u, h, E⟩ := LineBundle.exists_unit_of_equiv (L := L) (K := K)
-      (ModSh.Equiv.ofBijective i.hom ((ModSh.isIso_iff_bijective _).mp i.isIso_hom))
-    exact ⟨u, LineBundle.principal_mul_eq_iff.mp h, fun x a =>
-      (X.modStalk_map i.hom x a).trans (E x _)⟩
   pullback f L := by
     let u := f.map𝒪.mapLine L
     have : IsIso u.schemePullArrow :=

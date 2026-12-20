@@ -46,7 +46,6 @@ individual inputs through other profiles, for comparison.
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.WindowPrice.Mux.Schedule.Run
 
@@ -197,7 +196,6 @@ end
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.WindowPrice.Mux.Schedule.Run
 

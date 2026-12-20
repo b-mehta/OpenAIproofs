@@ -7,7 +7,6 @@ import Mathlib.RingTheory.Ideal.Quotient.Basic
 import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
 public import OAI.NumberTheory.Beal.Eisenstein.Basic
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.TwoCubes
 

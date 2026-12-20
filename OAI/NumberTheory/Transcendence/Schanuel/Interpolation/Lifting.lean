@@ -38,8 +38,9 @@ theorem Horizontal.left {g : ℂ → Mat α} (hg : Horizontal deg g)
     Horizontal deg (fun z => B * g z) where
   hol := analyticOnNhd_const.mul hg.hol
   step z hz := by
-    erw [deriv_const_mul B ((hg.hol z hz).differentiableAt), Matrix.mul_inv_rev,
-      ← mul_assoc, mul_assoc (g z)⁻¹, (InversePair.of_isUnit hB).left, mul_one]
+    erw [deriv_const_mul B ((hg.hol z hz).differentiableAt)]
+    rw [Matrix.mul_inv_rev, ← mul_assoc, mul_assoc (g z)⁻¹ B⁻¹ B,
+      (InversePair.of_isUnit hB).left, mul_one]
     exact hg.step z hz
 
 theorem Horizontal.continuousOn {g : ℂ → Mat α} (hg : Horizontal deg g) :

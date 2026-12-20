@@ -14,12 +14,13 @@ public import OAI.NumberTheory.Transcendence.Tensor.Price
 public import OAI.NumberTheory.Beal.Cone.Sector
 public import OAI.NumberTheory.Beal.Cone.Geometry
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 section
 -- merged from OAI.NumberTheory.Beal.ProbeCalculus.Frames
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.ProbeCalculus.Internal
 open OAI.NumberTheory.Beal.Cone Filter
@@ -238,7 +239,6 @@ section
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.ProbeCalculus.Internal
 open OAI.NumberTheory.Beal.Cone Filter
@@ -378,7 +378,6 @@ section
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.ProbeCalculus.Internal
 open OAI.NumberTheory.Beal.Cone Filter
@@ -545,7 +544,6 @@ section
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.ProbeCalculus.Internal
 open OAI.NumberTheory.Beal.Cone Filter
@@ -778,7 +776,6 @@ end
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.ProbeCalculus.Internal
 open OAI.NumberTheory.Beal.Cone Filter

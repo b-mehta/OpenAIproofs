@@ -62,9 +62,6 @@ class Basic (m : Model s) : Prop where
   pt_assoc {X Y Z : ThermalReg s.thermalScale} (p : Figure s X) (q : Figure s Y) (r : Figure s Z) :
     (((p.prod q).prod r).relabel (fun _ => .prodAssoc ..)).pt m = (p.prod (q.prod r)).pt m
 
-  pt_unit_right {X : ThermalReg s.thermalScale} (p : Figure s X) :
-    ((p.prod (Figure.wire ThermalReg.warm_unit 0)).relabel (fun _ => .prodPUnit ..)).pt m = p.pt m
-
   pt_signed_le {X : ThermalReg s.thermalScale} (hX : X.Warm) (c d : ∀ i, Config (X i))
     {a b : ℝ} (h : a ≤ b) :
     (signed hX c a b).pt m = (signed hX d a b).pt m
@@ -248,11 +245,6 @@ def Core {X : ThermalReg s.thermalScale} (p : Figure s X) : Prop :=
 
 /-- The template metric conclusions. -/
 structure Ridge : Prop extends Straight m, Surface m where
-  dist_chart_sq {X : ThermalReg s.thermalScale} (hX : X.Warm) (c : ∀ i, Config (X i))
-    {a b a' b' : ℝ} (h : a ≤ b) (h' : a' ≤ b') (u v u' v' : ℝ) :
-    dist ((chart hX c a b u v).pt m) ((chart hX c a' b' u' v').pt m) ^ 2 =
-      X.rate / 2 * ((a - a') ^ 2 + (b - b') ^ 2 + (u - u') ^ 2 + (v - v') ^ 2)
-
   signed_core {X : ThermalReg s.thermalScale} (hX : X.Warm) (c : ∀ i, Config (X i))
     (a b : ℝ) : Core m (signed hX c a b)
 

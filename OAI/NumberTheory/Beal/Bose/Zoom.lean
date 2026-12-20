@@ -27,7 +27,6 @@ section
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.LocalModel.BoseImpl
 
@@ -196,7 +195,6 @@ section
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.LocalModel.BoseImpl
 
@@ -403,7 +401,6 @@ end
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.LocalModel.BoseImpl
 
@@ -498,7 +495,7 @@ private theorem tends_d (hb : Tendsto b l atTop) (y : ℝ) :
       (𝓝 (I.mass * (y + 1))) := by
   have hd : HasDerivAt (fun x => I.mass * (x * log x)) (I.mass * (y+1)) (exp y) := by
     simpa [(exp_pos y).ne'] using!
-      ((hasDerivAt_id' _).mul (hasDerivAt_log (exp_pos y).ne')).const_mul I.mass
+      ((hasDerivAt_id' (exp y)).mul (hasDerivAt_log (exp_pos y).ne')).const_mul I.mass
   refine deriv_limit (f := fun i => shape (M i) I (b i)) ?_ hd ?_ tendsto_const_nhds
     (tends_shape I M hb (exp_pos y))
   · filter_upwards [hb.eventually (eventually_gt_atTop 0)] with i hi using shape_c1 (M i) I hi _

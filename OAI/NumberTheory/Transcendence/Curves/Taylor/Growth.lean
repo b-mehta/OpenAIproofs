@@ -97,14 +97,6 @@ theorem bounds : A.SpectralBounds ι C where
     obtain ⟨n,hn⟩ := reg_iff_exists_W.mp hx
     intro p hp
     simpa using growth_of_coeff hn hr hM h (s := 1) le_rfl p (by simpa)
-  posAt {x} hx hne c _ hr := by
-    contrapose! hne
-    apply A.pt_ext ι
-    intro p
-    obtain ⟨n,hn⟩ := reg_iff_exists_W.mp hx
-    have h := growth_of_coeff hn hr le_rfl (coeff_est av hs hx hr le_rfl hne)
-      (le_max_left ..) p ((div_le_iff₀' hr).mp (le_max_right ..))
-    simpa using h
 
 end Growth
 
@@ -141,12 +133,6 @@ structure ReadsDisk (ι : k →+* Ω) (c : Ω) (r : ℝ)
 namespace ReadsDisk
 
 variable {ι : k →+* Ω} {c : Ω} {r : ℝ} {τ : k →+* E} {z : E}
-
-omit [CharZero k] in
-theorem standard [IsUltrametricDist Ω] {z : Ω} (hz : IsGauss ι z) :
-    ReadsDisk ι 0 1 ι z where
-  pos := zero_lt_one
-  eval f := by simp [hz.norm_eval_le_iff]
 
 omit [CharZero k] in
 theorem scaled [IsUltrametricDist E] {σ : Ω →+* E}
@@ -251,11 +237,6 @@ theorem ReadsDisk.bound_iff [IsAlgClosed E] [IsUltrametricDist E]
   · rw [h.spectral hn (mul_nonneg hn0.le hM)]
     refine forall_congr' fun p => ?_
     rw [norm_pow_poly_smul, p.property, mul_le_mul_iff_right₀ hn0]
-
-theorem gauss_iff {ι : k →+* Ω} {z : Ω} (hz : IsGauss ι z)
-    {x : A} (hx : x ∈ A.reg) {M : ℝ} (hM : 0 ≤ M) :
-    A.spectral ι x ≤ M ↔ ∀ p : A.Fiber ι z, ‖p.val x‖ ≤ M :=
-  (ReadsDisk.standard hz).spectral hx hM
 
 end
 

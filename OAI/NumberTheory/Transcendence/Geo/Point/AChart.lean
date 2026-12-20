@@ -92,7 +92,7 @@ lemma reads_eval₂ {I : Type*} (f : X ⟶ Sp R) (x : X.pt A)
   induction p using MvPolynomial.induction_on with
   | C a =>
     rw [eval₂_C, eval₂_C]
-    exact (reads_pt_iff ..).mp (reads_raw (f.pt x) a)
+    exact ((reads_pt_iff ..).mp (reads_raw (f.pt x) a) :)
   | add _ _ ih jh => rw [eval₂_add, eval₂_add, map_add, map_add, ih, jh]
   | mul_X _ i ih =>
     rw [eval₂_mul, eval₂_mul, eval₂_X, eval₂_X, map_mul, map_mul, ih, h i]

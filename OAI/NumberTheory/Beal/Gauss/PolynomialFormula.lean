@@ -17,7 +17,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Price
 section
 -- merged from OAI.NumberTheory.Beal.Gauss.Arch
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section
@@ -152,7 +151,6 @@ end
 
 end
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section

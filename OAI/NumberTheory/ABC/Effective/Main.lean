@@ -448,7 +448,7 @@ theorem maximumPower_spec (hp : 0 < p) (hq : 0 < q) :
   let t := (winners p q).headD (1, 1, 2)
   have ht : t ∈ winners p q := by
     dsimp only [t]
-    rw [List.headD_eq_head?_getD, List.head?_eq_some_head (winners_ne_nil hp hq)]
+    rw [List.headD_eq_head?_getD, List.head?_eq_some_head (winners_ne_nil hp hq), Option.getD_some]
     exact List.head_mem _
   have hv : 0 < v.2 := den_pos p q t
   have e : optimum δ ^ q = (v.1 : ℝ) / v.2 := by

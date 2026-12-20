@@ -129,12 +129,6 @@ structure ProjectionLaws : Prop where
     (he : ∃ a b : Y, pair a b = r) (hx : Here r (pair x y)) :
     pair (fit s r x y).1 (fit s r x y).2 = press s r (pair x y)
 
-  fast_reindex {β : Type} [Finite β] {x : X} (hx : MetricFixed s x) (e : α ≃ β) :
-    MetricFixed s (reindex (e.sumCongr e) x)
-
-  fast_braid {β : Type} [Finite β] {x : X} {y : Register M.toScaledFamily n (β ⊕ β)}
-    (hx : MetricFixed s x) (hy : MetricFixed s y) : MetricFixed s (braid x y)
-
   /-- Pairwise-horizontal product. -/
   fast_pair {β : Type} [Finite β] {x x' : Y} {y y' : Register M.toScaledFamily n β}
     (hx : MetricFixed s (pair x x')) (hy : MetricFixed s (pair y y')) :
@@ -147,12 +141,6 @@ structure Stage (α : Type) [Fintype α] [DecidableEq α] : Prop where
     Modest M s → M.SmallGL g h →
     FullRegister.Padded x → FullRegister.Padded y → MetricFixed s (pair x y) →
       MetricFixed s (pair (push g x) (push g y))
-
-  /-- Horizontal wide GL. -/
-  fast_turn {x y : FullRegister M α} {g h : Matrix α α (UltraGerm M.U ℂ)} :
-    Modest M s → M.WideGL g h →
-    FullRegister.Padded x → FullRegister.Padded y → MetricFixed s (pair x y) →
-      MetricFixed s (pair (FullRegister.turn g x) (FullRegister.turn g y))
 
 /-- Assembly node for the return projector. -/
 class Facts : Prop where

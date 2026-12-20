@@ -19,7 +19,6 @@ public section
 noncomputable section
 
 namespace OAI.NumberTheory.Beal.Klein.Geo
-set_option autoImplicit false
 open scoped Classical
 
 open Phys

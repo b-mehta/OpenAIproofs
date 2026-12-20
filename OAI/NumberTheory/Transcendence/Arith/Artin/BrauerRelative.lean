@@ -870,7 +870,7 @@ private lemma faithful (A : Artin qbar G) (ha : A.Irred) (hk : ¬N ≤ A.ρ.ker)
   rw [← e] at ha hk hne
   exact hne (ih _ hn' _ (comm_le_map q hq N hn) _
     (hd.compPull q) (ht.quotient hd q hq) B ((irred_pull B q hq).mp ha)
-    (fun h => hk (Subgroup.map_le_iff_le_comap.mp h)))
+    (fun h => hk (Subgroup.map_le_iff_le_comap.mp h :)))
 
 
 private lemma loc [N.Normal] : LocalSupport (QuotientGroup.mk' N) d := by

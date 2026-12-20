@@ -204,7 +204,7 @@ lemma exists_spec (L : ScaledModel v κ) (i : L.I) (n : ℕ) :
     (Real.rpow_pos_of_pos hp (L.t i)⁻¹)
   refine ⟨g ∘ f, fun x => @map_alg _ _ _ _ _ _ g
     (AlgebraicClosure.isAlgebraic ℚ) (f x), fun x =>
-    (congrArg g (hfe x)).trans (he _), fun x => ?_, fun x y => ?_, fun {x y} hx hy => ?_⟩
+    ((congrArg g (hfe x)).trans (he _) :), fun x => ?_, fun x y => ?_, fun {x y} hx hy => ?_⟩
   · rw [← hf, gn, ← Real.rpow_mul ((L.lab i).av.nonneg _),
       inv_mul_cancel₀ (L.t_pos i).ne', Real.rpow_one]
     rfl

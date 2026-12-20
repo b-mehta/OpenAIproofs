@@ -122,18 +122,6 @@ lemma FGAt.sup (h : FGAt x I) (h' : FGAt x J) : FGAt x (fun y ↦ I y ⊔ J y) :
   refine ⟨W,hx,K ⊔ L,Submodule.FG.sup hK hL, fun y hy ↦ ?_⟩
   rw [Ideal.map_sup, h y hy, h' y hy]
 
-lemma FGAt.mul (h : FGAt x I) (h' : FGAt x J) : FGAt x (fun y ↦ I y * J y) := by
-  obtain ⟨W,hx,K,L,hK,h,hL,h'⟩ := h.exists₂ h'
-  refine ⟨W,hx,K * L,hK.mul hL, fun y hy ↦ ?_⟩
-  rw [Ideal.map_mul, h y hy, h' y hy]
-
-lemma FGAt.pow (h : FGAt x I) (n : ℕ) : FGAt x (fun y ↦ I y ^ n) := by
-  induction n with
-  | zero => simpa using fgAt_top x
-  | succ n ih =>
-    simp only [pow_succ]
-    exact ih.mul h
-
 end FGAt
 
 lemma exists_fg_subideal {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S)
@@ -191,9 +179,6 @@ lemma fg_iff : I.FG ↔ ∀ x, FGAt x I.stalk :=
 
 lemma fg (I : X.IdealSheafData) [IsLocallyNoetherian X] : I.FG :=
   fg_iff.mpr fun x ↦ (I.qcAt_stalk x).fgAt
-
-lemma FG.fg_stalk (h : I.FG) (x : X) : (I.stalk x).FG :=
-  (h.fgAt x).fg
 
 lemma FG.eventually_stalk_le (h : I.FG) (hle : I.stalk x ≤ J.stalk x) :
     ∀ᶠ y in 𝓝 x, I.stalk y ≤ J.stalk y :=

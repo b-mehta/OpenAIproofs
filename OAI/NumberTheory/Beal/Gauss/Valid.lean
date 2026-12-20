@@ -15,7 +15,6 @@ public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 section
 -- merged from OAI.NumberTheory.Beal.Gauss.Trial
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section
@@ -84,7 +83,6 @@ end
 
 end
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section

@@ -5,7 +5,6 @@ public import OAI.NumberTheory.Beal.Cyclic.DegreeTwelve
 import Mathlib.Analysis.Complex.ExponentialBounds
 public import OAI.NumberTheory.Beal.PrimitiveSum
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Pair
 open Cyclic Real

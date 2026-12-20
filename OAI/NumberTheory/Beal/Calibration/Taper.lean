@@ -28,7 +28,6 @@ import OAI.NumberTheory.Beal.Rate.Tactic
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Calibration
 open NumberField Filter OAI.NumberTheory.Transcendence.Arith Spectral WindowPrice

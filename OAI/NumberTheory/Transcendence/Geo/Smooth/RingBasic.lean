@@ -270,7 +270,7 @@ lemma FormalChart.postcomp (hf : f.FormalChart z) (hg : g.FormallyEtale) :
 
 lemma FormalCoord.precomp (hg : g.FormalCoord t) (hf : f.FormallySmooth) :
     (g.comp f).FormalCoord t :=
-  ((formalCoord_empty (z := Empty.elim)).mpr hf |>.comp hg).restrict Sum.inr_injective
+  ((formalCoord_empty (z := Empty.elim)).mpr hf |>.comp hg).restrict (e := Sum.inr) Sum.inr_injective
 
 lemma UnramCoord.precomp (hg : g.UnramCoord t) (hf : f.FormallyUnramified) :
     (g.comp f).UnramCoord t := by

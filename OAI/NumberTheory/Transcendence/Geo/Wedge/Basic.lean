@@ -59,13 +59,6 @@ def lift (f : M [⋀^Fin n]→ₗ[R] N) : Wedge R n M →ₗ[R] N :=
     lift f (wedge R n v) = f v :=
   exteriorPower.alternatingMapLinearEquiv_apply_ιMulti f v
 
-def map (n : ℕ) (f : M →ₗ[R] N) : Wedge R n M →ₗ[R] Wedge R n N :=
-  exteriorPower.map n f
-
-@[simp] lemma map_wedge (f : M →ₗ[R] N) (v : Fin n → M) :
-    map n f (wedge R n v) = wedge R n (f ∘ v) :=
-  exteriorPower.map_apply_ιMulti ..
-
 @[elab_as_elim]
 lemma induction (motive : Wedge R n M → Prop)
     (zero : motive 0)
@@ -127,37 +120,6 @@ def mapₛₗ (n : ℕ) (f : M →ₛₗ[σ] P) : Wedge R n M →ₛₗ[σ] Wedg
 @[simp] lemma mapₛₗ_wedge (f : M →ₛₗ[σ] P) (v : Fin n → M) :
     mapₛₗ n f (wedge R n v) = wedge S n (f ∘ v) :=
   liftComp_wedge ..
-
-def val : Wedge R n M →ₗ[R] ExteriorAlgebra R M :=
-  (⋀[R]^n M).subtype
-
-lemma val_mem (x : Wedge R n M) : val x ∈ ⋀[R]^n M := x.prop
-
-def mul (h : a + b = n) : Wedge R a M →ₗ[R] Wedge R b M →ₗ[R] Wedge R n M :=
-  LinearMap.mk₂ _ (fun x y ↦ ⟨val x * val y, by
-    rw [← h, ExteriorAlgebra.exteriorPower, pow_add]
-    exact Submodule.mul_mem_mul (val_mem x) (val_mem y)⟩)
-    (fun _ _ _ ↦ Subtype.ext (add_mul ..))
-    (fun _ _ _ ↦ Subtype.ext (smul_mul_assoc ..))
-    (fun _ _ _ ↦ Subtype.ext (mul_add ..))
-    (fun _ _ _ ↦ Subtype.ext (mul_smul_comm ..))
-
-@[simp] lemma mul_wedge (h : a + b = n) (v : Fin a → M) (w : Fin b → M) :
-    mul h (wedge R a v) (wedge R b w) =
-      wedge R n (Fin.append v w ∘ Fin.cast h.symm) := by
-  subst n
-  exact Subtype.ext (ExteriorAlgebra.ιMulti_mul_ιMulti ..)
-
-lemma map_surjective {f : M →ₗ[R] N} (hf : Function.Surjective f) :
-    Function.Surjective (map n f) :=
-  exteriorPower.map_surjective hf
-
-variable (R M) in
-def zeroEquiv : Wedge R 0 M ≃ₗ[R] R :=
-  exteriorPower.zeroEquiv R M
-
-@[simp] lemma zeroEquiv_wedge (v : Fin 0 → M) : zeroEquiv R M (wedge R 0 v) = 1 :=
-  exteriorPower.zeroEquiv_ιMulti v
 
 end Wedge
 end OAI.NumberTheory.Transcendence

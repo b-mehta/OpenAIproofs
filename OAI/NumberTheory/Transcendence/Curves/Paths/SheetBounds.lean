@@ -4,7 +4,8 @@ public import OAI.NumberTheory.Transcendence.Curves.Paths.GalExists
 public import OAI.NumberTheory.Transcendence.Deep.Lisse.EtGalois
 public import OAI.NumberTheory.Transcendence.Curves.Paths.Sheets
 import OAI.NumberTheory.Transcendence.Curves.RCost.SplitDiagonal
-import OAI.NumberTheory.Transcendence.Curves.RCost.SplitMap
+import OAI.NumberTheory.Transcendence.Curves.RCost.Split
+import OAI.NumberTheory.Transcendence.Curves.Cover.BaseChange
 public import OAI.NumberTheory.Transcendence.Curves.Paths.ArithmeticBridge
 
 section
@@ -373,56 +374,6 @@ lemma PathTag.split {a : Sol (RingHom.id k) L.R} {B : FinEt k L.R}
 
 variable [ProGalois]
 
-namespace PathTag
-
-variable {a : Sol (RingHom.id k) L.R} {B : FinEt k L.R}
-    (s : PathTag a α n m B)
-
-include s
-
-omit [NumberField k] in
-lemma regular_at {K : Type} [Field K] [IsAlgClosed K]
-    (σ : k →+* K) (τ : K →+* ℂ)
-    (b : PathBasis (Sol (τ.comp σ) L.R) α) :
-    ((coverOf B).map σ).Regular := by
-  let M := L.map σ
-  let E : Cover M := (coverOf B).map σ
-  let d := (coverOf B).change σ
-  let φ := d.line.hom
-  let f : C(Sol τ M.R, Sol (τ.comp σ) L.R) :=
-    ⟨d.line.isChange.sol τ, (Sol.continuous_iff _).mpr (fun t => Sol.continuous_apply (φ t))⟩
-  let x : Sol τ M.R := (d.line.isChange.sol τ).symm (a.extend _)
-  let e : F x E ≃ B.Fiber (f x) := d.isChangeR.sol x.toRingHom
-  refine regular x E (e.trans (s.label b (f x))) ?_
-  intro γ
-  obtain ⟨p, h⟩ := perm_as_tr x γ
-  refine ⟨b.proLabel (ZMod m) n (p.map f), fun u => ?_⟩
-  rw [action, h E.asFinEt, Equiv.trans_apply, Equiv.trans_apply, ← s.tr]
-  exact congrArg _ (Sol.ext fun z => (E.asFinEt.tr_natural B f φ (fun _ _ => rfl)
-    d.toRingHom d.map_L p u (e u) (fun _ => rfl) z).symm)
-
-omit [NumberField k] in
-lemma regular_all (b : PathBasis (Sol ι L.R) α)
-    {K : Type} [Field K] [IsAlgClosed K] (σ : k →+* K) :
-    ((coverOf B).map σ).Regular := by
-  let σ₀ := algebraMap k (AlgebraicClosure k)
-  have r : ((coverOf B).map σ₀).Regular := by
-    let := ι.toAlgebra
-    let τ : AlgebraicClosure k →ₐ[k] ℂ := IsAlgClosed.lift
-    exact s.regular_at σ₀ τ.toRingHom
-      ((show ι = τ.toRingHom.comp σ₀ from RingHom.ext (fun z => (τ.commutes z).symm)) ▸ b)
-  let := σ.toAlgebra
-  let τ : AlgebraicClosure k →ₐ[k] K := IsAlgClosed.lift
-  have c : σ = τ.toRingHom.comp σ₀ := RingHom.ext (fun z => (τ.commutes z).symm)
-  let d : Line.Change τ.toRingHom (L.map σ₀) (L.map σ) := by
-    rw [c, ← L.map_map]
-    exact Line.change ..
-  let f := ((coverOf B).map σ₀).changeTo d
-  let g := (f.comp ((coverOf B).change σ₀)).ofEq c.symm
-  exact (r.change f).change (.ofEquiv (g.compare ((coverOf B).change σ)))
-
-end PathTag
-
 lemma pathSheet (b : PathBasis (Sol ι L.R) α) (a : Sol (RingHom.id k) L.R) :
     Nonempty (L.PathSheet a α n m) := by
   obtain ⟨B, ⟨s⟩⟩ := exists_pathTag a n m b
@@ -431,7 +382,6 @@ lemma pathSheet (b : PathBasis (Sol ι L.R) α) (a : Sol (RingHom.id k) L.R) :
     label c := s.label c
     label_tr c := fun p u => s.tr c p u
     label_conj c d := fun h => s.conj c d h
-    regular σ := s.regular_all b σ
     split := s.split b
   }⟩
 

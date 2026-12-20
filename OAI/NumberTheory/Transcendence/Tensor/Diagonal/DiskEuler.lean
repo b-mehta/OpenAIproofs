@@ -4,6 +4,8 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.LinearCombination
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 /-!
 # Euler certificate of the disk identity
 

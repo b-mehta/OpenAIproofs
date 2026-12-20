@@ -2,7 +2,6 @@ import OAI.NumberTheory.Beal.SmallSignatures
 import OAI.NumberTheory.Beal.PrimitiveSum
 import OAI.NumberTheory.Beal.ReducedPowers
 
-set_option autoImplicit false
 namespace OAI.NumberTheory.Beal
 
 private lemma shrink (a : ℕ) {x : ℕ} (hx : 3 ≤ x) :

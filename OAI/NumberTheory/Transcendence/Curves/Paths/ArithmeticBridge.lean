@@ -162,7 +162,8 @@ lemma preserves_idempotent (B : FinEt k A) (g : G) (u : B.Fiber x)
     let i : B →ₐ[A] D := IsScalarTower.toAlgHom ..
     let v : D.Fiber x := ⟨IsLocalization.Away.lift a hu,
       fun b => by rw [← i.commutes]; exact (IsLocalization.Away.lift_eq ..).trans (u.commutes b)⟩
-    rw [show u = v.comp i from Sol.ext fun b => (IsLocalization.Away.lift_eq a hu b).symm,
+    rw [show u = v.comp i from Sol.ext fun b =>
+        ((Sol.comp_apply v i b).trans (IsLocalization.Away.lift_eq a hu b)).symm,
       r.natural]
     exact ((IsLocalization.Away.algebraMap_isUnit a).map (r.act D g v)).ne_zero
   rcases IsIdempotentElem.iff_eq_zero_or_one.mp (ha.map u) with h|h
@@ -448,13 +449,5 @@ lemma descend_pair {H : Type} [Group H]
     exact ((cl.inter (k.preimage continuous_fst)).isCompact.image continuous_snd).isClosed
 
 end Pairs
-
-/-- The geometric version only requires component comparison. -/
-lemma perm_as_tr [CurveComponents] [IsAlgClosed k] [SmoothCurve k A]
-    [ConnectedSpace (PrimeSpectrum A)] (γ : Γ x) :
-    ∃ p : ProPath x x, ∀ B, perm x B γ = B.tr p := by
-  obtain ⟨p, h⟩ := ProPath.exists_tr_of_natural (x:=x) (y:=x)
-    (fun B => perm x B γ) (fun _ _ f u => (et x).natural f γ u)
-  exact ⟨p, fun B => Equiv.ext (fun u => (h B u).symm)⟩
 
 end OAI.NumberTheory.Transcendence.Curves.ArithmeticBridge

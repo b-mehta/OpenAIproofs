@@ -31,7 +31,6 @@ The only error, the seed shortfall, vanishes under zoom.
 public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.ScaledModel
 

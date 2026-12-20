@@ -21,7 +21,7 @@ open BoseMeasure
 private theorem vertical {r : ℝ} (hr : 0 < r) :
     ∫⁻ x : ℝ, ENNReal.ofReal (1 / (π * (r ^ 2 + x ^ 2) ^ 2)) =
       ENNReal.ofReal (1 / (2 * r ^ 3)) := by
-  have hd x := ((hasDerivAt_id' x).div_const r).arctan
+  have hd (x : ℝ) := ((hasDerivAt_id' x).div_const r).arctan
   have hm := monotone_of_hasDerivAt_nonneg hd (fun x => by dsimp; positivity)
   have hs : Function.Surjective (fun x => x/r) := fun y => ⟨y*r, mul_div_cancel_right₀ _ hr.ne'⟩
   calc

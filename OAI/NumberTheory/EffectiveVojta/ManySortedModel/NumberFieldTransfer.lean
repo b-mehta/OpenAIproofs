@@ -105,9 +105,6 @@ lemma mean_smul (r : ℝ) (a : Cost K) : mean (r • a) = r * mean a :=
 lemma mean_mono {a b : Cost K} (h : a ≤ b) : mean a ≤ mean b :=
   Gauge.mean_mono (light a) (light b) h
 
-lemma mean_arch (r) : mean (arch K r) = r :=
-  Gauge.mean_arch (P := Place K) _
-
 end Transfer.RealWorld
 
 /-! ## Transfer -/
@@ -136,7 +133,6 @@ open scoped Classical in
   · exact RealWorld.mean_smul
   · exact RealWorld.mean_mono
   · exact Arith.Place.product_formula
-  · exact RealWorld.mean_arch (K := K c)
   · exact fun _ _ => ⟨fun h => ite_eq_left h, fun h => ite_eq_right h⟩
   · exact fun _ _ _ => ⟨fun h => ite_eq_left h, fun h => ite_eq_right h⟩
   · exact fun _ _ _ => ⟨fun h => ite_eq_left h, fun h => ite_eq_right h⟩
@@ -155,9 +151,6 @@ open scoped Classical in
 @[expose] def primeLaws : Event fun M : ManySortedModel C => M.PrimeLaws K := by
   at_generic M =>
   constructor <;> transfer <;> intro c
-  · rintro (_ | v)
-    · exact iff_of_true rfl rfl
-    · exact iff_of_false v.resPrime.prop.ne_zero (Arith.Place.not_isInf_fin v)
   · rintro (_ | v) h
     · exact (h rfl).elim
     · exact v.resPrime.prop.two_le
@@ -187,7 +180,6 @@ open scoped Classical in
   constructor <;> transfer <;> intro c
   · exact Module.finrank_self ℚ
   · exact RealWorld.abs_logAbs_le
-  · exact Module.finrank_pos
   · intro; rfl
   · exact RealWorld.mean_abs_logAbs
   · exact Arith.height_nonneg

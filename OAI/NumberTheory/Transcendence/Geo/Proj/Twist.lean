@@ -140,11 +140,6 @@ def equivOfPrincipal (u : R.Rawˣ) (e : principal R u * L = K) :
     L.toMod.Equiv K.toMod :=
   e ▸ L.toMod.smulEquiv u (reg_principal R u)
 
-theorem equivOfPrincipal_apply (u : R.Rawˣ) (e : principal R u * L = K)
-    (x : X) (a : R x) :
-    equivOfPrincipal u e x a = u.val x * a := by
-  subst K; rfl
-
 theorem exists_unit_of_equiv (e : L.toMod.Equiv K.toMod) :
     ∃ u, principal R u * L = K ∧ ∀ x (a : R x), e x a = u.val x * a := by
   let s : R.Raw := ModSh.lineCoeff e.toHom

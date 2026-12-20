@@ -78,10 +78,6 @@ theorem taylor_algebraMap (c : k) :
     A.taylor p (algebraMap k A c) = C (ι c) :=
   Sol.commutes _ _
 
-theorem taylor_smul (c : k) (x : A) :
-    A.taylor p (c • x) = ι c • A.taylor p x := by
-  rw [Algebra.smul_def, map_mul, taylor_algebraMap, smul_eq_C_mul]
-
 /-- Characterization by base, coordinate and constants. -/
 theorem taylor_eq (f : A →+* M⟦X⟧)
     (hk : ∀ c : k, f (algebraMap k A c) = C (ι c))

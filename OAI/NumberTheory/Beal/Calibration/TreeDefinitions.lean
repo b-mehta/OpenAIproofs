@@ -23,7 +23,6 @@ section
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Calibration.Tree
 
@@ -331,7 +330,6 @@ a frame, with optional markers. See `TreeFrame.lean` for context.
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Calibration.Tree
 
@@ -536,7 +534,6 @@ end
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Calibration.Tree
 

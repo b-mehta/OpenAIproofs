@@ -625,11 +625,6 @@ def rotate (n : ℕ) (x : D.core.obj (X × Y)) : D.core.obj (X × Y) :=
 theorem isometry_rotate (n : ℕ) : Isometry (D.rotate (X := X) (Y := Y) n) :=
   Isometry.of_dist_eq fun x y => (D.turn n).isometry_press.dist_eq x.1 y.1
 
-theorem wet_rotate (n : ℕ) : WMap (D.rotate (X := X) (Y := Y) n) :=
-  ⟨(D.isometry_rotate n).continuous, fun u v h =>
-    Subtype.ext ((D.turn n).wet_press.map (Subfamily.loopMap u) (Subfamily.loopMap v)
-      (fun z => congrArg (fun y => y.1) (h z)))⟩
-
 theorem detect (x : D.core.obj (X × Y)) :
     Tendsto (fun n => D.rotate n x) atTop (𝓝 x) ↔
       ∃ a : D.core.obj X, ∃ b : D.core.obj Y, x = a ⊠ b := by
@@ -796,7 +791,6 @@ def arena : StateSpace where
     ring
   flipPair := D.fold.rotate
   isometry_flipPair := D.fold.isometry_rotate
-  wMap_flipPair := D.fold.wet_rotate
   flipPair_pack n x z := Subtype.ext (D.fold.turn_press_join x.1 z.1 n)
   tendsto_flipPair_iff := D.fold.detect
 

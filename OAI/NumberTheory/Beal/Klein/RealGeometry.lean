@@ -19,7 +19,6 @@ public section
 noncomputable section
 
 namespace OAI.NumberTheory.Beal.Klein
-set_option autoImplicit false
 open scoped Classical
 
 open Vec Mat

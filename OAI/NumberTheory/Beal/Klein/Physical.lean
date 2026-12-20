@@ -13,7 +13,6 @@ public import OAI.NumberTheory.Beal.Klein.Definitions
 
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.Beal.Klein

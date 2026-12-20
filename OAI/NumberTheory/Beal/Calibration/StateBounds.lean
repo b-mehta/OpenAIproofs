@@ -13,7 +13,6 @@ public import OAI.NumberTheory.Beal.WindowPrice.Test
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Calibration.State
 open WindowPrice Spectral

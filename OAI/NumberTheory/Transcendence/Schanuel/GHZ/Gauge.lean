@@ -87,7 +87,6 @@ lemma tends_at (i : ι) : Tendsto (g.atIndex s i) g.snow.U g.snow.U :=
       · exact (g.fits s j.1).choose_spec }
   ix := Prod.fst
   eps _ := rfl
-  side _ := rfl
   follows := g.tendsto_fst s
 
 lemma trim_inner {f : ι × g.snow.ι → ℝ} {r : ι → ℝ}

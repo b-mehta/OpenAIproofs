@@ -77,22 +77,6 @@ def VBOfRank.detEquiv (h : M.VBOfRank n) :
     (M.exterior n).Equiv M.detLine.toMod :=
   h.detLine_spec.some
 
-lemma detLine_zero_rank (h : M.VBOfRank 0) : M.detLine.Isomorphic 1 := by
-  rw [isomorphic_iff_equiv, toMod_one]
-  exact ⟨h.detEquiv.symm.trans M.exteriorZero⟩
-
-lemma detLine_exact {a b c : ℕ} (u : M.Hom N) (v : N.Hom P)
-    (hu : ∀ x, Function.Injective (u x))
-    (he : ∀ x, Function.Exact (u x) (v x))
-    (hv : ∀ x, Function.Surjective (v x))
-    (hM : M.VBOfRank a) (hN : N.VBOfRank b) (hP : P.VBOfRank c) (hr : a + c = b) :
-    N.detLine.Isomorphic (M.detLine * P.detLine) := by
-  rw [isomorphic_iff_equiv, toMod_mul]
-  exact ⟨hN.detEquiv.symm.trans <|
-    (detExact u v hu he hv hM.exists_basis hP.exists_basis hr).symm.trans <|
-    (hM.detEquiv.tensor hP.detEquiv).trans <|
-    tensorTwist _ _⟩
-
 open Module
 
 namespace VBOfRank
@@ -199,25 +183,7 @@ lemma isUnit_jacobian_iff (y : Y) :
 
 variable {u}
 
-lemma IsBC.vbOfRank (hu : u.IsBC) (h : M.VBOfRank n) : Q.VBOfRank n :=
-  fun _ => hu.isPullOn.freeAt Filter.univ_mem (h _)
-
-lemma IsBC.detLine (hu : u.IsBC) (h : M.VBOfRank n) :
-    Q.detLine.Isomorphic (p.lineMap M.detLine) := by
-  have k := hu.vbOfRank h
-  have : IsUnit (u.jacobian h k) :=
-    Pi.isUnit_iff.mpr fun y => (u.isUnit_jacobian_iff h k y).mpr (hu y)
-  exact Isomorphic.symm ⟨this.unit, principal_mul_eq_iff.mpr (u.reg_jacobian h k)⟩
-
 end Map
-
-lemma VBOfRank.pull (h : M.VBOfRank n) (p : Y ⟶ X) :
-    (p.map𝒪.pullMod M).VBOfRank n :=
-  (p.map𝒪.isBC_unitMod M).vbOfRank h
-
-lemma VBOfRank.detLine_pull (h : M.VBOfRank n) (p : Y ⟶ X) :
-    (p.map𝒪.pullMod M).detLine.Isomorphic (p.lineMap M.detLine) :=
-  (p.map𝒪.isBC_unitMod M).detLine h
 
 end OAI.NumberTheory.Transcendence.ModSh
 end
@@ -289,11 +255,6 @@ lemma isBC_of_chart (w : p ≫ f = g ≫ q) {y : Y} {z : ι → X.Os (p y)}
   IsBC.of_basis (basis hf) (basis hg) _ fun i => by
     rw [basis_apply, basis_apply, mapSquare_dx]; rfl
 
-lemma isBC_mapSquare [Smooth f] (sq : IsPullback p g f q) : (mapSquare sq.w).IsBC := by
-  intro y
-  obtain ⟨z, h⟩ := (f.smoothAt (p y)).exists_chart
-  exact isBC_of_chart _ h (h.baseChange sq)
-
 end
 
 variable {g : Y ⟶ S}
@@ -309,8 +270,5 @@ lemma isBC_of_etaleAt [Smooth f] (w : p ≫ f = g) {y : Y} (hp : p.EtaleAt y) :
     IsBC (p.mapOs y) ((mapOver w).stalkOs y) := by
   obtain ⟨z, h⟩ := (f.smoothAt (p y)).exists_chart
   exact isBC_of_chart _ h (w ▸ h.precomp hp)
-
-lemma isBC_mapOver [Smooth f] [Etale p] (w : p ≫ f = g) : (mapOver w).IsBC :=
-  fun y => isBC_of_etaleAt w (p.etaleAt y)
 
 end OAI.NumberTheory.Vojta.Geometry.cotangent

@@ -89,14 +89,8 @@ structure TransportLaws (Z : Type u) [Fintype Z] [DecidableEq Z] : Prop where
   jet (p q : Point A Z) (D : ℕ) (i j : Fin D × Z) :
     coeff i.1.val (taylorSeries 0 (fun t => sheetTransport p q.z D (q.move (q.z+t)) i.2 j)) =
       exactTransport p q D i j
-  analytic_exactTransport (p q : Point A Z) (D : ℕ)
-      {z : ℂ} (hz : segment ℝ q.z z ⊆ Base L) :
-    AnalyticAt ℂ (fun t => exactTransport p (q.move t) D) z
   exactTransport_band (p q : Point A Z) (D : ℕ) (i j : Fin D) :
     (exactTransport p q D).submatrix (Prod.mk i) (Prod.mk j) ∈ Band p q
-  trip_band (P Q : Vertex A Z) (D M : ℕ) (i j : Fin D) (s : ℂ) :
-    ((trip P Q D M).map (Polynomial.eval s)).submatrix (Prod.mk i) (Prod.mk j) ∈
-      Band P.toPoint Q.toPoint
 
 /-- Estimates on compact cores. H is depth for step endpoints;
 J (possibly much bigger) for evaluating sheetTransport. Constants very loose.

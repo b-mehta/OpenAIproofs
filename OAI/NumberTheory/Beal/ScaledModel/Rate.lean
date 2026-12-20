@@ -6,7 +6,6 @@ public import OAI.NumberTheory.Beal.Cone.PriceModel
 public import OAI.NumberTheory.Beal.LocalModel
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal
 open OAI.NumberTheory.Transcendence.Arith Filter Topology Real

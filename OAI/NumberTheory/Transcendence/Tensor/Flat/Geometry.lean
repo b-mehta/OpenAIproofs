@@ -314,7 +314,6 @@ end Frame
 structure Step (s t : Finset Plane) (a b c : Plane) : Prop where
   left : a ∈ s
   right : b ∈ s
-  fresh : c ∉ s
   ne : t.Nonempty
   sub : t ⊆ insert c s
   exact_gain : width t - width s = perim3 a b c - dist a b
@@ -335,13 +334,6 @@ lemma step {t u : ℝ} (ht : k.start ≤ t) (hu : t < u)
     Step (k.stage t) (k.stage u) (k.x t) b (k.x u) where
   left := Finset.mem_insert_self ..
   right := Finset.mem_insert_of_mem hb
-  fresh := by
-    intro h
-    rcases Finset.mem_insert.mp h with he|hm
-    · exact hu.ne' (by simpa only [k.hx] using congrArg k.h he)
-    · have hn := k.nearest _ hm (k.yx _)
-      rw [k.hx] at hn
-      exact hu.not_ge (hn.trans ht)
   ne := Finset.insert_nonempty ..
   sub := Finset.insert_subset_insert _ (Finset.subset_insert ..)
   exact_gain := by

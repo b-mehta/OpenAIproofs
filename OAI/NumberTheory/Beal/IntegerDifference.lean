@@ -15,7 +15,6 @@ Shared by the Edwards and Klein arguments.
 -/
 
 @[expose] public section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal
 

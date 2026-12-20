@@ -691,7 +691,6 @@ def matrixAction : MatrixAction D.A D.P.k D.C where
   bill_run := D.bill_run
   bill_wire := D.bill_wire
   bill_spectator := D.bill_spectator
-  bill_pack_sq := D.bill_pack_sq
   bill_flipPair := D.bill_flipPair
   bill_anchor_uni := D.bill_anchor_uni
   bill_anchor_wave_sq := D.bill_anchor_wave_sq

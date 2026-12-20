@@ -16,7 +16,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Layout
 import OAI.NumberTheory.Transcendence.Tensor.Layout.Basic
 public import OAI.NumberTheory.Transcendence.Tensor.Price
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section

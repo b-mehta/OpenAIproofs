@@ -338,9 +338,6 @@ def poleEquiv : Sol ι (poleLine p).R ≃ₜ poleDomain (poleMap p ι) where
     exact (continuous_subtype_val : Continuous (Subtype.val : poleDomain (poleMap p ι) → ℂ)).congr
       (fun z => (polePt_t p ι z.val _).symm)
 
-theorem poleEquiv_apply (x) :
-    (poleEquiv p ι x : ℂ) = x (poleLine p).t := rfl
-
 theorem pathConnected_poleLine : PathConnectedSpace (Sol ι (poleLine p).R) :=
   (poleEquiv p ι).symm.surjective.pathConnectedSpace (poleEquiv p ι).symm.continuous
 

@@ -12,6 +12,8 @@ import OAI.NumberTheory.Transcendence.Shared.Rank
 public import OAI.NumberTheory.Transcendence.Schanuel.Specialization.Frame
 public import OAI.NumberTheory.Transcendence.Schanuel.MovingFlags.Germ
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 section
 -- merged from OAI.NumberTheory.Transcendence.Schanuel.JetBound.Rank
 

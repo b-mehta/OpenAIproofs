@@ -3,6 +3,8 @@ module
 public import OAI.NumberTheory.Transcendence.Tensor.WireGeometry.LogPrice
 public import OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Menu
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 @[expose] public section
 noncomputable section
 

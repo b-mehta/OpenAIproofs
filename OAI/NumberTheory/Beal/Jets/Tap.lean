@@ -54,7 +54,6 @@ section
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Jets
 open NumberField
@@ -160,7 +159,6 @@ section
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Jets.Build
 open OAI.NumberTheory.Transcendence.Arith NumberField
@@ -230,7 +228,6 @@ section
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Jets.Build
 
@@ -330,7 +327,6 @@ section
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Jets.Build
 
@@ -568,7 +564,6 @@ section
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Jets.Build
 
@@ -697,7 +692,6 @@ end
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Jets.Build
 

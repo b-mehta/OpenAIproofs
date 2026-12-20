@@ -53,29 +53,11 @@ theorem pull (h : L.Generates v) (p : T' ⟶ T) :
     let ⟨i, hi⟩ := h.exists_isUnit (p x)
     ⟨i, hi.map (p.mapOs x)⟩⟩
 
-theorem unique (h : L.Generates v) (hr : ∀ i, M.Reg (v i)) : L = M :=
-  ext_unit fun x =>
-    let ⟨i, hi⟩ := h.exists_isUnit x
-    ⟨v i, h.reg i x, hr i x, hi⟩
-
-theorem mul (h : L.Generates v) {w : τ → T.Raw} (h' : M.Generates w) :
-    (L * M).Generates (fun ij : σ × τ => v ij.1 * w ij.2) :=
-  ⟨fun _ => (h.reg _).mul (h'.reg _), fun x =>
-    let ⟨i, hi⟩ := h.exists_isUnit x
-    let ⟨j, hj⟩ := h'.exists_isUnit x
-    ⟨(i, j), hi.mul hj⟩⟩
-
 theorem scale (h : L.Generates v) (u : T.Rawˣ) :
     (T.principalLine u * L).Generates (fun i => u.val * v i) :=
   ⟨fun i => reg_principalLine_mul.mpr (h.reg i), fun x =>
     let ⟨i, hi⟩ := h.exists_isUnit x
     ⟨i, (Pi.isUnit_iff.mp u.isUnit x).mul hi⟩⟩
-
-theorem cancel {a b : T.Raw} (h : L.Generates v) (e : ∀ i, a * v i = b * v i) :
-    a = b := by
-  funext x
-  obtain ⟨i, hi⟩ := h.exists_isUnit x
-  exact hi.mul_left_inj.mp (congrFun (e i) x)
 
 end Generates
 end
@@ -182,14 +164,6 @@ theorem generates (h : HasCoords f s) : h.line.Generates s := by
   simp_rw [unit_mul] at this
   exact this
 
-theorem line_eq (h : HasCoords f s) (hr : ∀ i, L.Reg (s i)) :
-    h.line = L :=
-  h.generates.unique hr
-
-theorem lineMap_isomorphic (h : HasCoords f s) (hr : ∀ i, L.Reg (s i)) :
-    (f.lineMap (O1 ι)).Isomorphic L :=
-  ⟨h.unit, h.line_eq hr⟩
-
 theorem exists_isUnit (h : HasCoords f s) (x : T) : ∃ i, IsUnit (s i x) :=
   h.generates.exists_isUnit x
 
@@ -197,10 +171,6 @@ theorem preimage_chart (h : HasCoords f s) (i : ι) :
     f ⁻¹ᵁ chart i = T.unitOpen (s i) := by
   rw [← unitOpen_X, (reg_X i).preimage_unitOpen, ← h.unit_mul, T.unitOpen_mul,
     T.unitOpen_coe_unit, top_inf_eq]
-
-theorem mem_chart (h : HasCoords f s) (i : ι) (x : T) :
-    f x ∈ chart i ↔ IsUnit (s i x) := by
-  rw [← f.mem_preimage, h.preimage_chart, (h.generates.reg i).mem_unitOpen]
 
 theorem mul_germ_ratio (h : HasCoords f s) (i j : ι) (x : T) (hx : f x ∈ chart i) :
     s i x * f.mapOs x ((PSpace ι).germOs _ _ hx (ratio i j)) = s j x := by
@@ -283,22 +253,6 @@ theorem unique (hf : HasCoords f s) (hg : HasCoords g s) : f = g := by
   obtain ⟨i, hi⟩ := hf.generates.exists_mem_unitOpen x
   exact ⟨_, hi, (hf.comp _).unique_unit (hg.comp _) i (unitOpen_isUnit _)⟩
 
-theorem eq_iff (hf : HasCoords f s) (hg : HasCoords g t) :
-    f = g ↔ ∃ u : T.Rawˣ, ∀ i, u.val * s i = t i := by
-  constructor
-  · rintro rfl
-    exact hf.exists_scale hg
-  · rintro ⟨u, hu⟩
-    exact (hf.scale_of u hu).unique hg
-
-theorem eq_iff_cross (hf : HasCoords f s) (hg : HasCoords g t) :
-    f = g ↔ ∀ i j, s i * t j = s j * t i := by
-  constructor
-  · rintro rfl
-    exact hf.cross hg
-  · intro h
-    exact (hf.of_cross hg.exists_isUnit h).unique hg
-
 theorem of_local (h : ∀ x : T, ∃ (Z : Scheme.{0}) (p : Z ⟶ T),
       IsOpenImmersion p ∧ x ∈ Set.range p ∧
       HasCoords (p ≫ f) (fun i => p.rawMap (s i))) :
@@ -380,46 +334,4 @@ def hom : T ⟶ PSpace ι := (PSpace.exists_hom h).choose
 theorem hasCoords : PSpace.HasCoords h.hom s :=
   (PSpace.exists_hom h).choose_spec
 
-theorem hom_lineMap : (h.hom.lineMap (PSpace.O1 ι)).Isomorphic L :=
-  h.hasCoords.lineMap_isomorphic h.reg
-
-theorem preimage_chart (i : ι) :
-    h.hom ⁻¹ᵁ PSpace.chart i = T.unitOpen (s i) :=
-  h.hasCoords.preimage_chart i
-
-@[simp] theorem scale_hom (u : T.Rawˣ) :
-    (h.scale u).hom = h.hom :=
-  (h.scale u).hasCoords.unique (h.hasCoords.scale u)
-
 end OAI.NumberTheory.Transcendence.LineBundle.Generates
-
-namespace AlgebraicGeometry.PSpace
-
-@[simp] theorem generates_pull_X_hom (f : T ⟶ PSpace ι) :
-    (generates_pull_X f).hom = f :=
-  (generates_pull_X f).hasCoords.unique (hasCoords_pull_X f)
-
-/-! ### Relative projective space -/
-
-open Limits
-variable (S : Scheme.{0})
-
-/-- Relative O(1). -/
-abbrev relO1 (ι : Type) : (S ⨯ PSpace ι).Line :=
-  (prod.snd : S ⨯ PSpace ι ⟶ _).lineMap (O1 ι)
-
-/-- Relative coordinate sections. -/
-abbrev relX (i : ι) : (S ⨯ PSpace ι).Raw :=
-  (prod.snd : S ⨯ PSpace ι ⟶ _).rawMap (X i)
-
-theorem reg_relX (i : ι) : (relO1 S ι).Reg (relX S i) :=
-  (reg_X i).pull _
-
-theorem hasCoords_relX : HasCoords prod.snd (relX S (ι := ι)) :=
-  hasCoords_pull_X _
-
-theorem isUnit_relX (i : ι) (x : ↥(S ⨯ PSpace ι)) :
-    IsUnit (relX S i x) ↔ x ∈ relChart S i :=
-  ((hasCoords_relX S).mem_chart i x).symm
-
-end AlgebraicGeometry.PSpace

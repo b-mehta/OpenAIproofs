@@ -25,7 +25,6 @@ import OAI.NumberTheory.Beal.SpectralBound.Comparison
 import OAI.NumberTheory.Beal.WindowPrice.System
 public import OAI.NumberTheory.Beal.Bose.Universality
 
-set_option autoImplicit false
 namespace OAI.NumberTheory.Beal.Spectral
 
 public theorem inequality : SpectralInequality := by

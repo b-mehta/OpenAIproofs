@@ -28,6 +28,7 @@ positive-minimum-slope situation.
 
 noncomputable section
 open Module Function
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
 namespace OAI.NumberTheory.Vojta.Geometry.Foliation
 
 variable {k K : Type} [Field k] [Field K] [Algebra k K]

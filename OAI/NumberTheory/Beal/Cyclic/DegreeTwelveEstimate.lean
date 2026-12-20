@@ -22,7 +22,6 @@ section
 -- merged from OAI.NumberTheory.Beal.Cyclic.DegreeSixBound
 
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Cyclic
 
@@ -368,7 +367,6 @@ section
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Cyclic.DegreeTwelve
 
@@ -675,7 +673,6 @@ section
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Cyclic.DegreeTwelve
 
@@ -903,7 +900,6 @@ end
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Cyclic.DegreeTwelve
 

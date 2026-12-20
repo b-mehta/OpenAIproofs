@@ -52,6 +52,7 @@ lemma abelian_subextension (g : Gal(K/ℚ)) :
     rintro _ ⟨x, -, rfl⟩
     exact x.prop
   let := incAlg h
+  have : IsScalarTower ℚ L K := inferInstance
   refine ⟨L, h, NumberField.of_tower ℚ K L, ?_, ?_⟩
   · have hmem (x : Gal(K/L)) : x.restrictScalars ℚ ∈ H := by
       rw [← fixingSubgroup_fixedField H, IntermediateField.mem_fixingSubgroup_iff]
@@ -103,6 +104,7 @@ public theorem frobExpansion [CFT.Reciprocity] (g : Gal(K/ℚ)) :
         ∑ i, c i * CharacterSums.weight (χ i) p = finrank ℚ K * (mass g p : ℂ) := by
   obtain ⟨L, h, hL, hc, x, hx⟩ := abelian_subextension g
   let := incAlg h
+  have : IsScalarTower ℚ L K := inferInstance
   have : IsGalois L K := IsGalois.tower_top_of_isGalois ℚ _ _
   have : (GKrel L K).Normal := (normal_GKrel_iff h).mpr inferInstance
   have ho : IsOpen ((restrictRel h).ker : Set (GK L)) := by

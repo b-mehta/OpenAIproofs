@@ -126,10 +126,6 @@ lemma eval_pt_raw (a : S.pt A) (v : n → A) (i : n) :
     (pt a v).eval (raw S i) = v i := by
   rw [eval_raw, ptCoord_pt]
 
-lemma exists_pt_raw (a : S.pt A) (v : n → A) :
-    ∃ b : 𝔸(n; S).pt A, (𝔸(n; S) ↘ S).pt b = a ∧ ∀ i, b.eval (raw S i) = v i :=
-  ⟨pt a v, pt_over .., eval_pt_raw _ _⟩
-
 lemma pt_ext_raw {a b : 𝔸(n; S).pt A}
     (h : (𝔸(n; S) ↘ S).pt a = (𝔸(n; S) ↘ S).pt b)
     (hc : ∀ i, a.eval (raw S i) = b.eval (raw S i)) :

@@ -49,13 +49,11 @@ class SemiringLaws [∀ c, CommSemiring (A c)] : Prop where
   ofNat_zero : (M.ofNat 0 : M.ty A) = 0
   ofNat_one : (M.ofNat 1 : M.ty A) = 1
   ofNat_add : ∀ x y, (M.ofNat (x + y) : M.ty A) = M.ofNat x + M.ofNat y
-  ofNat_mul : ∀ x y, (M.ofNat (x * y) : M.ty A) = M.ofNat x * M.ofNat y
 
 /-- Commutative ring laws including characteristic zero. -/
 class RingLaws [∀ c, CommRing (A c)] : Prop extends M.SemiringLaws A where
   neg_add_cancel : ∀ x : M.ty A, -x + x = 0
   sub_eq : ∀ x y : M.ty A, x - y = x + -y
-  ofInt_injective : Function.Injective (M.ofInt (A := A))
   ofInt_zero : (M.ofInt 0 : M.ty A) = 0
   ofInt_one : (M.ofInt 1 : M.ty A) = 1
   ofInt_add : ∀ x y, (M.ofInt (x + y) : M.ty A) = M.ofInt x + M.ofInt y
@@ -71,8 +69,6 @@ class FieldLaws [∀ c, Field (A c)] : Prop extends M.RingLaws A where
   ofRat_one : (M.ofRat 1 : M.ty A) = 1
   ofRat_add : ∀ x y, (M.ofRat (x + y) : M.ty A) = M.ofRat x + M.ofRat y
   ofRat_mul : ∀ x y, (M.ofRat (x * y) : M.ty A) = M.ofRat x * M.ofRat y
-  ofRat_ofNat : ∀ x, (M.ofRat (M.ofNat x) : M.ty A) = M.ofNat x
-  ofRat_ofInt : ∀ x, (M.ofRat (M.ofInt x) : M.ty A) = M.ofInt x
 
 /-- Linear order compatible with semiring operations. -/
 class OrderLaws [∀ c, CommSemiring (A c)] [∀ c, LinearOrder (A c)] : Prop where
@@ -98,15 +94,11 @@ class LogLaws : Prop where
   log_one : M.log 1 = 0
   exp_zero : M.exp 0 = 1
   exp_pos : ∀ x, 0 < M.exp x
-  log_exp : ∀ x, M.log (M.exp x) = x
   exp_log : ∀ {x}, 0 < x → M.exp (M.log x) = x
   exp_add : ∀ x y, M.exp (x + y) = M.exp x * M.exp y
-  exp_neg : ∀ x, M.exp (-x) = (M.exp x)⁻¹
   exp_le_exp : ∀ {x y}, M.exp x ≤ M.exp y ↔ x ≤ y
   log_mul : ∀ {x y}, x ≠ 0 → y ≠ 0 → M.log (x * y) = M.log x + M.log y
-  log_div : ∀ {x y}, x ≠ 0 → y ≠ 0 → M.log (x / y) = M.log x - M.log y
   log_inv : ∀ x, M.log (x⁻¹) = -M.log x
-  log_neg_eq_log : ∀ x, M.log (-x) = M.log x
   log_pow' : ∀ x n, M.log (M.pow x n) = M.ofNat n * M.log x
   log_le_log : ∀ {x y}, 0 < x → x ≤ y → M.log x ≤ M.log y
   log_nonneg : ∀ {x}, 1 ≤ x → 0 ≤ M.log x
@@ -127,29 +119,24 @@ class Basic : Prop extends M.LogLaws where
   r_order : M.OrderLaws .real
   succ_eq : ∀ x : M.N, M.succ x = x + 1
   n_nonneg : ∀ x : M.N, 0 ≤ x
-  n_add : ∀ x y : M.N, x ≤ y → ∃ z, y = x + z
-  n_sub : ∀ x y z : M.N, x - y ≤ z ↔ x ≤ z + y
   n_discrete : ∀ x y : M.N, x < y + 1 ↔ x ≤ y
   ofNat_self : ∀ x, (M.ofNat x : M.N) = x
-  ofInt_self : ∀ x, (M.ofInt x : M.Z) = x
-  ofRat_self : ∀ x, (M.ofRat x : M.Q) = x
   ofInt_le : ∀ {x y}, (M.ofInt x : M.R) ≤ M.ofInt y ↔ x ≤ y
-  ofRat_le : ∀ {x y}, (M.ofRat x : M.R) ≤ M.ofRat y ↔ x ≤ y
 
 attribute [instance] Basic.n_semiring Basic.z_ring Basic.q_field Basic.r_field
 attribute [instance] Basic.n_order Basic.z_order Basic.q_order Basic.r_order
 
-export SemiringLaws (ofNat_injective ofNat_zero ofNat_one ofNat_add ofNat_mul)
-export RingLaws (ofInt_injective ofInt_zero ofInt_one ofInt_add ofInt_mul ofInt_ofNat)
-export FieldLaws (ofRat_zero ofRat_one ofRat_add ofRat_mul ofRat_ofNat ofRat_ofInt)
+export SemiringLaws (ofNat_injective ofNat_zero ofNat_one ofNat_add)
+export RingLaws (ofInt_zero ofInt_one ofInt_add ofInt_mul ofInt_ofNat)
+export FieldLaws (ofRat_zero ofRat_one ofRat_add ofRat_mul)
 export OrderLaws (ofNat_le)
-export Basic (ofInt_le ofRat_le ofNat_self ofInt_self ofRat_self)
-export LogLaws (log_zero log_one log_mul log_div log_inv log_neg_eq_log log_pow' log_le_log
-  log_nonneg log_nonpos log_pos log_le_sub_one_of_pos log_exp exp_log exp_zero exp_pos
-  exp_add exp_neg exp_le_exp exp_one_lt_three)
+export Basic (ofInt_le ofNat_self)
+export LogLaws (log_zero log_one log_mul log_inv log_pow' log_le_log
+  log_nonneg log_nonpos log_pos log_le_sub_one_of_pos exp_log exp_zero exp_pos
+  exp_add exp_le_exp exp_one_lt_three)
 
-attribute [simp] ofNat_zero ofNat_one ofNat_self ofInt_zero ofInt_one ofInt_self ofInt_ofNat
-  ofRat_zero ofRat_one ofRat_self ofRat_ofNat ofRat_ofInt log_zero log_one exp_zero log_exp
+attribute [simp] ofNat_zero ofNat_one ofNat_self ofInt_zero ofInt_one ofInt_ofNat
+  ofRat_zero ofRat_one log_zero log_one exp_zero
 
 /-! ## Installing algebraic structure -/
 

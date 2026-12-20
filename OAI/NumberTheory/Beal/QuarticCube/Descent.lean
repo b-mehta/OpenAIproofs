@@ -12,7 +12,6 @@ Factor u⁴ − w² to get u² = p⁴ + 12q⁴.
 Factor u² − p⁴ to get r⁴ − 3s⁴ = p².
 -/
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.QuarticCube
 

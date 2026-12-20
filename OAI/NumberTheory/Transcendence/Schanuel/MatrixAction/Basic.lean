@@ -106,12 +106,6 @@ structure MatrixAction (A : StateSpace) (k C₀ : ℝ) where
       {Q : Type} [Alphabet Q] [Fintype Q] [DecidableEq Q]
       (x : A X) (y : A Y) (t : ℝ) (g : X → ComplexGL Q) :
     bill (x ⊠ y) t (fun p => g p.1) = bill x t g
-  bill_pack_sq {X : Type} [Alphabet X] {Y : Type} [Alphabet Y]
-      {Q : Type} [Alphabet Q] [Fintype Q] [DecidableEq Q]
-      {R : Type} [Alphabet R] [Fintype R] [DecidableEq R]
-      (x : A X) (y : A Y) (t : ℝ) (g : X → ComplexGL Q) (h : Y → ComplexGL R) :
-    bill (x ⊠ y) t (fun p => (g p.1).kronecker (h p.2)) ^ 2 =
-      bill x t g ^ 2 + bill y t h ^ 2
   bill_flipPair {X : Type} [Alphabet X] {Y : Type} [Alphabet Y]
       {Q : Type} [Alphabet Q] [Fintype Q] [DecidableEq Q]
       (n : ℕ) (x : A (X × Y)) (t : ℝ) (g : Y → ComplexGL Q) :

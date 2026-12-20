@@ -14,6 +14,8 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.Twist
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.CapacitySpec
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.TwistForm
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 section
 -- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.TwistTagPrice
 

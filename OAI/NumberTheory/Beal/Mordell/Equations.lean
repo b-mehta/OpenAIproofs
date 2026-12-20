@@ -17,7 +17,6 @@ the determinant of the values of `F,G` on a pair in terms of the Hessian and the
 determinant of the pair.
 -/
 
-set_option autoImplicit false
 
 @[expose] public section
 
@@ -176,7 +175,6 @@ end
 Problem and intermediate target for a finite exclusion of Mordell equations.
 -/
 
-set_option autoImplicit false
 
 @[expose] public section
 

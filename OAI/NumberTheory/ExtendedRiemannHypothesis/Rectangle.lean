@@ -9,7 +9,6 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 The boundary integral is normalized by `1 / (2πi)`.
 -/
 
-set_option autoImplicit false
 @[expose] public section
 noncomputable section
 open scoped Real Topology

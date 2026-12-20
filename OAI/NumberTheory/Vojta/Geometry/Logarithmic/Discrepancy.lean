@@ -2,132 +2,11 @@ module
 
 public import OAI.NumberTheory.Vojta.Geometry.Logarithmic.CanonicalComparison
 public import OAI.NumberTheory.Vojta.Geometry.Logarithmic.Cotangent
-public import OAI.NumberTheory.Vojta.Geometry.Logarithmic.Volume
+public import OAI.NumberTheory.Vojta.Geometry.Logarithmic.LocalFormula
+public import OAI.NumberTheory.Vojta.Geometry.Birational.IsomorphismLocus
+public import OAI.NumberTheory.Vojta.Geometry.LineBundle.Positivity
 import OAI.NumberTheory.Transcendence.Geo.Ideal.Decompose
 import Mathlib.AlgebraicGeometry.PullbackCarrier
-
-section
--- merged from OAI.NumberTheory.Vojta.Geometry.Logarithmic.SmoothDifferentials
-
-/-! # Exact sequence of smooth differentials; canonical comparison formulas -/
-
-@[expose] public section
-noncomputable section
-
-open AlgebraicGeometry CategoryTheory OAI.NumberTheory.Transcendence
-
-namespace OAI.NumberTheory.Vojta.Geometry
-
-open Module
-
-private lemma exact_of_basis {R M N P ι κ : Type*} [CommRing R]
-    [AddCommGroup M] [AddCommGroup N] [AddCommGroup P]
-    [Module R M] [Module R N] [Module R P]
-    {u : M →ₗ[R] N} {v : N →ₗ[R] P}
-    (a : Basis ι R M) (b : Basis κ R P) (c : Basis (ι ⊕ κ) R N)
-    (hu : ∀ i, u (a i) = c (.inl i))
-    (hz : ∀ i, v (c (.inl i)) = 0)
-    (hv : ∀ j, v (c (.inr j)) = b j) :
-    Function.Injective u ∧ Function.Exact u v ∧ Function.Surjective v := by
-  let e := c.equiv (a.prod b) (Equiv.refl _)
-  have h₁ : e.toLinearMap.comp u = LinearMap.inl R M P := a.ext fun i => by
-    rw [LinearMap.comp_apply, LinearEquiv.coe_coe, hu, Basis.equiv_apply, Basis.prod_apply]
-    rfl
-  have h₂ : v = (LinearMap.snd R M P).comp e.toLinearMap := c.ext fun i => by
-    rw [LinearMap.comp_apply, LinearEquiv.coe_coe, Basis.equiv_apply, Basis.prod_apply]
-    cases i with
-    | inl i => exact hz _
-    | inr j => exact hv _
-  have hx (x : M) : e (u x) = (x, 0) := DFunLike.congr_fun h₁ x
-  have hy (y : N) : v y = (e y).2 := DFunLike.congr_fun h₂ y
-  refine ⟨fun x x' h => congrArg Prod.fst ((hx x).symm.trans
-    ((congrArg e h).trans (hx x'))), fun y => ?_, fun z => ?_⟩
-  · rw [hy]
-    exact ⟨fun h => ⟨(e y).1, e.injective ((hx _).trans <| Prod.ext rfl h.symm)⟩, by
-      rintro ⟨x, rfl⟩; rw [hx]⟩
-  · exact ⟨e.symm (0, z), by rw [hy, e.apply_symm_apply]⟩
-
-variable {X Y S T : Scheme.{0}}
-
-def _root_.OAI.NumberTheory.Transcendence.ModSh.Map.homId {M N : ModSh X.𝒪}
-    (u : ModSh.Map (Scheme.Hom.map𝒪 (𝟙 X)) M N) : M.Hom N where
-  stalk x :=
-    { toFun := u x
-      map_add' := map_add _
-      map_smul' := fun a b =>
-        ((u.stalkOs x).map_smulₛₗ a b).trans
-          (congrArg (· • u.stalkOs x b) (DFunLike.congr_fun (Scheme.Hom.id_mapOs x) a)) }
-  good := Sheets.map_iff_regAt.mpr fun _ _ h => u.regAt h
-
-namespace cotangent
-
-variable (f : X ⟶ S) (g : S ⟶ T)
-
-def towerLeft :
-    (f.map𝒪.pullMod (cotangent g)).Hom (cotangent (f ≫ g)) :=
-  (f.map𝒪.isBC_unitMod (cotangent g)).lift (mapOver rfl)
-
-def towerRight : (cotangent (f ≫ g)).Hom (cotangent f) :=
-  (mapSquare (Category.id_comp (f ≫ g))).homId
-
-lemma towerRight_dx (x : X) (a : X.Os x) :
-    towerRight f g x (dx (f ≫ g) x a) = dx f x a :=
-  (mapSquare_dx (Category.id_comp (f ≫ g)) x a).trans
-    (congrArg (dx f x) (DFunLike.congr_fun (Scheme.Hom.id_mapOs x) a))
-
-lemma tower_exact [Smooth f] [Smooth g] (x : X) :
-    Function.Injective (towerLeft f g x) ∧
-    Function.Exact (towerLeft f g x) (towerRight f g x) ∧
-    Function.Surjective (towerRight f g x) := by
-  obtain ⟨z, h⟩ := (f.smoothAt x).exists_chart
-  obtain ⟨t, k⟩ := (g.smoothAt (f x)).exists_chart
-  have bc : IsBC (f.mapOs x) ((f.map𝒪.unitMod (cotangent g)).stalkOs x) :=
-    f.map𝒪.isBC_unitMod _ _
-  refine exact_of_basis (R := X.Os x) (bc.basis (basis k)) (basis h)
-    (basis (h.comp k)) (fun i => ?_) (fun i => ?_) (fun j => ?_)
-  · rw [bc.basis_apply, basis_apply, basis_apply]
-    exact ((f.map𝒪.isBC_unitMod (cotangent g)).lift_apply
-      (mapOver (p := f) (f := g) rfl) x _).trans (mapOver_dx rfl _ _)
-  · rw [basis_apply, towerRight_dx]
-    exact dx_rel f x (t i)
-  · rw [basis_apply, basis_apply, towerRight_dx]
-    rfl
-
-end cotangent
-
-open cotangent
-
-variable {f : X ⟶ S} [Smooth f]
-
-lemma canonical_baseChange {p : Y ⟶ X} {q : T ⟶ S}
-    {g : Y ⟶ T} (sq : IsPullback p g f q) (hf : ConstRdim f) :
-    (canonical g).Isomorphic (p.lineMap (canonical f)) :=
-  have ⟨_, e⟩ := hf
-  (isBC_mapSquare sq).detLine (vb e)
-
-lemma canonical_precomp (p : Y ⟶ X) [Etale p] (hf : ConstRdim f) :
-    (canonical (p ≫ f)).Isomorphic (p.lineMap (canonical f)) :=
-  have ⟨_, e⟩ := hf
-  (isBC_mapOver rfl).detLine (vb e)
-
-lemma canonical_comp {g : S ⟶ T} [Smooth g] (hf : ConstRdim f) (hg : ConstRdim g) :
-    (canonical (f ≫ g)).Isomorphic (canonical f * f.lineMap (canonical g)) := by
-  obtain ⟨m, e⟩ := hf
-  obtain ⟨n, d⟩ := hg
-  have t := tower_exact f g
-  have e' (x : X) : (f ≫ g).rdim x = n + m := by rw [f.rdim_comp, e, d, add_comm]
-  rw [mul_comm]
-  exact (ModSh.detLine_exact _ _ (fun x => (t x).1) (fun x => (t x).2.1) (fun x => (t x).2.2)
-    ((vb d).pull f) (vb e') (vb e) rfl).trans (((vb d).detLine_pull f).mul (.refl _))
-
-lemma canonical_etale (f : X ⟶ S) [Etale f] : (canonical f).Isomorphic 1 :=
-  ModSh.detLine_zero_rank (vb f.rdim_of_etale)
-
-end OAI.NumberTheory.Vojta.Geometry
-end
-end
-
-end
 
 /-!
 # Comparison section of log canonical lines
@@ -142,7 +21,9 @@ uniquely specified by p*σD · s = σE · J(p), where σ denotes boundary sectio
 and J(p) denotes Jacobian. Indeed p*σD is regular (nonzerodivisor) since E is
 a divisor. For divisibility it suffices to see p*σD divides σE · vol(p*z)
 for any tuple z from target; check this étale locally, reducing to the SNC
-case done in Volume. In the case of exact inverse image, σE divides p*σD,
+case. There each pulled-back chart coordinate is a unit times a monomial in the
+chart coordinates upstairs (`SNCN.exists_monomial`), and `prod_dvd_det` gives the
+divisibility of the Jacobian determinant. In the case of exact inverse image, σE divides p*σD,
 so s is invertible wherever p is étale.
 -/
 
@@ -174,7 +55,114 @@ lemma boundarySection_comap (p : Y ⟶ X) [Smooth p] (hc : (boundaryIdeal D).IsC
   rw [← e, Pi.mul_apply]
   exact associated_mul_unit_right _ _ (Pi.isUnit_iff.mp u.isUnit y)
 
+section
+
+open KaehlerDifferential
+
+lemma good_mul {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] {n : ℕ}
+    (v : Fin n → A) (b : Module.Basis (Fin n) A Ω[A⁄R]) {x y : A}
+    (hx : ∀ j, ∃ c, b.repr (KaehlerDifferential.D R A x) j * v j = x * c)
+    (hy : ∀ j, ∃ c, b.repr (KaehlerDifferential.D R A y) j * v j = y * c) :
+    ∀ j, ∃ c, b.repr (KaehlerDifferential.D R A (x * y)) j * v j = x * y * c := by
+  intro j
+  obtain ⟨c, hc⟩ := hx j
+  obtain ⟨d, hd⟩ := hy j
+  refine ⟨c + d, ?_⟩
+  rw [Derivation.leibniz, map_add, map_smul, map_smul, Finsupp.add_apply,
+    Finsupp.smul_apply, Finsupp.smul_apply, smul_eq_mul, smul_eq_mul, add_mul, mul_assoc,
+    mul_assoc, hc, hd]
+  ring
+
+/-- If each `t i` is a unit times a monomial in `v`, and `D v` is a basis, then
+`∏ t` divides `∏ v` times the determinant of `D t`. -/
+lemma prod_dvd_det {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] {n : ℕ}
+    (v : Fin n → A) (b : Module.Basis (Fin n) A Ω[A⁄R]) (hb : ∀ j, b j = KaehlerDifferential.D R A (v j))
+    (t : Fin n → A) (ht : ∀ i, ∃ (u : Aˣ) (a : Fin n → ℕ), t i = u * ∏ j, v j ^ a j) :
+    (∏ i, t i) ∣ (∏ j, v j) * b.det (KaehlerDifferential.D R A ∘ t) := by
+  have hv (i : Fin n) : ∀ j, ∃ c, b.repr (KaehlerDifferential.D R A (v i)) j * v j = v i * c := by
+    intro j
+    refine ⟨b.repr (KaehlerDifferential.D R A (v i)) j, ?_⟩
+    rw [← hb, b.repr_self, Finsupp.single_apply]
+    split_ifs with h
+    · rw [h]; ring
+    · ring
+  have hg (i : Fin n) : ∀ j, ∃ c, b.repr (KaehlerDifferential.D R A (t i)) j * v j = t i * c := by
+    obtain ⟨u, a, e⟩ := ht i
+    rw [e]
+    refine good_mul v b (fun j => ⟨(u⁻¹ : Aˣ) * b.repr (KaehlerDifferential.D R A u) j * v j, ?_⟩) ?_
+    · rw [← mul_assoc, ← mul_assoc, Units.mul_inv, one_mul]
+    · refine Finset.prod_induction _ (fun x => ∀ j, ∃ c, b.repr (KaehlerDifferential.D R A x) j * v j = x * c)
+        (fun x y => good_mul v b) (fun j => ⟨0, by simp⟩) (fun j _ => ?_)
+      induction a j with
+      | zero => exact fun j => ⟨0, by simp⟩
+      | succ m ih => rw [pow_succ]; exact good_mul v b ih (hv j)
+  choose C hC using hg
+  have e : Matrix.diagonal v * b.toMatrix (KaehlerDifferential.D R A ∘ t) =
+      Matrix.of (fun j i => C i j) * Matrix.diagonal t := by
+    ext j i
+    rw [Matrix.diagonal_mul, Matrix.mul_diagonal, Matrix.of_apply, b.toMatrix_apply,
+      Function.comp_apply, mul_comm, hC, mul_comm]
+  refine ⟨(Matrix.of (fun j i => C i j)).det, ?_⟩
+  have := congrArg Matrix.det e
+  rw [Matrix.det_mul, Matrix.det_mul, Matrix.det_diagonal, Matrix.det_diagonal] at this
+  rw [b.det_apply, this, mul_comm]
+
+end
+
 variable {K : Type} [Field K] {f : X ⟶ Sp K} {g : Y ⟶ Sp K} {n : ℕ}
+
+namespace SNCN
+
+open Prelog LogSch
+
+/-- A germ invertible off an SNC boundary is a unit times a monomial in log chart
+coordinates. -/
+lemma exists_monomial (k : SNCN g E n) {y : Y} {v : Fin n → Y.Os y}
+    (cv : IsLogChart g E y v) (a : (boundaryStalk E y).M) :
+    ∃ (u : (Y.Os y)ˣ) (e : Fin n → ℕ), (boundaryStalk E y).α a = u * ∏ j, v j ^ e j := by
+  obtain ⟨m, hm, hmv⟩ := cv.freeGenerators k.snc.nc
+  obtain ⟨l, u, hl⟩ := (IsFreeChart.strict hm).assoc_surj ((boundaryStalk E y).toAssoc.map a)
+  have e := congrArg (boundaryStalk E y).assoc.α hl
+  rw [map_mul, α_toAssoc, α_toAssoc, IsLog.α_unit, (freeChart m).comm] at e
+  refine ⟨u, l.toAdd, ?_⟩
+  rw [e, mul_comm]
+  simp only [RingHom.id_apply, FreeM.lift_fintype, Function.comp_apply, hmv]
+  rfl
+
+/-- Pulled-back boundary equations divide the boundary equation times the volume. -/
+lemma boundary_dvd (h : SNCN f D n) (k : SNCN g E n)
+    (w : p ≫ f = g) (s : Set.MapsTo p Eᶜ Dᶜ)
+    (y : Y) (z : Fin n → X.Os (p y)) :
+    p.mapOs y (boundarySection D (p y)) ∣
+      boundarySection E y * k.dim.volume y (p.mapOs y ∘ z) := by
+  obtain ⟨x, cx⟩ := h.snc.exists_logChart (p y) (h.dim.rdim _)
+  obtain ⟨v, cv⟩ := k.snc.exists_logChart y (k.dim.rdim _)
+  let := (g.spOs y).toAlgebra
+  obtain ⟨b, c, -, hb⟩ := k.dim.volume_det y
+  have hcv := (Sp.chart_iff.mp cv.chart).2
+  rw [g.pt_ptOs_sp, Sp.toRingHom_pt] at hcv
+  change (algebraMap K (Y.Os y)).FormalChart v at hcv
+  obtain ⟨mx, -, hmx⟩ := cx.freeGenerators h.snc.nc
+  let φ : (boundaryStalk D (p y)).Hom (boundaryStalk E y) (p.mapOs y) :=
+    (divisorialMap p s).log.stalk y
+  have hd := prod_dvd_det v hcv.basis hcv.basis_apply (p.mapOs y ∘ x) fun i => by
+    obtain ⟨u, e, he⟩ := k.exists_monomial cv (φ.map (mx i))
+    refine ⟨u, e, ?_⟩
+    rw [Function.comp_apply, ← hmx i, ← he, φ.comm]
+  have key : p.mapOs y (boundarySection D (p y)) ∣
+      boundarySection E y * k.dim.volume y (p.mapOs y ∘ x) := by
+    refine ((cx.associated h.snc.nc.isCartier).map (p.mapOs y)).dvd.trans ?_
+    rw [map_prod]
+    refine hd.trans ?_
+    rw [hb, congrFun (congrArg DFunLike.coe
+      (AlternatingMap.eq_smul_basis_det hcv.basis b.det)) _]
+    exact mul_dvd_mul (cv.associated k.snc.nc.isCartier).symm.dvd
+      (Dvd.intro_left (c * b.det hcv.basis) (by simp [mul_assoc]))
+  rw [h.dim.volume_pull k.dim w, ← mul_assoc] at key ⊢
+  exact dvd_mul_of_dvd_left
+    ((((h.dim.volume_chart cx.chart).map (p.mapOs y))).dvd_mul_right.mp key) _
+
+end SNCN
 
 /-- NC and smooth of constant relative dimension n. -/
 structure NCN (f : X ⟶ Sp K) (D : Set X) (n : ℕ) : Prop where
@@ -217,7 +205,7 @@ lemma volume_dvd (h : NCN f D n) (k : NCN g E n) (w : p ≫ f = g)
   apply dvd_of_mapOs_dvd j u
   rw [comm, map_mul]
   refine dvd_trans ((boundarySection_comap i h.nc.isCartier _).map _).dvd ?_
-  refine dvd_trans (h'.boundary_dvd k' w' s' _ (fun a => i.rawMap (z a) (q u)))
+  refine dvd_trans (SNCN.boundary_dvd h' k' w' s' _ (fun a => i.rawMap (z a) (q u)))
     (mul_dvd_mul (boundarySection_comap j k.nc.isCartier u).symm.dvd ?_)
   refine dvd_trans ?_ (k.dim.volume_etale k'.dim rfl (j.etaleAt u) _).symm.dvd
   exact dvd_of_eq (congrArg (k'.dim.volume u) (funext fun a => (comm (z a)).symm))
@@ -283,30 +271,25 @@ lemma discrepancy (w : p ≫ f = g) (e : E = p ⁻¹' D) :
 
 end NCN
 
-lemma NC.discrepancy (p : Y ⟶ X) [Smooth f] [Smooth (p ≫ f)]
-    (h : NC f D) (k : NC (p ≫ f) (p ⁻¹' D))
-    (hf : ConstRdim f) (hg : ConstRdim (p ≫ f)) :
-    ∃ t : Y.Raw,
-      (logCanonical (p ≫ f) (p ⁻¹' D) / p.lineMap (logCanonical f D)).Reg t ∧
-      ∀ y, p.EtaleAt y → IsUnit (t y) := by
-  by_cases he : ∃ y, p.EtaleAt y
-  · obtain ⟨y, hy⟩ := he
-    obtain ⟨n, e⟩ := hf
-    obtain ⟨m, d⟩ := hg
-    have hn : SmoothN f n := ⟨inferInstance, e⟩
-    obtain ⟨z, c⟩ := hn.exists_chart (p y)
-    obtain rfl : m = n := (d y).symm.trans ((c.precomp hy).rdim.trans (by simp))
-    exact NCN.discrepancy ⟨h, hn⟩ ⟨k, inferInstance, d⟩ rfl rfl
-  · exact ⟨0, LineBundle.reg_zero _, fun y hp => (he ⟨y, hp⟩).elim⟩
+lemma etaleAt_of_mem_isoLocus {y : Y} (h : p y ∈ isoLocus p) : p.EtaleAt y := by
+  apply Scheme.Hom.EtaleAt.of_open (f := (p ⁻¹ᵁ isoLocus p).ι) (x := ⟨y, h⟩)
+  rw [← morphismRestrict_ι]
+  exact Scheme.Hom.etaleAt _ _
 
-theorem canonicalSpec : CanonicalSpec where
-  canonical_baseChange := canonical_baseChange
-  canonical_precomp p := canonical_precomp p
-  canonical_comp := canonical_comp
-  canonical_etale := canonical_etale
-  discrepancy p := by
-    intro f _ D h k
-    have := k.smooth
-    exact h.discrepancy p k.nc
+/-- For a birational map with SNC total transform of an NC boundary, the log canonical
+line upstairs over the pullback of the one downstairs is effective. -/
+lemma NC.eff_discrepancy [Smooth f] [PreconnectedSpace X] [IsIntegral Y] [IsSeparated p]
+    (h : NC f D) (k : SNC (p ≫ f) (p ⁻¹' D)) (hp : Birat p) :
+    Eff (logCanonical (p ≫ f) (p ⁻¹' D) / p.lineMap (logCanonical f D)) := by
+  have := k.smooth
+  obtain ⟨y, hy⟩ := hp.dense_preimage_isoLocus.nonempty
+  have hy := etaleAt_of_mem_isoLocus hy
+  obtain ⟨n, e⟩ := constRdim f
+  obtain ⟨m, d⟩ := constRdim (p ≫ f)
+  have hn : SmoothN f n := ⟨inferInstance, e⟩
+  obtain ⟨z, c⟩ := hn.exists_chart (p y)
+  obtain rfl : m = n := (d y).symm.trans ((c.precomp hy).rdim.trans (by simp))
+  obtain ⟨t, ht, hu⟩ := NCN.discrepancy ⟨h, hn⟩ ⟨k.nc, inferInstance, d⟩ rfl rfl
+  exact ⟨t, ht, y, hu y hy⟩
 
 end OAI.NumberTheory.Vojta.Geometry

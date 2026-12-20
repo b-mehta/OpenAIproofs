@@ -47,7 +47,6 @@ section
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.NeutralSubstitution
 
@@ -75,8 +74,8 @@ private lemma two_layer [IsGalois ℚ K] [JetAPI K]
   have ht0 := mul_nonneg ha0.le ht
   have hp0 := prime_pos v.resPrime
   have hlow := mul_pos hk (mul_pos zero_lt_two (prime_log_pos v.resPrime))
-  refine JetAPI.feeds_frob hk hu ((D.scale κ hk).window_lid ..) ht0
-    (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right hδ.le) ha0.le) ?_ ?_ hx hb
+  refine (JetAPI.feeds_frob hk hu ((D.scale κ hk).window_lid ..) ht0
+    (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right hδ.le) ha0.le) ?_ ?_ hx hb :)
   · intro r hr
     by_cases h : r ∈ D.scale κ hk
     · rw [Band.lid_of_mem _ _ _ _ h, max_eq_right (add_nonneg ht0 (div_nonneg hlow.le hr.le)),
@@ -158,7 +157,6 @@ end
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.NeutralSubstitution
 
@@ -294,7 +292,6 @@ end
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.NeutralSubstitution
 

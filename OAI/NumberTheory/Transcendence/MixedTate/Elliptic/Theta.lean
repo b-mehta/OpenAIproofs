@@ -117,49 +117,6 @@ lemma unit_ne (hq : ‖q‖ < 1) (ha : ‖a‖ < 1) : P q a ≠ 0 := by
   rw [norm_mul, norm_pow, norm_one]
   exact ((mul_le_of_le_one_right (norm_nonneg a) (pow_le_one₀ (norm_nonneg q) hq.le)).trans_lt ha).ne
 
-def H (q a : ℂ) : ℂ := -a * deriv (P q) a / P q a
-def R (q a : ℂ) : ℂ := a * deriv (H q) a
-def S (q a : ℂ) : ℂ := a * deriv (R q) a
-
-def r (a : ℂ) : ℂ := a / (1-a)^2
-lemma H_joint (hq : ‖q‖ < 1) (ha : P q a ≠ 0) : Joint H q a :=
-  (analyticAt_snd.neg.mul (P_joint hq _).deriv.ana).div (P_joint hq _).ana ha
-
-lemma R_joint (hq : ‖q‖ < 1) (ha : P q a ≠ 0) : Joint R q a :=
-  analyticAt_snd.mul (H_joint hq ha).deriv.ana
-
-lemma ne_next (hq : ‖q‖ < 1) (ha : P q a ≠ 0) :
-    1-a ≠ 0 ∧ P q (a*q) ≠ 0 := by
-  rw [P_rec hq] at ha
-  exact mul_ne_zero_iff.mp ha
-
-private lemma step {f : ℂ → ℂ} (h : AnalyticAt ℂ f (a*q)) :
-    HasDerivAt (fun x => f (x*q)) (deriv f (a*q)*q) a :=
-  h.differentiableAt.hasDerivAt.comp (h := fun x => x*q) a
-    (by simpa using (hasDerivAt_id' a).mul_const q)
-
-lemma H_rec (hq : ‖q‖ < 1) (ha : P q a ≠ 0) : H q a = a / (1-a) + H q (a*q) := by
-  obtain ⟨hna,hn⟩ := ne_next hq ha
-  have d := (((hasDerivAt_id' a).const_sub 1).mul (step (P_joint hq (a*q)).slice))
-  rw [H, H, (d.congr_of_eventuallyEq (.of_forall (P_rec hq))).deriv, P_rec hq a]
-  field_simp
-  ring
-
-lemma R_rec (hq : ‖q‖ < 1) (ha : P q a ≠ 0) : R q a = r a + R q (a*q) := by
-  obtain ⟨hna,hn⟩ := ne_next hq ha
-  have d := (((hasDerivAt_id' a).div ((hasDerivAt_id' a).const_sub 1) hna).add
-    (step (H_joint hq hn).slice))
-  have e : H q =ᶠ[𝓝 a] fun t => t / (1-t) + H q (t*q) :=
-    ((P_joint hq a).slice.continuousAt.eventually_ne ha).mono (fun _ => H_rec hq)
-  rw [R, R, r, (d.congr_of_eventuallyEq e).deriv]
-  ring
-
-lemma r_double (ha : 1-a ≠ 0) (hb : 1+a ≠ 0) : r a + r (-a) = 4 * r (a^2) := by
-  unfold r
-  rw [sub_neg_eq_add, show 1-a^2 = (1-a)*(1+a) by ring]
-  field_simp
-  ring
-
 end Poch
 
 /-! ### Theta -/
@@ -390,76 +347,6 @@ lemma deriv_L_defect (hz : z ∉ lat τ) :
     ⟨_,hg,he⟩ (fun x hx => .analytic (ha x hx))) z 0
   rw [fill_apply (ha z hz).continuousAt, fill_of_eq hg.continuousAt he] at e
   simpa only [f,g, eta, weierstrassPExcept_zero, sub_zero] using e
-
-private lemma dP (h : z ∉ lat τ) : HasDerivAt (fun w => P (ex τ) (ex w))
-    (-ω * H (ex τ) (ex z) * P (ex τ) (ex z)) z := by
-  convert! ((P_joint (ex_lt τ) (ex z)).slice.differentiableAt.hasDerivAt.comp
-    (h := ex) z (ex_deriv z)) using 1
-  unfold H
-  have := P_nonzero h
-  field_simp
-
-lemma L_formula (h : z ∉ lat τ) :
-    L τ z = ω * (-1/2 - H (ex τ) (ex z) + H (ex τ) (ex (τ-z))) := by
-  have d := ((((ex_deriv _).comp z ((hasDerivAt_id' z).div_const 2).neg).mul (dP h)).mul
-    ((dP (reflected_off h)).comp z ((hasDerivAt_id' z).const_sub (τ:ℂ)))).div_const
-      (-ω * P (ex τ) (ex τ)^2)
-  apply mul_right_cancel₀ (theta_ne h)
-  rw [(deriv_theta h).unique d]
-  simp only [Pi.mul_apply, Function.comp_apply, Pi.neg_apply, theta]
-  ring
-
-private lemma dH (h : z ∉ lat τ) :
-    HasDerivAt (fun w => H (ex τ) (ex w)) (ω * R (ex τ) (ex z)) z := by
-  convert! (((H_joint (ex_lt τ) (P_nonzero h)).slice.differentiableAt.hasDerivAt).comp
-    (h := ex) z (ex_deriv z)) using 1
-  unfold R; ring
-
-lemma X_formula (h : z ∉ lat τ) : ℘[stdPair τ] z =
-    ω^2 * (R (ex τ) (ex z) + R (ex τ) (ex (τ-z))) - eta τ := by
-  have d := (((dH h).const_sub (-1/2)).add
-    ((dH (reflected_off h)).comp z ((hasDerivAt_id' z).const_sub (τ:ℂ)))).const_mul ω
-  have d' := (d.congr_of_eventuallyEq
-    (show L τ =ᶠ[𝓝 z] _ from (off_lat h).mono fun _ => L_formula)).deriv
-  rw [← deriv_L_defect h, d']
-  ring
-
-private lemma dR (h : z ∉ lat τ) :
-    HasDerivAt (fun w => R (ex τ) (ex w)) (ω * S (ex τ) (ex z)) z := by
-  convert! (((R_joint (ex_lt τ) (P_nonzero h)).slice.differentiableAt.hasDerivAt).comp
-    (h := ex) z (ex_deriv z)) using 1
-  unfold S; ring
-
-lemma Y_formula (h : z ∉ lat τ) : ℘'[stdPair τ] z =
-    ω^3 * (S (ex τ) (ex z) - S (ex τ) (ex (τ-z))) := by
-  have d := (((dR h).add ((dR (reflected_off h)).comp z
-    ((hasDerivAt_id' z).const_sub (τ:ℂ)))).const_mul (ω^2)).sub_const (eta τ)
-  rw [(deriv_X h).unique (d.congr_of_eventuallyEq ((off_lat h).mono fun _ => X_formula))]
-  ring
-
-lemma eta_diag (τ : ℍ) : eta τ = ω^2 * (-1/12 + 2 * R (ex τ) (ex τ)) := by
-  -- The regular part of ω² r(ex z) at zero. It exists by X_formula.
-  let f z := (stdPair τ).weierstrassPExcept 0 z + eta τ -
-    ω^2 * (R (ex τ) (ex (z+τ)) + R (ex τ) (ex (τ-z)))
-  have hc : ContinuousAt f 0 := by
-    refine (((stdPair τ).analyticAt_weierstrassPExcept 0).continuousAt.add continuousAt_const).sub
-      (continuousAt_const.mul (.add ?_ ?_)) <;> exact (R_joint (ex_lt τ) (P_diagne τ)).slice
-        |>.continuousAt.comp_of_eq ((ex_ana _).continuousAt.comp (by fun_prop)) (by simp)
-  have hf z (h : z ∉ lat τ) : f z = ω^2 * r (ex z) - 1/z^2 := by
-    linear_combination X_formula h - expand_X _ z + ω^2 * R_rec (ex_lt τ) (P_nonzero h) -
-      ω^2 * congrArg (R (ex τ)) (ex_add z τ)
-  -- Compute by duplication.
-  have e : (fun z => f z + ω^2*r (-ex z)) =ᶠ[𝓝[≠] 0] fun z => 4*f (2*z) := by
-    filter_upwards [punct_off (stdPair τ) 0, nhdsWithin_le_nhds (((ex_ana 0).continuousAt.const_add
-      1).eventually_ne (y := 0) (by norm_num)), (punct_inj (f := (2*·)) (x := 0) (by fun_prop)
-      (mul_right_injective₀ two_ne_zero)).eventually (punct_off _ _)] with z h hne h2
-    rw [hf z h, hf _ h2, two_mul z, ex_add, ← sq, ← two_mul z, mul_pow]
-    linear_combination ω^2 * r_double (ne_next (ex_lt τ) (P_nonzero h)).1 hne
-  have v := (fill_apply (hc.add (((ex_ana 0).continuousAt.neg.div (by fun_prop)
-    (by norm_num [ex])).const_mul (ω^2)))).symm.trans
-    (fill_of_eq ((ContinuousAt.comp (g := f) (f := (2*·)) (by simpa) (by fun_prop)).const_mul 4) e)
-  norm_num [f, r] at v
-  linear_combination -v/3
 
 open EisensteinSeries
 

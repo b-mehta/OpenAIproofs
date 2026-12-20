@@ -120,20 +120,6 @@ lemma Hom.tensor_ext {f g : (M.tensor N).Hom P}
   ext
   simp
 
-variable {M' : ModSh R} {N' : ModSh R}
-
-def Hom.tensor (f : M.Hom M') (g : N.Hom N') :
-    (M.tensor N).Hom (M'.tensor N') where
-  stalk p := TensorProduct.map (f p) (g p)
-  good := (tensor_map_iff _).mpr (by
-    simp only [TensorProduct.map_tmul]
-    exact fun _ _ _ hx hy ↦ map₂_tmul M' N' (f.good hx) (g.good hy))
-
-def Equiv.tensor (f : M.Equiv M') (g : N.Equiv N') :
-    (M.tensor N).Equiv (M'.tensor N') where
-  stalk p := TensorProduct.congr (f p) (g p)
-  good := (f.toHom.tensor g.toHom).good
-
 /-! ## Semilinear maps on tensors -/
 
 namespace Pairing

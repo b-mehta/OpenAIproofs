@@ -16,7 +16,6 @@ public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 
 /-! Main theorem on sensor costs. -/
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.WindowPrice
 

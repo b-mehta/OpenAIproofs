@@ -131,15 +131,6 @@ lemma exists_incidence {L : T.Line} {I : T.IdealSheafData}
   have hi : Incidence ht.hom s := by rw [← funext et]; exact ht.hasCoords.incidence.scale e
   exact ⟨_,hi,fun _ hg ↦ (hi.unique hg (fun x ↦ (h x) ▸ hc.principal x)).symm⟩
 
-lemma Incidence.lineMap_isomorphic (h : Incidence f s)
-    {L M : T.Line} {e : T.Raw} (he : L.Reg e)
-    (hr : ∀ x, e x ∈ (T.Os x)⁰)
-    (hs : ∀ i, (L * M).Reg (s i))
-    (heq : ∀ x, Ideal.span (Set.range fun i ↦ s i x) = Ideal.span {e x}) :
-    (f.lineMap (O1 ι)).Isomorphic M := by
-  obtain ⟨t,ht,et⟩ := generates_of_span he hr hs heq
-  exact ((h.of_scale hr et).hasCoords ht.exists_isUnit).lineMap_isomorphic ht.reg
-
 end PSpace
 
 namespace Scheme.IdealSheafData

@@ -111,10 +111,12 @@ variable [Counts]
 lemma ann_card (χ : GalChar K) : Nat.card (ann χ) = orderOf χ := by
   have hb := Counts.lo K χ.H
   have hi : (norms χ).index ≤ _ := Counts.hi K χ.H hb.isOpen
-  have : (norms χ).FiniteIndex := ⟨hb.index.1⟩
+  have h1 : (norms χ).index ≠ 0 := hb.index.1
+  have h2 : _ ∣ (norms χ).index := hb.index.2
+  have : (norms χ).FiniteIndex := ⟨h1⟩
   have ho : IsOpen ((norms χ) : Set (Idele K)) := Subgroup.isOpen_mono le_sup_right hb.isOpen
   rw [ann, Hecke.card_ann ho le_sup_left, ← Char.finrank_H]
-  exact hi.antisymm (Nat.le_of_dvd (Nat.pos_of_ne_zero hb.index.1) hb.index.2)
+  exact hi.antisymm (Nat.le_of_dvd (Nat.pos_of_ne_zero h1) h2)
 
 lemma finite_ann (χ : GalChar K) : Finite (ann χ) :=
   (Nat.card_pos_iff.mp ((ann_card χ).symm ▸ χ.orderOf_pos)).2

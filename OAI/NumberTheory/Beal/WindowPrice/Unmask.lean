@@ -11,7 +11,6 @@ public import OAI.NumberTheory.Beal.ProbeCalculus.Sector
 public import OAI.NumberTheory.Beal.ProbeCalculus.Series
 public import OAI.NumberTheory.Transcendence.Tensor.Price
 
-set_option autoImplicit false
 
 noncomputable section
 namespace OAI.NumberTheory.Beal.WindowPrice

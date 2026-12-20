@@ -781,8 +781,8 @@ lemma drift_round {m : ℕ → Matrix κ ι ℂ} {M}
       simp only [loc_value, mulVec_smul]
       exact chop_limit _
     have h₀ : Tendsto (fun n => m n *ᵥ (loc n (x.1 n) - loc n (x.2 n))) gridFilter (𝓝 (M *ᵥ v)) :=
-      ((continuous_fst.matrix_mulVec continuous_snd).tendsto (M,v)).comp
-        (hm.prodMk_nhds (delta_iff.mp hx))
+      (((continuous_fst.matrix_mulVec continuous_snd).tendsto (M,v)).comp
+        (hm.prodMk_nhds (delta_iff.mp hx)) :)
     have h := h₀.sub ((err x.1).sub (err x.2))
     simp only [sub_self, sub_zero, mulVec_sub] at h
     refine h.congr (fun n => ?_)
@@ -809,11 +809,11 @@ lemma realizes_slant {m : ℕ → Matrix κ ι ℂ} {M}
   warp := by
     filter_upwards [aft (fun n => upGate n (m n)ᵀ)] with x h v hx
     obtain ⟨hl, hr⟩ := delta_sum_iff.mp hx
-    exact delta_sum_iff.mpr ⟨hl, h _ (hr.drifts.sub (drift_round hm hl))⟩
+    exact delta_sum_iff.mpr ⟨hl, h _ (hr.drifts.sub (drift_round hm hl) :)⟩
   back := by
     filter_upwards [aft (fun n => (upGate n (m n)ᵀ).symm)] with x h v hx
     obtain ⟨hl, hr⟩ := delta_sum_iff.mp hx
-    exact delta_sum_iff.mpr ⟨hl, h _ (hr.drifts.add (drift_round hm hl))⟩
+    exact delta_sum_iff.mpr ⟨hl, h _ (hr.drifts.add (drift_round hm hl) :)⟩
 
 lemma cut_slant (M : Matrix κ ι ℂ) : Realizable (slant M) :=
   (realizes_slant tendsto_const_nhds).cut

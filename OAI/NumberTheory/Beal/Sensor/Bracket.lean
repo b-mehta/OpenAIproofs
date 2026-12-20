@@ -33,7 +33,6 @@ into the bracket estimate and analytic estimates on profiles as
 @[expose] public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.WindowPrice.Mux
 

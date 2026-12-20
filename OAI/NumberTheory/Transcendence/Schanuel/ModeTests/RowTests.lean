@@ -7,6 +7,8 @@ import OAI.NumberTheory.Transcendence.Tensor.Price.Sums
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Basic
 public import OAI.NumberTheory.Transcendence.Schanuel.Places.ProductFormula
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 section
 -- merged from OAI.NumberTheory.Transcendence.Schanuel.ModeTests.Sectors
 

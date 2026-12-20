@@ -43,7 +43,6 @@ structure SheetOrbit (S : Family x idx) (z y : Option ι → t) (n R : ℕ) wher
   J : Finset ι
   p : ℕ
   pos : 0 < p
-  even : Even p
   bound : p ≤ R
   W : Matrix (Option ι) (Option (↥J)) ℤ
   height (i j) : (W i j).natAbs ≤ R

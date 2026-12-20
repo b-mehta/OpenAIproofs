@@ -624,6 +624,7 @@ def image (j : J × Fin s) : WP I s K :=
 
 lemma pair_image (j : J × Fin s) (f : WP I s K) :
     (wlower p).pair (image p A j) f = (pull p A f).coeff (tests p j) := by
+  rw [← LinearMap.flip_apply (wlower p).pair (image p A j) f]
   refine (wlower_lowers p).graded.flip.apply_response_all _ _ (fun m hm => ?_) f
   change (pull p A _).coeff _ = 0
   exact (pull_homog A (Homog.monomial rfl)).coeff_eq_zero (by rw [wt_tests]; exact hm.ne)

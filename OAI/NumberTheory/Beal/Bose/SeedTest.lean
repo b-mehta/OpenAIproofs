@@ -27,7 +27,6 @@ section
 -- merged from OAI.NumberTheory.Beal.Bose.ResidueLabels
 
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.LocalModel
 open Filter Polynomial
@@ -340,7 +339,6 @@ section
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.LocalModel.BoseImpl
 
@@ -480,7 +478,6 @@ section
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.LocalModel.BoseImpl
 
@@ -651,7 +648,6 @@ section
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.LocalModel.BoseImpl
 
@@ -813,7 +809,6 @@ end
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.LocalModel.BoseImpl
 

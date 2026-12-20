@@ -10,7 +10,6 @@ import Mathlib.Tactic.Linarith
 import OAI.NumberTheory.Beal.Mordell.Equations
 import OAI.NumberTheory.Beal.PrimitiveSum
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Mordell
 

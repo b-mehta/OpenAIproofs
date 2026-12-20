@@ -4,6 +4,8 @@ public import OAI.NumberTheory.Transcendence.Tensor.Price
 import OAI.NumberTheory.Transcendence.Tensor.Price.Basic
 import OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Wick
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 namespace OAI.NumberTheory.Transcendence.MixedTate.Obstruction.Relay
 
 open Tensor

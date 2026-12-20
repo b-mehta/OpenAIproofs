@@ -172,7 +172,6 @@ theorem Facts.of_estimates [StateSpace.Facts] [DecodingBounds] : Facts where
   spark_ok C₀ := by
     obtain ⟨B,hb,h⟩ := DecodingBounds.lit C₀
     exact ⟨B,hb,fun T s lo hi _ e => MatrixAction.spark_glint (h T s lo) hi e⟩
-  dist_step_gain T := T.peel.one
   pair_gain T := T.peel.two
 
 end DigitPhase

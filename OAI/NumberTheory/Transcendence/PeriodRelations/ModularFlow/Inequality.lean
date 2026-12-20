@@ -4,6 +4,8 @@ public import OAI.NumberTheory.Transcendence.PeriodRelations.ModularFlow.Kernel
 public import OAI.NumberTheory.Transcendence.PeriodRelations.TensorCost.Copy
 public import OAI.NumberTheory.Transcendence.PeriodRelations.TensorCost.Rotation
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 section
 -- merged from OAI.NumberTheory.Transcendence.PeriodRelations.ModularFlow.Boundary
 

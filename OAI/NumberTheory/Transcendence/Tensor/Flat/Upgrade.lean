@@ -6,6 +6,8 @@ public import OAI.NumberTheory.Transcendence.Tensor.Flat.Profile
 public import OAI.NumberTheory.Transcendence.Tensor.Flat.Geometry
 public import OAI.NumberTheory.Transcendence.Tensor.Robust.Spec
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 section
 -- merged from OAI.NumberTheory.Transcendence.Tensor.Flat.Mask
 

@@ -11,12 +11,13 @@ import OAI.NumberTheory.Beal.Cyclic.BridgeInterpolate
 public import OAI.NumberTheory.Beal.Band
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 section
 -- merged from OAI.NumberTheory.Beal.Cyclic.BridgeMetric
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Cyclic.Shape
 
@@ -205,7 +206,6 @@ end
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Cyclic.Bridge
 

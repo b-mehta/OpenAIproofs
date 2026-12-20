@@ -10,72 +10,19 @@ public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 public import OAI.NumberTheory.Transcendence.Fields.Automorphism
 public import OAI.NumberTheory.Transcendence.Groups.Affine.Null
 
-section
--- merged from OAI.NumberTheory.Transcendence.Groups.Tangent.Field
-
 /-!
-# Tangent vectors at complex points vs field derivations
+# Conjugate embeddings
 
-On the locus of a complex point over a subfield, a tangent vector is
-exactly a derivation applied to coordinates.
--/
-
-@[expose] public section
-noncomputable section
-
-namespace OAI.NumberTheory.Transcendence.Groups
-
-open TrivSqZeroExt
-open scoped DualNumber
-open Function
-
-section Lift
-
-variable {K : Type} [Field K] [Algebra K ℂ]
-
-variable {X : Type} [HasSigma X] [Preaffine X] {s : Set X} {x : s}
-
-variable [RationalFrame X]
-
-theorem DefinedOver.injective_rpoint_iff (hs : DefinedOver K s) :
-    Injective (rpoint K x) ↔ s ⊆ zClosureOver K {x.val} := by
-  rw [injective_iff_map_eq_zero, ← Set.image_singleton]
-  constructor
-  · intro h y hy
-    apply (hs.mem_zClosureOver_iff_rcoords (y := ⟨y,hy⟩)).mpr
-    intro f hf
-    rw [h f (hf x rfl)]
-    rfl
-  · intro h f hf
-    refine Subtype.ext (funext fun y => ?_)
-    exact (hs.mem_zClosureOver_iff_rcoords (y := y)).mp (h y.property) f (by simpa using hf)
-
-end Lift
-
-end OAI.NumberTheory.Transcendence.Groups
-end
-end
-
-end
-
-/-!
-# Locus over subfields
-
-A point is generic in an affine set defined over K when its closure over K
-is the set. Equivalently evaluation on the rational coordinate algebra is
-injective. We prove uniqueness of generic points up to automorphism.
+Any two embeddings of a finite type K-algebra into ℂ differ by an automorphism of ℂ over K.
 -/
 
 @[expose] public noncomputable section
 
 namespace OAI.NumberTheory.Transcendence.Groups
 
-open Set
-open Cardinal hiding univ
+open Cardinal
 
 variable {K : Type} [Field K]
-
-section
 
 /-- OAI.NumberTheory.Transcendence degree is unchanged on passing to fractions. -/
 theorem trdeg_fractions (K A L : Type) [Field K] [CommRing A] [IsDomain A] [Field L]
@@ -108,41 +55,5 @@ theorem conjugate_embeddings [Algebra.FiniteType K A] {f g : A →ₐ[K] ℂ}
   rw [IsFractionRing.liftAlgHom_apply, IsFractionRing.lift_algebraMap,
       IsFractionRing.liftAlgHom_apply, IsFractionRing.lift_algebraMap] at h
   exact h
-
-end
-
-variable [Algebra K ℂ]
-variable {X : Type} [Preaffine X] [HasSigma X] {s : Set X} {ι : Type}
-
-variable [RationalFrame X]
-
-/-! ## Generic points -/
-
-theorem injective_rpoint_locus (K : Type) [Field K] [Algebra K ℂ] (x : X) :
-    Function.Injective (rpoint K (⟨x,subset_zClosureOver rfl⟩ : zClosureOver K {x})) :=
-  definedOver_zClosureOver.injective_rpoint_iff.mpr (Subset.refl _)
-
-variable [ZFiniteType X]
-
-theorem DefinedOver.rpoint_conjugate (hs : DefinedOver K s) [ZSeparated s]
-    {x y : s} (hx : Function.Injective (rpoint K x)) (hy : Function.Injective (rpoint K y)) :
-    ∃ σ : GalC, Fixes σ K ∧ twist σ x.val = y.val := by
-  have := hs.finiteType_rcoords
-  obtain ⟨σ,hσ⟩ := conjugate_embeddings hx hy
-  let z : s := ⟨_, hs _ (fixes_algEquiv σ) x.prop⟩
-  have hz : z = y := rpoint_injective (K := K) <| AlgHom.ext fun f =>
-    ((rationalOn_rcoord f).twist_eq (fixes_algEquiv σ) (x := x) (x' := z) rfl).symm.trans (hσ f)
-  exact ⟨_,fixes_algEquiv σ, congrArg Subtype.val hz⟩
-
-theorem zClosureOver_singleton_eq_iff [ZSeparated X] {x y : X} :
-    zClosureOver K {x} = zClosureOver K {y} ↔
-      ∃ σ : GalC, Fixes σ K ∧ twist σ x = y := by
-  constructor
-  · intro h
-    have hy : y ∈ zClosureOver K {x} := h.ge (subset_zClosureOver rfl)
-    exact definedOver_zClosureOver.rpoint_conjugate (injective_rpoint_locus K x)
-      (y := ⟨y,hy⟩) (definedOver_zClosureOver.injective_rpoint_iff.mpr h.le)
-  · rintro ⟨σ,hσ,rfl⟩
-    exact (zClosureOver_singleton_eq_of_twist hσ).symm
 
 end OAI.NumberTheory.Transcendence.Groups

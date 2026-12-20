@@ -36,6 +36,8 @@ public import OAI.NumberTheory.Beal.Bose.Cost
 public import OAI.NumberTheory.Beal.Degree.PowerBody
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.Defs
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 section
 -- merged from OAI.NumberTheory.Beal.Degree.Action
 
@@ -193,7 +195,6 @@ end
 section
 -- merged from OAI.NumberTheory.Beal.Degree.Tensor
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section

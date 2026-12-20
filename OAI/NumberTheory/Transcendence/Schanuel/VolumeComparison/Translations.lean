@@ -17,6 +17,8 @@ sectors of constant total column score.
 @[expose] public section
 noncomputable section
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 namespace OAI.NumberTheory.Transcendence.Schanuel.VolumeComparison
 
 open OAI.NumberTheory.Transcendence.PeriodRelations

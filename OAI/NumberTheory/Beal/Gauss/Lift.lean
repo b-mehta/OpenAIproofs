@@ -16,7 +16,6 @@ section
 ## Monomials
 -/
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section
@@ -75,7 +74,6 @@ end
 
 end
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section

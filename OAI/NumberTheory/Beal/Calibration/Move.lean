@@ -5,7 +5,6 @@ public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 open Matrix NumberField Real
 open scoped BigOperators

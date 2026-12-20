@@ -24,7 +24,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Price
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 open NumberField Real Module Matrix
 open scoped BigOperators

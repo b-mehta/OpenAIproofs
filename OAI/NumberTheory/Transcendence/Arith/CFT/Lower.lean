@@ -15,6 +15,8 @@ import OAI.NumberTheory.Transcendence.Arith.Place.BaseField
 import OAI.NumberTheory.Transcendence.Arith.Place.Unramified
 import OAI.NumberTheory.Transcendence.Arith.CFT.LocalIndex
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 /-!
 # Lower bound on cyclic norm index
 

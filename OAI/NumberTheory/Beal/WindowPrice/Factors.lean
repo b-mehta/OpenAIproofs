@@ -20,7 +20,6 @@ products). We use general results on means rather than introducing another
 ultrafilter limit.
 -/
 
-set_option autoImplicit false
 
 noncomputable section
 namespace OAI.NumberTheory.Beal.WindowPrice

@@ -157,10 +157,6 @@ def comp (g : N.Hom P) (f : M.Hom N) : M.Hom P where
 theorem comp_assoc (f : P.Hom Q) (g : N.Hom P) (h : M.Hom N) :
     (f.comp g).comp h = f.comp (g.comp h) := by ext; rfl
 
-abbrev toAbSh (f : M.Hom N) : M.toAbSh.Hom N.toAbSh where
-  app p := (f p).toAddMonoidHom
-  map := f.good
-
 abbrev toSheets (f : M.Hom N) : M.sheets.Hom N.sheets where
   app p := f p
   map := f.good
@@ -387,10 +383,6 @@ variable {M : ModSh R} {N : ModSh R} {P : ModSh R}
 def toHom (f : M.Equiv N) : M.Hom N where
   stalk p := (f p).toLinearMap
   good := f.good
-
-def trans (f : M.Equiv N) (g : N.Equiv P) : M.Equiv P where
-  stalk p := (f p).trans (g p)
-  good _ _ h := g.good (f.good h)
 
 def symm (f : M.Equiv N) : N.Equiv M where
   stalk p := (f p).symm

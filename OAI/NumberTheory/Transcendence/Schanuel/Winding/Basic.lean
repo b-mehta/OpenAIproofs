@@ -5,6 +5,8 @@ public import OAI.Analysis.TensorNorm
 public import OAI.NumberTheory.Transcendence.Schanuel.Window.DFT
 public import OAI.NumberTheory.Transcendence.Shared.JetMat
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 /-!
 # Windows on polynomial gates
 

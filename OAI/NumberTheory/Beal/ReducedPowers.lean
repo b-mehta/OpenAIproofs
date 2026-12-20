@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.Beal.PrimitiveSum
 
 @[expose] public section
-set_option autoImplicit false
 namespace OAI.NumberTheory.Beal
 
 /-- Primitive solutions excluded at signature `(i,j,k)` in all orders. -/

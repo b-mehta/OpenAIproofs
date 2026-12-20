@@ -488,6 +488,7 @@ lemma deg_eq_mul_finrank (i : K →+* L) (h : w.comap i = v) :
   | inf z =>
     let v := inf (z.comap i)
     let := mapAlgebra (v := v) (w := inf z) i rfl
+    letI : Algebra ℝ v.Completion := inferInstance
     have : IsScalarTower ℝ v.Completion (inf z).Completion :=
       IsScalarTower.of_algebraMap_eq (fun y =>
         (map_commutes_real (z' := z) (z := z.comap i) i rfl y).symm)

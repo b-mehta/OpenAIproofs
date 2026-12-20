@@ -5,6 +5,8 @@ public import Mathlib.RingTheory.WittVector.Complete
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 import OAI.NumberTheory.Transcendence.Shared.Grid.Mv
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 section
 -- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Marginal.WittPacking
 

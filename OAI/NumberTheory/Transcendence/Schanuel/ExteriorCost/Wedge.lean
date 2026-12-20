@@ -6,6 +6,8 @@ public import Mathlib.Probability.Distributions.Gaussian.Real
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Site
 public import OAI.NumberTheory.Transcendence.Tensor.Layout.Basic
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 /-!
 # Koszul signs for exterior products
 

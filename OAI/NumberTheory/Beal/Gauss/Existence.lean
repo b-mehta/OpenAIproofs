@@ -19,7 +19,6 @@ import OAI.NumberTheory.Beal.Gauss.TensorTrials
 public import OAI.NumberTheory.Beal.Mean.Basic
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Gauss
 open Cone OAI.NumberTheory.Transcendence.Arith Filter Topology

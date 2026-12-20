@@ -6,7 +6,6 @@ public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 public section
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.ExtendedRiemannHypothesis.HolomorphicIntegral
 open Filter MeasureTheory Metric Set Topology

@@ -590,7 +590,7 @@ theorem iso_of_mult_le (h : A.mult ≤ B.mult) (hd : B.dim ≤ A.dim) : Nonempty
   obtain ⟨f,hf⟩ := (A.mult_le_iff B).mp h
   exact ⟨f.ofBijective ⟨hf,
     (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (f := f.toLinearMap)
-      (le_antisymm (dim_le_of_injective f hf) hd)).mp hf⟩⟩
+      (le_antisymm (dim_le_of_injective f hf) hd :)).mp hf⟩⟩
 
 theorem iso_iff_mult_eq : Nonempty (A.Iso B) ↔ A.mult = B.mult :=
   ⟨fun ⟨e⟩ => mult_iso e,

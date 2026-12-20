@@ -22,14 +22,10 @@ open Growth
 namespace Microstates
 /-- Sources of liftability. -/
 class Seed : Prop where
-  any_maxwell [StateSpace.Facts] [Ready] (d : Microstates) (α : Type) [Finite α] :
-    ∃ x : d.Pad α, Maxwell x
   tested [StateSpace.Facts] [Ready] {ι : Type} {M : DigitScale ι} {x : FullRegister M Unit}
       (hb : LimitState.Band 0 1 x) (a : StateFamily M.toScaledFamily fun i => Line (M.N i))
       (ha : StateFamily.Caps 0 1 a) (hs : StateFamily.sq x.rep (M.addHot a) = 0)
       (hu : M.Tested a) : FullRegister.Liftable x
-  mark [StateSpace.Facts] [Ready] {ι : Type} (M : DigitScale ι) (α : Type) [Finite α] :
-    FullRegister.Liftable (FullRegister.marker M α)
 
 end Microstates
 

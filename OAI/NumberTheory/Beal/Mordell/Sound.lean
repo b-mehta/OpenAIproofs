@@ -23,7 +23,6 @@ for `4 disc` is quadratic in `d`, but normality forces `g ≥ 0`, i.e. we're in 
 increasing part.
 -/
 
-set_option autoImplicit false
 
 @[expose] public section
 
@@ -196,7 +195,6 @@ end
 Soundness of the checker.
 -/
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Mordell.Check
 

@@ -14,7 +14,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Flat.Defs
 public import OAI.NumberTheory.Transcendence.Tensor.Layout
 public import OAI.NumberTheory.Transcendence.Tensor.Price
 
-set_option autoImplicit false
 
 noncomputable section
 namespace OAI.NumberTheory.Beal.Gauss

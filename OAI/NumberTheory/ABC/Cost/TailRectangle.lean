@@ -11,6 +11,8 @@ public import OAI.NumberTheory.ABC.Cost.Scene
 import OAI.NumberTheory.ABC.Cost.UpperMatrix
 import OAI.NumberTheory.Transcendence.Tensor.Flat.Geometry
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 section
 -- merged from OAI.NumberTheory.ABC.Cost.TailStackRank
 

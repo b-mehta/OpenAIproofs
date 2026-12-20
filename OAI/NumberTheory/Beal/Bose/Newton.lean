@@ -15,7 +15,6 @@ section
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.BoseSlice
 open Real Filter Topology
@@ -101,7 +100,6 @@ end
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.BoseSlice
 open Cone Finset Real

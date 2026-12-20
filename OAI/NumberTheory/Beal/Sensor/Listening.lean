@@ -33,7 +33,6 @@ section
 public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.ProbeCalculus
 
@@ -98,7 +97,6 @@ listening through a different profile on the input (and conversely).
 public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Sensor
 

@@ -16,7 +16,6 @@ section
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Cyclic
 
@@ -278,7 +277,6 @@ section
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Cyclic.Fiber
 
@@ -466,7 +464,6 @@ end
 end
 
 public section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Cyclic.Fiber
 

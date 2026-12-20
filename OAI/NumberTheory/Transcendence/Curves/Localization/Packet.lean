@@ -274,7 +274,7 @@ public theorem push_diff [CompleteSpace M] {z : ℂ} (hz : z ∈ Ω)
     constructor
     · change HasSum (fun i => g i b) (m.push u w)
       simp only [eq, push_at]
-      exact e.hasSum_iff.mpr (m.summable_term gr).hasSum
+      exact (e.hasSum_iff.mpr (m.summable_term gr).hasSum :)
     · intro S
       calc
         ‖F S b‖ = ‖∑ j ∈ S.map e.toEmbedding, m.term (u w) j‖ := by simp [F, eq]

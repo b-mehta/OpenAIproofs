@@ -9,7 +9,6 @@ import OAI.NumberTheory.Beal.Pair.SieveProof
 
 /-! # Soundness of the syzygy sieve -/
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Klein.Sieve.Syzygy
 open OAI.NumberTheory.Beal.Pair

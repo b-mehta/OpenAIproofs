@@ -126,14 +126,6 @@ def integral (x : Sol ι A) : HdR k A →ₛₗ[ι] LoopChar x :=
 
 end HdR
 
-/-- The cover case over ℂ. -/
-class PerfectCover : Prop where
-  bijective {L : Line ℂ} (B : Cover L)
-      [IsAnalyticCurve (Sol (RingHom.id ℂ) B)]
-      [ConnectedSpace (Sol (RingHom.id ℂ) B)]
-      (x : Sol (RingHom.id ℂ) B) :
-    Function.Bijective (HdR.integral x)
-
 lemma cast_map_map_symm {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (e : Y ≃ₜ X) {x y : X} (γ : πpath x y) :
     ((γ.map ⟨_,e.symm.continuous⟩).map ⟨_,e.continuous⟩).cast

@@ -16,6 +16,8 @@ import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 import Mathlib.Algebra.Group.Pi.Units
 public import OAI.NumberTheory.Vojta.Geometry.InvariantTheory.StatePolytope
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 section
 -- merged from OAI.NumberTheory.Vojta.Geometry.InvariantTheory.OptimalWeight
 

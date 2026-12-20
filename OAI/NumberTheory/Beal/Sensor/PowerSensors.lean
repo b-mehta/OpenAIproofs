@@ -14,6 +14,8 @@ public import OAI.NumberTheory.Beal.Cone.Environment
 public import OAI.NumberTheory.Beal.Sensor.Slots
 public import OAI.NumberTheory.Beal.WindowPrice.Test
 
+attribute [-simp] Nat.card_of_isEmpty Finset.univ_eq_empty Fintype.card_eq_zero
+
 section
 -- merged from OAI.NumberTheory.Beal.Sensor.Parts
 
@@ -28,7 +30,6 @@ For reading on the subsector `J` of `I`, use the partition containing
 @[expose] public section
 noncomputable section
 
-set_option autoImplicit false
 
 open scoped Classical
 
@@ -117,7 +118,6 @@ section
 @[expose] public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.WindowPrice.TapList
 
@@ -183,7 +183,6 @@ and noise coefficients, and the weights for the formal variables.
 @[expose] public section
 noncomputable section
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.WindowPrice.Mux
 

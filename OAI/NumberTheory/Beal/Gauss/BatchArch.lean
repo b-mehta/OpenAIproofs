@@ -22,7 +22,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.Expansion
 section
 -- merged from OAI.NumberTheory.Beal.Gauss.Sign
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section
@@ -143,7 +142,6 @@ end
 
 end
 
-set_option autoImplicit false
 
 public section
 noncomputable section

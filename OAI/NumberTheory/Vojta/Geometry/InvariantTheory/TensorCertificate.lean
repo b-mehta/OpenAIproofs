@@ -12,6 +12,8 @@ We prove `tensorPrinciple` using separation and the Levi invariant.
 
 noncomputable section
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 namespace OAI.NumberTheory.Vojta.Geometry.InvariantTheory
 
 open OAI.LinearAlgebra.GeneralLinear Module Matrix
@@ -187,13 +189,6 @@ lemma goodContract_exists [CharZero K] (hw : Increasing w)
 
 /-! ## Valuative estimates -/
 
-lemma contract_mem (a : Word n m → ℤ) (O : ValuationSubring K)
-    (x : Tup n → K) (r : K) (h : ∀ j, r * x j ∈ O) :
-    r ^ m * contract a x ∈ O := by
-  rw [contract, ← smul_eq_mul, ← smul_dotProduct, ← monos_smul, dotProduct]
-  simp only [monos_apply, Pi.smul_apply, smul_eq_mul, ivec]
-  exact sum_mem fun z _ => mul_mem (prod_mem fun _ _ => h _) (intCast_mem O _)
-
 lemma GoodContract.bound {x : Tup n → K} (b : GoodContract x)
     (v : AbsoluteValue K ℝ) (hv : IsNonarchimedean v)
     (y : Tup n → K) (d : Cell n → ℝ) (r : ℝ)
@@ -241,9 +236,6 @@ def GoodContract.cert (b : GoodContract (coords e t)) : Certificate n t where
   w_sum := b.total
   q := contract b.a (coords e t)
   q_ne := b.ne
-  mem O f hf r h := by
-    rw [mul_assoc, b.change e f hf]
-    exact contract_mem _ _ _ _ h
   le v hv f hf d r h := by
     have eq := congrArg v (b.change e f hf)
     rw [map_mul] at eq
@@ -263,6 +255,5 @@ public theorem tensorPrinciple : TensorPrinciple where
     rw [← funext hf, act_coords] at h
     obtain ⟨b⟩ := goodContract_exists hw h
     exact ⟨b.cert f⟩
-  triangulate := triangulate
 
 end OAI.NumberTheory.Vojta.Geometry.InvariantTheory

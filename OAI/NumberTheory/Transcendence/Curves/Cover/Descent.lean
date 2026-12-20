@@ -25,6 +25,8 @@ noncomputable section
 
 open Filter Topology Module
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 namespace OAI.NumberTheory.Transcendence.Curves.Cover
 
 variable {k : Type} [Field k] [IsAlgClosed k] {L : Line k}

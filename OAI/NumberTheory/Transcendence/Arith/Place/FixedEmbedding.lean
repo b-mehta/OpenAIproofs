@@ -9,7 +9,6 @@ Fixed embedding at a finite place, abbreviating `PPlace.embedding`.
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Transcendence.Arith
 

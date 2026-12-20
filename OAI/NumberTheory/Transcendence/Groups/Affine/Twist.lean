@@ -35,9 +35,6 @@ def twistEquiv (σ : GalC) : X ≃ X where
   left_inv := twist_symm_twist _
   right_inv := twist_twist_symm _
 
-theorem twist_surjective (σ : GalC) : Function.Surjective (twist σ : X → X) :=
-  (twistEquiv σ).surjective
-
 @[simp] theorem twist_complex (σ : GalC) (x : ℂ) : twist σ x = σ x := rfl
 
 @[simp] theorem twist_pi_apply {ι : Type} {A : ι → Type} [∀ i, HasSigma (A i)]
@@ -121,23 +118,11 @@ theorem Fixes.trans {σ τ : GalC} (h : Fixes σ K) (h' : Fixes τ K) :
   intro x
   rw [RingEquiv.trans_apply, h, h']
 
-theorem Fixes.of_tower (K : Type) [Field K] [Algebra K ℂ]
-    [Algebra K L] [IsScalarTower K L ℂ] {σ : GalC} (h : Fixes σ L) :
-    Fixes σ K := by
-  intro x
-  rw [IsScalarTower.algebraMap_apply K L ℂ]
-  exact h _
-
 @[simp] theorem Fixes.rat (σ : GalC) : Fixes σ ℚ := by
   intro x
   rw [eq_ratCast, map_ratCast]
 
 theorem fixes_algEquiv (e : ℂ ≃ₐ[K] ℂ) : Fixes e.toRingEquiv K := e.commutes
-
-/-- View an automorphism fixing a field as an algebra automorphism. -/
-def Fixes.algEquiv {σ : GalC} (h : Fixes σ K) : ℂ ≃ₐ[K] ℂ where
-  __ := σ
-  commutes' := h
 
 /-! ## Change of field -/
 
@@ -147,24 +132,7 @@ theorem EquivariantOver.of_rat (K : Type) [Field K] [Algebra K ℂ]
 
 /-! ## Sets -/
 
-@[simp] theorem definedOver_univ : DefinedOver K (univ : Set X) :=
-  fun _ _ _ _ => mem_univ _
-
 variable {s t : Set X}
-
-theorem DefinedOver.twist_mem_iff (hs : DefinedOver K s) {σ : GalC} (h : Fixes σ K) {x : X} :
-    twist σ x ∈ s ↔ x ∈ s :=
-  ⟨fun hx => by simpa using hs σ.symm h.symm hx, fun hx => hs σ h hx⟩
-
-theorem DefinedOver.preimage_twist (hs : DefinedOver K s) {σ : GalC} (h : Fixes σ K) :
-    twist σ ⁻¹' s = s :=
-  Set.ext fun _ => hs.twist_mem_iff h
-
-theorem DefinedOver.image_twist (hs : DefinedOver K s) {σ : GalC} (h : Fixes σ K) :
-    twist σ '' s = s := by
-  calc
-    _ = twist σ '' (twist σ ⁻¹' s) := by rw [hs.preimage_twist h]
-    _ = _ := image_preimage_eq _ (twist_surjective σ)
 
 theorem DefinedOver.inter (hs : DefinedOver K s) (ht : DefinedOver K t) :
     DefinedOver K (s ∩ t) :=
@@ -188,12 +156,6 @@ theorem definedOver_singleton_iff {x : X} : DefinedOver K {x} ↔ IsRationalPoin
 theorem DefinedOver.of_isRationalPoint (h : ∀ x ∈ s, IsRationalPoint K x) : DefinedOver K s := by
   intro σ hσ x hx
   rwa [h x hx σ hσ]
-
-theorem DefinedOver.range {f : s → Y} (hs : DefinedOver K s) (hf : RationalOn K f) :
-    DefinedOver K (Set.range f) := by
-  intro σ h
-  rintro _ ⟨⟨x, hx⟩, rfl⟩
-  exact ⟨_, (hf σ h x hx (hs σ h hx)).symm⟩
 
 /-! ## Points -/
 
@@ -260,12 +222,6 @@ theorem RationalOn.twist_eq {f : s → Y} (hf : RationalOn K f)
     {σ : GalC} (hσ : Fixes σ K) {x x' : s} (h : twist σ x.val = x'.val) :
     twist σ (f x) = f x' :=
   rationalOn_iff.mp hf σ hσ h
-
-theorem EquivariantOver.comp_rationalOn {f : s → Y} {g : Y → Z}
-    (hg : EquivariantOver K g) (hf : RationalOn K f) :
-    RationalOn K (g ∘ f) :=
-  rationalOn_iff.mpr fun σ hσ x _ h =>
-    (hg σ hσ (f x)).trans (congrArg g (hf.twist_eq hσ h))
 
 theorem rationalOn_pi_iff {ι : Type} {A : ι → Type} [∀ i, HasSigma (A i)]
     {f : s → (∀ i, A i)} :

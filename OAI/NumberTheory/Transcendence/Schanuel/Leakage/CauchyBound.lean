@@ -82,12 +82,6 @@ class CauchyBound : Prop where
     (hb : ∀ᶠ i in w.U, band i ≤ Submodule.span ℂ (range fun g => (p g i).pmat ℂ))
     (o : E V) (fix : ∀ g, run (MatrixIso.perm (p g)) o = o) :
     P.BandInvariant band o
-  /-- Magnitude bound on the target. -/
-  bound {ι : Type} {w : ThermalScale ι} {V : ThermalReg w} {D : ι → ℕ} [∀ i, NeZero (D i)]
-    {band : ∀ i, Band (V i)} {η H : ℝ} {menu : Bool → Finset (Mask V)}
-    {target : ∀ i, ModeMat (V i) (D i)}
-    (blue : AnalyticData V D band η H menu target) (tune : Tuned w D η H) :
-    Bound w target (10000*η)
   estimate {ι : Type} {w : ThermalScale ι} {E : ThermalSystem w} [TightFix E] [HasHol E]
     (P : RowMaps E.cold) {fee : ∀ {A}, E A → E A → ℝ → ℝ} (tail : P.Tailed fee)
     {V : ThermalReg w} {D : ι → ℕ} [∀ i, NeZero (D i)]

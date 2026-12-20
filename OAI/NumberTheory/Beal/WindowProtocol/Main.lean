@@ -30,7 +30,6 @@ public import OAI.NumberTheory.Beal.WindowPrice.Read
 section
 -- merged from OAI.NumberTheory.Beal.WindowProtocol.Page
 
-set_option autoImplicit false
 
 @[expose] public section
 namespace OAI.NumberTheory.Beal.Gauss.Zoom
@@ -70,7 +69,6 @@ end
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 namespace OAI.NumberTheory.Beal.Gauss.Zoom

@@ -302,7 +302,6 @@ generate()
 
 -/
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Mordell
 

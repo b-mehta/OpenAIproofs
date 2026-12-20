@@ -3,6 +3,8 @@ module
 public import OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Labels
 import OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Signs
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 /-!
 # TensorPrice: masking and field change.
 

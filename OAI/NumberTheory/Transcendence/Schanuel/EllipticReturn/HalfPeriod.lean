@@ -398,15 +398,11 @@ lemma isLambda [Weighted] : Lambda modularLambda where
   ne_zero := lambda_ne_zero
   ne_one := lambda_ne_one
   fiber := fiber
-  free := free
   der_ne := der_ne
   cusp g := by
     obtain ⟨C, hC⟩ := cusp
     exact ⟨π/5, by positivity, C, fun τ _ => hC g τ⟩
   qcov := quotient
-  surj z hz hz' := by
-    obtain ⟨τ, hτ⟩ := (quotient {z | z ≠ 0 ∧ z ≠ 1} (fun _ => .rfl)).surjective ⟨z, hz, hz'⟩
-    exact ⟨τ, congrArg Subtype.val hτ⟩
 
 end HalfPeriod
 

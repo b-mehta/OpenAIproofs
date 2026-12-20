@@ -18,7 +18,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Price
 A Gauss system satisfying the product formula inequality for constant tensors.
 -/
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section

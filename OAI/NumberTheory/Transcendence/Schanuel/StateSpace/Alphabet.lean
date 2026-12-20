@@ -106,8 +106,6 @@ def shear (f : X → Y) : Equiv.Perm (X × Y) :=
 @[simp] lemma shear_symm_apply (f : X → Y) (z : X × Y) :
     (shear f).symm z = (z.1, z.2 + f z.1) := rfl
 
-lemma shear_neg (f : X → Y) : shear (fun x => -f x) = (shear f).symm := by ext <;> simp
-
 end
 
 end OAI.NumberTheory.Transcendence.Schanuel

@@ -203,7 +203,7 @@ def Bundle.step (d : Bundle I t) [Fintype B] [AddCommGroup B]
   J := d.J × Bool
   size := by rw [bits_prod, d.size, bits_bool, Nat.cast_add, Nat.cast_one]
   T q := serial (d.T q.1) ((S q.1).T q.2)
-  sum := serial_expand d.sum fun j => (S j).sum
+  sum := (serial_expand d.sum fun j => (S j).sum :)
   mass q := by
     rw [pow_succ]
     exact mass_serial (d.mass _) ((S q.1).mass _)
@@ -246,21 +246,6 @@ theorem last (hp : Fintype.card I = 2 ^ p) (t : ℕ) :
   let S (j) := (avail (c j) (by linarith only [(h j).1, width p t])).some
   exact ⟨d.step bin S, fun ⟨j, e⟩ => bisect_last (h j).2 (S j) e⟩
 
-/-- Frobenius bound. -/
-theorem Bundle.energy (d : Bundle I t) (j) :
-    ∑ x, ‖(d.T j x : ℂ)‖ ^ 2 ≤
-      (Fintype.card I : ℝ) ^ (2 + 2 * t) * Fintype.card d.C := by
-  rw [Fintype.sum_prod_type]
-  trans ∑ _p : I × I, ∑ _a : d.C, ((Fintype.card I : ℝ) ^ t) ^ 2
-  · refine Finset.sum_le_sum fun p _ => ?_
-    rw [Fintype.sum_prod_type, Finset.sum_comm]
-    refine Finset.sum_le_sum fun a _ => ?_
-    refine (Finset.sum_sq_le_sq_sum_of_nonneg fun _ _ => norm_nonneg _).trans ?_
-    exact pow_le_pow_left₀ (Finset.sum_nonneg fun _ _ => norm_nonneg _) (d.mass j p.1 p.2 a) 2
-  · simp only [Finset.sum_const, Finset.card_univ, Fintype.card_prod, nsmul_eq_mul,
-      Nat.cast_mul, pow_add, pow_mul']
-    exact le_of_eq (by ring)
-
 end Single
 
 open Single
@@ -271,15 +256,9 @@ public theorem assemblyStep : Principle := by
   have short : (t : ℝ) ≤ U * 30 := mod_cast (Nat.clog_le_iff_le_pow (by decide)).mpr
     ((Nat.pow_le_pow_left Nat.lt_two_pow_self.le 30).trans_eq (pow_mul 2 U 30).symm)
   have rooms : 2 + 2 * ((t : ℝ) + 1) ≤ (U : ℝ) ^ 2 := by nlinarith only [short, hu]
-  refine (last hI t).elim fun d hd ↦ ⟨⟨d.C, d.binary, d.J,
+  refine (last hI t).elim fun d hd ↦ ⟨⟨d.C, d.J,
     d.size.trans_le (by linarith only [rooms, (Nat.cast_succ (R := ℝ) t).le]), d.T, d.sum,
-    fun j ↦ (d.energy j).trans (mul_le_mul_of_nonneg_right ?_ (by positivity)),
     fun j u y hy diam ↦ (hd j u y hy).elim fun w e ↦ ⟨fun b => Gap u * bits d.C + w b, ?_, e.2⟩⟩⟩
-  · rw [hI, Nat.cast_pow, Nat.cast_ofNat, ← pow_mul, ← Real.rpow_natCast]
-    refine Real.rpow_le_rpow_of_exponent_le (by norm_num) ?_
-    push_cast
-    linarith [mul_le_mul_of_nonneg_left rooms (by positivity : (0 : ℝ) ≤ U ^ 30),
-      pow_le_pow_right₀ (by linarith : (1 : ℝ) ≤ U) (by norm_num : 32 ≤ 100)]
   · rw [← Gap] at diam ⊢
     nlinarith only [e.1, hu, diam, mul_le_mul_of_nonneg_left (show radius (U ^ 30) t ≤ 1 from
       (div_le_one (by positivity)).mpr (mod_cast Nat.le_pow_clog (by decide) _))

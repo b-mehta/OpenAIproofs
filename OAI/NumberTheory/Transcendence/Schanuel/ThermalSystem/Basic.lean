@@ -135,10 +135,8 @@ structure ThermalSystem (w : ThermalScale ι) where
   cold (X : ThermalReg w) : state X
   pack_cold (X Y : ThermalReg w) : cold X ⊠ cold Y = cold (X ◇ Y)
   run_cold {X Y : ThermalReg w} (e : ∀ i, X i ≃ Y i) : run (MatrixIso.perm e) (cold X) = cold Y
-  cold_unit : cold unitR = vac
 
   ghz_zero (X : ThermalReg w) : ghz X 0 0 = cold X
-  ghz_unit {b t : ℝ} (h : b ≤ t) : ghz unitR b t = vac
 
   pack_ghz {X Y : ThermalReg w} (hX : X.Warm) (hY : Y.Warm)
     {b t : ℝ} (h : b ≤ t) :

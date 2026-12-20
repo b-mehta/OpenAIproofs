@@ -8,7 +8,6 @@ public import OAI.NumberTheory.ABC.Witt.Vec
 
 public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Jets
 

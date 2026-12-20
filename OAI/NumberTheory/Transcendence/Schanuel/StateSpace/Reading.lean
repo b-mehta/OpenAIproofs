@@ -232,12 +232,6 @@ lemma ok_entropy_shift {A : StateSpace} {X Y : Type} [Alphabet X] (x : A X) (s :
     rw [pot_shift, show A.length (A.readRay f t) = _ from A.length_read f t.coe_nonneg] at h
     linear_combination h + pot_read_lower x f t
 
-lemma ok_entropy_anchor (A : StateSpace) {X Y : Type} [Alphabet X] (s : ℝ) (f : X → Y) :
-    entropy (A.anchor X s) f = -s * shannon f := by
-  have h : entropy (A.anchor X 0) f = 0 := by
-    simpa [entropy_eq_bus] using (A.readRay f).bus_ray 0
-  simpa [h] using ok_entropy_shift (A.anchor X 0) s f
-
 lemma ok_entropy_refines_lip {A : StateSpace} {X Y Z : Type} [Alphabet X]
     {f : X → Y} {g : X → Z} (h : Refines f g) (x y : A X) :
     entropy x f - entropy x g ≤ entropy y f - entropy y g +
@@ -399,7 +393,6 @@ theorem proveReading : Reading where
   entropy_congr := @ok_entropy_congr
   entropy_id := @ok_entropy_id
   entropy_const := @ok_entropy_const
-  entropy_anchor := @ok_entropy_anchor
   lipschitz_entropy := @ok_lipschitz_entropy
   continuous_entropy := @ok_continuous_entropy
   entropy_shift := @ok_entropy_shift

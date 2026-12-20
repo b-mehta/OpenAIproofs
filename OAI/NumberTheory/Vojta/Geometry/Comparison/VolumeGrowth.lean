@@ -49,7 +49,6 @@ public theorem volumeSpec : VolumeSpec := by
     let := π.spFn.toAlgebra
     have := Volume.finite_sections π L
     exact Module.Finite.equiv (eqv π L).some.symm
-  · rw [compare, Volume.eff_iff π L]
   · refine ⟨_, Volume.coe_dim π, ?_, ?_⟩
     · simp only [compare]
       exact Volume.big_iff_volume π L

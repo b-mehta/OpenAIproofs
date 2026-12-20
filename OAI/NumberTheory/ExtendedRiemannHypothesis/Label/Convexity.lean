@@ -76,7 +76,7 @@ lemma convex_free_copy (V : View Plane E) {X : Type} (x : E → X) (T : E → K)
   have h := p.convex_free V (View.copy () x) T
   simp only [View.map_copy] at h
   intro s hs t ht
-  exact h (show (fun _ => s) ∈ _ from hs) (show (fun _ => t) ∈ _ from ht)
+  exact (h (show (fun _ => s) ∈ _ from hs) (show (fun _ => t) ∈ _ from ht) :)
 
 /-! ## Free insertions and holdings -/
 

@@ -31,7 +31,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.Basic
 section
 -- merged from OAI.NumberTheory.Beal.PowerPrice.Trial
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section
@@ -237,7 +236,6 @@ end
 section
 -- merged from OAI.NumberTheory.Beal.PowerPrice.Torus
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -397,7 +395,6 @@ end
 section
 -- merged from OAI.NumberTheory.Beal.PowerPrice.Empirical
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section
@@ -547,7 +544,6 @@ end
 section
 -- merged from OAI.NumberTheory.Beal.PowerPrice.Zoom
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section
@@ -702,7 +698,6 @@ end
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 

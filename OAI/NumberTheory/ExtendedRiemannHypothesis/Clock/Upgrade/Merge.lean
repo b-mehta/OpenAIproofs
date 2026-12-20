@@ -13,6 +13,8 @@ import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.Basic
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Transfer.SpectralAlgebra
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.DigitCircuit
 
+attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
+
 section
 -- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Upgrade.Sizing
 

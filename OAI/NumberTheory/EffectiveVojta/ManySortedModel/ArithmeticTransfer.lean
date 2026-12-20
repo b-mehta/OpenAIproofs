@@ -41,7 +41,6 @@ def semiringLaws [∀ c, CommSemiring (A c)] [∀ c, CharZero (A c)] :
   · exact Nat.cast_zero
   · exact Nat.cast_one
   · exact Nat.cast_add
-  · exact Nat.cast_mul
 
 def ringLaws [∀ c, CommRing (A c)] [∀ c, CharZero (A c)] :
     Event fun M : ManySortedModel C => M.RingLaws A := by
@@ -50,7 +49,6 @@ def ringLaws [∀ c, CommRing (A c)] [∀ c, CharZero (A c)] :
   constructor <;> transfer <;> intro c
   · exact neg_add_cancel
   · exact sub_eq_add_neg
-  · exact Int.cast_injective
   · exact Int.cast_zero
   · exact Int.cast_one
   · exact Int.cast_add
@@ -70,8 +68,6 @@ def fieldLaws [∀ c, Field (A c)] [∀ c, CharZero (A c)] :
   · exact Rat.cast_one
   · exact Rat.cast_add
   · exact Rat.cast_mul
-  · exact Rat.cast_natCast
-  · exact Rat.cast_intCast
 
 def orderLaws [∀ c, CommSemiring (A c)] [∀ c, LinearOrder (A c)]
     [∀ c, IsStrictOrderedRing (A c)] :
@@ -103,15 +99,11 @@ def logLaws : Event fun M : ManySortedModel C => M.LogLaws := by
   · exact Real.log_one
   · exact Real.exp_zero
   · exact Real.exp_pos
-  · exact Real.log_exp
   · exact Real.exp_log
   · exact Real.exp_add
-  · exact Real.exp_neg
   · exact fun {_ _} => Real.exp_le_exp
   · exact Real.log_mul
-  · exact Real.log_div
   · exact Real.log_inv
-  · exact Real.log_neg_eq_log
   · exact Real.log_pow
   · exact Real.log_le_log
   · exact Real.log_nonneg
@@ -136,13 +128,8 @@ def basic : Event fun M : ManySortedModel C => M.Basic := by
   all_goals transfer; intro c
   · exact Nat.succ_eq_add_one
   · exact Nat.zero_le
-  · exact fun _ _ => exists_add_of_le
-  · exact fun _ _ _ => tsub_le_iff_right
   · exact fun _ _ => Nat.lt_succ_iff
   · exact Nat.cast_id
-  · exact fun _ => Int.cast_id
-  · exact Rat.cast_id
   · exact fun {_ _} => Int.cast_le
-  · exact fun {_ _} => Rat.cast_le
 
 end OAI.NumberTheory.EffectiveVojta.ManySortedModel

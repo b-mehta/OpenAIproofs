@@ -13,7 +13,6 @@ representations (not quotiented), for efficiency in checkers.
 
 @[expose] public section
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Klein
 

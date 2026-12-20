@@ -37,9 +37,6 @@ structure Counterexample [Fintype ι] (y z : Option ι → K) (j : K →+* ℂ) 
   li : LinearIndependent ℚ z
   generated : IntermediateField.adjoin ℚ (Set.range y ∪ Set.range z) = ⊤
   trdeg : Algebra.trdeg ℚ K = (Fintype.card ι : Cardinal)
-  finite_der : Module.Finite K (Derivation ℚ K K)
-  finrank_der : Module.finrank K (Derivation ℚ K K) = Fintype.card ι
-  disc_injective : Function.Injective (disc y z)
   /-- In any overfield, if the discrepancy on a derivation `D` lands in
   a `D`-constant plane and `D` moves some `y i`, then the sum of the plane
   and the absolute discrepancy image is the whole space. -/

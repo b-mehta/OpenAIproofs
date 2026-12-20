@@ -347,11 +347,6 @@ theorem RegAt.unitize (hs : L.RegAt x s) (h : IsUnit (s x)) :
     L.RegAt x ↑(unitize s) :=
   hs.congr ((hs.eventually_isUnit h).mono fun _ hy => (unitize_apply hy).symm)
 
-theorem ext_unit (h : ∀ x, ∃ s, L.RegAt x s ∧ M.RegAt x s ∧ IsUnit (s x)) : L = M :=
-  ext_frame fun x =>
-    let ⟨_, h₁, h₂, h₃⟩ := h x
-    ⟨_, h₁.unitize h₃, h₂.unitize h₃⟩
-
 theorem RegOn.pow (hs : L.RegOn U s) (n : ℕ) :
     (L ^ n).RegOn U (s ^ n) :=
   fun _ hx => (hs hx).pow n
@@ -456,10 +451,6 @@ theorem mul {N P} (h : L.Isomorphic M) (h' : Isomorphic N P) :
   obtain ⟨u, rfl⟩ := h
   obtain ⟨v, rfl⟩ := h'
   exact ⟨u * v, by rw [map_mul, mul_mul_mul_comm]⟩
-
-theorem pow (h : L.Isomorphic M) (n : ℕ) : (L ^ n).Isomorphic (M ^ n) := by
-  obtain ⟨u, rfl⟩ := h
-  exact ⟨u ^ n, by rw [map_pow, mul_pow]⟩
 
 end Isomorphic
 

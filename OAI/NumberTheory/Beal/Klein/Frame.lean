@@ -15,7 +15,6 @@ Then we use two kinds of basis:
 -/
 
 @[expose] public section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Klein.InvData
 

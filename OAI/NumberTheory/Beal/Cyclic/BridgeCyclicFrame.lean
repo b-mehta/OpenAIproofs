@@ -8,7 +8,6 @@ public import OAI.NumberTheory.Transcendence.Arith.Adelic.Defs
 
 @[expose] public section
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Cyclic.Bridge
 
@@ -164,13 +163,6 @@ private lemma framed [IsGalois ℚ K] (h : Orbit s w Z) {z : K} (hz : z ∈ Z) :
     rfl
 
 end Orbit
-
-lemma qbar_algClosure [Algebra ℚ Qbar] : IsAlgClosure ℚ Qbar := by
-  convert! AlgebraicClosure.instIsAlgClosure ℚ using 1
-  exact Subsingleton.elim ..
-
-lemma qbar_alg [Algebra ℚ Qbar] : Algebra.IsAlgebraic ℚ Qbar :=
-  qbar_algClosure.isAlgebraic
 
 /-- Finite number field version. It suffices to take roots lying in K. -/
 theorem cyclic_framed [IsGalois ℚ K]

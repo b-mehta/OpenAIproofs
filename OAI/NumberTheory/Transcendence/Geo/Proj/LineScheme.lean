@@ -43,12 +43,6 @@ namespace Hom
 def lineMap (f : X ⟶ Y) : Y.Line →* X.Line :=
   f.map𝒪.lineMap
 
-@[simp]
-theorem comp_lineMap (f : X ⟶ Y) (g : Y ⟶ Z) :
-    (f ≫ g).lineMap = f.lineMap.comp g.lineMap :=
-  (congrArg RingSh.Map.lineMap (f.map𝒪_comp g)).trans
-    (RingSh.Map.topComp_lineMap f.map𝒪 g.map𝒪)
-
 end Hom
 
 end AlgebraicGeometry.Scheme
@@ -73,10 +67,6 @@ theorem RegOn.frame_iff' (hu : L.RegOn U u.val) :
     L.RegOn U s ↔ X.RegOn U (↑(u⁻¹) * s) :=
   ⟨fun h _ hx => (hu hx).frame_iff'.mp (h hx),
     fun h _ hx => (hu hx).frame_iff'.mpr (h _ hx)⟩
-
-theorem isomorphic_iff :
-    L.Isomorphic M ↔ ∃ u, X.principalLine u * L = M :=
-  Iff.rfl
 
 @[simp] theorem reg_principalLine_mul :
     (X.principalLine u * L).Reg (u.val * s) ↔ L.Reg s :=
@@ -114,23 +104,8 @@ theorem Reg.preimage_unitOpen (h : L.Reg s) :
 
 variable [IsOpenImmersion f]
 
-theorem regAt_pull_iff (x : X) :
-    (f.lineMap L).RegAt x (f.rawMap s) ↔ L.RegAt (f x) s := by
-  obtain ⟨u, hu⟩ : ∃ u : Y.Rawˣ, L.RegAt (f x) u.val := L.exists_frame (f x)
-  have hv : (f.lineMap L).RegAt x (Units.map f.rawMap.toMonoidHom u).val := hu.pull f x
-  rw [hv.frame_iff', hu.frame_iff', ← map_inv, ← f.regAt_rawMap_iff, map_mul]
-  rfl
-
-theorem reg_pull_iff :
-    (f.lineMap L).Reg (f.rawMap s) ↔ L.RegOn (Set.range f) s := by
-  simp [Reg, RegOn, regAt_pull_iff]
-
 end
 
 variable {L M : X.Line}
-
-theorem reg_pull_ι {s : X.Raw} (U : X.Opens) :
-    (U.ι.lineMap L).Reg (U.ι.rawMap s) ↔ L.RegOn U s := by
-  rw [reg_pull_iff, U.range_ι]
 
 end OAI.NumberTheory.Transcendence.LineBundle

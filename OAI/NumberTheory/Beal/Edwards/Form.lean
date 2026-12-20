@@ -11,7 +11,6 @@ public import Mathlib.Algebra.Ring.Int.Defs
 
 @[expose] public section
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Edwards
 

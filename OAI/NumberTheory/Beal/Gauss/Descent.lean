@@ -21,7 +21,6 @@ coefficients needn't belong to it. Weight-descent code adapted from
 `OAI.NumberTheory.ExtendedRiemannHypothesis/Price/Descent.lean`.
 -/
 
-set_option autoImplicit false
 
 noncomputable section
 namespace OAI.NumberTheory.Beal.Gauss

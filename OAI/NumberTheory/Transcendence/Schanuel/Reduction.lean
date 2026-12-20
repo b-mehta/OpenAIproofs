@@ -90,9 +90,6 @@ private theorem not_primitive [Fintype ι] (good : NoCounterexample)
     li := LinearIndependent.of_comp K.val.toLinearMap hli
     generated := gen
     trdeg := rk
-    finite_der := fin
-    finrank_der := fr
-    disc_injective := inj
     ax := fun f => ((primitive_map_iff y' z' f).mpr b).ax
   }
 

@@ -640,15 +640,6 @@ theorem end_lens :
   · rw [e, he.2, diagonal_smul, smul_kronecker, Matrix.mul_smul, Matrix.smul_mul,
       smul_smul, mul_inv_cancel₀ hr0, one_smul]
 
-include blue in
-theorem target_bound (tune : Tuned w D η H) : Bound w target (10000*η) := by
-  obtain ⟨B,hB,h⟩ := end_lens blue
-  obtain ⟨d,hd⟩ := select h
-  have hb := lens_bound tune hB (fun _ => 0) (by simp)
-  have hdiag := bound_diagonal (d := d) (r := 10000*η) (hd.mono fun _ hi => hi.1)
-  exact (((hdiag.kronecker (bound_one w (N := V))).mmul hb).mono (by simp)).congr
-    (hd.mono fun _ hi => hi.2.symm)
-
 /-- Jet extraction. -/
 theorem finish [ShearLaws] [HasHol E] [TightFix E] {x y : E V} {L : ℝ}
     (tune : Tuned w D η H) (h : Outer P x y blue.F 0 L) :
@@ -914,7 +905,6 @@ open CauchyEstimate
 /-- Cauchy's bound from the elementary leakage laws. -/
 theorem CauchyBound.of_estimates [ShearLaws] : CauchyBound where
   of_span P _ _ _ _ p hb o fix := safe_of_span P p hb o fix
-  bound blue tune := target_bound blue tune
   estimate P _ tail _ _ _ _ η H _ _ blue tune _ _ _ _ _ _ q o x y safe short deep success := by
     obtain ⟨L,hl,hb⟩ := q.iterate (Inner P x blue.g H) (Outer P x x blue.g)
       (terminal tune tail safe q.t_pos.le short)

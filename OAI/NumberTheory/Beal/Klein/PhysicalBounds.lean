@@ -15,7 +15,6 @@ in cone coordinates (for the disjunction: at least one of the polynomials).
 
 -/
 
-set_option autoImplicit false
 noncomputable section
 
 namespace OAI.NumberTheory.Beal.Klein.Phys

@@ -28,15 +28,4 @@ structure CrossingChart (f : X ⟶ S) (D : Set X) {ι : Type}
   over : a ≫ 𝔸(ι; S) ↘ S = f
   mem_iff : ∀ x, x ∈ D ↔ ∃ i ∈ J, a x ∉ 𝔸(ι; S).basicOpen (AffineSpace.coord S i)
 
-/-- Étale locally, a union of coordinate hyperplanes. -/
-def EtaleLocallyCrossing (f : X ⟶ S) (D : Set X) : Prop :=
-  ∀ x : X, ∃ (Y : Scheme.{0}) (p : Y ⟶ X), Etale p ∧ x ∈ Set.range p ∧
-    ∃ (ι : Type) (a : Y ⟶ 𝔸(ι; S)) (J : Set ι), CrossingChart (p ≫ f) (p ⁻¹' D) a J
-
-/-- Zariski locally, a union of coordinate hyperplanes. -/
-def ZariskiLocallyCrossing (f : X ⟶ S) (D : Set X) : Prop :=
-  ∀ x : X, ∃ U : X.Opens, x ∈ U ∧
-    ∃ (ι : Type) (a : U.toScheme ⟶ 𝔸(ι; S)) (J : Set ι),
-      CrossingChart (U.ι ≫ f) (U.ι ⁻¹' D) a J
-
 end OAI.NumberTheory.Vojta.Geometry

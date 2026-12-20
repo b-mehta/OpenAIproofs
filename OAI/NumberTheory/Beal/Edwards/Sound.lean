@@ -15,7 +15,6 @@ import OAI.NumberTheory.Beal.Pair.Sieve
 See Form for context/credits.
 -/
 
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Edwards.Search
 

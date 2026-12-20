@@ -67,42 +67,7 @@ theorem lt (h : M.BlockStrictTriangular b) (hij : M i j ≠ 0) : b i < b j :=
 
 end
 
-protected theorem neg [Preorder α] [NegZeroClass R] (h : M.BlockStrictTriangular b) :
-    (-M).BlockStrictTriangular b :=
-  fun _ _ hij => by rw [Matrix.neg_apply, h hij, neg_zero]
-
-protected theorem sum {ι : Type*} [Preorder α] [AddCommMonoid R] {s : Finset ι}
-    {f : ι → Matrix m m R} (h : ∀ i ∈ s, (f i).BlockStrictTriangular b) :
-    (∑ i ∈ s, f i).BlockStrictTriangular b := by
-  intro i j hij
-  rw [Matrix.sum_apply]
-  exact Finset.sum_eq_zero fun k hk => h k hk hij
-
-section
-variable [Fintype m] [NonUnitalNonAssocSemiring R]
-
-theorem mul_of_le [Preorder α] (h : M.BlockStrictTriangular b)
-    (k : ∀ ⦃i j⦄, N i j ≠ 0 → b i ≤ b j) :
-    (M * N).BlockStrictTriangular b := by
-  intro i j hij
-  rw [Matrix.mul_apply]
-  refine Finset.sum_eq_zero fun l _ => ?_
-  by_contra hne
-  exact hij ((h.lt (left_ne_zero_of_mul hne)).trans_le (k (right_ne_zero_of_mul hne)))
-
-protected theorem mul [Preorder α] (h : M.BlockStrictTriangular b)
-    (k : N.BlockStrictTriangular b) : (M * N).BlockStrictTriangular b :=
-  h.mul_of_le fun _ _ hn => (k.lt hn).le
-
-end
-
 variable [DecidableEq m] [Preorder α] [Fintype m] [Semiring R]
-
-protected theorem pow (h : M.BlockStrictTriangular b) (k : ℕ) :
-    (M ^ (k+1)).BlockStrictTriangular b := by
-  induction k with
-  | zero => simpa
-  | succ k ih => rw [pow_succ]; exact ih.mul h
 
 /-- Degree drop for an ordered product. -/
 theorem depth_add_length_le {l : List (Matrix m m R)}
@@ -143,9 +108,6 @@ end Strict
 section Unit
 variable [DecidableEq m] [Preorder α] {b : m → α} {M N : Matrix m m R} {i j : m}
 
-theorem blockUnitriangular_one [Zero R] [One R] :
-    BlockUnitriangular (1 : Matrix m m R) b := fun _ _ _ => rfl
-
 theorem blockUnitriangular_iff [AddGroup R] [One R] :
     M.BlockUnitriangular b ↔ (M - 1).BlockStrictTriangular b := by
   simp only [BlockUnitriangular, BlockStrictTriangular, Matrix.sub_apply, sub_eq_zero]
@@ -167,11 +129,6 @@ theorem eq_zero (h : M.BlockUnitriangular b) (hne : i ≠ j) (hij : ¬ b i < b j
 theorem lt (h : M.BlockUnitriangular b) (hne : i ≠ j) (hij : M i j ≠ 0) : b i < b j :=
   of_not_not fun hb => hij (h.eq_zero hne hb)
 
-theorem le (h : M.BlockUnitriangular b) (hij : M i j ≠ 0) : b i ≤ b j := by
-  rcases eq_or_ne i j with rfl|hne
-  · exact le_rfl
-  exact (h.lt hne hij).le
-
 theorem mk (hd : ∀ i, M i i = 1) (hlt : ∀ ⦃i j⦄, i ≠ j → M i j ≠ 0 → b i < b j) :
     M.BlockUnitriangular b := by
   intro i j hij
@@ -192,48 +149,15 @@ protected theorem submatrix [DecidableEq n] (h : M.BlockUnitriangular b)
     (M.submatrix f f).BlockUnitriangular (b ∘ f) :=
   mk (fun _ => h.diag _) fun _ _ hne hij => h.lt (hf.ne hne) hij
 
-protected theorem map [Zero S] [One S] {F : Type*} [FunLike F R S]
-    [ZeroHomClass F R S] [OneHomClass F R S]
-    (h : M.BlockUnitriangular b) (f : F) : (M.map f).BlockUnitriangular b := by
-  intro i j hij
-  rw [map_apply, h hij, Matrix.one_apply, Matrix.one_apply]
-  split <;> simp
-
 end
 
-theorem add [AddZeroClass R] [One R] (h : M.BlockUnitriangular b)
-    (k : N.BlockStrictTriangular b) : (M + N).BlockUnitriangular b :=
-  fun _ _ hij => by rw [Matrix.add_apply, h hij, k hij, add_zero]
-
 variable [Fintype m]
-
-protected theorem mul [NonAssocSemiring R] (h : M.BlockUnitriangular b)
-    (k : N.BlockUnitriangular b) : (M * N).BlockUnitriangular b := by
-  intro i j hij
-  rw [Matrix.mul_apply, Finset.sum_eq_single_of_mem i (Finset.mem_univ _)]
-  · rw [h.diag, k hij, one_mul]
-  intro l _ hne
-  by_contra hn
-  exact hij ((h.lt hne.symm (left_ne_zero_of_mul hn)).trans_le (k.le (right_ne_zero_of_mul hn)))
 
 section
 variable [Ring R]
 
 theorem isUnit (h : M.BlockUnitriangular b) : IsUnit M := by
   simpa using h.sub_one.isNilpotent.isUnit_one_add
-
-theorem left_inverse_eq (h : M.BlockUnitriangular b) (k : N * M = 1) :
-    N = ∑ i ∈ Finset.range (Fintype.card m + 1), (1 - M) ^ i := by
-  have hw : (1 - M).BlockStrictTriangular b := by simpa using h.sub_one.neg
-  have he := mul_neg_geom_sum (1 - M) (Fintype.card m + 1)
-  rw [sub_sub_cancel, pow_succ, hw.pow_card_eq_zero, zero_mul, sub_zero] at he
-  exact left_inv_eq_right_inv k he
-
-theorem left_inverse (h : M.BlockUnitriangular b) (k : N * M = 1) :
-    N.BlockUnitriangular b := by
-  have hw : (1 - M).BlockStrictTriangular b := by simpa using h.sub_one.neg
-  rw [h.left_inverse_eq k, Finset.sum_range_succ', pow_zero, add_comm]
-  exact blockUnitriangular_one.add (.sum fun i _ => hw.pow i)
 
 end
 

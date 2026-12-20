@@ -12,7 +12,6 @@ public import OAI.NumberTheory.Beal.Klein.Params
 -/
 
 namespace OAI.NumberTheory.Beal.Klein.Elimination
-set_option autoImplicit false
 
 /-! Match the tree shape from the candidate sieve, so we can run the verification
 via kernel reduction on subtrees. As in the sieve, use `decide +kernel` in batches. -/

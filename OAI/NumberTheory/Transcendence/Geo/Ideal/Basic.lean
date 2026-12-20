@@ -146,11 +146,6 @@ variable (x)
   simp only [← map_germOs_ideal _ V x hx]
   exact Ideal.map_mul ..
 
-@[simp] lemma stalk_pow (n : ℕ) : stalk (I ^ n) x = I.stalk x ^ n := by
-  obtain ⟨V, hx⟩ := exists_mem_affine x
-  simp only [← map_germOs_ideal _ V x hx]
-  exact Ideal.map_pow ..
-
 @[simp] lemma stalk_prod {ι : Type*} (s : Finset ι) (I : ι → X.IdealSheafData) :
     stalk (∏ i ∈ s, I i) x = ∏ i ∈ s, (I i).stalk x := by
   classical

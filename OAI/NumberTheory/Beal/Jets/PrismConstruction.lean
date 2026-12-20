@@ -8,7 +8,6 @@ import OAI.NumberTheory.Beal.Jets.FontaineBase
 public import OAI.NumberTheory.Beal.Jets.Prism
 
 noncomputable section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Jets
 

@@ -17,7 +17,6 @@ there's no trust in how they were generated.
 -/
 
 @[expose] public section
-set_option autoImplicit false
 
 namespace OAI.NumberTheory.Beal.Klein
 

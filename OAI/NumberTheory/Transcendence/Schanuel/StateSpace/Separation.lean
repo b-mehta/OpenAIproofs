@@ -31,12 +31,6 @@ open Equiv
 
 attribute [local instance] proveReading proveDefectLaw
 
-lemma ok_displacement_neg {A : StateSpace} {X Y : Type} [AddCommGroup Y] (f : X → Y) (x : A X) (y : A Y) :
-    displacement (fun p => - f p) x y = displacement f x y := by
-  unfold displacement
-  rw [shear_neg]
-  exact toll_symm ..
-
 lemma disp_free {A : StateSpace} {X Y : Type} [AddCommGroup Y] (f : X → Y) (x : A X) (y : A Y) :
     displacement f x y = 0 ↔ Free (x ⊠ y) (shear f) :=
   dist_eq_zero
@@ -69,18 +63,6 @@ lemma ok_Upper_length_le {A : StateSpace} {X : Type} [AddCommGroup X] {u : ℝ} 
   have := A.alphabet x
   rw [← A.length_anchor X u]
   exact free_length (h id)
-
-lemma ok_D_anchor (A : StateSpace) {X : Type} [AddCommGroup X] [Alphabet X] (t s : ℝ) :
-    D (A.anchor X t) (A.anchor X s) = width X * max (t-s) 0 := by
-  have zero {u v : ℝ} (h : u ≤ v) : D (A.anchor X u) (A.anchor X v) = 0 :=
-    ok_defect_eq_zero_of_caps id (ok_Lower_mono (ok_lower_anchor A v) h)
-      (ok_upper_anchor A u)
-  rcases le_total t s with h | h
-  · rw [zero h, max_eq_right (sub_nonpos.mpr h), mul_zero]
-  · rw [max_eq_left (sub_nonneg.mpr h)]
-    have k := D_sub (A.anchor X t) (A.anchor X s)
-    rw [zero h, length_anchor, length_anchor] at k
-    linarith
 
 /-! ## Displacement estimate -/
 
@@ -181,13 +163,6 @@ lemma ok_Caps_dist_lower {A : StateSpace} {X : Type} [AddCommGroup X] [Alphabet 
   apply one_way (from_lower hx.lower id) (ok_lower_anchor A l) hx.upper hx.ordered
   rw [dist_comm, ← A.run_anchor (Equiv.neg X) l, dist_run, run_anchor]
 
-lemma ok_Caps_eq_anchor {A : StateSpace} {X : Type} [AddCommGroup X] [Alphabet X]
-    {l : ℝ} {x : A X} (h : Caps l l x) :
-    x = A.anchor X l := by
-  have k := ok_Caps_dist_lower h
-  rw [sub_self, zero_mul] at k
-  exact dist_eq_zero.mp (sq_eq_zero_iff.mp (le_antisymm k (sq_nonneg _)))
-
 /-! ## Perturbation estimates -/
 
 /-- Refinement bounds defect in terms of area cost for sending the label-function:
@@ -269,24 +244,18 @@ theorem proveControlLaw : ControlLaw where
   Upper_mono := @ok_Upper_mono
   Caps_mono := @ok_Caps_mono
   lower_pack := @ok_lower_pack
-  isClosed_lower := @ok_isClosed_lower
   Lower_pack := @ok_Lower_pack
   Lower_run := @ok_Lower_run
   Lower_shift := @ok_Lower_shift
   upper_pack := @ok_upper_pack
-  isClosed_upper := @ok_isClosed_upper
   Upper_pack := @ok_Upper_pack
   Upper_run := @ok_Upper_run
-  Upper_shift := @ok_Upper_shift
-  caps_pack := @ok_caps_pack
   isClosed_caps := @ok_isClosed_caps
   Caps_pack := @ok_Caps_pack
   Caps_run := @ok_Caps_run
   Caps_shift := @ok_Caps_shift
   Lower_chord := @ok_Lower_chord
   lower_wCenter := @ok_lower_wCenter
-  Upper_chord := @ok_Upper_chord
-  upper_wCenter := @ok_upper_wCenter
   Caps_chord := @ok_Caps_chord
   caps_wCenter := @ok_caps_wCenter
   lower_iff := @ok_lower_iff
@@ -302,13 +271,10 @@ theorem proveControlLaw : ControlLaw where
   defect_eq_zero_of_caps := @ok_defect_eq_zero_of_caps
   defect_le := @ok_defect_le
   defect_le_perturb := @ok_defect_le_perturb
-  D_anchor := @ok_D_anchor
-  Caps_eq_anchor := @ok_Caps_eq_anchor
   entropy_le_perturb := @ok_entropy_le_perturb
   dist_le_displacement := @ok_dist_le_displacement
   Caps_dist_lower := @ok_Caps_dist_lower
   Caps_dist_upper := @ok_Caps_dist_upper
-  displacement_neg := @ok_displacement_neg
 
 end OAI.NumberTheory.Transcendence.Schanuel.StateSpace.Proof
 end
@@ -426,42 +392,7 @@ lemma slide_upper [Alphabet K] {u : ℝ} {x : A X} (hx : Upper u x) :
   apply (free (hx he.incl)).inv.same
   intro; rfl
 
-include he in
-lemma sections (d : Y ≃ R × L) (f : X ≃ Y) (g : Q ≃ R) (h : K ≃ L)
-    (H : Triangular d e f.symm g.symm h.symm)
-    {x : A X} {l u : ℝ} (hx : Caps l u x) :
-    Responds e d x f g h := by
-  obtain ⟨α,k⟩ := H
-  have := (alphabets (run e x)).2
-  apply correct e d f g h hx.lower hx.ordered (slide he)
-    (slide_add he) (slide_stable he) (slide_upper he hx.upper)
-    (fun q => α (g q))
-  intro q r
-  rw [slide_symm]
-  apply d.symm.injective
-  apply f.symm.injective
-  apply e.injective
-  simp [k]
-
 end
-
-lemma ok_gradeQuotient_section {A : StateSpace} {X Q K Y R L : Type}
-    [AddCommGroup X] [AddCommGroup Q] [AddCommGroup K]
-    {e : X ≃ Q × K} (he : GoodChart e)
-    (d : Y ≃ R × L) (f : X ≃ Y) (g : Q ≃ R) (h : K ≃ L)
-    (H : Triangular d e f.symm g.symm h.symm)
-    {x : A X} {l u : ℝ} (hx : Caps l u x) :
-    gradeQuotient d (run f x) = run g (gradeQuotient e x) :=
-  (sections he d f g h H hx).1
-
-lemma ok_gradeKernel_section {A : StateSpace} {X Q K Y R L : Type}
-    [AddCommGroup X] [AddCommGroup Q] [AddCommGroup K]
-    {e : X ≃ Q × K} (he : GoodChart e)
-    (d : Y ≃ R × L) (f : X ≃ Y) (g : Q ≃ R) (h : K ≃ L)
-    (H : Triangular d e f.symm g.symm h.symm)
-    {x : A X} {l u : ℝ} (hx : Caps l u x) :
-    gradeKernel d (run f x) = run h (gradeKernel e x) :=
-  (sections he d f g h H hx).2
 
 section
 
@@ -502,13 +433,6 @@ lemma accept (hd : GoodChart d) (H : Triangular e d f g h)
       simp [k]
     simp [b, α, slide_symm, k', sub]
     abel
-
-lemma Accepted.disp (H : Accepted e d x y f g h) :
-    displacement g (gradeQuotient e x) (gradeQuotient d y) ^ 2 +
-    displacement h (gradeKernel e x) (gradeKernel d y) ^ 2 ≤ displacement f x y ^ 2 := by
-  have hh := dist_grade (zipChart e d) (run (shear f) (x ⊠ y)) (x ⊠ y)
-  rw [H.1, H.2, gradeQuotient_zip, gradeKernel_zip] at hh
-  exact hh
 
 lemma Accepted.zero (H : Accepted e d x y f g h) (hz : Free (x ⊠ y) (shear f)) :
     Free (gradeQuotient e x ⊠ gradeQuotient d y) (shear g) ∧
@@ -562,16 +486,6 @@ lemma ok_defect_grade {A : StateSpace} {X Q K Y R L : Type} [AddCommGroup Y] [Ad
     defect g (gradeQuotient e x) (gradeQuotient d y) +
     defect h (gradeKernel e x) (gradeKernel d y) ≤ defect f x y :=
   (accept hd H hx hy).cost
-
-lemma ok_displacement_grade {A : StateSpace} {X Q K Y R L : Type}
-    [AddCommGroup Y] [AddCommGroup R] [AddCommGroup L]
-    {e : X ≃ Q × K} {d : Y ≃ R × L}
-    {f : X → Y} {g : Q → R} {h : K → L} (hd : GoodChart d)
-    (H : Triangular e d f g h) {x : A X} {y : A Y}
-    {l u : ℝ} (hx : Lower l x) (hy : Caps l u y) :
-    displacement g (gradeQuotient e x) (gradeQuotient d y) ^ 2 +
-    displacement h (gradeKernel e x) (gradeKernel d y) ^ 2 ≤ displacement f x y ^ 2 :=
-  (accept hd H hx hy).disp
 
 lemma ok_defect_gradeQuotient_out {A : StateSpace} {X Q K Y : Type} [AddCommGroup Y]
     (e : X ≃ Q × K) (x : A X) (y : A Y) (f : Q → Y) :
@@ -694,14 +608,6 @@ lemma ok_length_lowOut {A : StateSpace} {X : Type} [AddCommGroup X] (x y : A X) 
   rw [swap] at h
   rw [lowOut, gradeQuotient_length, D, defect, sub_add_eq_sub_sub_swap, sub_self, zero_sub]
   exact congrArg Neg.neg h
-
-lemma ok_length_highOut {A : StateSpace} {X : Type} [AddCommGroup X] (x y : A X) :
-    A.length (highOut x y) = A.length y + D x y := by
-  have h := grade_length (diffChart X) (x ⊠ y)
-  rw [length_pack] at h
-  change A.length (lowOut x y) + A.length (highOut x y) = _ at h
-  rw [ok_length_lowOut] at h
-  linarith
 
 lemma common_caps {A : StateSpace} {X : Type} [AddCommGroup X]
     {l u l' u' : ℝ} {x y : A X} (hx : Caps l u x) (hy : Caps l' u' y) :
@@ -927,16 +833,12 @@ lemma ok_separation {A : StateSpace} {X Q K : Type} [AddCommGroup X] [AddCommGro
 
 theorem proveFlagLaw : FlagLaw where
   defect_grade := @ok_defect_grade
-  displacement_grade := @ok_displacement_grade
   Lower_gradeQuotient := @ok_Lower_gradeQuotient
   Lower_gradeKernel := @ok_Lower_gradeKernel
   upper_gradeQuotient_mix := @ok_upper_gradeQuotient_mix
   Caps_gradeQuotient := @ok_Caps_gradeQuotient
-  gradeQuotient_section := @ok_gradeQuotient_section
   Caps_gradeKernel := @ok_Caps_gradeKernel
-  gradeKernel_section := @ok_gradeKernel_section
   length_lowOut := @ok_length_lowOut
-  length_highOut := @ok_length_highOut
   Caps_lowOut := @ok_Caps_lowOut
   Caps_highOut := @ok_Caps_highOut
   dist_gradeQuotient_mix := @ok_dist_gradeQuotient_mix

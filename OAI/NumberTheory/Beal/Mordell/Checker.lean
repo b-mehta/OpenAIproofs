@@ -17,7 +17,6 @@ Basic utilities for the kernel checker:
 * testers that can fail or request more data from a tape
 -/
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section
@@ -230,7 +229,6 @@ Tests are grouped into layers with a boundary for inlining:
 argument for the next layer.
 -/
 
-set_option autoImplicit false
 
 @[expose] public section
 noncomputable section

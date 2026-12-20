@@ -1,5 +1,4 @@
 import OAI.LinearAlgebra.SpectralBooks.Width
-import Mathlib
 
 /-! # Gaussian and spherical forms of mean width -/
 
