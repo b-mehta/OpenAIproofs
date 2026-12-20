@@ -868,9 +868,7 @@ theorem build (h : Ready T)
       Gets W c d (meet T F c.J A U) (reduceTuple _ W x) := by
     rw [← hq, gets_lower hd hx bd]
     exact gets_lower hd hx dvd
-  refine ⟨⟨R.raw.shift (up d), ?_, ?_, ?_, ?_, ?_⟩⟩
-  · simpa only [Probe.shift_tap, zero_add] using
-      (Probe.shift_le_shift_iff (a := up d)).mpr R.floor
+  refine ⟨⟨R.raw.shift (up d), ?_, ?_, ?_, ?_⟩⟩
   · rw [add_comm d U, up_add, ← Probe.shift_tap]
     exact Probe.shift_le_shift_iff.mpr (ceil.pull hu _)
   · rw [Probe.cap, Probe.len_shift, add_sub_cancel_right, ← R.scale_cap]

@@ -348,12 +348,6 @@ variable {p q : ℕ} {t : RawTriple}
 
 /-! ## Inputs and threshold -/
 
-theorem rat_pos_num_den (δ : ℚ) (hδ : 0 < δ) :
-    0 < δ.num.natAbs ∧ 0 < δ.den ∧ (δ : ℝ) = (δ.num.natAbs : ℝ) / δ.den := by
-  have h := Rat.num_pos.mpr hδ
-  refine ⟨Int.natAbs_pos.mpr h.ne', δ.den_pos, ?_⟩
-  rw [Rat.cast_def, ← Int.cast_natCast δ.num.natAbs, Int.natAbs_of_nonneg h.le]
-
 private lemma ceil_div_eq (n : ℕ) (hp : 0 < p) :
     ⌈(n : ℝ) / p⌉₊ = (n + p - 1) / p := by
   refine eq_of_forall_ge_iff fun k => ?_
@@ -657,9 +651,7 @@ public theorem effective_abc_of_log_radical_bound (hB : LogRadicalBound) : Effec
   strict _ hδ _ _ _ ht := ratio_lt_seed_of_cutoff_le hB hδ ht
   optimal δ hδ :=
     ⟨finite_cut δ, optimum_pos δ, isLeast_optimum hB hδ, isGreatest_optimum δ⟩
-  inputs := rat_pos_num_den
   threshold_eq _ _ := threshold_eq
-  comparison p _ _ hq t u _ _ := compareLE_iff p hq t u
   enumeration _ _ hp hq := ⟨winners_ne_nil hp hq, fun _ => mem_winners_global hB hp hq⟩
   value _ _ := maximumPower_spec
   effective :=

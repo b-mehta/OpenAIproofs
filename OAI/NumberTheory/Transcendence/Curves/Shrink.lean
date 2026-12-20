@@ -573,26 +573,4 @@ public theorem projection_at (S : Finset (PrimeSpectrum A)) :
   exact ⟨P, fun p hp hs =>
     P.notMem (hP (m p) (Finset.mem_image_of_mem _ hp)) (hm p hs)⟩
 
-public theorem Shrinking.assemblyStep : Shrinking where
-  projection _ _ _ _ _ _ _ := ProjectionProof.projection
-  inside k A _ _ _ _ _ p hp x hx := by
-    let R := Localization.Away x
-    let q := p.map (algebraMap A R)
-    have hq : q.IsPrime := IsLocalization.isPrime_of_isPrime_disjoint
-      (Submonoid.powers x) _ _ hp (by
-        rw [Set.disjoint_left]
-        rintro _ ⟨n, rfl⟩ hn
-        exact hx (hp.mem_of_pow_mem n hn))
-    obtain ⟨P, hP⟩ := projection_at k ({⟨q, hq⟩} : Finset (PrimeSpectrum R))
-    let : Algebra A P.B := Algebra.compHom P.B (algebraMap A R)
-    have : IsScalarTower A R P.B := .of_algebraMap_eq fun _ => rfl
-    obtain ⟨n, z, hz⟩ := IsLocalization.Away.surj x P.s
-    have hass : Associated P.s (algebraMap A R z) :=
-      ⟨((IsLocalization.Away.algebraMap_isUnit (S := R) x).pow n).unit, hz⟩
-    refine ⟨_, P.B, inferInstance, x*z, IsScalarTower.to₁₂₄ k A R P.B,
-      IsLocalization.Away.mul_of_associated x z _ hass.symm, dvd_mul_right ..,
-      hp.mul_notMem hx ?_⟩
-    exact fun h => hP ⟨q, hq⟩ (Finset.mem_singleton_self _) (q.mem_of_dvd
-      hass.symm.dvd (Ideal.mem_map_of_mem _ h))
-
 end OAI.NumberTheory.Transcendence.Curves

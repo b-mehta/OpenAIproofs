@@ -48,15 +48,6 @@ structure Coord (m n K : Type*) [Fintype m] [Fintype n] [Semiring K] where
 namespace Coord
 variable {p q : Type*} [Fintype m] [Fintype n] [Fintype p] [Fintype q] [Semiring K]
 
-attribute [simp] mat_inv inv_mat
-
-/-- Inverse change of coordinates. -/
-def symm (G : Coord m n K) : Coord n m K where
-  mat := G.inv
-  inv := G.mat
-  mat_inv := G.inv_mat
-  inv_mat := G.mat_inv
-
 /-- Composition of changes of coordinates; right acts first. -/
 def comp (G : Coord m n K) (H : Coord n p K) : Coord m p K where
   mat := G.mat * H.mat
@@ -69,10 +60,6 @@ def comp (G : Coord m n K) (H : Coord n p K) : Coord m p K where
     intro
     classical
     rw [Matrix.mul_assoc, ← Matrix.mul_assoc G.inv, inv_mat, Matrix.one_mul, inv_mat]
-
-/-- Change coordinates on the output and input of a linear map. -/
-def change (G : Coord m n K) (H : Coord p q K) (A : Matrix n q K) : Matrix m p K :=
-  G.mat * A * H.inv
 
 /-- Both directions of a change satisfy an entrywise bound. -/
 def Small [Norm K] (G : Coord m n K) (h : ℝ) : Prop :=

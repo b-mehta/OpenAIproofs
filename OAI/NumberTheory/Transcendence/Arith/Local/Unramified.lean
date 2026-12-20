@@ -72,8 +72,4 @@ theorem unramNorm_unram : UnramNorm p (unram p) := by
   change ∃ n : ℤ, ‖y‖ = _
   exact h y (fun he => hx (Subtype.ext (congrArg (fun z : F => z.val) he)))
 
-theorem localField_le_unram (K : IntermediateField ℚ ℂ) (ι : qbar →+* Qpbar p) :
-    localField K ι ≤ unram p ↔ inertia p ≤ localGal K ι := by
-  rw [le_unram_iff, fixingSubgroup_localField]
-
 end OAI.NumberTheory.Transcendence.Arith.Local

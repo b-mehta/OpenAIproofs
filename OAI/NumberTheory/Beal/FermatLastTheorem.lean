@@ -16,25 +16,47 @@ limitations under the License.
 This file was modified.
 -/
 /-
-For the implication from Beal's conjecture, see Formal Conjectures.
-https://github.com/google-deepmind/formal-conjectures/blob/9ffa7bd5a460631db90ce965bf3121f3d66d31fb/FormalConjectures/Wikipedia/BealConjecture.lean#L60-L87
-
-The proof uses Mathlib's reduction to coprime bases.
+The proof uses Mathlib's reductions to odd prime exponents and to coprime bases.
 https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/NumberTheory/FLT/Basic.lean#L216-L234
 -/
-import Mathlib.NumberTheory.FLT.Basic
-import OAI.NumberTheory.Beal.GCD
+import Mathlib.NumberTheory.FLT.Three
+import Mathlib.NumberTheory.FLT.Four
+import OAI.NumberTheory.Beal.Pair
+import OAI.NumberTheory.Beal.Cyclic.Rational
+import OAI.NumberTheory.Beal.Cyclic.Bridge
+import OAI.NumberTheory.Beal.Cyclic.LocalEstimate
+import OAI.NumberTheory.Beal.SpectralBound.Inequality
 
 namespace OAI.NumberTheory.Beal
 
-/-- Fermat's Last Theorem follows by applying Beal's conjecture after dividing
-the three bases by their gcd. -/
+open Cyclic
+
+/-- Fermat's Last Theorem: exponent 3 is Mathlib's `fermatLastTheoremThree`; an odd prime
+`p ≥ 5` is the signature `(p, p, p)` of `Pair.allFour`, applied after dividing the three
+bases by their gcd. -/
 theorem fermatLastTheorem : FermatLastTheorem := by
-  intro n hn
+  have rb := rationalBounds (global_of_spectral @Spectral.inequality localBridge)
+  refine FermatLastTheorem.of_odd_primes fun p hp hodd => ?_
+  rcases (show p = 3 ∨ 5 ≤ p by
+    have := hp.two_le; rcases hodd with ⟨k, hk⟩; omega) with rfl | p5
+  · exact fermatLastTheoremThree
   apply fermatLastTheoremWith_of_fermatLastTheoremWith_coprime
-  intro a b c ha hb hc hg heq
-  have h := BealConjecture.beal_conjecture ha hb hc hn hn hn heq
-  rw [hg] at h
-  exact lt_irrefl 1 h
+  intro a b c ha hb hc hg e
+  have hab : (a^p).Coprime (b^p) := by
+    apply Nat.coprime_of_dvd
+    intro q hq qa qb
+    have qc : q ∣ c^p := e ▸ dvd_add qa qb
+    have hd : q ∣ Finset.gcd {a, b, c} id := by
+      rw [Finset.dvd_gcd_iff]
+      simp [hq.dvd_of_dvd_pow qa, hq.dvd_of_dvd_pow qb, hq.dvd_of_dvd_pow qc]
+    rw [hg] at hd
+    exact hq.one_lt.ne' (Nat.dvd_one.mp hd)
+  have hr : ReducedExponent p := ⟨by omega, .inl hp⟩
+  exact Pair.allFour rb hr hr hr (by omega) le_rfl le_rfl
+    ⟨pow_pos (Nat.pos_of_ne_zero ha) _, pow_pos (Nat.pos_of_ne_zero hb) _,
+      pow_pos (Nat.pos_of_ne_zero hc) _, hab,
+      by rw [← e]; exact Nat.coprime_add_self_right.mpr hab.symm,
+      by rw [← e, Nat.add_comm]; exact Nat.coprime_add_self_right.mpr hab,
+      Or.inr (Or.inr e.symm)⟩
 
 end OAI.NumberTheory.Beal

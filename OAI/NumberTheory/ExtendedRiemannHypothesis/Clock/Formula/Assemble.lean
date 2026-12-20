@@ -116,7 +116,7 @@ public theorem of_template
       HasTemplate.{0, 0} t B a b m k) :
     FormulaThm := by
   intro p C _ _ t cells span
-  apply solve { p with C, t, cells, span }
+  apply solve { p with C, t, cells }
   change HasTemplate t p.B p.a p.b p.m p.k
   apply template
   · scl only [p.lower]

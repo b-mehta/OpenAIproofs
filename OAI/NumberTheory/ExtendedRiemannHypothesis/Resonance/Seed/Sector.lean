@@ -38,7 +38,6 @@ large positive scale for all packets. -/
 structure ClockTriple (q M : ℝ) (Ix Iy Iw : ClockSector) : Prop where
   Mx : Ix.MBound M
   My : Iy.MBound M
-  Mw : Iw.MBound M
   mg : 1 / M ≤ Iy.lo - Ix.hi
   nx : Ix.hi - Ix.lo ≤ (Iy.lo - Ix.hi) / q^2
   ny : Iy.hi - Iy.lo ≤ (Iy.lo - Ix.hi) / q^2

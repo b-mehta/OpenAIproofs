@@ -206,7 +206,6 @@ public theorem bits_thm : BitsThm := by
     low_x := fun _ _ _ _ _ => rfl
     low_width := fun k => (L k).width
     eta_le := heta
-    low_cell := fun _ => rfl
     low_v := fun _ => rfl
     cover := ?_
     withLows_eq := pads_withLows V L res

@@ -55,11 +55,6 @@ lemma component_baseChange {v : Place K} {w : Place L} (h : w.comap i = v) (x) :
     (ψ.baseChange i).component w x = ψ.component v (normMap h x) := by
   rw [component_apply, component_apply, baseChange_apply, Idele.normMap_single h]
 
-lemma parity_baseChange {v : InfinitePlace K} {w : InfinitePlace L}
-    (h : (Place.inf w).comap i = .inf v) (hw : w.IsReal) :
-    (ψ.baseChange i).parity w = ψ.parity v := by
-  rw [parity, component_baseChange ψ h, component_inf, Infinity.sign_normMap, Infinity.sign_neg_one hw]
-  simp
 
 variable {ψ} {v : FinPlace K} {w : FinPlace L}
 

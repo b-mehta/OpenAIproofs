@@ -175,9 +175,6 @@ def emb (ι : qbar →+* Qpbar p) : K →+* Qpbar p :=
 def toLocal (ι : qbar →+* Qpbar p) : K →+* localField K ι :=
   (emb K ι).codRestrict _ fun x => emb_mem_localField K ι _ x.prop
 
-@[simp]
-theorem coe_toLocal (x : K) :
-    (toLocal K ι x : Qpbar p) = ι (inclQbar K x) := rfl
 
 end Finite
 

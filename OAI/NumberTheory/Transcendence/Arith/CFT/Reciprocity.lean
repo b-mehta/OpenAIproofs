@@ -368,24 +368,6 @@ private lemma inertia_iff :
   rintro hu _ ⟨i,hi,rfl⟩
   exact (h.frob_of_unram ι (fun _ hx => hu hx)).inertia_trivial hi
 
-private lemma decomp_iff :
-    decompAt K ι ≤ χ.ker ↔ ⊤ ≤ (ψ.component (fin (finPlace K ι))).ker := by
-  obtain ⟨g,hg⟩ := exists_inverse_frob K ι
-  have hv := (finPlace K ι).ord_uniformizer
-  constructor
-  · intro hd x _
-    have hu := h.unram ι ((inertiaAt_le_decompAt K ι).trans hd)
-    have he : χ g = 1 := hd (by simpa using inv_mem hg.mem_decompAt)
-    have : ψ.euler (finPlace K ι) = 1 := by
-      rw [hu.euler_eq, ← h.frob_of_unram ι hu _ hg _ hv, he]
-    rw [Char.mem_ker, hu.component_eq, this, one_zpow]
-  · intro he
-    have hf := h.frob_of_unram ι (fun _ _ => he trivial)
-    apply hg.range_le _ (Subgroup.isClosed_of_isOpen _ χ.isOpen_ker) (fun i hi => hf.inertia_trivial hi)
-    apply inv_mem
-    rw [Char.mem_ker,hf g hg _ hv]
-    exact he trivial
-
 end Match
 
 private lemma finiteIndex_comap {G H : Type*} [Group G] [Group H] {S : Subgroup H} [S.Normal]
@@ -469,28 +451,6 @@ lemma toLocalInfo : LocalInfo χ ψ ι where
   ramification := by
     rw [← h.image_inertia ι,inertiaAt,Subgroup.coe_map,Set.image_image]
     rfl
-  decomposition := by
-    change Set.range (χ ∘ resK K ι) = _
-    rw [← Set.image_univ (f := ψ.component _), Set.range_comp, ← Subgroup.coe_top]
-    change χ '' (decompAt K ι : Set (GK K)) = _
-    ext z
-    rw [Char.mem_image_iff _ χ.finiteIndex_ker, Char.mem_image_iff _ (finiteIndex_component ψ _)]
-    simp_rw [← Hecke.component_pow, (h.pow _).decomp_iff]
-
-lemma arch (g : GQ) (hg : archConj g ∈ GK K) :
-    ψ.parity (.mk (archEmb K g)) = χ ⟨_, hg⟩ := by
-  obtain ⟨φ,hφ⟩ := test_arch χ g hg
-  have hg' := (mem_test χ φ _).mpr hφ
-  obtain ⟨η,he,_,ha⟩ := exists_cycChar (test χ φ) φ
-  have hm := h.baseChange (le_test χ φ)
-  rw [base_test] at hm
-  have hv : Place.comap (inc (le_test χ φ))
-      (Place.inf (.mk (archEmb (test χ φ) g))) = Place.inf (.mk (archEmb K g)) := by
-    rw [Place.comap_inf,InfinitePlace.comap_mk]
-    rfl
-  have hr := InfinitePlace.isReal_mk_iff.mpr ((archConj_mem_GK_iff _ g).mp hg')
-  rw [← ψ.parity_baseChange hv hr, hm.eq_right he, ha g hg']
-  exact hφ
 
 end Match
 
@@ -499,7 +459,6 @@ lemma Reciprocity.assemblyStep [Counts] [CycloAux] : Reciprocity where
     unique_left := fun h h' => h.eq_left h' Counts.lo
     unique_right := fun h h' => h.eq_right h'
     exists_match := exists_match
-    fin_loc := fun h _ _ ι => h.toLocalInfo ι
-    arch_loc := fun h g hg => h.arch g hg }
+    fin_loc := fun h _ _ ι => h.toLocalInfo ι }
 
 end OAI.NumberTheory.Transcendence.Arith.CFT

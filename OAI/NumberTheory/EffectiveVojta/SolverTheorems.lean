@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import OAI.NumberTheory.EffectiveVojta.Problem
 import OAI.NumberTheory.EffectiveVojta.Main
+import OAI.NumberTheory.EffectiveVojta.AffinePresentation
 
 /-!
 # Effective Vojta solvers in standard projective coordinates
@@ -363,7 +364,7 @@ private theorem Problem.solved_iff (P : Problem) (α : P.K) (e : Cut) (C : ℤ) 
 
 /-- Every geometric problem admits a finite encoding. -/
 theorem coverage (P : Problem) : ∃ α u, P.Encoded α u := by
-  obtain ⟨α, u, h⟩ := effective_truncated_height_inequality.foundations.coverage P.original
+  obtain ⟨α, u, h⟩ := EffectiveVojta.Problem.coverage P.original
   exact ⟨α, u, (P.encoded_iff α u).mpr h⟩
 
 -- The standard Primcodable instance on Input is large (nested products/lists).

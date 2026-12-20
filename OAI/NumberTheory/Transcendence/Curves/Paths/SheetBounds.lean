@@ -199,20 +199,6 @@ lemma labels [Finite J] (i : J ↪ X) (r : GroupMat α n m →* Equiv.Perm X)
   rw [he b x]
   exact k
 
-structure FrameTag (a : Sol (RingHom.id k) A)
-    (α : Type) [Finite α] [DecidableEq α] (n m : ℕ) [NeZero m] (B : FinEt k A) where
-  label {s} (c : PathBasis (Sol s A) α) (x : Sol s A) : B.Fiber x ≃ GroupMat α n m
-  rule {s t} (b : PathBasis (Sol s A) α) (b' : PathBasis (Sol t A) α)
-      {x : Sol s A} {y : Sol t A} (f : Arrow x y) (u) :
-    label b' y (f.act B u) = mat a n m b b' f * label b x u
-
-include b in
-lemma exists_frameTag : ∃ B, Nonempty (FrameTag a α n m B) := by
-  let r := MulAction.toPermHom (GroupMat α n m) (GroupMat α n m)
-  obtain ⟨B, e, h⟩ := labels a n m (Embedding.refl _) r
-    (by intro _ _ _ _ _ _ _ _; exact ⟨_, rfl⟩) b
-  exact ⟨B, ⟨e, @h⟩⟩
-
 structure PathTag (a : Sol (RingHom.id k) A)
     (α : Type) [Finite α] [DecidableEq α] (n m : ℕ) [NeZero m] (B : FinEt k A) where
   label {s} (c : PathBasis (Sol s A) α) (x : Sol s A) : B.Fiber x ≃ magnusImage (ZMod m) α n
@@ -264,55 +250,6 @@ lemma conj {σ : Gal(ℂ/ℚ)} {u : B.Fiber x} {v : B.Fiber y} (c : Sol.Conj σ 
   rwa [c.conj_eq] at h
 
 end PathTag
-
-namespace FrameTag
-
-variable {a n m} {B : FinEt k A}
-    (T : FrameTag a α n m B)
-
-def tag (u : Sol ι B) : GroupMat α n m :=
-  T.label b (B.proj ι u) (B.fiberEquiv _ ⟨u, rfl⟩)
-
-omit [SmoothCurve k A] [ProGalois] in
-lemma bijective : Bijective fun u => (B.proj ι u, T.tag b u) := by
-  have aux (x) (u) (h : B.proj ι u = x) :
-      T.tag b u = T.label b x (B.fiberEquiv _ ⟨u, h⟩) := by
-    subst x
-    rfl
-  constructor
-  · intro u v h
-    have hu : B.proj ι u = B.proj ι v := congrArg Prod.fst h
-    have k : T.tag b u = T.tag b v := congrArg Prod.snd h
-    rw [aux _ u hu, aux _ v rfl] at k
-    exact congrArg Subtype.val ((B.fiberEquiv _).injective ((T.label b _).injective k))
-  · rintro ⟨x, g⟩
-    obtain ⟨u, rfl⟩ := (T.label b x).surjective g
-    obtain ⟨⟨w, h⟩, rfl⟩ := (B.fiberEquiv _).surjective u
-    exact ⟨w, Prod.ext h (aux _ _ h)⟩
-
-lemma tag_tr {u v : Sol ι B} (p : ProPath u v) :
-    T.tag b v = labelGL (b.proLabel (ZMod m) n (p.map (B.proj ι))) * T.tag b u := by
-  have h := T.rule b b ⟨1, _, .one _, p.map (B.proj ι)⟩ (B.fiberEquiv _ ⟨u, rfl⟩)
-  simp only [mat, b.galMatrix_one, map_one, mul_one] at h
-  have e : (Arrow.mk 1 _ (.one (B.proj ι u)) (p.map (B.proj ι))).act B
-      (B.fiberEquiv _ ⟨u, rfl⟩) = B.fiberEquiv _ ⟨v, rfl⟩ :=
-    (B.tr_eq_iff _ (B.fiberEquiv _ ⟨u, rfl⟩) _).mpr ⟨p, rfl⟩
-  rw [e] at h
-  exact h
-
-omit [SmoothCurve k A] [ProGalois] in
-lemma tag_conj {σ : Gal(ℂ/ℚ)} {u : Sol ι B} {v : Sol ι' B}
-    (c : Sol.Conj σ u v) :
-    T.tag b' v = GeneralLinearGroup.map (ZHat.mod m)
-      (b.galMatrix n b' (a.extend ι) (B.proj ι u) (a.extend ι') (B.proj ι' v) σ) * T.tag b u := by
-  have c' : Sol.Conj σ (B.fiberEquiv _ ⟨u, rfl⟩) (B.fiberEquiv _ ⟨v, rfl⟩) := c
-  have h := T.rule b b' ⟨_, _, c'.base, .refl _⟩ (B.fiberEquiv _ ⟨u, rfl⟩)
-  simp only [Arrow.act, Equiv.trans_apply, B.tr_refl, Equiv.refl_apply,
-    mat, b'.proLabel_refl, map_one, one_mul] at h
-  rw [c'.conj_eq] at h
-  exact h
-
-end FrameTag
 
 end OAI.NumberTheory.Transcendence.Curves.FiniteLabels
 end
@@ -406,67 +343,6 @@ end Split
 
 attribute [local instance] finiteF
 
-section Wreath
-
-variable (x : Sol ι L.R)
-
-/-- A compatible right action transitive on each block yields the
-wreath-product bound. -/
-lemma wreath {G : Type} [Group G] [Finite G]
-    (A E : Cover L) (π : A →ₐ[L.R] E) (tag : E.Pt ι → G)
-    (bij : Bijective fun u => (Cover.pull π u, tag u))
-    (act : ∀ g, ∃ φ : E →ₐ[L.R] E, ∀ u : E.Pt ι,
-      Cover.pull π (Cover.pull φ u) = Cover.pull π u ∧ tag (Cover.pull φ u) = tag u * g) :
-    Nat.card (action x E).range ≤ A.deg.factorial * Nat.card G ^ A.deg := by
-  let p : F x E → F x A := fun u => u.comp π
-  let t : F x E → G := fun u => tag (E.asFinEt.point u)
-  have pt (T : Cover L) : Injective (T.asFinEt.point (x:=x)) := by
-    intro u v e
-    exact (T.asFinEt.fiberEquiv x).symm.injective (Subtype.ext e)
-  have ext (u v : F x E) (h : p u = p v) (k : t u = t v) : u = v := by
-    have eq : E.asFinEt.point u = E.asFinEt.point v :=
-      bij.1 (Prod.ext (congrArg A.asFinEt.point h) k)
-    exact pt _ eq
-  have h₀ (i : F x A) : ∃ u, p u = i ∧ t u = 1 := by
-    obtain ⟨w, hw⟩ := bij.2 (A.asFinEt.point i, 1)
-    have e : Cover.pull π w = A.asFinEt.point i := congrArg Prod.fst hw
-    refine ⟨⟨w.toRingHom, fun b => ?_⟩, pt _ e, congrArg Prod.snd hw⟩
-    rw [← π.commutes]
-    exact (DFunLike.congr_fun e _).trans (i.commutes b)
-  choose u₀ pu tu using h₀
-  choose γ hy using fun g : (action x E).range => g.property
-  let r g := (action x A (γ g), fun i => t (g.val (u₀ i)))
-  have inj : Injective r := by
-    intro g h e
-    have rr (i) : g.val (u₀ i) = h.val (u₀ i) := by
-      refine ext _ _ ?_ (congrFun (congrArg Prod.snd e) i)
-      rw [← hy, ← hy]
-      change ((et x).act E.asFinEt _ _).comp π = ((et x).act E.asFinEt _ _).comp π
-      rw [← (et x).natural (D:=A.asFinEt), ← (et x).natural (D:=A.asFinEt)]
-      exact DFunLike.congr_fun (congrArg Prod.fst e) _
-    apply Subtype.ext
-    refine Equiv.ext fun v => ?_
-    obtain ⟨φ, hφ⟩ := act (t v)
-    let w := u₀ (p v)
-    have hw : w.comp φ = v := by
-      have f := hφ (E.asFinEt.point w)
-      have wt : t w = 1 := tu _
-      exact ext _ _ ((pt A (a₁:=p (w.comp φ)) (a₂:=p w) f.1).trans (pu _))
-        (f.2.trans (show t w * t v = t v by rw [wt, one_mul]))
-    rw [← hw, ← hy, ← hy]
-    change (et x).act E.asFinEt _ _ = (et x).act E.asFinEt _ _
-    rw [(et x).natural (B:=E.asFinEt), (et x).natural (B:=E.asFinEt)]
-    change (action x E _ w).comp φ = (action x E _ w).comp φ
-    rw [hy, hy, rr]
-  have perm : Nat.card (Equiv.Perm (F x A)) = (Nat.card (F x A)).factorial := by
-    classical
-    let := Fintype.ofFinite (F x A)
-    rw [Nat.card_eq_fintype_card, Fintype.card_perm, Nat.card_eq_fintype_card]
-  simpa [perm, Nat.card_prod, Nat.card_fun, A.card_asFinEt_fiber x] using
-    Nat.card_le_card_of_injective r inj
-
-end Wreath
-
 variable {α : Type} [Finite α] [DecidableEq α] {n m : ℕ} [NeZero m]
 
 lemma card_mat : Nat.card (GroupMat α n m) ≤ m ^ (Nat.card (Word α n) ^ 2) := by
@@ -495,96 +371,7 @@ lemma PathTag.split {a : Sol (RingHom.id k) L.R} {B : FinEt k L.R}
   beta_reduce at e
   exact (s.rule b b (loop (p g)) u).trans (by rw [e]; exact (s.rule b b (loop (p h)) u).symm)
 
-namespace FrameTag
-
-variable {A : Type} [CommRing A] [Algebra k A] [SmoothCurve k A]
-    [ConnectedSpace (PrimeSpectrum A)] {a : Sol (RingHom.id k) A}
-    {B : FinEt k A}
-
-lemma shift (s : FrameTag a α n m B) (b : PathBasis (Sol ι A) α)
-    (g : GroupMat α n m) :
-    ∃ φ : B →ₐ[A] B, ∀ y u, s.label b y (u.comp φ) = s.label b y u * g := by
-  let x := a.extend ι
-  let l := s.label b x
-  let f := fun u => l.symm (l u * g)
-  have hf u : s.label b x (f u) = l u * g := l.apply_symm_apply _
-  obtain ⟨φ, hφ⟩ := full x B B f (by
-    intro γ u
-    obtain ⟨p, hp⟩ := exists_match a γ
-    rw [← hp B]
-    change (loop p).act B (f u) = f ((loop p).act B u)
-    apply (s.label b x).injective
-    rw [s.rule, hf, hf]
-    unfold l
-    rw [s.rule, mul_assoc])
-  refine ⟨φ, fun y u => ?_⟩
-  let p : ProPath x y := .of (b.refPath _ _)
-  let q : Arrow x y := ⟨1, x, .one x, p⟩
-  obtain ⟨u, rfl⟩ := (B.tr p).surjective u
-  rw [← FinEt.tr_comp]
-  change s.label b y (q.act B (u.comp φ)) = s.label b y (q.act B u) * g
-  rw [s.rule, s.rule, hφ, hf, ← mul_assoc]
-
-end FrameTag
-
-omit [Finite α] [DecidableEq α] [NumberField k] [CurveComponents] in
-private lemma connected_spectrum (A : Cover L) (b : PathBasis (A.Pt ι) α)
-    (x : A.Pt ι) : ConnectedSpace (PrimeSpectrum A) := by
-  refine { toNonempty := PrimeSpectrum.nonempty_iff_nontrivial.mpr
-             x.toRingHom.domain_nontrivial
-           toPreconnectedSpace := preconnectedSpace_iff_clopen.mpr (fun S hS => ?_) }
-  obtain ⟨e, he, rfl⟩ := PrimeSpectrum.isClopen_iff.mp hS
-  rcases IsIdempotentElem.iff_eq_zero_or_one.mp (he.map x) with h|h
-  · have : e = 0 := A.pt_ext ι fun y => by rw [idempotent_eq_of_joined (b.joined y x) e he, h, map_zero]
-    simp [this]
-  · have : e = 1 := A.pt_ext ι fun y => by rw [idempotent_eq_of_joined (b.joined y x) e he, h, map_one]
-    simp [this]
-
 variable [ProGalois]
-
-lemma frameSheet (A : Cover L) (b : PathBasis (A.Pt ι) α)
-    (a : Sol (RingHom.id k) A) :
-    Nonempty (A.FrameSheet a α n m) := by
-  have := connected_spectrum A b (a.extend ι)
-  obtain ⟨B, ⟨s⟩⟩ := exists_frameTag a n m b
-  let := Algebra.compHom B (algebraMap L.R A)
-  let : IsScalarTower L.R A B := .of_algebraMap_eq fun _ => rfl
-  let : IsScalarTower k L.R B := .of_algebraMap_eq fun x =>
-    (IsScalarTower.algebraMap_apply k A B x).trans (by
-      rw [IsScalarTower.algebraMap_apply k L.R A x]; rfl)
-  let D : FinEt k L.R := {
-    carrier := B
-    etale := .comp _ A _
-    finite := .trans A _
-  }
-  let E := coverOf D
-  let π : A →ₐ[L.R] E := IsScalarTower.toAlgHom L.R A B
-  refine ⟨{
-    E := E
-    proj := π
-    tag c := s.tag c
-    bijective c := s.bijective c
-    tag_tr c := fun p => s.tag_tr c p
-    tag_conj c d := fun h => s.tag_conj c d h
-    split := ?_
-  }⟩
-  let x := A.res (a.extend ι)
-  obtain ⟨T, r, h, d⟩ := closure_exists x E
-  refine ⟨T, r, h, d.trans_le ((wreath x A E π (s.tag b) (s.bijective b) ?_).trans ?_)⟩
-  · intro g
-    obtain ⟨φ, hφ⟩ := s.shift b g
-    refine ⟨(φ.restrictScalars L.R : B →ₐ[L.R] B), fun u => ?_⟩
-    let u : Sol ι B := u
-    let v := u.comp (φ.restrictScalars k)
-    have e : B.proj ι v = B.proj ι u := Sol.ext fun a => congrArg _ (φ.commutes a)
-    refine ⟨e, ?_⟩
-    have aux (y) (hy : B.proj ι v = y) :
-        s.tag b v = s.label b y (B.fiberEquiv _ ⟨v, hy⟩) := by
-      subst y
-      rfl
-    exact (aux _ e).trans (hφ _ (B.fiberEquiv _ ⟨u, rfl⟩))
-  · rw [pow_mul]
-    exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_left card_mat _)
 
 namespace PathTag
 
@@ -651,10 +438,6 @@ lemma pathSheet (b : PathBasis (Sol ι L.R) α) (a : Sol (RingHom.id k) L.R) :
 end OAI.NumberTheory.Transcendence.Curves.FiniteLabels
 
 namespace OAI.NumberTheory.Transcendence.Curves
-
-theorem Cover.FrameSheets.assemblyStep [CurveComponents] [ProGalois] :
-    Cover.FrameSheets where
-  nonempty b a _ _ := FiniteLabels.frameSheet _ b a
 
 theorem Line.PathSheets.assemblyStep [CurveComponents] [ProGalois] :
     Line.PathSheets where

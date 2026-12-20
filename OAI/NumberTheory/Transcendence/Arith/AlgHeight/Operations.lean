@@ -65,14 +65,6 @@ lemma affineHeight_comp_le (hx : (Set.range x).Finite) (f : κ → ι) :
 lemma affineHeight_const_le (a : K) : affineHeight (fun _ : ι ↦ a) ≤ height a :=
   affineHeight_comp_le Set.finite_range_const (fun _ ↦ ())
 
-lemma projectiveHeight_le_affineHeight (x : ι → K) :
-    projectiveHeight x ≤ affineHeight x := by
-  by_cases hx : (Set.range x).Finite
-  · exact projectiveHeight_mono (finiteRange_option hx 1)
-      (by rw [Option.range_elim]; exact Set.subset_insert _ _)
-  · rw [projectiveHeight_junk (fun h ↦ hx h.1)]
-    exact affineHeight_nonneg _
-
 lemma affineHeight_of_one (h : 1 ∈ Set.range x) :
     affineHeight x = projectiveHeight x := by
   apply projectiveHeight_congr
@@ -149,9 +141,6 @@ structure Budget (f : Emb K → ℝ) (a : ℝ) : Prop where
 namespace Budget
 
 variable {f g : Emb K → ℝ} {a b : ℝ}
-
-lemma mono (hf : Budget f a) (h : a ≤ b) : Budget f b :=
-  ⟨hf.light, hf.nonneg, hf.cost.trans h⟩
 
 lemma add (hf : Budget f a) (hg : Budget g b) :
     Budget (fun v ↦ f v + g v) (a + b) :=
@@ -278,32 +267,5 @@ lemma Emb.abs_log_abv_le (a : K) :
 end
 
 /-! ## Bounds via integrality -/
-
-lemma affineHeight_le_of_integral {x : ι → K} {a : ℝ} (ha : 0 ≤ a)
-    (hint : ∀ i, IsIntegral ℤ (x i))
-    (h : ∀ (σ : K →+* ℂ) (i), ‖σ (x i)‖ ≤ exp a) :
-    affineHeight x ≤ a := by
-  refine (budget_arch ha).aff ?_
-  rintro ⟨_ | p, σ⟩ i
-  · rw [arch, ite_eq_left rfl]
-    exact h σ i
-  · have ne : (Emb.mk (some p) σ).base ≠ none := Option.some_ne_none _
-    rw [arch, ite_eq_right ne, exp_zero]
-    exact (Emb.isIntegral_iff _).mp (hint i) _ ne
-
-lemma affineHeight_le_of_denom {x : ι → K} (hx : (Set.range x).Finite) {a : ℝ} (ha : 0 ≤ a)
-    {d : K} (hd : d ≠ 0) (hdint : IsIntegral ℤ d)
-    (hdarch : ∀ σ : K →+* ℂ, ‖σ d‖ ≤ exp a)
-    (hint : ∀ i, IsIntegral ℤ (d * x i))
-    (h : ∀ (σ : K →+* ℂ) i, ‖σ (d * x i)‖ ≤ exp a) :
-    affineHeight x ≤ a := by
-  rw [affineHeight, ← projectiveHeight_mul (finiteRange_option hx 1) hd]
-  refine (projectiveHeight_le_affineHeight _).trans (affineHeight_le_of_integral ha ?_ ?_)
-  · rintro (_|i)
-    · simpa using hdint
-    · exact hint i
-  · rintro σ (_|i)
-    · simpa using hdarch σ
-    · exact h σ i
 
 end OAI.NumberTheory.Transcendence.Arith

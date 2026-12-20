@@ -357,13 +357,6 @@ def hom : L.R →+* M.R := h.sol.toRingHom
 @[simp] theorem hom_base (a : k) : h.hom (algebraMap k L.R a) = algebraMap K M.R (σ a) :=
   h.sol.commutes _
 
-@[simp] theorem hom_poly (p : k[X]) :
-    h.hom (algebraMap k[X] L.R p) = algebraMap K[X] M.R (p.map σ) := by
-  let y : Sol (algebraMap K M.R) M.R := ⟨RingHom.id _, fun _ => rfl⟩
-  change h.sol _ = y (algebraMap K[X] M.R (p.map σ))
-  rw [L.sol_poly, M.sol_poly, eval₂_map, show h.sol L.t = M.t from h.hom_t]
-  rfl
-
 theorem isChange : IsChange σ h.hom := by
   refine ⟨h.hom_base, fun g => ⟨fun x y e => ?_, fun x => ?_⟩⟩
   · apply M.sol_ext
@@ -431,11 +424,6 @@ theorem isChange : IsChange σ e.toRingHom := e.line.isChange.vertical e.isChang
 
 @[simp] theorem map_t : e A.t = B.t := by simp [t]
 
-@[simp] theorem map_base (r : k) : e (algebraMap k A r) = algebraMap K B (σ r) :=
-  e.isChange.commutes r
-
-theorem smul (r : k) (a : A) : e (r • a) = σ r • e a := e.isChange.smul r a
-
 theorem surjective (h : Function.Surjective σ) : Function.Surjective e :=
   e.isChange.surjective h
 
@@ -446,13 +434,6 @@ theorem induction {motive : B → Prop}
   e.isChange.induction smul add b
 
 def basis {ι : Type*} (b : Basis ι L.R A) : Basis ι M.R B := e.isChangeR.basis b
-
-@[simp] theorem basis_apply {ι : Type*} (b : Basis ι L.R A) (i : ι) :
-    e.basis b i = e (b i) := e.isChangeR.basis_apply b i
-
-theorem basis_repr {ι : Type*} (b : Basis ι L.R A) (a : A) (i : ι) :
-    (e.basis b).repr (e a) i = e.line.hom (b.repr a i) :=
-  e.isChangeR.basis_repr b a i
 
 include e in theorem deg : B.deg = A.deg := by
   change finrank M.R B = A.deg

@@ -53,7 +53,6 @@ public structure Box (R : Type*) [CommRing R] where
   Z : Finset R
   Z' : Finset R
   pos : 0 < B
-  nonempty_W : W.Nonempty
   nonempty_Z : Z.Nonempty
   zero_notMem_C : 0 ∉ C
   card : B * W.card < C.card
@@ -153,7 +152,7 @@ private theorem exists_box_aux
     rw [mul_assoc]
     gcongr
     linarith [swidth B le_rfl])
-  refine ⟨⟨B, W, C, Z i, Z (i + 1), hB, hn, hnZ i, hC0, ?_, ?_⟩, (fun x => (hW x).mpr),
+  refine ⟨⟨B, W, C, Z i, Z (i + 1), hB, hnZ i, hC0, ?_, ?_⟩, (fun x => (hW x).mpr),
     ?_, hCwidth.trans (small _ ha), hz⟩
   · rw [hC, add_mul]
     simpa using hn.card_pos

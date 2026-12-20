@@ -87,32 +87,10 @@ lemma supports_comap {ι : Type} {I : ι → X.IdealSheafData}
     ∀ y, y ∈ p ⁻¹' D ↔ ∃ i, y ∈ ((I i).comap p).support := by
   simpa only [mem_support_comap, Set.mem_preimage] using fun y => h (p y)
 
-lemma SNC.baseChange {p : Y ⟶ X} {q : T ⟶ S} {g : Y ⟶ T}
-    (sq : IsPullback p g f q) (h : SNC f D) : SNC g (p ⁻¹' D) := by
-  obtain ⟨_, _, hs, hD⟩ := h
-  exact ⟨_, _, hs.baseChange sq, supports_comap hD p⟩
-
 lemma SNC.precomp (h : SNC f D) (p : Y ⟶ X) [Smooth p] :
     SNC (p ≫ f) (p ⁻¹' D) := by
   obtain ⟨_, _, hs, hD⟩ := h
   exact ⟨_, _, hs.precomp p, supports_comap hD p⟩
-
-open CategoryTheory.Limits
-
-private lemma preimage_eq {U : Scheme.{0}} (i : U ⟶ X) (p : Y ⟶ X) (D : Set X) :
-    pullback.snd i p ⁻¹' (p ⁻¹' D) = pullback.fst i p ⁻¹' (i ⁻¹' D) := by
-  change (pullback.snd i p ≫ p) ⁻¹' D = _
-  rw [← pullback.condition]
-  rfl
-
-lemma NC.baseChange {p : Y ⟶ X} {q : T ⟶ S} {g : Y ⟶ T}
-    (sq : IsPullback p g f q) (h : NC f D) : NC g (p ⁻¹' D) := by
-  intro y
-  obtain ⟨U, i, _, ⟨u, e⟩, hs⟩ := h (p y)
-  obtain ⟨z, _, hz⟩ := Scheme.Pullback.exists_preimage_pullback u y e
-  refine ⟨_, pullback.snd i p, inferInstance, ⟨z, hz⟩, ?_⟩
-  rw [preimage_eq]
-  exact hs.baseChange ((IsPullback.of_hasPullback i p).paste_vert sq)
 
 end OAI.NumberTheory.Vojta.Geometry
 end
@@ -207,27 +185,6 @@ lemma SNC.isCartier [IsReduced S] (h : SNC f D) : (boundaryIdeal D).IsCartier :=
   rw [boundaryIdeal_eq_prod hs hD]
   exact isCartier_prod fun i _ => hs.isCartier i
 
-variable {p : Y ⟶ X} {q : T ⟶ S} {g : Y ⟶ T}
-
-lemma boundaryIdeal_preimage [IsReduced S] [IsReduced T] (hs : f.SNC I)
-    (hD : ∀ x, x ∈ D ↔ ∃ i, x ∈ (I i).support)
-    (ht : g.SNC fun i => (I i).comap p) :
-    boundaryIdeal (p ⁻¹' D) = (boundaryIdeal D).comap p := by
-  have := hs.finite
-  let := Fintype.ofFinite ι
-  rw [boundaryIdeal_eq_prod ht (supports_comap hD p), boundaryIdeal_eq_prod hs hD, comap_prod]
-
-namespace SNC
-
-variable [IsReduced S]
-
-lemma boundaryIdeal_baseChange [IsReduced T] (sq : IsPullback p g f q) (h : SNC f D) :
-    boundaryIdeal (p ⁻¹' D) = (boundaryIdeal D).comap p := by
-  obtain ⟨_, _, hs, hD⟩ := h
-  exact boundaryIdeal_preimage hs hD (hs.baseChange sq)
-
-end SNC
-
 lemma reduced_boundaryIdeal (D : Set X) : IsReduced (boundaryIdeal D).subscheme := by
   unfold boundaryIdeal
   infer_instance
@@ -314,23 +271,6 @@ lemma isCartier (h : NC f D) : (boundaryIdeal D).IsCartier := by
   refine ⟨Y, p, inferInstance, hx, ?_⟩
   rw [← boundaryIdeal_comap]
   exact hs.isCartier
-
-lemma boundaryIdeal_baseChange [IsReduced T] (sq : IsPullback p g f q) (h : NC f D) :
-    boundaryIdeal (p ⁻¹' D) = (boundaryIdeal D).comap p := by
-  apply ext_stalk
-  intro y
-  obtain ⟨U, i, _, ⟨u, e⟩, hs⟩ := h (p y)
-  obtain ⟨z, _, rfl⟩ := Scheme.Pullback.exists_preimage_pullback u y e
-  have sq' := (IsPullback.of_hasPullback i p).paste_vert sq
-  apply ideal_map_injective (pullback.snd i p) z
-  rw [← stalk_comap, ← stalk_comap, ← boundaryIdeal_comap,
-    ← comap_comp, ← pullback.condition, comap_comp, ← boundaryIdeal_comap,
-    ← hs.boundaryIdeal_baseChange sq']
-  have e' : pullback.snd i p ⁻¹' (p ⁻¹' D) = pullback.fst i p ⁻¹' (i ⁻¹' D) := by
-    change (pullback.snd i p ≫ p) ⁻¹' D = _
-    rw [← pullback.condition]
-    rfl
-  rw [e']
 
 end NC
 

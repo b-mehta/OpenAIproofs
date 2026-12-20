@@ -36,11 +36,5 @@ theorem SplitBy.change (h : A.SplitBy T) (e : Change σ A B) (d : Change σ T S)
 theorem Regular.change (h : A.Regular) (e : Change σ A B) : B.Regular :=
   ⟨h.1.change e e, e.deg.trans_ne h.2⟩
 
-theorem SplitBy.map (h : A.SplitBy T) (σ : k →+* K) :
-    (A.map σ).SplitBy (T.map σ) := h.change (A.change σ) (T.change σ)
-
-theorem Regular.map (h : A.Regular) (σ : k →+* K) :
-    (A.map σ).Regular := h.change (A.change σ)
-
 end Cover
 end OAI.NumberTheory.Transcendence.Curves

@@ -59,11 +59,6 @@ def trial (I : Sector) (b h : ℝ) : Trial A Unit (Seed b) where
   unit _ := ⟨⟨0, Nat.card_pos⟩, fun _ => pow_zero _⟩
   integral _ _ x := pow_mem (mul_mem (intPoly_X ()) (intPoly_C (Seed.value_integral A x))) _
 
-theorem trial_scale (I : Sector) (b h g : ℝ) :
-    (trial A I b h).scale g = trial A I b (g*h) := by
-  unfold trial Trial.scale
-  simp [up_mul, View.map_copy]
-
 variable [Costs] {s : ℝ}
 
 theorem trial_bounds (L : LocalModel B p) {P : PriceAt B} (e : L.toPriceAt = P)
@@ -120,21 +115,6 @@ theorem trial_limit (L : LocalModel B p) {P : PriceAt B} (e : L.toPriceAt = P)
   rw [sub_zero] at lo
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le lo tendsto_const_nhds
     (fun b => (trial_bounds L e ha I b h hs).1) (fun b => (trial_bounds L e ha I b h hs).2)
-
-theorem scale_eq {p'} (L : LocalModel B p) (L' : LocalModel B p') {g} (hg : 0 < g)
-    (e : L'.toPriceAt = L.toPriceAt.scale hg) : L.μ = L'.μ := by
-  funext I
-  rw [μ_def, μ_def]
-  congr 1
-  funext h
-  obtain ⟨emb⟩ := L.hasQbar
-  let a : Arena (AlgebraicClosure ℚ) B := ⟨emb, fun r _ => L.lab.scl r⟩
-  have ha : a.Generic L.toPriceAt := fun r _ => L.lab.av_scl r
-  have hlim := (trial_limit L rfl ha I (g*h) (mul_pos hg one_pos)).const_mul g⁻¹
-  rw [pot_scale L I h one_pos hg, inv_mul_cancel_left₀ hg.ne'] at hlim
-  have hlim' := trial_limit L' e (ha.scale hg) I h one_pos
-  simp_rw [Trial.price_scale, trial_scale] at hlim'
-  exact tendsto_nhds_unique hlim hlim'
 
 variable {K : Type} [Field K] [NumberField K] {i : K →+* A} {S : System i}
     (Q : Zoom S) (v : FinPlace K)
@@ -198,7 +178,6 @@ end OAI.NumberTheory.Beal.LocalModel.BoseImpl
 namespace OAI.NumberTheory.Beal.LocalModel.BoseImpl
 
 public theorem universality [Cone.Costs] : UnivBose where
-  μ_eq_of_scale := scale_eq
   μ_eq := by
     intro _ _ _ _ _ _ _ _ S hv v _ _ _ ht ht' z z' _ _ L L' e e'
     obtain ⟨Q⟩ := Gauss.exists_zoom S

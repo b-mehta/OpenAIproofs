@@ -15,12 +15,6 @@ Also coordinates on additive characters.
 noncomputable section
 namespace OAI.NumberTheory.Transcendence.Curves
 
-/-- Connected smooth affine curves have finite free path bases. -/
-class FreeCurve : Prop where
-  exists_basis {k : Type} (A : Type) [Field k] [CommRing A] [Algebra k A]
-      [SmoothCurve k A] (ι : k →+* ℂ) [ConnectedSpace (Sol ι A)] :
-    ∃ α : Type, Finite α ∧ Nonempty (PathBasis (Sol ι A) α)
-
 section
 variable {C : Type*} [TopologicalSpace C]
 
@@ -57,61 +51,8 @@ def equivLoopChar (x : C) : LoopChar x ≃ₗ[ℂ] (α → ℂ) where
 @[simp] theorem equivLoopChar_apply (x : C) (f : LoopChar x) (i : α) :
     b.equivLoopChar x f i = f (b.gen x i) := rfl
 
-include b in
-theorem finite_loopChar [Finite α] (x : C) : Module.Finite ℂ (LoopChar x) :=
-  Module.Finite.equiv (b.equivLoopChar x).symm
-
-include b in
-theorem finrank_loopChar [Finite α] (x : C) :
-    Module.finrank ℂ (LoopChar x) = Nat.card α := by
-  let := Fintype.ofFinite α
-  rw [(b.equivLoopChar x).finrank_eq, Module.finrank_pi, Nat.card_eq_fintype_card]
-
 end PathBasis
 end
-
-/-- A more precise specification in the case of finite covers of punctured lines.
-For nonempty connected spaces the degree is positive. -/
-class FreeCover : Prop where
-  basis_card {k : Type} [Field k] {L : Line k} (A : Cover L) (ι : k →+* ℂ)
-      [ConnectedSpace (A.Pt ι)] :
-    ∃ β : Type, Finite β ∧ Nonempty (PathBasis (A.Pt ι) β) ∧
-      0 < A.deg ∧ Nat.card β + A.deg = 1 + A.deg * (L.poles ι).card
-
-namespace PathBasis
-
-variable {k A : Type} [Field k] [CommRing A] [Algebra k A] [SmoothCurve k A]
-    {ι : k →+* ℂ} [ConnectedSpace (Sol ι A)] {α β : Type*}
-    (b : PathBasis (Sol ι A) α)
-
-variable [Perfect]
-
-include b in
-theorem finrank_hdR [Finite α] :
-    Module.finrank k (HdR k A) = Nat.card α := by
-  let := ι.toAlgebra
-  obtain ⟨x⟩ := (inferInstance : Nonempty (Sol ι A))
-  obtain ⟨e,_⟩ := Perfect.equiv_exists x
-  calc
-    _ = Module.finrank ℂ (LoopChar x) :=
-      (Module.finrank_baseChange (R := ℂ)).symm.trans e.finrank_eq
-    _ = _ := b.finrank_loopChar x
-
-include b in
-theorem indices_equiv [Finite α] (c : Module.Basis β k (HdR k A)) : Nonempty (α ≃ β) := by
-  let := ι.toAlgebra
-  obtain ⟨x⟩ := (inferInstance : Nonempty (Sol ι A))
-  obtain ⟨e,_⟩ := Perfect.equiv_exists x
-  exact ⟨(Module.Basis.ofEquivFun (b.equivLoopChar x)).indexEquiv ((c.baseChange ℂ).map e)⟩
-
-end PathBasis
-
-theorem FreeCover.loopChar [FreeCover] {k : Type} [Field k] {L : Line k}
-    (A : Cover L) (ι : k →+* ℂ) [ConnectedSpace (A.Pt ι)] (x : A.Pt ι) :
-    Module.Finite ℂ (LoopChar x) ∧
-      Module.finrank ℂ (LoopChar x) + A.deg = 1 + A.deg * (L.poles ι).card := by
-  obtain ⟨α, _, ⟨b⟩, _, he⟩ := FreeCover.basis_card A ι
-  exact ⟨b.finite_loopChar x, by rwa [b.finrank_loopChar x]⟩
 
 /-- The conjugacy class of a small positive circle. -/
 def PositiveAround {s : Set ℂ} (a : ℂ) {x : s} (γ : πpath x x) : Prop :=

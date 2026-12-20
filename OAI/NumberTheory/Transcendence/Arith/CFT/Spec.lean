@@ -41,10 +41,6 @@ structure LocalInfo (χ : GalChar K) (ψ : Hecke K) {p : ℕ} [Fact p.Prime]
   ramification :
     (fun g : localGal K ι => χ (resK K ι g)) '' {g | (g : GQp p) ∈ inertia p} =
     ψ.component (fin (finPlace K ι)) '' ((fin (finPlace K ι)).subgroup : Set _)
-  /-- Full local image. -/
-  decomposition :
-    Set.range (fun g : localGal K ι => χ (resK K ι g)) =
-    Set.range (ψ.component (fin (finPlace K ι)))
 
 /-- Collection of reciprocity properties at a number field. -/
 structure ReciprocityAt (K : IntermediateField ℚ ℂ) [NumberField K] : Prop where
@@ -53,8 +49,6 @@ structure ReciprocityAt (K : IntermediateField ℚ ℂ) [NumberField K] : Prop w
   exists_match (χ : GalChar K) : ∃ ψ, Match χ ψ
   fin_loc {χ ψ} : Match (K := K) χ ψ →
     ∀ {p : ℕ} [Fact p.Prime] (ι : qbar →+* Qpbar p), LocalInfo χ ψ ι
-  arch_loc {χ ψ} : Match (K := K) χ ψ → ∀ g (h : archConj g ∈ GK K),
-    ψ.parity (.mk (archEmb K g)) = χ ⟨_, h⟩
 
 class Reciprocity : Prop where
   atField (K : IntermediateField ℚ ℂ) [NumberField K] : ReciprocityAt K

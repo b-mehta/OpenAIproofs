@@ -39,9 +39,6 @@ class WindowLaws : Prop where
   win_sup {I S a f g} (hf : Radial a f) (hg : Radial a g) :
     Z.win I S a f ⊔ Z.win I S a g = Z.win I S a (fun r => max (f r) (g r))
 
-  win_inf {I S a f g} (hf : Radial a f) (hg : Radial a g) :
-    Z.win I S a f ⊓ Z.win I S a g = Z.win I S a (fun r => min (f r) (g r))
-
   win_raise {I S a b f} (hf : Radial a f) (hab : a ≤ b) :
     Z.win I S a f ⊔ Probe.tap (up b) = Z.win I S b (fun r => max b (f r))
 
@@ -92,13 +89,6 @@ class WindowLaws : Prop where
     (hx : W.Has (Z.win I S u f) x) (hy : W.Has (Z.win J T v' g) y) :
       W.Has (Z.view c V a h) (fun j ω => β.f (x j ω) (y j ω))
 
-  has_win_frob {I a f} (hf : Radial a f)
-    (he : ∀ r, 0 < r → r * (f r - a) ≤ κ * Real.log v.resPrime.val)
-    (q : ℕ) (hq : ∃ n : ℕ, q = v.resPrime.val ^ n)
-    {W : World Z.series} {x : W.Val Z.R}
-    (hx : W.Has (Z.win I .id a (fun r => f (q * r))) x) :
-      W.Has (Z.win I .id a f) (fun j ω => x j ω ^ q)
-
   /-- Reading one logarithmic period taps residue labels. -/
   at_of_win {F : Type} [Finite F] [Nonempty F]
     {I : Sector} {s : Set ℝ} {q : ℕ}
@@ -125,10 +115,10 @@ class WindowLaws : Prop where
       Read.Interp t ((Z.view c S a f).read x : Read Z.series A)
         ((Z.view c S b g).read x) ((Z.view c S m h).read x)
 
-export WindowLaws (win_const win_mono_ae win_sup win_inf win_raise win_res win_shift win_len_sub
+export WindowLaws (win_const win_mono_ae win_sup win_raise win_res win_shift win_len_sub
   win_cap_μ win_hinge
   win_pull_scale win_pull_unary_le win_pull_unary win_pull_bilin_le
-  has_view_bilin_mixed has_win_frob at_of_win interp_view)
+  has_view_bilin_mixed at_of_win interp_view)
 
 end OAI.NumberTheory.Beal.ScaledModel
 

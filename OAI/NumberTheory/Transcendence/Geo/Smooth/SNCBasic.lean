@@ -137,17 +137,6 @@ lemma SNC.precomp (h : f.SNC D) (i : Y ⟶ X) [Smooth i] :
   have := h.finite
   snc_iff.mpr fun y ↦ (h.sncAt (i y)).precomp (i.smoothAt y)
 
-variable {j : T ⟶ S}
-
-lemma SNCAt.baseChange (sq : IsPullback i p f j) (h : f.SNCAt (i y) D) :
-    p.SNCAt y (fun k ↦ (D k).comap i) :=
-  h.comap_of_coord fun _ hc ↦ hc.baseChange sq
-
-lemma SNC.baseChange (sq : IsPullback i p f j) (h : f.SNC D) :
-    p.SNC (fun k ↦ (D k).comap i) :=
-  have := h.finite
-  snc_iff.mpr fun y ↦ (h.sncAt (i y)).baseChange sq
-
 section Cartier
 
 open MvPolynomial

@@ -2,8 +2,10 @@ module
 
 public import Mathlib.Data.Matrix.PEquiv
 public import OAI.NumberTheory.Transcendence.MatrixApprox.Factor
-public import OAI.NumberTheory.Transcendence.Groups.RSys.Rect
-public import OAI.NumberTheory.Transcendence.Groups.RSys.Defs
+public import OAI.NumberTheory.Transcendence.Groups.RSys.Matrix
+public import Mathlib.Algebra.Module.Submodule.Invariant
+public import Mathlib.FieldTheory.IntermediateField.Basic
+public import OAI.NumberTheory.Transcendence.Groups.Affine.Defs
 
 /-!
 # More matrix linear algebra
@@ -21,38 +23,6 @@ open Function (Injective Surjective Bijective)
 open MatrixApprox
 
 variable {l m n p R K : Type*} [CommRing R] [Field K]
-
-section
-
-lemma msq_basisMap [Fintype m] [Fintype p] (e : m ≃ l) (d : n ≃ p)
-    (A : Matrix m n R) :
-    basisMap R e * A = reindex e d A * basisMap R d := by
-  rw [basisMap_mul, mul_basisMap]
-  ext
-  simp
-
-lemma msq_glReindex [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
-    (e : n ≃ m) (a : GL n R) :
-    basisMap R e * a.val = (glReindex e a).val * basisMap R e :=
-  msq_basisMap e e _
-
-variable [Fintype m]
-
-lemma basisMap_symm_mul [DecidableEq n] (e : n ≃ m) :
-    basisMap R e.symm * basisMap R e = 1 := by
-  rw [← basisMap_transpose, basisMap_left_inv e.injective]
-
-lemma basisMap_mul_symm [DecidableEq n] (e : m ≃ n) :
-    basisMap R e * basisMap R e.symm = 1 :=
-  basisMap_symm_mul e.symm
-
-lemma mbij_basisMap [Fintype n] (e : m ≃ n) :
-    Bijective (basisMap R e).mulVec := by
-  classical
-  exact ⟨minj_of_leftInverse (basisMap_symm_mul e),
-    msurj_of_rightInverse (basisMap_mul_symm e)⟩
-
-end
 
 variable [Fintype m] [Fintype n]
 

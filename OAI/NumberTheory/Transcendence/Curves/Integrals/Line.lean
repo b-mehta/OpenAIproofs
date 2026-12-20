@@ -2,9 +2,10 @@ module
 
 import OAI.NumberTheory.Transcendence.Curves.Punctured
 public import OAI.NumberTheory.Transcendence.Curves.Paths.TWordsBasis
-public import OAI.NumberTheory.Transcendence.MixedTate.TMatrix.Defs
 import Mathlib.Topology.Separation.Lemmas
 public import OAI.NumberTheory.Transcendence.Curves.Integrals.Comparison
+public import OAI.NumberTheory.Transcendence.Shared.Matrix.Shift
+public import OAI.NumberTheory.Transcendence.Shared.TatePeriod
 
 section
 -- merged from OAI.NumberTheory.Transcendence.Curves.Integrals.PathMatrix
@@ -61,10 +62,6 @@ theorem poleForm_eval (a : α) {f : ℂ → poleDomain p} {z}
   rw [poleForm, OneForm.ofFun, OneForm.mul_eval, OneForm.d_eval _ _ hf,
     div_eq_inv_mul]
   rfl
-
-/-- Punctured-line path holonomy. -/
-abbrev poleHolonomy {x y : poleDomain p} (b : Bound) (γ : πpath x y) : Series ℂ α b :=
-  holonomy b (poleForm p) γ
 
 end OAI.NumberTheory.Transcendence.Curves
 end
@@ -316,10 +313,6 @@ def poleUnit (i : α) : (poleLine p).Rˣ :=
 theorem poleUnit_val (i : α) :
     (poleUnit p i : (poleLine p).R) = (poleLine p).t - algebraMap _ _ (p i) := rfl
 
-/-- The dlog letters. -/
-def poleDlog (i : α) : Ω[(poleLine p).R⁄k] :=
-  (poleUnit p i)⁻¹.val • D k _ (poleLine p).t
-
 variable (ι : k →+* ℂ)
 
 theorem U_poleLine :
@@ -348,77 +341,9 @@ def poleEquiv : Sol ι (poleLine p).R ≃ₜ poleDomain (poleMap p ι) where
 theorem poleEquiv_apply (x) :
     (poleEquiv p ι x : ℂ) = x (poleLine p).t := rfl
 
-theorem hol_poleEquiv (x) : HolAt (poleEquiv p ι) x :=
-  (Sol.regAt_apply _ _).subtype_mk _
-
 theorem pathConnected_poleLine : PathConnectedSpace (Sol ι (poleLine p).R) :=
   (poleEquiv p ι).symm.surjective.pathConnectedSpace (poleEquiv p ι).symm.continuous
 
 variable {ι}
-
-theorem oneForm_poleDlog (i) :
-    oneForm ι (poleDlog p i) =
-      OneForm.pull _ (hol_poleEquiv p ι) (poleForm (poleMap p ι) i) := by
-  ext f z hf
-  have := (hol_poleEquiv p ι _).comp hf
-  have hi : f z ((poleUnit p i)⁻¹).val = (f z (poleLine p).t - ι (p i))⁻¹ := by
-    rw [← show f z (poleUnit p i).val = f z (poleLine p).t - ι (p i) from by simp [poleUnit_val]]
-    exact eq_inv_of_mul_eq_one_left (by rw [← map_mul, Units.inv_mul, map_one])
-  rw [OneForm.pull_eval _ _ _ hf, poleForm_eval _ _ this, div_eq_inv_mul, poleDlog,
-    oneForm_eval_smul, oneForm_eval_D _ hf, hi]
-  rfl
-
-section
-
-variable [CurveTopo]
-
-attribute [local instance] analyticCurve
-
-theorem poleHolonomy_map {x y : Sol ι (poleLine p).R} (γ : πpath x y) (b : Bound) :
-    poleHolonomy (poleMap p ι) b (γ.map (poleEquiv p ι)) =
-      regularHolonomy (poleDlog p) b γ := by
-  rw [poleHolonomy, holonomy_map _ _ _ _ (hol_poleEquiv p ι)]
-  unfold regularHolonomy
-  congr 1
-  exact funext fun _ => (oneForm_poleDlog p _).symm
-
-variable [DecidableEq α] [FreeLine] (ι)
-
-theorem poleLine_normal :
-    ∃ b : PathBasis (Sol ι (poleLine p).R) α, ∀ x i j,
-      b.firstPeriod (poleDlog p) x i j = if i = j then tatePeriod else 0 := by
-  obtain ⟨b, h⟩ := exists_normal_pole_basis (poleMap p ι)
-  refine ⟨b.comapHomeo (poleEquiv p ι), fun x i j => ?_⟩
-  have := poleHolonomy_map p ((b.comapHomeo (poleEquiv p ι)).gen x j) .top
-  rw [b.map_comapHomeo_gen] at this
-  rw [← h (poleEquiv p ι x)]
-  replace this := congrArg (fun s => s [i]) this.symm
-  have t : Bound.top.Allows [i].length := trivial
-  rw [regularHolonomy_apply _ _ t, poleHolonomy, holonomy_apply _ _ t] at this
-  exact this
-
-omit [DecidableEq α] in
-include ι in
-theorem poleDlog_basis [Perfect] : IsFormBasis (poleDlog p) := by
-  classical
-  let := Fintype.ofFinite α
-  obtain ⟨b, h⟩ := poleLine_normal p ι
-  have := pathConnected_poleLine p ι
-  obtain ⟨_, hh⟩ := b.exists_isFormBasis
-  have := Module.Finite.of_basis hh.basis
-  let x : Sol ι (poleLine p).R := Classical.ofNonempty
-  have hi : LinearIndependent k (fun i => classOf k _ (poleDlog p i)) := by
-    rw [Fintype.linearIndependent_iff]
-    intro f hf j
-    let g := (LoopChar.eval (b.gen x j)).comp (HdR.integral x)
-    have hg (i) : g (classOf k _ (poleDlog p i)) = if i = j then tatePeriod else 0 :=
-      h x i j
-    replace hf := congrArg g hf
-    simp only [map_sum, map_smulₛₗ, hg, map_zero, smul_eq_mul, mul_ite, mul_zero,
-      Finset.sum_ite_eq', Finset.mem_univ, ite_true] at hf
-    exact (map_eq_zero _).mp ((mul_eq_zero.mp hf).resolve_right tatePeriod_ne_zero)
-  exact ⟨hi, hi.span_eq_top_of_card_eq_finrank' (by rw [b.finrank_hdR, Nat.card_eq_fintype_card])⟩
-
-end
 
 end OAI.NumberTheory.Transcendence.Curves

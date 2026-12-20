@@ -386,9 +386,9 @@ public lemma lower_of_local
     rw [range_normMap_eq (z (fin v)).property (FinPlace.over hw)]
     exact units_unram _ _ _ (he w (by rwa [← FinPlace.resPrime_comap (algebraMap K L), hw]))
   exact ⟨hu ▸ Idele.isOpen_box (fun v ↦ open_local _ _ _)
-      ((places_finite hs).eventually_cofinite_notMem.mono ho), mem_norm_id,
+      ((places_finite hs).eventually_cofinite_notMem.mono ho),
     global_index hs (hck.mono (fun _ h ↦ .inl (.inl h)))
-      (hcl.mono (fun _ h ↦ .inl (.inr h))) he z U hu (fun v ↦ index_local _ _ _) ho, index_local⟩
+      (hcl.mono (fun _ h ↦ .inl (.inr h))) he z U hu (fun v ↦ index_local _ _ _) ho⟩
 
 
 public theorem NormBound.assemblyStep : NormBound := by

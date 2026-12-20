@@ -2,15 +2,18 @@ module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.Places.Packet
 public import OAI.NumberTheory.Transcendence.Schanuel.Counterexample
+import OAI.NumberTheory.Transcendence.Schanuel.PolynomialGap.Fixed
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import Mathlib.NumberTheory.Transcendental.Liouville.LiouvilleNumber
+import Mathlib.RingTheory.Localization.Integral
 
 /-! # Single-scale packets from sheets
 
 Given a counterexample, invoke sheets (on the coordinates), stations
 (on the logarithms), and the product-formula service. Choose the
 parameters and a recurrent pivot set. This gives a sequence of
-single-scale datasets (`ScalePacket`). We keep the distinguished moving
-coordinate equal to its original value.
+single-scale datasets (`ScalePacket`). The samples of the distinguished
+coordinate and of every algebraic coordinate equal their original values.
 -/
 
 noncomputable section
@@ -52,7 +55,7 @@ structure ScalePacket (good : Law → Prop) (y z : Option ι → K) (i₀ : Opti
   fixes {u σ} : σ ∈ event u → σ Complex.I = Complex.I
 
   sample : K → ℂ
-  moves : sample (y i₀) = y i₀
+  fixed (i) : i = i₀ ∨ IsAlgebraic ℚ (y i : ℂ) → sample (y i) = y i
   height : ∀ a ∈ Set.range y ∪ Set.range z, μ.h (sample a) ≤ (k : ℝ)^c
   close {u σ} : σ ∈ event u → ∀ a ∈ Set.range y ∪ Set.range z,
     dist (σ (sample a)) a ≤ Real.exp (-((k : ℝ)^(1+2*η)))
@@ -97,8 +100,8 @@ variable {t : Type} [Fintype t] {x : t → ℂ} {m : ℕ} {idx : Fin m → t}
 
 private theorem produce_day (S : Family x idx) (ℓ : K → t)
     (slot : ∀ a ∈ Set.range y ∪ Set.range z, x (ℓ a) = (a : ℂ))
-    (hit : ℓ (y i₀) ∈ Set.range idx)
     {n R d : ℕ} (s : SheetOrbit S (ℓ ∘ z) (ℓ ∘ y) n R)
+    (fix : ∀ i, i = i₀ ∨ IsAlgebraic ℚ (y i : ℂ) → S.w n (x ∘ idx) (ℓ (y i)) = y i)
     (μ : Law) (approved : good μ)
     (mass : ∀ u, (S.k n : ℝ)^(2*η-1) ≤ μ.mass (packet s d u))
     (height : ∀ i, μ.h (S.w n (x ∘ idx) i) ≤ (S.k n : ℝ)^c)
@@ -138,11 +141,7 @@ private theorem produce_day (S : Family x idx) (ℓ : K → t)
         Int.cast_mul, Int.cast_ofNat] at q
       exact fixed hd σ _ q
     sample := fun a => S.w n (x ∘ idx) (ℓ a)
-    moves := by
-      rw [← slot _ (.inl ⟨i₀, rfl⟩)]
-      obtain ⟨j,hj⟩ := hit
-      rw [← hj]
-      exact congrFun ((S.sheet n).base _ cball) j
+    fixed := fix
     height := fun a _ => height (ℓ a)
     close := fun h a ha => by
       rw [h.2.1, ← slot a ha]
@@ -221,7 +220,8 @@ private theorem many_days [SheetOrbits] [PacketBound]
     (hg : Adjustable good)
     (S : Family x idx) (ℓ : K → t)
     (slot : ∀ a ∈ Set.range y ∪ Set.range z, x (ℓ a) = (a : ℂ))
-    (hit : ℓ (y i₀) ∈ Set.range idx) :
+    (fix : ∀ᶠ n in atTop,
+      ∀ i, i = i₀ ∨ IsAlgebraic ℚ (y i : ℂ) → S.w n (x ∘ idx) (ℓ (y i)) = y i) :
     ∃ η ∈ Set.Ioo (0:ℝ) 1, ∀ (c : ℝ), 0 < c → ∀ N : ℕ,
       ∃ (J : Finset ι) (P : ScalePacket good y z i₀ J η c), N ≤ P.k := by
   obtain ⟨C, -, serve⟩ := PacketBound.has hg S (ℓ ∘ z) (ℓ ∘ y)
@@ -237,14 +237,14 @@ private theorem many_days [SheetOrbits] [PacketBound]
   filter_upwards [ha, cheap S A 4 hc, cheap S C 1 hη.1, cheap S C 1 hc,
     S.scales.eventually (eventually_ge_atTop N),
     ((tendsto_rpow_atTop hη.1).comp (tendsto_natCast_atTop_atTop.comp S.scales)).eventually
-      (eventually_ge_atTop 2)] with n hs size h₁ h₂ large high
+      (eventually_ge_atTop 2), fix] with n hs size h₁ h₂ large high fix
   rw [one_mul] at h₁ h₂
   obtain ⟨s⟩ := hs
   have hk : (1:ℝ) ≤ S.k n := by exact_mod_cast one_le_two.trans (S.k_large n)
   have hH : (0:ℝ) < S.H n := by exact_mod_cast (show 0 < S.H n from S.hH n)
   obtain ⟨d, hd, depth⟩ := find_depth _ η (one_pos.trans_le hk) high
   obtain ⟨μ, approve, ht, mass⟩ := serve n s d
-  obtain ⟨P, eq⟩ := produce_day S ℓ slot hit s μ approve
+  obtain ⟨P, eq⟩ := produce_day S ℓ slot s fix μ approve
     (fun u => (packet_margin hk hH hm h₁ depth.2).trans (mass u))
     (fun i => (ht i).trans h₂) (by push_cast; exact size) depth hd margin
   exact ⟨_, P, eq.symm ▸ large⟩
@@ -265,19 +265,42 @@ structure PacketSequence (good : Law → Prop) (y z : Option ι → K) (i₀ : O
 
 end
 
+private lemma liouville_transcendental : Transcendental ℚ ((liouvilleNumber 10 : ℝ) : ℂ) :=
+  fun h => (transcendental_algebraMap_iff (algebraMap ℝ ℂ).injective).mpr
+    (liouville_liouvilleNumber (by norm_num)).transcendental
+    ((IsFractionRing.isAlgebraic_iff ℤ ℚ ℂ).mpr h)
+
+/-- The sheet coordinates are the entries of `y` and `z` and a Liouville number; the sheet is
+based on `y i₀` when it is transcendental, and on the Liouville number otherwise. -/
 public theorem calendar [Sheets] [SheetOrbits] [PacketBound] {good : Law → Prop} (hg : Adjustable good)
     [Fintype ι] {y z : Option ι → K} (adv : Counterexample y z K.val.toRingHom)
-    (i₀ : Option ι) (ht : Transcendental ℚ (y i₀ : ℂ)) :
+    (i₀ : Option ι) :
     Nonempty (PacketSequence good y z i₀) := by
   classical
-  let t := Set.range y ∪ Set.range z
+  let T := Set.range y ∪ Set.range z
   let := ((Set.finite_range y).union (Set.finite_range z)).fintype
-  let x : t → ℂ := fun a => (a.val : ℂ)
-  let ℓ (a : K) : t := if h : a ∈ t then ⟨a,h⟩ else ⟨_,.inl ⟨i₀,rfl⟩⟩
-  have slot : ∀ a ∈ t, x (ℓ a) = (a : ℂ) := by intro a ha; simp [x, ℓ, ha]
-  obtain ⟨m, idx, hit, S⟩ := Sheets.has x (ℓ (y i₀)) (by rw [slot _ (.inl ⟨_,rfl⟩)]; exact ht)
+  let x : Option T → ℂ := fun a => a.elim ((liouvilleNumber 10 : ℝ) : ℂ) fun a => (a.val : ℂ)
+  let ℓ (a : K) : Option T := if h : a ∈ T then some ⟨a,h⟩ else none
+  have slot : ∀ a ∈ T, x (ℓ a) = (a : ℂ) := by intro a ha; simp [x, ℓ, ha]
+  obtain ⟨s, hs, hs₀⟩ : ∃ s, Transcendental ℚ (x s) ∧
+      (Transcendental ℚ (y i₀ : ℂ) → s = ℓ (y i₀)) := by
+    by_cases ht : Transcendental ℚ (y i₀ : ℂ)
+    · exact ⟨_, by rwa [slot _ (.inl ⟨_,rfl⟩)], fun _ => rfl⟩
+    · exact ⟨none, liouville_transcendental, fun h => (ht h).elim⟩
+  obtain ⟨m, idx, hit, S⟩ := Sheets.has x s hs
   obtain ⟨S⟩ := S
-  obtain ⟨η, hη, run⟩ := many_days adv hg S ℓ slot hit
+  have fix : ∀ᶠ n in atTop,
+      ∀ i, i = i₀ ∨ IsAlgebraic ℚ (y i : ℂ) → S.w n (x ∘ idx) (ℓ (y i)) = y i := by
+    refine eventually_all.mpr fun i => ?_
+    have e := slot _ (.inl ⟨i, rfl⟩)
+    by_cases ha : IsAlgebraic ℚ (y i : ℂ)
+    · exact (S.fixed (s := ℓ (y i)) (by rwa [e])).mono fun _ h _ => h.trans e
+    · refine .of_forall fun n hi => ?_
+      obtain rfl := hi.resolve_right ha
+      obtain ⟨j, hj⟩ := hit
+      rw [← e, ← hs₀ ha, ← hj]
+      exact congrFun ((S.sheet n).base _ (Metric.mem_ball_self (S.sheet n).radius)) j
+  obtain ⟨η, hη, run⟩ := many_days adv hg S ℓ slot fix
   let e (r : ℕ) := 1 / ((r : ℝ) + 1)
   choose slots witness using fun r => run (e r) (by unfold e; positivity) r
   obtain ⟨J, inf⟩ := Finite.exists_infinite_fiber slots

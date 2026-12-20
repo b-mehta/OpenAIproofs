@@ -65,7 +65,6 @@ def linear : GL ι R →* AGL ι R where
   map_one' := rfl
   map_mul' A B := AGL.ext rfl (by simp)
 
-@[simp] lemma lin_linear (A : GL ι R) : (linear A).lin = A := rfl
 @[simp] lemma offset_linear (A : GL ι R) : (linear A).offset = 0 := rfl
 /-- Translation. -/
 def shift (x : ι → R) : AGL ι R := ⟨1, x⟩
@@ -75,19 +74,7 @@ variable (x y : ι → R)
 
 @[simp] lemma lin_shift : (shift x).lin = 1 := rfl
 @[simp] lemma offset_shift : (shift x).offset = x := rfl
-@[simp] lemma act_shift : (shift x).act y = y + x := by simp [act]
-
 @[simp] lemma shift_zero : shift (0 : ι → R) = 1 := rfl
-lemma shift_add : shift (x + y) = shift x * shift y :=
-  AGL.ext (by simp) (by simp [add_comm])
-lemma shift_neg : shift (-x) = (shift x)⁻¹ :=
-  inv_eq_of_mul_eq_one_left (by simp [← shift_add]) |>.symm
-
-lemma conj_shift (g : AGL ι R) (x : ι → R) :
-    g * shift x * g⁻¹ = shift (g.lin.val *ᵥ x) := by
-  rw [mul_inv_eq_iff_eq_mul]
-  exact AGL.ext (by simp) (by simp [act, add_comm])
-
 end
 
 /-- Change of scalars. -/
@@ -104,16 +91,6 @@ variable (f : R →+* S) (g : AGL ι R)
 
 @[simp] lemma lin_map : (map f g).lin = GeneralLinearGroup.map f g.lin := rfl
 @[simp] lemma offset_map : (map f g).offset = f ∘ g.offset := rfl
-
-@[simp] lemma map_linear (A : GL ι R) :
-    map f (linear A) = linear (GeneralLinearGroup.map f A) :=
-  AGL.ext rfl (by ext; simp)
-
-@[simp] lemma map_shift (x : ι → R) : map f (shift x) = shift (f ∘ x) :=
-  AGL.ext (by simp) rfl
-
-lemma map_map (f : S →+* T) (h : R →+* S) (g : AGL ι R) :
-    map f (map h g) = map (f.comp h) g := rfl
 
 end
 
@@ -138,21 +115,10 @@ lemma coord_injective : Function.Injective (coord (ι := ι) (R := R)) := by
   exact AGL.ext (Units.ext <| Matrix.ext fun i j => congrFun e (.lin i j))
     (funext fun i => congrFun e (.offset i))
 
-lemma coord_map (f : R →+* S) (g : AGL ι R) :
-    (map f g).coord = f ∘ g.coord := by
-  funext v
-  cases v with
-  | offsetInv => rw [coord, ← map_inv]; rfl
-  | _ => rfl
-
 instance [Finite R] : Finite (AGL ι R) :=
   .of_injective coord coord_injective
 
 instance [Finite R] : Fintype (AGL ι R) := Fintype.ofFinite _
-
-lemma card_le [Fintype R] :
-    Fintype.card (AGL ι R) ≤ Fintype.card R ^ Fintype.card (Coord ι) := by
-  simpa using Fintype.card_le_of_injective (coord (ι := ι) (R := R)) coord_injective
 
 end AGL
 end OAI.NumberTheory.Transcendence

@@ -943,12 +943,6 @@ namespace OAI.NumberTheory.Beal.Cyclic
 
 theorem degreeTwelve_of_global (hg : Global Shape.Local) : DegreeTwelve where
   bound := DegreeTwelve.via_global hg
-  lt {T N Q} h fT fN fQ ht := by
-    refine DegreeTwelve.bits hg h fT fN fQ 2 1 (by norm_num) (by norm_num) ?_ ?_
-      (by push_cast; beal_num) (by push_cast; beal_num)
-    · exact_mod_cast show max T (max N Q) ≤ 2*T by omega
-    · rw [one_pow, one_mul]
-      exact_mod_cast show N ≤ max T (max N Q) by omega
   sharp {T N Q} h fT fN fQ hn := by
     refine DegreeTwelve.bits hg h fT fN fQ (256/255) (1/16) (by norm_num) (by norm_num) ?_ ?_
       (by push_cast; beal_num) (by push_cast; beal_num)

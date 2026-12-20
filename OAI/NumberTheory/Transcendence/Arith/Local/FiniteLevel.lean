@@ -9,51 +9,10 @@ import OAI.NumberTheory.Transcendence.Arith.CFT.FieldLocal
 import Mathlib.NumberTheory.RamificationInertia.Galois
 import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
 
-section
--- merged from OAI.NumberTheory.Transcendence.Arith.Local.FiniteLevelSpec
-
-/-!
-# Finite Galois extensions: places and Frobenius — statement
-
-See also `Local/Coverage` treating absolute groups.
--/
-
-@[expose] public section
-noncomputable section
-
-namespace OAI.NumberTheory.Transcendence
-
-namespace Arith
-open Local NumberField
-open scoped Pointwise
-
-structure FiniteLevelAt {K L : IntermediateField ℚ ℂ} [NumberField K] [NumberField L]
-    (h : K ≤ L) [(GKrel K L).Normal]
-    {p : ℕ} [Fact p.Prime] (ι : qbar →+* Qpbar p) : Prop where
-  decomp :
-    letI := incAlg h
-    (decompAt K ι).map (restrictRel h) =
-      MulAction.stabilizer Gal(L/K) (finPlace L ι).asIdeal
-  inertia :
-    letI := incAlg h
-    (inertiaAt K ι).map (restrictRel h) = (finPlace L ι).asIdeal.inertia Gal(L/K)
-  frobenius :
-    letI := incAlg h
-    letI : IsGalois K L := galoisRel h
-    ∀ g : Gal(L/K), (∃ σ, IsGeoFrobK K ι σ⁻¹ ∧ restrictRel h σ = g) ↔
-      IsArithFrobAt (𝓞 K) g (finPlace L ι).asIdeal
-
-end Arith
-
-end OAI.NumberTheory.Transcendence
-end
-end
-
-end
-
 /-!
 # Finite Galois extensions: places and Frobenius
 
+See also `Local/Coverage` treating absolute groups.
 -/
 
 @[expose] public section
@@ -68,15 +27,6 @@ open scoped Pointwise
 section
 variable (K : Type*) {L : Type*} [Field K] [Field L] [NumberField K] [NumberField L]
   [Algebra K L] [IsGalois K L] (w : FinPlace L)
-
-omit [IsGalois K L] [NumberField K] in
-private lemma stab_asIdeal :
-    MulAction.stabilizer Gal(L/K) w.asIdeal =
-      MulAction.stabilizer Gal(L/K) w.place := by
-  ext g
-  rw [MulAction.mem_stabilizer_iff, MulAction.mem_stabilizer_iff, ← FinPlace.asIdeal_smul,
-    FinPlace.place, Place.smul_fin, Place.fin.injEq]
-  exact ⟨fun h => IsDedekindDomain.HeightOneSpectrum.ext h, fun h => by rw [h]⟩
 
 private lemma card_inertia :
     Nat.card (w.asIdeal.inertia Gal(L/K)) = w.relE (algebraMap K L) := by
@@ -130,26 +80,24 @@ theorem isArithFrobAt_restrictRel (σ : GK K) (hσ : IsGeoFrobK K ι σ⁻¹) :
   rw [← neg_sub, map_neg, map_neg, norm_neg, map_sub (inclAlg L), map_pow, inclAlg_restrictRel]
   exact hx
 
-theorem finiteLevelAt : FiniteLevelAt h ι := by
+/-- Every arithmetic Frobenius at `finPlace L ι` lifts to a geometric Frobenius inverse. -/
+theorem exists_restrictRel_frob :
+    letI := incAlg h
+    letI : IsGalois K L := galoisRel h
+    ∀ g : Gal(L/K), IsArithFrobAt (𝓞 K) g (finPlace L ι).asIdeal →
+      ∃ σ, IsGeoFrobK K ι σ⁻¹ ∧ restrictRel h σ = g := by
   let := incAlg h
   have : IsGalois K L := galoisRel h
-  constructor
-  · exact (map_restrictRel_decompAt h ι).trans (stab_asIdeal _ _).symm
-  · exact map_restrictRel_inertiaAt h ι
-  · intro g
-    constructor
-    · rintro ⟨σ,hσ,rfl⟩
-      exact isArithFrobAt_restrictRel h ι σ hσ
-    · intro hg
-      let σ := arithFrobAt K ι
-      have id := placeIdentification K ι
-      have hσ : IsGeoFrobK K ι σ⁻¹ := id.exists_frobenius
-      have he := IsArithFrobAt.mul_inv_mem_inertia hg (isArithFrobAt_restrictRel h ι σ hσ)
-      rw [← map_restrictRel_inertiaAt h ι] at he
-      obtain ⟨τ,hτ,e⟩ := he
-      refine ⟨τ * σ, (id.frobenius_coset _ hσ _).mpr ?_, ?_⟩
-      · simpa using (inertiaAt K ι).inv_mem hτ
-      · rw [map_mul, e, inv_mul_cancel_right]
+  intro g hg
+  let σ := arithFrobAt K ι
+  have id := placeIdentification K ι
+  have hσ : IsGeoFrobK K ι σ⁻¹ := id.exists_frobenius
+  have he := IsArithFrobAt.mul_inv_mem_inertia hg (isArithFrobAt_restrictRel h ι σ hσ)
+  rw [← map_restrictRel_inertiaAt h ι] at he
+  obtain ⟨τ, hτ, e⟩ := he
+  refine ⟨τ * σ, (id.frobenius_coset _ hσ _).mpr ?_, ?_⟩
+  · simpa using (inertiaAt K ι).inv_mem hτ
+  · rw [map_mul, e, inv_mul_cancel_right]
 
 end Arith
 

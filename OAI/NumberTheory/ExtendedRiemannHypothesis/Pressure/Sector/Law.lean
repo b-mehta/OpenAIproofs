@@ -57,11 +57,6 @@ structure Laws (p : PlanePrice v) : Prop where
       (hscore : ∀ d, a.score d = b.score (g d)) :
     a.pressure p = b.pressure p
 
-  /-- Weaken holdings. -/
-  label {L X I} [Finite L] [Finite X] [Finite I]
-      (a : Graded K L X I) (B : View Plane L) (h : B.center ≤ a.label.center) :
-    ({ a with label := B }).pressure p ≤ a.pressure p
-
   /-- Discard all but the low-weight face. -/
   face {L X I} [Finite L] [Finite X] [Finite I]
       (a : Graded K L X I)

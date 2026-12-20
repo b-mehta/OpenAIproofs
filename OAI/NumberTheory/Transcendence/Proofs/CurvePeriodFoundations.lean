@@ -1,28 +1,103 @@
 module
 
-public import OAI.NumberTheory.Transcendence.Curves.Continuation.Spec
 public import OAI.NumberTheory.Transcendence.Curves.Integrals.Piecewise
-public import OAI.NumberTheory.Transcendence.Curves.Localization.CarrierSpec
 public import OAI.NumberTheory.Transcendence.Curves.Paths.BasisSpec
 public import OAI.NumberTheory.Transcendence.Curves.Paths.Sheets
-public import OAI.NumberTheory.Transcendence.Curves.RCost.DetCost
 public import OAI.NumberTheory.Transcendence.Curves.Scheme.ComponentSpec
-public import OAI.NumberTheory.Transcendence.Curves.Taylor.Transfer
-public import OAI.NumberTheory.Transcendence.Curves.Taylor.WindowKit
 import OAI.NumberTheory.Transcendence.Curves.Connectivity
-import OAI.NumberTheory.Transcendence.Curves.Continuation.Conclusion
+import Mathlib.Algebra.Order.Algebra
+import Mathlib.Algebra.Polynomial.Taylor
+import Mathlib.Analysis.Analytic.Basic
+import Mathlib.Analysis.Analytic.OfScalars
+import Mathlib.Analysis.Analytic.Order
+import Mathlib.Analysis.Analytic.Polynomial
+import Mathlib.Analysis.Complex.Exponential
+import Mathlib.Analysis.Complex.TaylorSeries
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Data.EReal.Operations
+import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.RingTheory.PowerSeries.Basic
+import Mathlib.RingTheory.PowerSeries.Derivative
+import Mathlib.RingTheory.PowerSeries.Inverse
+import Mathlib.RingTheory.PowerSeries.Order
+import Mathlib.RingTheory.PowerSeries.Substitution
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+import Mathlib.Topology.MetricSpace.Bounded
+import OAI.NumberTheory.Transcendence.Curves.Punctured
+import OAI.NumberTheory.Transcendence.MatrixApprox.Defs
+import OAI.NumberTheory.Transcendence.Curves.Localization.Defs
+import OAI.NumberTheory.Transcendence.Shared.JetMat
+import OAI.NumberTheory.Transcendence.Shared.TaylorSeries
+import OAI.NumberTheory.Transcendence.Shared.MatOp
+import OAI.NumberTheory.Transcendence.Curves.Localization.Poly
+import Mathlib.Analysis.Convex.Basic
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.Matrix.Normed
+import Mathlib.Analysis.Complex.Polynomial.Basic
+import Mathlib.Data.Matrix.Block
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.FieldTheory.AlgebraicClosure
+import Mathlib.FieldTheory.Separable
+import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+import OAI.NumberTheory.Transcendence.Curves.Cover.Defs
+import Mathlib.Analysis.Normed.Ring.Ultra
+import OAI.NumberTheory.Transcendence.MatrixApprox.Basic
+import OAI.NumberTheory.Transcendence.Shared.TaylorShift
+import OAI.NumberTheory.Transcendence.Curves.Continuation.Accuracy
+import OAI.NumberTheory.Transcendence.MumfordTate.L.MatSeries
 import OAI.NumberTheory.Transcendence.Curves.Cover.Descent
-import OAI.NumberTheory.Transcendence.Curves.Cover.Perfect
-import OAI.NumberTheory.Transcendence.Curves.Localization.Carrier
+import OAI.NumberTheory.Transcendence.Curves.Cover.Tame
+import OAI.NumberTheory.Transcendence.Curves.Localization.Geometry
+import Mathlib.Topology.Subpath
+import Mathlib.Data.Set.Card
 import OAI.NumberTheory.Transcendence.Curves.Localization.Packet
-import OAI.NumberTheory.Transcendence.Curves.Paths.Affine
+import OAI.NumberTheory.Transcendence.Curves.Paths.Cuts
+import OAI.NumberTheory.Transcendence.Curves.Cover.Analytic
+import Mathlib.Algebra.BigOperators.Finsupp.Basic
+import Mathlib.AlgebraicTopology.SimplexCategory.Basic
+import Mathlib.AlgebraicTopology.SimplicialSet.Basic
+import Mathlib.AlgebraicTopology.TopologicalSimplex
+import Mathlib.Analysis.Convex.Combination
+import Mathlib.Analysis.Normed.Module.Convex
+import Mathlib.Analysis.SpecialFunctions.Complex.Log
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Topology.Algebra.Monoid.FunOnFinite
+import Mathlib.Topology.Category.TopCat.Basic
+import Mathlib.Topology.ContinuousMap.Algebra
+import Mathlib.Topology.Homotopy.Basic
+import Mathlib.Topology.UnitInterval
+import OAI.NumberTheory.Transcendence.Geo.Point.SFT
+import OAI.NumberTheory.Transcendence.Geo.Point.Local
+import Mathlib.Algebra.BigOperators.GroupWithZero.Action
+import Mathlib.GroupTheory.FreeAbelianGroup
+import Mathlib.Algebra.Ring.NegOnePow
+import Mathlib.LinearAlgebra.BilinearMap
+import Mathlib.Algebra.Category.Grp.Preadditive
+import Mathlib.GroupTheory.QuotientGroup.Basic
+import Mathlib.Algebra.Module.RingHom
+import Mathlib.Algebra.Module.Equiv.Basic
+import Mathlib.Algebra.Module.Prod
+import Mathlib.Algebra.FiveLemma
 import OAI.NumberTheory.Transcendence.Curves.Paths.Riemann
 import OAI.NumberTheory.Transcendence.Curves.Paths.SheetBounds
-import OAI.NumberTheory.Transcendence.Curves.Perfect
-import OAI.NumberTheory.Transcendence.Curves.RCost.Height
+import OAI.NumberTheory.Transcendence.Curves.ComparisonSpec
+import OAI.NumberTheory.Transcendence.Arith.Gauge.Exact
+import OAI.NumberTheory.Transcendence.Curves.Cover.Different
+import Mathlib.Analysis.Normed.Unbundled.RingSeminorm
 import OAI.NumberTheory.Transcendence.Curves.Taylor.SpectralProof
-import OAI.NumberTheory.Transcendence.Curves.Taylor.TransferProof
-import OAI.NumberTheory.Transcendence.Curves.Taylor.WindowProof
+import OAI.NumberTheory.Transcendence.Curves.Taylor.Analytic
+import OAI.NumberTheory.Transcendence.Curves.RCost.Split
+import OAI.NumberTheory.Transcendence.Arith.AlgHeight.Defs
+import OAI.NumberTheory.Transcendence.Curves.Taylor.FiberMap
+import OAI.NumberTheory.Transcendence.Arith.Adelic.Defs
+import OAI.NumberTheory.Transcendence.Arith.Gauge.Defs
+import OAI.NumberTheory.Transcendence.Curves.Taylor.Basic
+import OAI.NumberTheory.Transcendence.Curves.Cover.FrameDefs
+import OAI.NumberTheory.Transcendence.Curves.Taylor.SpectralKit
+import OAI.NumberTheory.Transcendence.Curves.Cover.Branch
+import OAI.NumberTheory.Transcendence.Arith.AlgHeight.Operations
+import OAI.NumberTheory.Transcendence.Basic
 
 /-! # Curve Period Foundations -/
 
@@ -39,32 +114,6 @@ theorem OAI.NumberTheory.Transcendence.Curves.CurveTopo.assembled :
   @OAI.NumberTheory.Transcendence.Curves.CurveTopo.assemblyStep
     (@OAI.NumberTheory.Transcendence.Curves.CurveCoord.assemblyStep)
 
-theorem OAI.NumberTheory.Transcendence.Curves.Kernel.KernelClaim.assembled :
-    OAI.NumberTheory.Transcendence.Curves.Kernel.KernelClaim :=
-  @OAI.NumberTheory.Transcendence.Curves.Kernel.KernelClaim.assemblyStep
-    (@OAI.NumberTheory.Transcendence.Curves.Kernel.CarrierClaim.assemblyStep)
-
-theorem OAI.NumberTheory.Transcendence.Curves.Cover.WindowKit.assembled :
-    OAI.NumberTheory.Transcendence.Curves.Cover.WindowKit :=
-  @OAI.NumberTheory.Transcendence.Curves.Cover.WindowKit.assemblyStep
-    (@OAI.NumberTheory.Transcendence.Curves.Cover.SpectralKit.assemblyStep)
-
-theorem OAI.NumberTheory.Transcendence.Curves.RCost.DetCost.assembled :
-    OAI.NumberTheory.Transcendence.Curves.RCost.DetCost :=
-  @OAI.NumberTheory.Transcendence.Curves.RCost.Short.assemblyStepHeight
-    (@OAI.NumberTheory.Transcendence.Curves.Cover.WindowKit.assembled)
-
-theorem OAI.NumberTheory.Transcendence.Curves.PerfectCover.assembled :
-    OAI.NumberTheory.Transcendence.Curves.PerfectCover :=
-  @OAI.NumberTheory.Transcendence.Curves.PerfectCover.assemblyStep
-    (@OAI.NumberTheory.Transcendence.Curves.FreeCover.assemblyStep)
-
-theorem OAI.NumberTheory.Transcendence.Curves.Perfect.assembled :
-    OAI.NumberTheory.Transcendence.Curves.Perfect :=
-  @OAI.NumberTheory.Transcendence.Curves.Perfect.assemblyStep
-    (@OAI.NumberTheory.Transcendence.Curves.CurveTopo.assembled)
-    (@OAI.NumberTheory.Transcendence.Curves.PerfectCover.assembled)
-
 theorem OAI.NumberTheory.Transcendence.Curves.CurveComponents.assembled :
     OAI.NumberTheory.Transcendence.Curves.CurveComponents :=
   @OAI.NumberTheory.Transcendence.Curves.CurveComponents.assemblyStep
@@ -77,25 +126,3 @@ theorem OAI.NumberTheory.Transcendence.Curves.ProGalois.assembled :
     (@OAI.NumberTheory.Transcendence.Curves.Cover.RET.assembled)
     (@OAI.NumberTheory.Transcendence.Curves.CurveTopo.assembled)
     (@OAI.NumberTheory.Transcendence.Curves.CurveComponents.assembled)
-
-theorem OAI.NumberTheory.Transcendence.Curves.Cover.FrameSheets.assembled :
-    OAI.NumberTheory.Transcendence.Curves.Cover.FrameSheets :=
-  @OAI.NumberTheory.Transcendence.Curves.Cover.FrameSheets.assemblyStep
-    (@OAI.NumberTheory.Transcendence.Curves.CurveComponents.assembled)
-    (@OAI.NumberTheory.Transcendence.Curves.ProGalois.assembled)
-
-theorem OAI.NumberTheory.Transcendence.Curves.Cover.HasTransferQuant.assembled :
-    OAI.NumberTheory.Transcendence.Curves.Cover.HasTransferQuant :=
-  @OAI.NumberTheory.Transcendence.Curves.Cover.HasTransferQuant.assemblyStep
-    (@OAI.NumberTheory.Transcendence.Curves.Cover.WindowKit.assembled)
-    (@OAI.NumberTheory.Transcendence.Curves.RCost.DetCost.assembled)
-
-theorem OAI.NumberTheory.Transcendence.Curves.Cover.HasTransferQual.assembled :
-    OAI.NumberTheory.Transcendence.Curves.Cover.HasTransferQual :=
-  @OAI.NumberTheory.Transcendence.Curves.Cover.HasTransferQual.assemblyStep
-    (@OAI.NumberTheory.Transcendence.Curves.Cover.HasTransferQuant.assembled)
-
-theorem OAI.NumberTheory.Transcendence.Curves.Continuation.ContinuationClaim.assembled :
-    OAI.NumberTheory.Transcendence.Curves.Continuation.ContinuationClaim :=
-  @OAI.NumberTheory.Transcendence.Curves.Continuation.ContinuationClaim.assemblyStep
-    (@OAI.NumberTheory.Transcendence.Curves.Kernel.KernelClaim.assembled)

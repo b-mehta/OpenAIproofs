@@ -10,7 +10,7 @@ import OAI.NumberTheory.Vojta.Geometry.Logarithmic.Reduced
 public import OAI.NumberTheory.Transcendence.Geo.Proj.Ample
 public import OAI.NumberTheory.Vojta.Geometry.Logarithmic.NormalCrossings
 
-/-! # Variety facts and log canonical line -/
+/-! # Bigness, canonical line and log canonical line -/
 
 @[expose] public section
 noncomputable section
@@ -29,28 +29,6 @@ variable {L L' : X.Line} {M N : X.Modules}
 variable {k : Type} [Field k] {π : X ⟶ sp k}
 
 /-! ### Positivity -/
-
-lemma Represents.ample_iff (h : Represents L M) [CompactSpace X] :
-    Ample M ↔ L.IsAmple := by
-  constructor
-  · refine fun a => ⟨inferInstance, fun x => ?_⟩
-    obtain ⟨n, hn, s, U, hx, hU⟩ := a x
-    obtain ⟨e⟩ := h.pow n
-    have r := raw_reg e s
-    have hu y := (hU y).trans (raw_generates e ..)
-    refine ⟨n, hn, raw e s, r, (hu x).mp hx, ?_⟩
-    have eq : X.unitOpen (raw e s) = U.1 :=
-      TopologicalSpace.Opens.ext (Set.ext fun y =>
-        (lineMeaning.unitOpen _ _ r y).trans (hu y).symm)
-    rw [eq]
-    exact U.2
-  · intro a x
-    obtain ⟨n, hn, r, hr, hx, ha⟩ := a.exists_affine x
-    obtain ⟨e⟩ := h.pow n
-    obtain ⟨s, rfl⟩ := lift_global e hr
-    have hu := lineMeaning.unitOpen _ _ hr
-    exact ⟨n, hn, s, ⟨_, ha⟩, (hu x).mpr hx, fun y =>
-      (hu y).trans (raw_generates e ..).symm⟩
 
 private theorem global_iso (π : X ⟶ sp k) (e : M ≅ N) :
     letI := globals π M
@@ -186,55 +164,5 @@ theorem represents_logCanonicalBundle (π : X ⟶ sp k) [IsProper π] [Smooth π
   (logCanonical_iff h).mp
     (Classical.epsilon_spec (p := IsLogCanonicalBundle π D)
       ⟨_, (logCanonical_iff h).mpr (represents_sheaf _)⟩)
-
-lemma empty_snc (π : X ⟶ sp k) [IsProper π] [Smooth π] :
-    HasSimpleNormalCrossings (vanishing (X := X) ∅) :=
-  (((logMeaning π).snc ∅).mp (logMeaning π).empty.1).2.2
-
-lemma logFacts (π : X ⟶ sp k) [IsProper π] [Smooth π] : LogFacts π where
-  snc D h := by
-    obtain ⟨h, e⟩ := ((logMeaning π).sncIdeal D).mp h
-    exact (normalCrossings_iff π D).mpr ⟨(logMeaning π).subset _ h, e⟩
-  empty := empty_snc π
-  empty_log M h := by
-    have dimensionOfSections := (logMeaning π).empty
-    have n := (logMeaning π).subset ∅ dimensionOfSections.1
-    have r := represents_logCanonicalBundle π (D := Geometry.boundaryIdeal (X := X) ∅)
-      (((logMeaning π).nc ∅).mp n).2
-    rw [((logMeaning π).divisor _ n).1] at r
-    obtain ⟨i⟩ := r.congr dimensionOfSections.2
-    obtain ⟨j⟩ := canonical_unique canonical h
-    exact ⟨i ≪≫ j⟩
-  divisor _ := divisor π
-  geometric D :=
-    ((logMeaning π).geometric (IsPullback.of_hasPullback π (barMap k))).2 D
-  canonical D h := by
-    have r := represents_logCanonicalBundle π h
-    refine ⟨r.line, fun L => ?_⟩
-    rw [logCanonical_iff h]
-    constructor
-    · rintro ⟨i⟩
-      obtain ⟨j⟩ := r
-      exact ⟨j ≪≫ i.symm⟩
-    · rintro ⟨i⟩
-      exact r.trans i
-
-theorem variety (π : X ⟶ sp k) [IsProper π] : VarietyFacts π where
-  dim := by
-    obtain ⟨d, hd, _⟩ := (volumeSpec π 1).growth
-    exact ⟨d, hd.symm⟩
-  finite M h := by
-    obtain ⟨L, ⟨e⟩⟩ := isLine_iff_exists_representation.mp h
-    obtain ⟨f⟩ := global_iso π e
-    let := globals π M
-    let := globals π (sheaf L)
-    have : FiniteDimensional k Γ(sheaf L, ⊤) := (volumeSpec π L).finite
-    exact Module.Finite.equiv f.symm
-  positivity _ _ h e := by
-    have := QuasiCompact.compactSpace_of_compactSpace π
-    obtain ⟨_, r⟩ := isLine_iff_exists_representation.mp h
-    exact ⟨(r.big_iff π).trans ((r.trans e).big_iff π).symm,
-      r.ample_iff.trans (r.trans e).ample_iff.symm⟩
-  log _ := logFacts π
 
 end OAI.NumberTheory.Vojta.Comparison

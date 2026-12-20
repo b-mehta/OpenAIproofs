@@ -47,9 +47,6 @@ theorem defect_pack :
 theorem pack_sup : pack u (fun i => P i ⊔ Q i) = pack u P ⊔ pack u Q :=
   Internal.Probe.pack_sup u P Q
 
-theorem pack_inf : pack u (fun i => P i ⊓ Q i) = pack u P ⊓ pack u Q :=
-  Internal.Probe.pack_inf u P Q
-
 theorem pack_tap (a : Plane) :
     pack u (fun i => (tap a : Probe (L i) I (X i))) = tap a :=
   Internal.Probe.pack_tap u a

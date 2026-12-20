@@ -130,13 +130,4 @@ lemma aeval_fromCoeffs [Algebra R S] (x : σ → S) (c : Mon σ d → R) :
     aeval x (fromCoeffs c) = (fun m => algebraMap R S (c m)) ⬝ᵥ evalVec d x :=
   eval₂Hom_fromCoeffs (algebraMap R S) x c
 
-lemma coeffVec_dotProduct (x : σ → R) {p : MvPolynomial σ R} (hp : p.totalDegree ≤ d) :
-    coeffVec d p ⬝ᵥ evalVec d x = eval x p := by
-  rw [← eval_fromCoeffs, fromCoeffs_coeffVec hp]
-
-lemma map_coeffVec_dotProduct (f : R →+* S) (x : σ → S)
-    {p : MvPolynomial σ R} (hp : p.totalDegree ≤ d) :
-    (fun m => f (coeffVec d p m)) ⬝ᵥ evalVec d x = eval₂Hom f x p := by
-  rw [← eval₂Hom_fromCoeffs, fromCoeffs_coeffVec hp]
-
 end OAI.NumberTheory.Transcendence.PolyAction

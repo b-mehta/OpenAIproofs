@@ -19,7 +19,6 @@ private theorem laws {K : Type} [Field K] {v : AbsoluteValue K ℝ} (p : PlanePr
   prod := pressure_prod p
   finite := fun a h => pressure_finite p a h
   reindex := pressure_reindex p
-  label := pressure_label p
   face := pressure_face p
   diagonal := pressure_diagonal p
   kernel := by

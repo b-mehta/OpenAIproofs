@@ -189,16 +189,9 @@ lemma wiring : Wiring K S := by
       let x s := (Raw.of (L.prod (Layout.atom s Y)) t).obj
       (x a * (Raw.edge K a b Y).obj).Res (x b) := by
     simpa only [Raw.prod_obj] using (ExplicitWiring.contract L t a b).res
-  refine ⟨?_,?_,fun a b c X _ _ => move (.atom a X) (wire X K) b c,@move⟩
+  refine ⟨?_,fun a b c X _ _ => move (.atom a X) (wire X K) b c⟩
   · intros I J _ _ f a b h X _ _
     rw [← Raw.pi_obj]
     exact (ExplicitWiring.tree f a b h (Classical.ofNonempty : X)).res
-  · intros I _ f i j X _ _
-    rw [Raw.edge_label]
-    refine Raw.label_drop K ?_
-    rintro _ ⟨b,rfl⟩
-    cases b
-    · exact ⟨i,rfl⟩
-    · exact ⟨j,rfl⟩
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate

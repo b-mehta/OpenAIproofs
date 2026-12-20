@@ -44,36 +44,5 @@ theorem taylor : A.IsSplitting (fun i => fiberTaylor (x i)) := by
 
 end IsSplitting
 
-theorem coe_taylor_map (f : k[X]) :
-    (Polynomial.taylor z (f.map σ) : R⟦X⟧) = f.eval₂ (C.comp σ) (C z + X) := by
-  suffices Polynomial.coeToPowerSeries.ringHom.comp ((Polynomial.taylorAlgHom z).toRingHom.comp
-      (Polynomial.mapRingHom σ)) = Polynomial.eval₂RingHom (C.comp σ) (C z + X) from
-    DFunLike.congr_fun this f
-  apply Polynomial.ringHom_ext <;> simp [add_comm]
-
-namespace IsSplitting
-variable {x : I → A.Fiber σ z} (h : A.IsSplitting x)
-variable [Nontrivial R]
-include h
-
-/-- More flexible than `tracePoly_taylor`: the element need not be integral. -/
-theorem trace_taylor_poly {u : A} {f : k[X]}
-    (hf : algebraMap k[X] L.R f = Algebra.trace L.R A u) :
-    (Polynomial.taylor z (f.map σ) : R⟦X⟧) =
-      ∑ i, A.taylor (x i).1 u := by
-  have := h.taylor.trace u
-  rw [← hf, L.sol_poly, L.eval_t, ← coe_taylor_map] at this
-  exact this
-
-theorem coordPoly_taylor (F : A.Frame ι)
-    {u : A} (hu : u ∈ A.reg) (j : ι) :
-    (Polynomial.taylor z ((F.coordPoly j u).map σ) : R⟦X⟧) =
-      ∑ i, A.taylor (x i).1 u * A.taylor (x i).1 (A.traceDual F.toBasis j) := by
-  simp_rw [← map_mul]
-  apply h.trace_taylor_poly
-  rw [A.trace_traceDual, F.algebraMap_coordPoly hu]
-
-end IsSplitting
-
 end Cover
 end OAI.NumberTheory.Transcendence.Curves

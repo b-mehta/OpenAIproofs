@@ -93,11 +93,6 @@ private lemma in_aperture (hL : 20 ≤ L) (h : x ∈ aperture) :
 private lemma frame_profile (hL : 20 ≤ L) : ApertureProfile (frame L).F where
   le := profile_le L
   eqOn h := (in_aperture hL h).2
-  outside {x} h := by
-    apply le_antisymm _ ((frame L).F.apply_nonneg x)
-    by_contra! hp
-    obtain ⟨hx, ha, hb⟩ := (profile_pos ..).mp hp
-    exact h (in_plus hL hx ha hb)
 
 private lemma eventual_profile (x : Plane) :
     ∀ᶠ L in atTop, (frame L).F x = aperture.indicator (fun x => x 0) x := by

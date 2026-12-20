@@ -140,11 +140,6 @@ theorem comp_iff (h : HolIsoAt f x) :
     (by rw [← h.map_nhds_eq, map_map, hg.map_nhds_eq]; exact le_rfl),
    fun hg => hg.comp h⟩
 
-theorem postcomp_iff (h : HolIsoAt g (f x)) (hf : ContinuousAt f x) :
-    HolIsoAt (g ∘ f) x ↔ HolIsoAt f x := by
-  obtain ⟨r,hr,l,t⟩ := h.exists_symm
-  exact ⟨fun hg => (hr.comp (f := g ∘ f) hg).congr (l.comp_tendsto hf), h.comp⟩
-
 theorem isLocalHomeomorph (h : ∀ x, HolIsoAt f x) : IsLocalHomeomorph f := by
   intro x
   obtain ⟨e,hx,rfl⟩ := (h x).exists_chart

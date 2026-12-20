@@ -84,43 +84,6 @@ theorem compress_span [Finite I] {A : Set ((Fin n → I) → K)}
 
 open MvPolynomial
 
-theorem IsSymmetric.mem_span_tpow [Finite I] [Infinite K]
-    {T : (Fin n → I) → K} (hT : IsSymmetric T) :
-    T ∈ Submodule.span K (Set.range fun x => tpow x n) := by
-  classical
-  let := Fintype.ofFinite I
-  obtain ⟨f, rfl⟩ := hT.factor
-  apply (Subspace.forall_mem_dualAnnihilator_apply_eq_zero_iff ..).mp
-  intro φ hφ
-  let H := I → Fin (n+1)
-  let e (h : H) (w) : K := if h = wordType w then 1 else 0
-  have formula (g : H → K) :
-      φ (g ∘ wordType) = ∑ h, φ (e h) * g h := by
-    rw [show g ∘ wordType = ∑ h, g h • e h by ext; simp [e, H], map_sum]
-    simp [mul_comm]
-  let d (h : H) : I →₀ ℕ := Finsupp.equivFunOnFinite.symm fun i => h i
-  have inj : Function.Injective d := by
-    intro h h' he
-    exact _root_.funext fun i =>
-      Fin.ext (congrFun (Finsupp.equivFunOnFinite.symm.injective he) i)
-  have eq : ∑ h, monomial (d h) (φ (e h)) = 0 := by
-    apply MvPolynomial.funext
-    intro x
-    simp only [map_sum, eval_monomial, map_zero]
-    rw [← formula (fun h => (d h).prod (fun i j => x i ^ j))]
-    apply (Submodule.mem_dualAnnihilator φ).mp hφ
-    refine Submodule.subset_span ⟨x, ?_⟩
-    funext w
-    simp only [tpow_apply, Function.comp_apply]
-    rw [Finsupp.prod_fintype _ _ (by simp)]
-    simpa [d, wordType, Nat.card_eq_fintype_card] using (Fintype.prod_fiberwise' w x).symm
-  rw [formula]
-  apply Finset.sum_eq_zero
-  intro h _
-  have hz : φ (e h) = 0 := by
-    simpa [MvPolynomial.coeff_sum, coeff_monomial, inj.eq_iff, H] using congrArg (fun p : MvPolynomial I K => p.coeff (d h)) eq
-  rw [hz, zero_mul]
-
 end Linear
 
 open Filter
@@ -145,26 +108,6 @@ theorem eventually_compress [Field K] {ε : ℝ} (hε : 0 < ε) :
     exact_mod_cast hk
 
 variable {S : Type} [Dist S]
-
-/-- A uniform price bound for the span of a family of cheap symmetric
-tensors (possibly priced after a linear map). -/
-theorem eventually_tp_span {w ε : ℝ} (hw : 0 ≤ w) (hε : 0 < ε) :
-    ∀ᶠ n : ℕ in atTop, ∀ (X : Type) [Finite X] (L : Layout S X), Width L.supp w →
-      ∀ (f : ((Fin n → I) → ℂ) →ₗ[ℂ] (X → ℂ)) (p : ℝ) (A : Set ((Fin n → I) → ℂ)),
-      (∀ T ∈ A, IsSymmetric T) → (∀ T ∈ A, TP L (f T) p) →
-      ∀ U ∈ Submodule.span ℂ A, TP L (f U) (p + ε*n) := by
-  filter_upwards [eventually_compress (I := I) (K := ℂ)
-    (show 0 < ε / (w+1) by positivity)] with n hn
-  intro X _ L hL f p A hsym hA U hU
-  obtain ⟨k, T, c, hk, hT, rfl⟩ := hn A hsym U hU
-  rw [map_sum]
-  refine ((TP.sum hL fun i => (hA _ (hT i)).smul (c i)).mono ?_).congr ?_
-  · gcongr 1
-    calc
-      w * bits (Fin k) ≤ (w+1) * (ε / (w+1) * n) :=
-        mul_le_mul (by linarith) hk (bits_nonneg _) (by linarith)
-      _ = ε * n := by field_simp
-  · simp
 
 /-- Price sublevels are Zariski closed. -/
 theorem TP.of_mem_zcl {L : Layout S I} {p : ℝ}

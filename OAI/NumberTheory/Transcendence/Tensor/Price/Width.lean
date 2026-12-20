@@ -379,9 +379,4 @@ theorem exists_tp_format [Finite X] (L : Layout S X) :
   obtain ⟨_,h⟩ := L.exists_width
   exact ⟨_, tp_format h⟩
 
-theorem isClosed_tp [Finite X] (L : Layout S X) (p : ℝ) :
-    IsClosed {T | TP L T p} :=
-  closure_subset_iff_isClosed.mp fun _ hx =>
-    TP.of_mem_zcl (fun _ ht => ht) (closure_subset_zcl _ hx)
-
 end OAI.NumberTheory.Transcendence.Tensor

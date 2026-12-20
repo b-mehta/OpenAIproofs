@@ -35,7 +35,6 @@ structure Counterexample [Fintype ι] (y z : Option ι → K) (j : K →+* ℂ) 
   tau : j (z none) = 2 * Real.pi * Complex.I
   exp : ∀ i, Complex.exp (j (z i)) = j (y i)
   li : LinearIndependent ℚ z
-  mov : ∃ i, Transcendental ℚ (j (y i))
   generated : IntermediateField.adjoin ℚ (Set.range y ∪ Set.range z) = ⊤
   trdeg : Algebra.trdeg ℚ K = (Fintype.card ι : Cardinal)
   finite_der : Module.Finite K (Derivation ℚ K K)

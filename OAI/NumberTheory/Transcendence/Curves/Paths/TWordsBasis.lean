@@ -62,9 +62,6 @@ end
 theorem W_of_length_gt [Semiring R] (hl : n < l.length) :
     W l = (0 : TWords R α n) := W_long (by simpa using hl)
 
-theorem apply_of_length_gt [Zero R] (f : TWords R α n) (hl : n < l.length) :
-    f l = 0 := apply_long _ (by simpa using hl)
-
 section
 variable [Semiring R] [Finite α]
 
@@ -204,9 +201,6 @@ theorem mul (hf : f.OrderGE m) (hg : g.OrderGE n) :
     · rw [hf _ hm, zero_mul]
     · rw [hg _ (by have := split_lengths hp; omega), mul_zero]
   · exact apply_long _ h
-
-theorem mul_left (hg : g.OrderGE n) (f : Series R α b) :
-    (f*g).OrderGE n := by simpa using (orderGE_zero f).mul hg
 
 theorem pow (hf : f.OrderGE m) (n : ℕ) : (f^n).OrderGE (m*n) := by
   induction n with
@@ -436,15 +430,6 @@ def subst : Series R α b →ₐ[R] Series R β b :=
 
 theorem OrderGE.subst {f : Series R α b} (hf : f.OrderGE n) :
     (subst x hx f).OrderGE n := hf.alg _ (by simp [hx])
-
-theorem subst_subst [Finite β] (y : β → Series R γ b) (hy : ∀ i, aug (y i) = 0)
-    (f : Series R α b) :
-    subst y hy (subst x hx f) = subst (fun i => subst y hy (x i)) (by simp [hx]) f := by
-  rw [← AlgHom.comp_apply]
-  apply DFunLike.congr_fun
-  apply alg_ext_aug
-  · simp
-  · simp [hx]
 
 end
 

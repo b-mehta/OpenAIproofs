@@ -189,7 +189,6 @@ def prism : Prism p K where
   ev_of i := F.ev_const i.1 i.2
   norm_ev_le_one i := F.norm_ev_le i.1 i.2
   isTeich x := ∃ y ∈ F.T, F.incl K y = x
-  teich_zero := ⟨_, F.T_zero, map_zero _⟩
   teich_one := ⟨_, F.T.one_mem, map_one _⟩
   teich_mul := by
     rintro _ _ ⟨_,hx,rfl⟩ ⟨_,hy,rfl⟩
@@ -209,11 +208,9 @@ def prism : Prism p K where
   xi_def s := by rw [xi, ξ, map_sub, map_natCast]; rfl
   eta i := F.eta i.1 i.2
   xi_eq_prod := F.xi_eq K
-  xi_regular := F.xi_regular K
   ker i := F.kernel i.1 i.2
   ev_eta_ne h := F.ev_eta_ne h
   D := F.D
-  D_zero := F.D_zero
   D_add := F.D_add
   D_mul := F.D_mul
   clear i a b x z hx hz h he := by

@@ -380,14 +380,4 @@ open Matrix
 
 variable {ι m n : Type}
 
-theorem zClosure_pi_grid {u : ι → Set ℂ} (hu : ∀ i, (u i).Infinite) :
-    zClosure {x : ι → ℂ | ∀ i, x i ∈ u i} = univ := by
-  refine eq_univ_of_forall fun x => zInducing_id.mem_zClosure_iff_polynomial.mpr fun p hp => ?_
-  have h : p = 0 := by
-    apply MvPolynomial.funext_set u hu
-    intro y hy
-    rw [map_zero]
-    exact hp y (fun i => hy i (mem_univ i))
-  rw [h, map_zero]
-
 end OAI.NumberTheory.Transcendence.Groups

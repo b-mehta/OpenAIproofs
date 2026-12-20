@@ -69,12 +69,6 @@ theorem mapFiberOf_apply (σ : K →+* K') (h : σ.comp ι = ι') (hx : σ x = x
   subst ι' x'
   rfl
 
-theorem mapFiberOf_symm_apply (σ : K →+* K') (h : σ.comp ι = ι') (hx : σ x = x')
-    (p : A.Fiber ι' x') (a : A) :
-    σ (((A.mapFiberOf σ h hx).symm p).val a) = p.val a := by
-  subst ι' x'
-  exact A.mapFiber_symm_apply σ p a
-
 end
 
 end OAI.NumberTheory.Transcendence.Curves.Cover

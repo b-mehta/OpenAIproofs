@@ -46,9 +46,6 @@ variable (A) in
 def restrictC [TopologicalSpace L] : C(Sol ι B, Sol ι A) :=
   ⟨_, continuous_restrict A⟩
 
-@[simp] theorem coe_restrictC [TopologicalSpace L] :
-    ⇑(restrictC A (ι := ι) (B := B)) = (restrict A : _ → Sol ι A) := rfl
-
 theorem restrict_injective (S : Submonoid A) [IsLocalization S B] :
     Function.Injective (restrict A (ι := ι) (B := B)) := by
   intro q r h

@@ -43,7 +43,9 @@ public import Mathlib.Topology.Instances.ZMod
 public import OAI.NumberTheory.Transcendence.Arith.Adelic.Defs
 public import OAI.NumberTheory.Transcendence.Arith.Place.Value
 public import OAI.NumberTheory.Transcendence.MatrixApprox.Defs
-public import OAI.NumberTheory.Transcendence.PadicLogarithms.LogData
+public import OAI.NumberTheory.Transcendence.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import OAI.NumberTheory.Transcendence.Shared.ModCyc
 public import OAI.NumberTheory.Transcendence.Shared.PolyAction.Defs
 public import OAI.NumberTheory.Transcendence.Shared.TatePeriod
 import Mathlib.Algebra.MvPolynomial.Equiv
@@ -57,9 +59,6 @@ import Mathlib.LinearAlgebra.Vandermonde
 import Mathlib.RingTheory.Norm.Transitivity
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import OAI.NumberTheory.Transcendence.Arith.AlgHeight.Degree
-import OAI.NumberTheory.Transcendence.Drive.Operations
-import OAI.NumberTheory.Transcendence.MatrixApprox.Coords
-import OAI.NumberTheory.Transcendence.Mobile.Machine
 import OAI.NumberTheory.Transcendence.Shared.MvPolynomial.Hasse
 import OAI.NumberTheory.Transcendence.Shared.PolyAction.Coords
 

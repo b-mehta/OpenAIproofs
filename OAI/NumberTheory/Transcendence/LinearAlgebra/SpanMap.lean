@@ -55,11 +55,6 @@ lemma spanMap_top :
     spanMap f ⊤ = span S (Set.range f) := by
   exact congrArg (span S) (Set.image_univ (f := f))
 
-lemma spanMap_span (s : Set M) :
-    (span R s).spanMap f = span S (f '' s) :=
-  eq_of_forall_ge_iff fun _ => by
-    rw [spanMap_le_iff_le_comap, span_le, span_le, Set.image_subset_iff]; rfl
-
 lemma spanMap_spanMap {ρ : R →+* T} [RingHomCompTriple σ τ ρ] (g : N →ₛₗ[τ] P)
     (p : Submodule R M) :
     (p.spanMap f).spanMap g = p.spanMap (g.comp f) :=
@@ -108,10 +103,6 @@ lemma extract_smul_apply (h : IsBC (algebraMap R S) f) (l : S →ₗ[R] R) (s : 
   change (TensorProduct.lid R M) ((l.rTensor M) (h.equiv.symm (s • f x))) = _
   rw [← h.equiv_tmul, LinearEquiv.symm_apply_apply]
   rfl
-
-lemma extract_apply_apply (h : IsBC (algebraMap R S) f) (l : S →ₗ[R] R) (x : M) :
-    h.extract l (f x) = l 1 • x := by
-  simpa only [one_smul] using h.extract_smul_apply l 1 x
 
 /-- Reconstruction from coefficient components (any sufficiently large
 finite set of basis indices suffices). -/
@@ -192,14 +183,6 @@ variable {M : Type*} [AddCommGroup M] [Module K M]
 variable {N : Type*} [AddCommGroup N] [Module L N]
 variable {σ : K →+* L} {f : M →ₛₗ[σ] N}
 
-lemma apply_mem_spanMap_iff (h : IsBC σ f) {p : Submodule K M} {x : M} :
-    f x ∈ p.spanMap f ↔ x ∈ p := by
-  refine ⟨fun hx => ?_, mem_spanMap_of_mem f⟩
-  let := σ.toAlgebra
-  obtain ⟨l, hl⟩ := Module.Projective.exists_dual_eq_one K (one_ne_zero : (1 : L) ≠ 0)
-  have ex := h.extract_mem hx l
-  rwa [extract_apply_apply, hl, one_smul] at ex
-
 variable {M' : Type*} [AddCommGroup M'] [Module K M']
 variable {N' : Type*} [AddCommGroup N'] [Module L N']
 variable {g : M' →ₛₗ[σ] N'}
@@ -258,11 +241,6 @@ lemma restrict_iff_spanMap (h : IsBC σ f) {p : Submodule K M} {q : Submodule L 
 lemma restrict_spanMap (h : IsBC σ f) (p : Submodule K M) :
     IsBC σ (f.restrict (p := p) (fun _ => mem_spanMap_of_mem f)) :=
   (h.restrict_iff_spanMap _).mpr rfl
-
-lemma apply_mem_span_image_iff {f : M → N} (h : IsBC σ f) {x} {s : Set M} :
-    f x ∈ Submodule.span L (f '' s) ↔ x ∈ Submodule.span K s := by
-  rw [show f = (h.linearMap : M → N) from rfl, ← spanMap_span]
-  exact (show IsBC σ h.linearMap from h).apply_mem_spanMap_iff
 
 end
 end OAI.NumberTheory.Transcendence.IsBC

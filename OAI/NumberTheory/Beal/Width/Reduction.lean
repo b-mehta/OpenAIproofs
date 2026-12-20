@@ -196,7 +196,6 @@ private theorem good : P.family.Good c g D ε := by
   have hω := mul_nonneg P.angle.omega_pos.le (Nat.cast_nonneg P.q)
   exact {
     q_lo := hs.q_lo
-    q_hi := hs.q_hi
     eta_eq := ha
     dvd_pow := P.L.dvd_delta_pow
     width_zero := hs.width_zero

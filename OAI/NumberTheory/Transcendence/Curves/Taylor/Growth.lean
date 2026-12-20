@@ -124,63 +124,6 @@ public theorem spectralBounds_ultra [IsAlgClosed Ω] [IsUltrametricDist Ω]
   rw [one_mul]
   exact IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hm (fun p _ => h p)
 
-section Leading
-
-open LaurentSeries
-
-variable {K : Type} [Field K] {ρ : k →+* K} {σ : K →+* Ω}
-
-omit [CharZero k] in
-theorem growth_subst (z : Option K) (e : ℕ+) (f : k[X]) {b : ℝ}
-    (h : ∀ i, ‖(Polynomial.taylor (σ (z.getD 0)) (f.map (σ.comp ρ))).coeff i‖ ≤ b)
-    (j : ℤ) :
-    ‖σ ((L.subst ρ z e (algebraMap k[X] L.R f)).coeff j)‖ ≤ b := by
-  have hb := (norm_nonneg _).trans (h 0)
-  cases z with
-  | none =>
-    by_cases hj : ∃ n : ℕ, j = -(n : ℤ) * e
-    · obtain ⟨n,rfl⟩ := hj
-      rw [L.coeff_subst_none]
-      simpa using h n
-    · rw [L.coeff_subst_none_ne _ _ _ (not_exists.mp hj)]
-      simpa
-  | some z =>
-    by_cases hj : ∃ n : ℕ, j = (n : ℤ) * e
-    · obtain ⟨n,rfl⟩ := hj
-      rw [L.coeff_subst_some, ← coeff_map, map_taylor, Polynomial.map_map]
-      exact h n
-    · rw [L.coeff_subst_some_ne _ _ _ _ (not_exists.mp hj)]
-      simpa
-
-theorem coeff_pow0 {x : K⸨X⸩} {j : ℤ} (h : HasOrder x j) (m : ℕ) :
-    (x^m).coeff (m*j) = x.coeff j ^ m := by
-  induction m with
-  | zero => simp
-  | succ m ih =>
-    rw [pow_succ, Nat.cast_add, Nat.cast_one, add_mul, one_mul,
-      (h.pow m).coeff_mul_add h, ih, pow_succ]
-
-public theorem Unwinds.initial_bound {z : Option K} {e : ℕ+} (h : A.Unwinds ρ z e)
-    {loss : ℝ} (hs : A.SpectralBounds (σ.comp ρ) loss)
-    {x : A} (hx : x ∈ A.reg) {j : ℤ}
-    (hj : ∀ p : A.Branch ρ z e, HasOrder (p.val x) j)
-    (p : A.Branch ρ z e) :
-    ‖σ ((p.val x).coeff j)‖ ≤ A.spectralAt (σ.comp ρ) (σ (z.getD 0)) 1 x := by
-  have : CharZero Ω := charZero_of_injective_ringHom (σ.comp ρ).injective
-  refine le_of_norm_power_sums
-    (x := fun q : A.Branch ρ z e => σ ((q.val x).coeff j)) (b := loss)
-    (spectralAt_nonneg ..) ?_ p
-  intro m
-  obtain ⟨F⟩ := A.exists_frame
-  have hb := (hs.testAt hx (c := σ (z.getD 0)) zero_lt_one (spectralAt_nonneg ..)).mp le_rfl m
-  simp only [one_pow, mul_one] at hb
-  have hb := growth_subst (L := L) z e _ hb (m*j)
-  rw [F.algebraMap_tracePoly (A.reg.pow_mem hx m), Line.subst,
-      h.isSplitting.trace, HahnSeries.coeff_sum, map_sum] at hb
-  simpa only [_root_.map_pow, coeff_pow0 (hj _)] using hb
-
-end Leading
-
 /-! ## Gauss points of disks -/
 
 public section

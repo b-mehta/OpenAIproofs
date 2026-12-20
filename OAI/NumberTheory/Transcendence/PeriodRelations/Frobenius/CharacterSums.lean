@@ -10,7 +10,7 @@ import OAI.NumberTheory.Transcendence.Arith.Prime.Summable
 # Character sums at primes
 
 Extends `OAI.NumberTheory.Transcendence.Arith.Prime.PIT.Analytic` from trivial to
-all finite order Hecke characters. We show `Boundary` (of `PIT.Tauberian`)
+all finite order Hecke characters. We show the Wiener–Ikehara boundary condition
 for any prime coefficient function built, outside a finite set, as a linear
 combination of character sums with total trivial-character coefficient 1.
 The key of course is that nontrivial characters have nonvanishing L on

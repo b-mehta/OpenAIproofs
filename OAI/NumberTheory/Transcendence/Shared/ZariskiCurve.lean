@@ -35,11 +35,6 @@ def zcl (S : Set (ι → K)) : Set (ι → K) :=
 theorem subset_zcl (S : Set (ι → K)) : S ⊆ zcl S :=
   fun x hx _ hp ↦ hp x hx
 
-@[simp] theorem zcl_idem (S : Set (ι → K)) :
-    zcl (zcl S) = zcl S :=
-  Set.Subset.antisymm (fun _ hx p hp ↦ hx p fun _ hy ↦ hy p hp)
-    (subset_zcl _)
-
 /-- Substitution into a polynomial equation transports vanishing along any
 polynomial map of affine coordinate spaces. -/
 theorem mapsTo_zcl_of_polynomial {κ : Type*}
@@ -77,71 +72,5 @@ theorem polynomialCurve_zero_mem_zcl [Infinite K]
 
 /-! ## Additional lemmas -/
 open MvPolynomial
-
-theorem zcl_mono {S T : Set (ι → K)} (h : S ⊆ T) : zcl S ⊆ zcl T :=
-  fun _ hx p hp ↦ hx p fun _ hy ↦ hp _ (h hy)
-
-theorem isClosed_zcl [TopologicalSpace K] [IsTopologicalRing K] [T1Space K] (S : Set (ι → K)) :
-    IsClosed (zcl S) := by
-  simp only [zcl, Set.ofPred_forall]
-  exact isClosed_iInter fun p ↦ isClosed_iInter fun _ ↦
-    isClosed_singleton.preimage (continuous_eval p)
-
-theorem closure_subset_zcl [TopologicalSpace K] [IsTopologicalRing K] [T1Space K]
-    (S : Set (ι → K)) : closure S ⊆ zcl S :=
-  closure_minimal (subset_zcl _) (isClosed_zcl _)
-
-theorem zcl_pi (s : ι → Set K) (hs : ∀ i, (s i).Infinite) :
-    zcl (Set.univ.pi s) = Set.univ := by
-  refine Set.eq_univ_of_forall fun x p hp ↦ ?_
-  rw [show p = 0 from funext_set s hs (by simpa using hp), map_zero]
-
-theorem mem_zcl_of_grid {σ : Type*} {S : Set (ι → K)} (P : ι → MvPolynomial σ K)
-    (s : σ → Set K) (hs : ∀ i, (s i).Infinite)
-    (h : ∀ x : σ → K, (∀ i, x i ∈ s i) → (eval x ∘ P) ∈ S) (y : σ → K) :
-    (eval y ∘ P) ∈ zcl S := by
-  apply mapsTo_zcl_of_polynomial P (S := Set.univ.pi s)
-  · exact fun x hx ↦ h x (fun i ↦ hx i (Set.mem_univ i))
-  · simp [zcl_pi s hs]
-
-/-- For example `k` may be the algebraic numbers and the grid may consist of all roots of
-unity. We interpolate over `K`, using the original grid embedded in `K`. -/
-theorem mem_zcl_of_map_grid {k σ : Type*} [Field k] {S : Set (ι → K)} (φ : k →+* K)
-    (P : ι → MvPolynomial σ k) (s : σ → Set k) (hs : ∀ i, (s i).Infinite)
-    (h : ∀ x : σ → k, (∀ i, x i ∈ s i) → (φ ∘ eval x ∘ P) ∈ S) (y : σ → K) :
-    (eval₂Hom φ y ∘ P) ∈ zcl S := by
-  have he : eval₂Hom φ y ∘ P = eval y ∘ (map φ ∘ P) :=
-    funext fun i ↦ (eval_map φ y (P i)).symm
-  rw [he]
-  refine mem_zcl_of_grid _ (fun i ↦ φ '' s i)
-    (fun i ↦ (hs i).image φ.injective.injOn) ?_ _
-  rintro z hz
-  choose x hx hxz using hz
-  rw [← show φ ∘ x = z from funext hxz,
-    ← show φ ∘ eval x ∘ P = eval (φ ∘ x) ∘ (map φ ∘ P) from
-      funext fun i ↦ map_eval φ x (P i)]
-  exact h x hx
-
-variable (K) in
-theorem infinite_roots [CharZero K] [IsAlgClosed K] :
-    Set.Infinite {x : K | IsOfFinOrder x} := by
-  intro hc
-  let := hc.fintype
-  let S := {x : K | IsOfFinOrder x}
-  let f (x : S) : S := ⟨x.val ^ 2, IsOfFinOrder.pow x.property⟩
-  have hf : Function.Injective f := by
-    apply Finite.injective_iff_surjective.mpr
-    rintro ⟨y, hy⟩
-    obtain ⟨x, rfl⟩ := IsAlgClosed.exists_pow_nat_eq y (show 0 < 2 by decide)
-    exact ⟨⟨x, IsOfFinOrder.of_pow hy (by decide)⟩, rfl⟩
-  have hneg : IsOfFinOrder (-1 : K) :=
-    isOfFinOrder_iff_pow_eq_one.mpr ⟨2, by decide, by simp⟩
-  have h : f ⟨-1, hneg⟩ = f ⟨1, IsOfFinOrder.one⟩ := by simp [f]
-  have hn : (-1 : K) = 1 := congrArg Subtype.val (hf h)
-  exact (by norm_num : (-1 : K) ≠ 1) hn
-
-lemma isIntegral_root {x : K} (hx : IsOfFinOrder x) : IsIntegral ℤ x := by
-  obtain ⟨n, hn, h⟩ := hx.exists_pow_eq_one
-  exact IsIntegral.of_pow hn (h.symm ▸ isIntegral_one)
 
 end OAI.NumberTheory.Transcendence

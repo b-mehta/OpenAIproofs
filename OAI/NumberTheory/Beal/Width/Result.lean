@@ -185,9 +185,6 @@ end Slices
 public theorem of_saturated [Profiles] (C : WindowPrice.System K)
     (sat : ∀ L : ScaledModel C.v₀ 0, L.testPrice.SameTaps C.C → Segre.Saturated L.series) :
     API C.C.cost where
-  slice P s top B h :=
-    Slices.price P C (by simp only [map_add, Slices.markers, Slices.taps,
-      Finset.sum_add_distrib])
   slice_reserve P s top B h H m := by
     apply Slices.price P C
     simp only [map_add, Slices.markers, Slices.taps, Finset.sum_add_distrib]

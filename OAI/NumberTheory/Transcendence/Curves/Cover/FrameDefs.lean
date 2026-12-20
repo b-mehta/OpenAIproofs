@@ -49,16 +49,6 @@ theorem mem_Bdd {n : ℤ} {a : L.R} :
     algebraMap k[X] L.R p ∈ L.Bdd n ↔ (p ≠ 0 → (p.natDegree : ℤ) ≤ n) := by
   simp [L.mem_Bdd, L.injective.eq_iff]
 
-theorem Bdd_mono : Monotone L.Bdd := fun _ _ h _ ha => by
-  obtain ⟨p, hp, rfl⟩ := L.mem_Bdd.mp ha
-  exact L.algebraMap_mem_Bdd.mpr fun e => (hp e).trans h
-
-theorem Bdd_neg {n : ℤ} (hn : n < 0) : L.Bdd n = ⊥ := by
-  refine le_bot_iff.mp fun a ha => ?_
-  obtain ⟨p, hp, rfl⟩ := L.mem_Bdd.mp ha
-  have : p = 0 := by_contra fun h => by specialize hp h; omega
-  simp [this]
-
 theorem mul_mem_Bdd {m n : ℤ} {a b : L.R} (ha : a ∈ L.Bdd m) (hb : b ∈ L.Bdd n) :
     a * b ∈ L.Bdd (m+n) := by
   obtain ⟨p, hp, rfl⟩ := L.mem_Bdd.mp ha
@@ -175,14 +165,6 @@ theorem smul_mem_W {r : L.R} (hr : r ∈ L.Bdd m) (ha : a ∈ A.W n) :
   rw [Algebra.smul_def]
   exact mul_mem_W (A.algebraMap_mem_W hr) ha
 
-theorem map_mem_reg {B : Cover L} (f : A →ₐ[L.R] B) (ha : a ∈ A.reg) :
-    f a ∈ B.reg := IsIntegral.map f ha
-
-theorem map_mem_W {B : Cover L} (f : A →ₐ[L.R] B) (ha : a ∈ A.W n) :
-    f a ∈ B.W n :=
-  ⟨map_mem_reg f ha.1, fun K _ ι e p hp =>
-    ha.2 K ι e (pull f p) (by simpa only [z_pull])⟩
-
 variable (A)
 
 /-- A basis splitting the normalization. -/
@@ -208,8 +190,6 @@ theorem mem_W (i : ι) : F i ∈ A.W (F.wt i) := by
     exact ⟨1, by simp⟩
   · simp [hij]
 
-theorem mem_reg (i : ι) : F i ∈ A.reg := (F.mem_W i).1
-
 /-- Polynomial coordinates (use only on regular elements). -/
 def coordPoly (i : ι) : A →ₗ[k] k[X] :=
   L.poly ∘ₗ (F.coord i).restrictScalars k
@@ -223,16 +203,6 @@ theorem algebraMap_coordPoly (ha : a ∈ A.reg) (i : ι) :
 theorem coordPoly_mem (ha : a ∈ A.W n) (i : ι) :
     F.coordPoly i a ∈ degreeLT k (n - F.wt i + 1).toNat :=
   (L.mem_Bdd_poly.mp (F.mem_W_iff.mp ha i)).2
-
-include F in
-theorem W_neg (hn : n < 0) : A.W n = ⊥ := by
-  refine le_bot_iff.mp fun a ha => ?_
-  change a = 0
-  apply F.repr.injective
-  ext i
-  rw [map_zero, Finsupp.zero_apply]
-  have := F.mem_W_iff.mp ha i
-  rwa [L.Bdd_neg (by omega), Submodule.mem_bot] at this
 
 theorem sum_coordPoly [Fintype ι] (ha : a ∈ A.reg) :
     ∑ i, F.coordPoly i a • F i = a := by
@@ -263,16 +233,6 @@ def basis : Basis ι R M :=
     simp only [map_sum, map_smul, h]
     ext j
     simp [Finset.sum_apply, Pi.single_apply]⟩
-
-theorem basis_repr (x : M) (i : ι) : (basis b c hc h).repr x i = c x i := by
-  rw [← Basis.equivFun_apply, basis, Basis.equivFun_ofEquivFun]
-  rfl
-
-theorem basis_apply (i : ι) : basis b c hc h i = b i := by
-  apply (basis b c hc h).repr.injective
-  ext j
-  rw [Basis.repr_self, Finsupp.single_apply, basis_repr, h, Pi.single_apply]
-  rw [eq_comm (a := i)]
 
 end
 end BuildBasis
@@ -331,39 +291,13 @@ def WBasis : Basis (F.WIdx n) k (A.W n) :=
     simp only [Pi.single_apply]
     congr
 
-@[simp] theorem WBasis_apply (s : F.WIdx n) :
-    (F.WBasis n s : A) = A.t ^ (s.2 : ℕ) * F s.1 := by
-  let := F.finiteIndex
-  rw [WBasis, BuildBasis.basis_apply]
-  rfl
-
 include F in theorem finite_W : Module.Finite k (A.W n) :=
   letI := F.finiteIndex
   Module.Finite.of_basis (F.WBasis n)
 
-theorem finrank_W [Fintype ι] :
-    finrank k (A.W n) = ∑ i, (n - F.wt i + 1).toNat := by
-  rw [finrank_eq_card_basis (F.WBasis n)]
-  simp [WIdx]
-
 variable {κ : Type}
 
 variable {n}
-
-include F in
-theorem mul_mem_W_iff {p : k[X]} (hp : p ≠ 0) (ha : a ∈ A.reg) :
-    algebraMap k[X] A p * a ∈ A.W n ↔ a ∈ A.W (n - p.natDegree) := by
-  rw [F.mem_W_iff, F.mem_W_iff]
-  apply forall_congr'
-  intro i
-  obtain ⟨f,hf⟩ := F.mem_reg_iff.mp ha i
-  rw [IsScalarTower.algebraMap_apply k[X] L.R A, ← Algebra.smul_def,
-    map_smul, Finsupp.smul_apply, smul_eq_mul, ← hf, ← map_mul,
-    L.algebraMap_mem_Bdd, L.algebraMap_mem_Bdd]
-  by_cases h : f = 0
-  · simp [h]
-  rw [imp_iff_right (mul_ne_zero hp h), imp_iff_right h, natDegree_mul hp h]
-  omega
 
 include F in
 theorem mem_reg_iff_exists_mem_W : a ∈ A.reg ↔ ∃ n, a ∈ A.W n := by

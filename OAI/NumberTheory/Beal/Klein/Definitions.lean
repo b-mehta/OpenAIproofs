@@ -27,7 +27,6 @@ structure Solution where
   v0 : v ≠ 0
   z0 : z ≠ 0
   gcd : Int.gcd u v = 1
-  ub : (u ^ 4).natAbs ≤ 2 ^ 240
   vb : (v ^ 3).natAbs ≤ 2 ^ 240
   zb : (z ^ 7).natAbs ≤ 2 ^ 240
 

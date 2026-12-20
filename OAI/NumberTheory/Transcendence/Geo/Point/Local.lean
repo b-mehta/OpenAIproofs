@@ -36,9 +36,6 @@ variable {A B R : Type u} [CommRing A] [CommRing B] [CommRing R]
 
 namespace Scheme
 
-lemma Hom.pt_injective (f : X ⟶ Y) [Mono f] : Function.Injective (f.pt : X.pt A → _) :=
-  fun _ _ h => pt.ext <| (cancel_mono f).mp (congrArg pt.hom h)
-
 /-- The tautological local point at y, valued in its stalk. -/
 def ptOs (X : Scheme.{u}) (y : X) : X.pt (X.Os y) := ⟨X.fromSpecStalk y⟩
 
@@ -188,24 +185,6 @@ lemma eq_of_eval_reg (x x' : X.pt A) (h : x.support = x'.support)
 lemma eq_of_eval (x x' : X.pt A) (h : x.support = x'.support)
     (e : ∀ s : X.Raw, x.eval s = x'.eval s) : x = x' :=
   eq_of_eval_reg x x' h (fun s _ => e s)
-
-/-- Lift along an open immersion. -/
-def lift (x : X.pt A) (f : Y ⟶ X) [IsOpenImmersion f]
-    (h : x.support ∈ Set.range f) : Y.pt A :=
-  ⟨IsOpenImmersion.lift f x.hom (by
-    rintro _ ⟨i, rfl⟩
-    exact (x.specializes_support i).mem_open f.isOpenEmbedding.isOpen_range h)⟩
-
-@[simp] lemma pt_lift (x : X.pt A) (f : Y ⟶ X) [IsOpenImmersion f]
-    (h : x.support ∈ Set.range f) : f.pt (x.lift f h) = x :=
-  pt.ext (IsOpenImmersion.lift_fac ..)
-
-lemma mem_range_pt_iff (f : Y ⟶ X) [IsOpenImmersion f] (x : X.pt A) :
-    x ∈ Set.range f.pt ↔ x.support ∈ Set.range f := by
-  constructor
-  · rintro ⟨y, rfl⟩
-    exact ⟨y.support, rfl⟩
-  · exact fun h => ⟨_, x.pt_lift f h⟩
 
 end pt
 

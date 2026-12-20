@@ -87,9 +87,6 @@ lemma light_squeeze {h : P → ℝ} (hf : Light f) (hg : Light g)
 
 lemma mean_zero : mean (fun _ : P => 0) = 0 := by simpa using (mean_arch (P := P) 0)
 
-lemma mean_nonneg (hf : Light f) (h : ∀ v, 0 ≤ f v) : 0 ≤ mean f :=
-  mean_zero.symm.trans_le (mean_mono light_zero hf h)
-
 lemma mean_neg (hf : Light f) : mean (fun v => -f v) = -mean f := by
   simpa using mean_mul (-1) hf
 
@@ -337,20 +334,6 @@ theorem lower_finite [Finite ι] (f : ι → V →ₗ[K] K) :
   exact ⟨F, hF, fun v x i => (h i v x).trans (mul_le_mul_of_nonneg_right
     (exp_le_exp.mpr <| h' v i) (hg.nonneg ..))⟩
 
-theorem of_compare {h : P → V → ℝ} (hs : ∀ v, IsSeminorm v (h v))
-    {E F : P → ℝ} (hE : Light E) (hF : Light F)
-    (he : ∀ v x, g v x ≤ exp (E v) * h v x)
-    (hf : ∀ v x, h v x ≤ exp (F v) * g v x) : Good h := by
-  refine ⟨hs, fun x => ?_, fun f => ?_⟩
-  · obtain ⟨A, hA, ha⟩ := hg.upper x
-    refine ⟨_, hF.add hA, fun v => (hf _ _).trans ?_⟩
-    rw [exp_add]
-    exact mul_le_mul_of_nonneg_left (ha _) (exp_pos _).le
-  · obtain ⟨A, hA, ha⟩ := hg.lower f
-    refine ⟨_, hA.add hE, fun v x => (ha _ _).trans ?_⟩
-    rw [exp_add, mul_assoc]
-    exact mul_le_mul_of_nonneg_left (he _ _) (exp_pos _).le
-
 theorem light_log (x : V) : Light fun v => log (g v x) := by
   by_cases hx : x = 0
   · simpa only [hx, hg.map_zero, log_zero] using (light_zero (P := P))
@@ -476,25 +459,6 @@ theorem sup_single [Finite ι] [DecidableEq ι] (v : P) (i : ι) (x : K) :
     sup v (Pi.single i x) = abv v x :=
   (isSeminorm_abv v).copies_single i x
 
-theorem le_test [Finite ι] (v : P) (f : V →ₗ[K] (ι → K)) (x : V) (i : ι) :
-    abv v (f x i) ≤ test v f x := le_sup v (f x) i
-
-theorem test_le {f : V →ₗ[K] (ι → K)} {x : V} {c : ℝ}
-    (hc : 0 ≤ c) (h : ∀ i, abv v (f x i) ≤ c) : test v f x ≤ c :=
-  sup_le hc h
-
-theorem isSeminorm_test [Finite ι] (v : P) (f : V →ₗ[K] (ι → K)) :
-    IsSeminorm v (test v f) :=
-  (isGauge_sup v).toIsSeminorm.comp f
-
-theorem isGauge_test [Finite ι] (v : P) {f : V →ₗ[K] (ι → K)}
-    (hf : Function.Injective f) : IsGauge v (test v f) :=
-  (isGauge_sup v).comp hf
-
-theorem good_test [Laws P] [Finite ι] {f : V →ₗ[K] (ι → K)}
-    (hf : Function.Injective f) : Good (fun v : P => test v f) :=
-  good_sup.comp hf
-
 theorem height_sup_nonneg [Laws P] [Finite ι] (x : ι → K) :
     0 ≤ height (sup (P := P)) x := by
   by_cases hx : x = 0
@@ -535,15 +499,6 @@ theorem isGauge_of_basis [Finite ι] {g : V → ℝ} (hg : IsSeminorm v g)
     (b : Basis ι K V) (c : ℝ) (h : ∀ x i, abv v (b.repr x i) ≤ exp c * g x) : IsGauge v g :=
   (isGauge_repr v b).of_le hg (exp c) fun x =>
     sup_le (mul_nonneg (exp_pos _).le (hg.nonneg _)) (h x)
-
-theorem good_of_basis [Laws P] [Finite ι] {g : P → V → ℝ}
-    (hg : ∀ v, IsSeminorm v (g v)) (b : Basis ι K V)
-    {E F : P → ℝ} (hE : Light E) (hF : Light F)
-    (he : ∀ v i, g v (b i) ≤ exp (E v))
-    (hf : ∀ v x i, abv v (b.repr x i) ≤ exp (F v) * g v x) : Good g :=
-  (good_repr b).of_compare hg hF ((light_arch _).add hE)
-    (fun v x => sup_le (mul_nonneg (exp_pos _).le ((hg v).nonneg _)) (hf v x))
-    (fun v x => (hg v).le_repr b (he v) x)
 
 theorem exists_exp_upper [Finite ι] (x : ι → ℝ) :
     ∃ c : ℝ, ∀ i, x i ≤ exp c := by

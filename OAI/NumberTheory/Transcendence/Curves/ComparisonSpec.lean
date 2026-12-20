@@ -32,9 +32,6 @@ variable {k A : Type} [Field k] [CommRing A] [Algebra k A]
 def regularWord (γ : πpath x y) (w : List Ω[A⁄k]) : ℂ :=
   iteratedIntegral γ (w.map (oneForm ι))
 
-lemma analyticCurve [CurveTopo] [SmoothCurve k A] : IsAnalyticCurve (Sol ι A) :=
-  ⟨CurveTopo.chart⟩
-
 namespace regularWord
 variable [IsAnalyticCurve (Sol ι A)]
 
@@ -66,50 +63,6 @@ lemma smul (γ : πpath x y) (u : List Ω[A⁄k]) (a : k) (s : Ω[A⁄k]) (v : L
     regularWord γ (u ++ (a • s) :: v) =
     ι a * regularWord γ (u ++ s :: v) := by
   simp only [← slot_apply, map_smulₛₗ, smul_eq_mul]
-
-section
-
-variable {K B : Type} [Field K] [CommRing B] [Algebra k K]
-  [Algebra k B] [Algebra K B] [IsScalarTower k K B]
-  {σ : K →+* ℂ} [IsAnalyticCurve (Sol σ B)] {y z : Sol σ B}
-
-/-- Compatibility with maps, allowing also a change of base. -/
-lemma mapTo (γ : πpath y z) (f : A →ₐ[k] B) (g : C(Sol σ B, Sol ι A))
-    (h : ∀ p a, g p a = p (f a)) (w : List Ω[A⁄k]) :
-    regularWord (γ.map g) w = regularWord γ (w.map (omegaMapTo K f)) := by
-  let := f.toRingHom.toAlgebra
-  have : IsScalarTower k A B := .of_algebraMap_eq (fun a => (f.commutes a).symm)
-  have : SMulCommClass K A B := .of_commMonoid ..
-  have hg (p) : HolAt g p := by
-    refine Sol.regAt_iff.mpr (.of_forall fun q a => ?_)
-    simp_rw [h]
-    exact Sol.regAt_apply ..
-  rw [regularWord, regularWord, iteratedIntegral_map γ g hg,
-    List.map_map, List.map_map]
-  congr 2
-  funext v
-  exact (oneForm_map ι σ g hg h v).symm
-end
-
-section
-
-variable {B : Type} [CommRing B] [Algebra k B]
-  [IsAnalyticCurve (Sol ι B)] {y z : Sol ι B}
-
-lemma comp (γ : πpath y z) (f : A →ₐ[k] B) (w : List Ω[A⁄k]) :
-    regularWord (γ.map ⟨_, Sol.continuous_comp f⟩) w =
-    regularWord γ (w.map (omegaMap f)) :=
-  mapTo γ f _ (fun _ _ => rfl) w
-
-lemma restrict [Algebra A B] [IsScalarTower k A B] (γ : πpath y z) (w : List Ω[A⁄k]) :
-    regularWord (γ.map (Sol.restrictC A)) w =
-    regularWord γ (w.map (omegaMap (IsScalarTower.toAlgHom k A B))) :=
-  comp γ _ w
-end
-
-omit [IsAnalyticCurve (Sol ι A)] in
-@[simp] lemma cast (γ : πpath x y) {x' y'} (hx : x' = x) (hy : y' = y) (w) :
-    regularWord (γ.cast hx hy) w = regularWord γ w := by subst_vars; simp
 
 end regularWord
 
@@ -146,18 +99,7 @@ def mk (f : πpath x x → ℂ) (h : ∀ p q, f (p.trans q) = f p + f q) : LoopC
   simpa only [Path.Homotopic.Quotient.refl_trans, left_eq_add] using f.trans (.refl x) (.refl x)
 
 @[simp] lemma zero_apply (p) : (0 : LoopChar x) p = 0 := rfl
-def eval (p : πpath x x) : LoopChar x →ₗ[ℂ] ℂ where
-  toFun f := f p
-  map_add' _ _ := rfl
-  map_smul' _ _ := rfl
-
 variable {Y : Type*} [TopologicalSpace Y]
-
-def pull (g : C(X,Y)) (f : LoopChar (g x)) : LoopChar x :=
-  mk (fun p => f (p.map g)) <| by
-    rintro ⟨p⟩ ⟨q⟩
-    rw [← f.trans]
-    exact congrArg (fun r => f (.mk r)) (p.map_trans q g.continuous)
 
 end LoopChar
 end LoopChar
@@ -184,13 +126,6 @@ def integral (x : Sol ι A) : HdR k A →ₛₗ[ι] LoopChar x :=
 
 end HdR
 
-/-- First comparison specification. -/
-class Perfect : Prop where
-  equiv_exists {k A : Type} [Field k] [CommRing A] [Algebra k A] [SmoothCurve k A]
-      [Algebra k ℂ] [ConnectedSpace (Sol (algebraMap k ℂ) A)] (x : Sol (algebraMap k ℂ) A) :
-    ∃ e : ℂ ⊗[k] HdR k A ≃ₗ[ℂ] LoopChar x,
-      ∀ w γ, e (1 ⊗ₜ[k] classOf k A w) γ = regularWord γ [w]
-
 /-- The cover case over ℂ. -/
 class PerfectCover : Prop where
   bijective {L : Line ℂ} (B : Cover L)
@@ -206,16 +141,5 @@ lemma cast_map_map_symm {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
   obtain ⟨p⟩ := γ
   exact congrArg (fun q => Path.Homotopic.Quotient.mk q) (Path.ext <| funext fun t =>
     e.apply_symm_apply (p t))
-
-lemma regularWord.homeo {K B : Type} [Field K] [CommRing B] [Algebra k K]
-    [Algebra k B] [Algebra K B] [IsScalarTower k K B]
-    {σ : K →+* ℂ} [IsAnalyticCurve (Sol ι A)] [IsAnalyticCurve (Sol σ B)]
-    (γ : πpath x y) (f : A →ₐ[k] B) (e : Sol σ B ≃ₜ Sol ι A)
-    (h : ∀ p a, e p a = p (f a)) (w : List Ω[A⁄k]) :
-    regularWord (γ.map ⟨_, e.symm.continuous⟩) (w.map (omegaMapTo K f)) =
-      regularWord γ w := by
-  rw [← regularWord.mapTo _ f ⟨_,e.continuous⟩ h, ← regularWord.cast _
-    (show x = _ from (e.apply_symm_apply x).symm)
-    (show y = _ from (e.apply_symm_apply y).symm), cast_map_map_symm]
 
 end OAI.NumberTheory.Transcendence.Curves

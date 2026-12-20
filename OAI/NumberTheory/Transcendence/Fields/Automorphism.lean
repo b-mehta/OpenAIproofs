@@ -163,24 +163,4 @@ theorem fixed_iff_mem [CharZero E] (K : IntermediateField F E) (x : E) :
   rw [fixed_iff]
   exact ⟨fun ⟨y,hy⟩ => hy ▸ y.2, fun h => ⟨⟨x,h⟩,rfl⟩⟩
 
-theorem exists_auto_eqOn (f : E →ₐ[F] E) {s : Set E} (h : s.Finite) :
-    ∃ σ : E ≃ₐ[F] E, EqOn σ f s := by
-  obtain ⟨σ, hσ⟩ := exists_extend_adjoin h (f.comp (adjoin F s).val)
-  exact ⟨σ, fun _ hx => hσ ⟨_, subset_adjoin _ _ hx⟩⟩
-
-theorem isAlgebraic_of_countable_orbit [Uncountable E] (x : E)
-    (h : (range fun σ : E ≃ₐ[F] E => σ x).Countable) :
-    IsAlgebraic F x := by
-  by_contra hx
-  let s := range fun σ : E ≃ₐ[F] E => σ x
-  have hcover : Set.univ ⊆ s ∪ ((· - x) '' s) := by
-    intro y _
-    by_cases hy : IsAlgebraic F y
-    · right
-      exact ⟨y + x, exists_auto_transcendental hx
-        (fun ha => hx (by simpa using ha.sub hy)), add_sub_cancel_right ..⟩
-    · left
-      exact exists_auto_transcendental hx hy
-  exact not_countable_univ ((h.union (h.image _)).mono hcover)
-
 end OAI.NumberTheory.Transcendence.Fields

@@ -310,11 +310,6 @@ lemma map_affMat_linear (φ : R →+* S) :
   congr
   ext; simp
 
-lemma map_affMat_apply {F : Type*} [FunLike F R S] [RingHomClass F R S]
-    (φ : F) (m : Mon τ d) (n : Mon σ d) :
-    φ (affMat d M b m n) = affMat d (M.map φ) (φ ∘ b) m n :=
-  congrFun (congrFun (map_affMat d M b (φ : R →+* S)) m) n
-
 lemma affMat_diagonal [DecidableEq σ] (a : σ → R) :
     affMat d (Matrix.diagonal a) 0 = Matrix.diagonal (evalVec d a) := by
   ext m n
@@ -326,14 +321,6 @@ lemma affMat_mulVec_evalVec (x : σ → R) :
   have h := subMat_mulVec_monoEval Mon.val_injective (closedOn_affine d M b) x
   simp_rw [eval_affine] at h
   exact h
-
-lemma affMat_mulVec_evalVec_linear (x : σ → R) :
-    affMat d M 0 *ᵥ evalVec d x = evalVec d (M *ᵥ x) := by
-  rw [affMat_mulVec_evalVec, add_zero]
-
-lemma fromCoeffs_affMat (m : Mon τ d) :
-    fromCoeffs (affMat d M b m) = monoEval m.val (affine M b) :=
-  (closedOn_affine d M b).sum_monomial Mon.val_injective m
 
 end affMat
 
@@ -446,28 +433,6 @@ def sym : AGL ι R →* GL (Mon ι d) R :=
 lemma val_sym (g : AGL ι R) :
     (sym d g).val = affMat d g.lin.val g.offset := rfl
 
-lemma map_sym (φ : R →+* S) (g : AGL ι R) :
-    GeneralLinearGroup.map φ (sym d g) = sym d (map φ g) :=
-  Units.ext (map_affMat d g.lin.val g.offset φ)
-
-lemma sym_mulVec_evalVec (g : AGL ι R) (x : ι → R) :
-    (sym d g).val *ᵥ evalVec d x = evalVec d (g.act x) :=
-  affMat_mulVec_evalVec d g.lin.val g.offset x
-
 open MvPolynomial (aeval X)
-
-variable (ι) in
-/-- Matrix of polynomials for `sym`. -/
-def symPoly (d : ℕ) : Matrix (Mon ι d) (Mon ι d) (MvPolynomial (Coord ι) ℤ) :=
-  affMat d (.of fun i j => X (.lin i j)) (fun i => X (.offset i))
-
-lemma aeval_symPoly (g : AGL ι R) (m n : Mon ι d) :
-    aeval g.coord (symPoly ι d m n) = (sym d g).val m n := by
-  simp only [symPoly, map_affMat_apply, val_sym]
-  congr 1 <;> ext <;> simp
-
-lemma map_symPoly (g : AGL ι R) :
-    (symPoly ι d).map (aeval g.coord) = (sym d g).val :=
-  Matrix.ext (aeval_symPoly d g)
 
 end OAI.NumberTheory.Transcendence.AGL

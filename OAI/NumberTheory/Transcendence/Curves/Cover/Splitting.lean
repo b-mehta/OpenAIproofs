@@ -354,10 +354,6 @@ theorem ext {a a' : A} (h : ∀ y, Algebra.trace R A (a * y) = Algebra.trace R A
     a = a' :=
   b.repr.injective <| Finsupp.ext fun i => by rw [← d.trace, ← d.trace]; exact h _
 
-theorem unique {c' : Basis I R A} (d' : Dual b c') : c = c' := by
-  ext i
-  exact d.ext fun y => by rw [mul_comm, d.trace, mul_comm, d'.trace]
-
 theorem transpose (a : A) (i j : I) :
     b.repr (a * b i) j = c.repr (a * c j) i := by
   rw [← d.trace, ← d.symm.trace, mul_right_comm]
@@ -486,21 +482,11 @@ theorem repr (v : I → S) (j : J) [Finite J] :
     leftMulMatrix_pi, Matrix.trace_diagonal]
   simp [Pi.mul_apply, evalMap_apply]
 
-theorem coord [DecidableEq J] [Finite J] (j j' : J) :
-    ∑ i, x i (b j) * x i (c j') = if j = j' then 1 else 0 := by
-  simp only [← h.basis_apply b]
-  rw [← h.repr d, Basis.repr_self, Finsupp.single_apply]
-
 theorem dot [DecidableEq I] [Fintype J] (i i' : I) :
     ∑ j, x i (b j) * x i' (c j) = if i = i' then 1 else 0 := by
   have e := congrFun ((h.basis b).sum_repr (Pi.single i' 1)) i
   simp [Finset.sum_apply, h.repr d, Pi.single_apply] at e
   simpa only [mul_comm] using e
-
-theorem matrix_mul [DecidableEq I] [Fintype J] :
-    (Matrix.of fun i j => x i (b j)) * (Matrix.of fun j i => x i (c j)) = 1 := by
-  ext i i'
-  simp [Matrix.mul_apply, h.dot d, Matrix.one_apply]
 
 end Sol.IsSplitting
 
@@ -561,10 +547,6 @@ theorem dual (b : Basis J L.R A) : EtaleTrace.Dual b (A.traceDual b) :=
   letI := Module.Finite.finite_basis b
   EtaleTrace.dual_spec b
 
-theorem trace_traceDual (b : Basis J L.R A) (a : A) (i : J) :
-    Algebra.trace L.R A (a * A.traceDual b i) = b.repr a i :=
-  A.dual b a i
-
 theorem fiber_algebraMap (p : A.Fiber ι z) (hz : IsUnit (L.d.eval₂ ι z)) (r : L.R) :
     p.val (algebraMap L.R A r) = L.eval ι z hz r :=
   (A.fiberEquiv _ hz p).commutes _
@@ -578,11 +560,6 @@ variable {A}
 namespace IsSplitting
 
 variable {x : I → A.Fiber ι z} (h : A.IsSplitting x)
-
-def basis (b : Basis J L.R A) : Basis J S (I → S) := h.sol.basis b
-
-@[simp] theorem basis_apply (b : Basis J L.R A) (j : J) (i : I) :
-    h.basis b j i = (x i).val (b j) := h.sol.basis_apply ..
 
 theorem iff_isUnit_det [Fintype I] [DecidableEq I] (b : Basis I L.R A)
     (hz : IsUnit (L.d.eval₂ ι z)) :
@@ -611,20 +588,10 @@ theorem charpoly (a : A) :
     (A.charpoly a).map (L.eval ι z h.good).toRingHom = ∏ i, (X - C ((x i).val a)) :=
   h.sol.charpoly a
 
-theorem coord [DecidableEq J] (b : Basis J L.R A) (j j' : J) :
-    ∑ i, (x i).val (b j) * (x i).val (A.traceDual b j') =
-      if j = j' then 1 else 0 :=
-  letI := Module.Finite.finite_basis b
-  h.sol.coord (A.dual b) _ _
-
 theorem dot [DecidableEq I] [Fintype J] (b : Basis J L.R A) (i i' : I) :
     ∑ j, (x i).val (b j) * (x i').val (A.traceDual b j) =
       if i = i' then 1 else 0 :=
   h.sol.dot (A.dual b) i i'
-
-theorem matrix_mul [DecidableEq I] [Fintype J] (b : Basis J L.R A) :
-    (Matrix.of fun i j => (x i).val (b j)) * (Matrix.of fun j i => (x i).val (A.traceDual b j)) = 1 :=
-  h.sol.matrix_mul (A.dual b)
 
 end IsSplitting
 
@@ -684,17 +651,6 @@ theorem isSplitting (hz : L.d.eval₂ τ z ≠ 0) : A.IsSplitting (fun p : A.Fib
   isSplitting_of_card hz (A.card_fiber hz)
 
 end Field
-
-namespace Change
-
-variable {σ : k →+* K} {M : Line K} {B : Cover M} (e : Change σ A B)
-
-theorem traceDual (b : Basis J L.R A) :
-    B.traceDual (e.basis b) = e.basis (A.traceDual b) :=
-  letI := Module.Finite.finite_basis b
-  (B.dual _).unique ((A.dual b).change e.isChangeR)
-
-end Change
 
 variable (A)
 

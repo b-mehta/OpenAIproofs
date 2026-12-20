@@ -72,10 +72,8 @@ structure System (i : K →+* A) where
   Ω : FinPlace K → ℝ → Type
   lab : ∀ {v t}, Ω v t → PriceAt B
   mean : ∀ v t, Mean (Ω v t)
-  cold_emb (x : A) : cold.av (arena.emb x) = OAI.NumberTheory.ExtendedRiemannHypothesis.trivAV A x
   av_base {v : FinPlace K} {t : ℝ} (ht : 0 < t) (s : Ω v t) (x : K) :
     (lab s).av (arena.emb (i x)) = v.abv x ^ t
-  generic_cold : arena.Generic cold
   generic_lab {v t} (s : Ω v t) : arena.Generic (lab s)
 
 attribute [instance] System.field System.charZero
@@ -104,11 +102,6 @@ structure Zoom (S : System i) where
   Z : FinPlace K → ℝ → Type
   pr : ∀ {v κ}, Z v κ → ∀ j, S.Ω v (κ / b j)
   mean : ∀ v κ, Mean (Z v κ)
-  calm {v κ} (z : Z v κ) (f : ∀ n : ℕ, S.Ω v (κ / n) → ℝ)
-      (hb : ∀ n, 0 < n → Mean.Bdd (f n))
-      (h0 : ∀ n, 0 < n → ∀ s, 0 ≤ f n s)
-      (h : Tendsto (fun n => S.mean v _ (f n)) atTop (𝓝 0)) :
-    Tendsto (fun j => f (b j) (pr z j)) U (𝓝 0)
   fatou {v κ} (f : ∀ j, S.Ω v (κ / b j) → ℝ)
       (hb : ∀ j, Mean.Bdd (f j)) (h0 : ∀ j s, 0 ≤ f j s)
       {g : Z v κ → ℝ} (hg : Mean.Bdd g)

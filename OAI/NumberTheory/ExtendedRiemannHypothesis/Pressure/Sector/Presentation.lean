@@ -54,11 +54,6 @@ theorem pressure_reindex
     simp only [sector, hcoeff]
     rfl
 
-theorem pressure_label (B : View Plane L) (h : B.center ≤ a.label.center) :
-    ({ a with label := B }).pressure p ≤ a.pressure p := by
-  exact pressure_le_of_cost_le rfl fun n _ _ =>
-    p.cost_mono (View.prod_mono (View.pow_mono h n) le_rfl) _
-
 theorem pressure_face
     (w : Deg X I →+ ℝ) (hw : ∀ l d, a.coeff l d ≠ 0 → 0 ≤ w d) :
     ({ a with coeff := fun l d => if w d = 0 then a.coeff l d else 0 }).pressure p

@@ -553,10 +553,6 @@ theorem le_split (h : I.Split J K) :
     P ≤ Q ↔ P.res J ≤ Q.res J ∧ P.res K ≤ Q.res K :=
   Internal.Probe.le_split h
 
-theorem len_partition (P : Probe L I X) {p : Finset Sector} (h : I.Partition p) :
-    P.len = ∑ J ∈ p, (P.res J).len :=
-  Internal.Probe.len_partition P h
-
 theorem le_partition {p : Finset Sector} (h : I.Partition p) :
     P ≤ Q ↔ ∀ J ∈ p, P.res J ≤ Q.res J :=
   Internal.Probe.le_partition h

@@ -5,8 +5,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Patch
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.CopyLaw
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Space
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Placement
-public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Comparison
-public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Normalization
 
 /-!
 # Spectral-space inputs
@@ -31,15 +29,12 @@ class SpectralPrice : Prop where
   placements : Placements
   flat : FlatLaw
   copy : CopyLaw
-  joint : JointConvexity
   triangle : TriangleWidthLaw
   cloning : LabelCopyBound
-  widthScale : WidthScale
-  spectral : Spectral
 
 namespace SpectralPrice
 
-attribute [scoped instance] canon world placements cloning widthScale spectral
+attribute [scoped instance] canon world placements cloning
 
 end SpectralPrice
 end OAI.NumberTheory.ExtendedRiemannHypothesis

@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.Vojta.Geometry.Boundary.ChartBounds
 public import OAI.NumberTheory.Vojta.Geometry.Jacobian.IntegerCriterion
 import OAI.NumberTheory.Transcendence.Fields.Kaehler
-import OAI.NumberTheory.Transcendence.Exponential.Displacement.Interpolation
 
 /-!
 # The integral case
@@ -56,8 +55,6 @@ end
 namespace Menu
 
 variable {A S : Type} {μ : Scale S} (M : Menu μ I A)
-
-open OAI.NumberTheory.Transcendence.Exponential.Displacement (clear_of_rat_adjoin)
 
 /-! ## Applying the integer Jacobian bound -/
 

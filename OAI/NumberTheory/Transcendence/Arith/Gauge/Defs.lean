@@ -139,27 +139,11 @@ def cost (g : P → V → ℝ) : ℝ :=
 convention that the empty `ℝ` supremum is zero. -/
 def sup (v : P) (x : ι → K) : ℝ := ⨆ i, abv v (x i)
 
-/-- Pullback of coordinate sup norm. -/
-def test (v : P) (f : V →ₗ[K] (ι → K)) (x : V) : ℝ := sup v (f x)
-
 /-- A quotient gauge, for a surjective map. -/
 def quotient (g : V → ℝ) (p : V →ₗ[K] W) (y : W) : ℝ :=
   sInf (g '' {x | p x = y})
 
 /-- Product (sup) gauge on finitely many copies. -/
 def copies (g : V → ℝ) (x : ι → V) : ℝ := ⨆ i, g (x i)
-
-/-- Projective tensor gauge, by universal property: the largest
-seminorm here bounded on simple tensors by product of norms. -/
-def tensor (v : P) (g : V → ℝ) (h : W → ℝ) (z : V ⊗[K] W) : ℝ :=
-  sSup { a | ∃ r, IsSeminorm v r ∧ (∀ x y, r (x ⊗ₜ y) ≤ g x * h y) ∧ r z = a }
-
-/-- Every nonzero subspace is detected by some linear form; the bound
-is required **only on that subspace**. This condition is stable under
-passing to subspaces. -/
-def Detect (g : P → V → ℝ) (E : P → ℝ) : Prop :=
-  ∀ S : Submodule K V, S ≠ ⊥ →
-    ∃ f : V →ₗ[K] K, (∃ x ∈ S, f x ≠ 0) ∧
-      ∀ v, ∀ x ∈ S, abv v (f x) ≤ exp (E v) * g v x
 
 end OAI.NumberTheory.Transcendence.Arith.Gauge

@@ -41,26 +41,6 @@ theorem basisMap_apply [DecidableEq m] (f : n → m) (i j) :
   simp only [basisMap, submatrix_apply, Matrix.one_apply, id_eq]
   congr
 
-@[simp]
-theorem basisMap_id [DecidableEq m] :
-    basisMap K (id : m → m) = 1 := by
-  ext; rw [basisMap_apply, Matrix.one_apply]; rfl
-
-theorem basisMap_transpose (e : m ≃ n) :
-    (basisMap K e)ᵀ = basisMap K e.symm := by
-  classical
-  ext i j
-  rw [transpose_apply, basisMap_apply, basisMap_apply]
-  simp only [eq_comm (a := j), e.eq_symm_apply]
-
-theorem basisMap_map {L : Type*} [Zero L] [One L]
-    {F : Type*} [FunLike F K L] [ZeroHomClass F K L] [OneHomClass F K L]
-    (f : n → m) (σ : F) :
-    (basisMap K f).map σ = basisMap L f := by
-  classical
-  ext
-  rw [map_apply, basisMap_apply, basisMap_apply, apply_ite σ, map_one, map_zero]
-
 end
 
 section
@@ -83,15 +63,6 @@ theorem submatrix_eq [Fintype m] [Fintype n] (A : Matrix m n K) (f : p → m) (g
     A.submatrix f g = (basisMap K f)ᵀ * A * basisMap K g := by
   rw [mul_basisMap, basisMap_transpose_mul]; rfl
 
-theorem basisMap_mul [Fintype m] (e : m ≃ p) (A : Matrix m n K) :
-    basisMap K e * A = A.submatrix e.symm id := by
-  simpa [basisMap_transpose] using basisMap_transpose_mul e.symm A
-
-theorem basisMap_comp (K : Type*) [Semiring K] [Fintype n] (f : n → m) (g : p → n) :
-    basisMap K (f ∘ g) = basisMap K f * basisMap K g := by
-  rw [mul_basisMap]
-  rfl
-
 variable {f : m → p}
 
 theorem basisMap_left_inv [Fintype p] [DecidableEq m] (hf : Function.Injective f) :
@@ -108,16 +79,6 @@ theorem extend_mul_extend [Fintype p] (hf : Function.Injective f)
     X * (basisMap K f)ᵀ * (basisMap K f * Y) = X * Y := by
   classical
   rw [Matrix.mul_assoc, ← Matrix.mul_assoc _ _ Y, basisMap_left_inv hf, Matrix.one_mul]
-
-end
-
-section
-
-variable [NormedField K] {a r : ℝ}
-
-theorem basisMap_small (f : n → m) : MatSmall 0 (basisMap K f) := by
-  classical
-  intro i j; rw [basisMap_apply]; split <;> simp
 
 end
 
@@ -201,18 +162,6 @@ theorem rank_le_iff_factor (A : Matrix m n K) :
 
 variable {r : ℝ}
 
-omit [Fintype m] in
-theorem LowRank.le_floor (h : LowRank r A) : A.rank ≤ ⌊r⌋₊ :=
-  Nat.le_floor h
-
-theorem LowRank.factor (h : LowRank r A) (hp : ⌊r⌋₊ ≤ Fintype.card p) :
-    ∃ X : Matrix m p K, ∃ Y : Matrix p n K, X * Y = A :=
-  (rank_le_iff_factor A).mp (h.le_floor.trans hp)
-
-theorem LowRank.factor_fin (h : LowRank r A) :
-    ∃ X : Matrix m (Fin ⌊r⌋₊) K, ∃ Y : Matrix (Fin ⌊r⌋₊) n K, X * Y = A :=
-  h.factor (Fintype.card_fin _).ge
-
 end rank
 
 section block
@@ -220,20 +169,6 @@ section block
 variable {ι : Type*} [DecidableEq ι]
 variable {μ ν : ι → Type*} {M N : ∀ i, Matrix (μ i) (ν i) K}
 variable {P Q : ι → Matrix m n K} {r : ι → ℝ} {a : ℝ}
-
-theorem MatSmall.blockDiagonal' [NormedField K] (h : ∀ i, MatSmall a (M i)) :
-    MatSmall a (blockDiagonal' M) := by
-  rintro ⟨i, x⟩ ⟨j, y⟩
-  by_cases e : i = j
-  · subst j; rw [blockDiagonal'_apply_eq]
-    exact h i x y
-  · rw [blockDiagonal'_apply_ne _ _ _ e, norm_zero]
-    exact (Real.exp_pos _).le
-
-theorem MatSmall.blockDiagonal [NormedField K] (h : ∀ i, MatSmall a (P i)) :
-    MatSmall a (blockDiagonal P) := by
-  rw [← blockDiagonal'_submatrix_eq_blockDiagonal]
-  exact (MatSmall.blockDiagonal' h).submatrix _ _
 
 variable [Fintype ι] [∀ i, Fintype (μ i)] [∀ i, Fintype (ν i)] [Fintype m] [Fintype n]
 
@@ -258,28 +193,10 @@ theorem rank_blockDiagonal [Field K] (P : ι → Matrix m n K) :
     ((Equiv.prodComm m ι).trans (Equiv.sigmaEquivProd ι m).symm)
     ((Equiv.prodComm n ι).trans (Equiv.sigmaEquivProd ι n).symm)
 
-theorem LowRank.blockDiagonal' [Field K] (h : ∀ i, LowRank (r i) (M i)) :
-    LowRank (∑ i, r i) (blockDiagonal' M) := by
-  rw [LowRank, rank_blockDiagonal', Nat.cast_sum]
-  exact Finset.sum_le_sum (fun i _ => h i)
-
 theorem LowRank.blockDiagonal [Field K] (h : ∀ i, LowRank (r i) (P i)) :
     LowRank (∑ i, r i) (blockDiagonal P) := by
   rw [LowRank, rank_blockDiagonal, Nat.cast_sum]
   exact Finset.sum_le_sum (fun i _ => h i)
-
-theorem Near.blockDiagonal' [NormedField K] (h : ∀ i, Near (r i) a (M i) (N i)) :
-    Near (∑ i, r i) a (blockDiagonal' M) (blockDiagonal' N) := by
-  unfold Near at h
-  choose X hX e using h
-  refine ⟨_, LowRank.blockDiagonal' hX, ?_⟩
-  rw [← blockDiagonal'_sub, ← blockDiagonal'_sub]
-  exact MatSmall.blockDiagonal' e
-
-theorem Near.blockDiagonal [NormedField K] (h : ∀ i, Near (r i) a (P i) (Q i)) :
-    Near (∑ i, r i) a (blockDiagonal P) (blockDiagonal Q) := by
-  rw [← blockDiagonal'_submatrix_eq_blockDiagonal, ← blockDiagonal'_submatrix_eq_blockDiagonal]
-  exact (Near.blockDiagonal' h).submatrix _ _
 
 end block
 

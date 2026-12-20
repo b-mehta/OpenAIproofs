@@ -138,109 +138,12 @@ theorem exists_pivot_small [Finite J] (α : AbsoluteValue K ℝ)
     le_div_iff₀ (α.pos h)] at hmin
   exact le_of_mul_le_mul_left (by rwa [mul_one]) (α.pos (b.isUnit_det a).ne_zero)
 
-theorem exists_retraction [Finite J] [DecidableEq J] (α : AbsoluteValue K ℝ)
-    (f : V →ₗ[K] (J → K)) (hf : Function.Injective f) :
-    ∃ p : (J → K) →ₗ[K] V, (∀ x, p (f x) = x) ∧
-      (∀ j i, α (f (p (Pi.single j 1)) i) ≤ 1) ∧
-      (∀ j i, α ((Pi.single j (1 : K) : J → K) i - f (p (Pi.single j 1)) i) ≤ 1) := by
-  have := FiniteDimensional.of_injective f hf
-  obtain ⟨a, ha, hle⟩ := exists_pivot_small α (Module.finBasis K V) hf
-  choose σ hσ using ha
-  have hinj : σ.Injective := fun i k h => by
-    have := (hσ i (a k)).symm.trans (h ▸ hσ k (a k))
-    simpa [Finsupp.single_apply, eq_comm] using this
-  refine ⟨a.equivFun.symm.toLinearMap ∘ₗ LinearMap.funLeft K K σ, fun x => by simp [hσ], ?_⟩
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
-    Basis.equivFun_symm_apply, LinearMap.funLeft_apply]
-  refine forall_and.1 fun j => forall_and.1 fun i => ?_
-  by_cases hj : ∃ k, σ k = j
-  · obtain ⟨k, rfl⟩ := hj
-    rw [Fintype.sum_eq_single k fun l hl => by simp [hinj.ne hl]]
-    obtain rfl | hi := eq_or_ne i (σ k)
-    · simp [hσ]
-    · simp [hi, hle]
-  · simp [not_exists.mp hj, Pi.single_apply, apply_ite α, ite_le_one]
-
 /-! ## Determinant bound for free entries -/
-
-omit [Fintype I] [DecidableEq I] in
-theorem Pivot.le_test [Finite J] (hb : Pivot f b) (v : P) (x : V) (i) :
-    abv v (b.repr x i) ≤ test v f x := by
-  obtain ⟨j, hj⟩ := hb i
-  rw [← hj]
-  exact Gauge.le_test ..
-
-omit [Fintype I] [DecidableEq I] in
-theorem Pivot.injective (hb : Pivot f b) : Function.Injective f := by
-  intro x y h
-  apply b.ext_elem
-  intro i
-  obtain ⟨j, hj⟩ := hb i
-  rw [← hj, ← hj, h]
 
 variable [Finite J]
 
-theorem Pivot.logDet_lower (hb : Pivot f b) (v : P) :
-    0 ≤ logDet v (test v f) b + finrank K V * arch v (log (finrank K V)) := by
-  have h := le_logDet_of_repr_const (v := v) (g := test v f) b 0
-    (fun x i => by rw [exp_zero, one_mul]; exact hb.le_test ..)
-  linear_combination h
-
-theorem Pivot.entry_le (hb : Pivot f b) (v : P) (i j) :
-    abv v (f (b i) j) ≤
-      exp (logDet v (test v f) b + finrank K V * arch v (log (finrank K V))) := by
-  by_cases h : f (b i) j = 0
-  · rw [h, map_zero]; exact (exp_pos _).le
-  obtain ⟨c, hc, -, -, hd, -⟩ := hb.exchange h
-  have h' := hc.logDet_lower v
-  rw [(isGauge_test v hb.injective).logDet_change b c, hd, map_inv₀, log_inv] at h'
-  rw [← log_le_iff_le_exp ((abv v).pos h)]
-  linear_combination h'
-
-omit [DecidableEq I] in
-theorem exists_pivot_unit (v : P) (b : Basis I K V) (hf : Function.Injective f) :
-    ∃ a : Basis I K V, Pivot f a ∧ ∀ i, test v f (a i) ≤ 1 := by
-  obtain ⟨a, ha, hs⟩ := exists_pivot_small (abv v) b hf
-  exact ⟨a, ha, fun i => test_le zero_le_one (hs i)⟩
-
-omit [DecidableEq I] in
-theorem Pivot.exists_height_bound [Laws P] (hb : Pivot f b) :
-    ∃ E : P → ℝ,
-      HasMean E (cost (fun v : P => test v f) + finrank K V * log (finrank K V)) ∧
-      (∀ v, 0 ≤ E v) ∧ ∀ v i j, abv v (f (b i) j) ≤ exp (E v) := by
-  exact ⟨_, ((good_test hb.injective).hasMean_logDet b).add
-    ((hasMean_arch _).const_mul _), hb.logDet_lower, hb.entry_le⟩
-
 /-! ## Tensor tests -/
 
-theorem tensor_test_le (hf : Function.Injective f) {v : P} {h : W → ℝ}
-    (hh : IsSeminorm v h) (z : V ⊗[K] W) {C : ℝ} (hC : 0 ≤ C)
-    (hz : ∀ j, h (evalLeft ((LinearMap.proj j).comp f) z) ≤ C) :
-    tensor v (test v f) h z ≤ exp (arch v (log (finrank K V))) * C := by
-  have := FiniteDimensional.of_injective f hf
-  obtain ⟨a, ha, hs⟩ := exists_pivot_unit v (Module.finBasis K V) hf
-  conv_lhs => rw [← sum_evalLeft a z]
-  conv_rhs => rw [Module.finrank_eq_card_basis a]
-  apply (isSeminorm_tensor ..).sum_bound' hC
-  intro i
-  refine ((isSeminorm_test v f).tensor_tmul_le hh ..).trans ?_
-  obtain ⟨j, hj⟩ := ha i
-  rw [← show (LinearMap.proj j).comp f = a.coord i from LinearMap.ext hj]
-  exact (mul_le_mul (hs i) (hz j) (hh.nonneg _) zero_le_one).trans_eq (one_mul _)
-
 variable {L : Type*} [Finite L]
-
-theorem tensor_test_test_le (hf : Function.Injective f) (g : W →ₗ[K] (L → K))
-    (t : J → L → V ⊗[K] W →ₗ[K] K)
-    (ht : ∀ j k x y, t j k (x ⊗ₜ y) = f x j * g y k)
-    (v : P) (z : V ⊗[K] W) {C : ℝ} (hC : 0 ≤ C) (hz : ∀ j k, abv v (t j k z) ≤ C) :
-    tensor v (test v f) (test v g) z ≤ exp (arch v (log (finrank K V))) * C := by
-  refine tensor_test_le hf (isSeminorm_test ..) z hC (fun j => test_le hC fun k => ?_)
-  have h (u : V ⊗[K] W) : g (evalLeft ((LinearMap.proj j).comp f) u) k = t j k u := by
-    induction u with
-    | tmul x y => simp [ht]
-    | add x y hx hy => simp [hx, hy]
-  rw [h]
-  exact hz ..
 
 end OAI.NumberTheory.Transcendence.Arith.Gauge

@@ -3,7 +3,10 @@ module
 public import OAI.NumberTheory.Transcendence.LinearAlgebra.SpanMap
 import OAI.NumberTheory.Transcendence.Geo.QC.BaseChangeRank
 public import OAI.NumberTheory.Transcendence.Geo.QC.BaseChangeExact
-public import OAI.NumberTheory.Transcendence.Groups.RSys.Defs
+public import Mathlib.Algebra.Module.Submodule.Invariant
+public import Mathlib.FieldTheory.IntermediateField.Basic
+public import OAI.NumberTheory.Transcendence.Groups.RSys.Matrix
+public import OAI.NumberTheory.Transcendence.Groups.Affine.Defs
 
 /-!
 # Vector subspaces in coordinates and extension of scalars

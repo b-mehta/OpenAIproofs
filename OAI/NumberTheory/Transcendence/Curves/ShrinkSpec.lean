@@ -97,13 +97,6 @@ lemma finite_fiber (a : K) : {x : Sol ι A | P.z x = a}.Finite := by
 
 variable (σ : k →+* ℂ)
 
-lemma isProperMap : IsProperMap (P.z (ι := σ)) := by
-  let := (aeval (R := k) P.t).toRingHom.toAlgebra
-  let : IsScalarTower k k[X] A := .of_algebraMap_eq (fun a => (aeval P.t |>.commutes a).symm)
-  let : Module.Finite k[X] A := P.finite
-  rw [P.z_eq (aeval_X ..)]
-  exact (Sol.polynomialHomeo σ).isProperMap.comp (Sol.isProperMap_restrict _)
-
 lemma mem_poles (x : Sol σ A) : P.z x ∈ P.L.poles σ ↔ x P.s = 0 := by
   rw [P.apply_s, P.L.mem_poles]
 
@@ -118,25 +111,6 @@ lemma finite_compl :
   exact (P.L.poles σ).finite_toSet.preimage' fun z _ => P.finite_fiber z
 
 end Projection
-
-/-- Shrinking specifications. -/
-class Shrinking : Prop where
-  projection (k A : Type) [Field k] [CharZero k] [CommRing A] [Algebra k A]
-      [SmoothCurve k A] (S : Finset (MaximalSpectrum A)) :
-    ∃ P : Projection k A, ∀ m ∈ S, P.t ∈ m.asIdeal
-  inside (k : Type) {A : Type} [Field k] [CharZero k] [CommRing A] [Algebra k A]
-      [SmoothCurve k A] (p : Ideal A) [p.IsPrime] (x : A) (hx : x ∉ p) :
-    ∃ (L : Line k) (B : Cover L) (_ : Algebra A B) (s : A),
-      IsScalarTower k A B ∧ IsLocalization.Away s B ∧ x ∣ s ∧ s ∉ p
-
-lemma Shrinking.rational [Shrinking] [CharZero k] [SmoothCurve k A]
-    (S : Finset (Sol (RingHom.id k) A)) :
-    ∃ P : Projection k A, ∀ x ∈ S, P.z x = 0 := by
-  classical
-  let m (x : Sol (RingHom.id k) A) : MaximalSpectrum A :=
-    ⟨RingHom.ker x, RingHom.ker_isMaximal_of_surjective x fun a => ⟨_, x.commutes a⟩⟩
-  obtain ⟨P,h⟩ := Shrinking.projection k A (S.image m)
-  exact ⟨P,fun x hx => h (m x) (Finset.mem_image_of_mem m hx)⟩
 
 open Analytic Topology
 
@@ -155,19 +129,5 @@ class CurveTopo : Prop where
     ∀ x y : X, Function.Surjective (fun p : πpath x y => p.map f)
 
 variable [SmoothCurve k A]
-
-namespace Projection
-variable [CurveTopo] (P : Projection k A) (σ : k →+* ℂ)
-
-lemma connected_iff : ConnectedSpace (Sol σ P.B) ↔ ConnectedSpace (Sol σ A) :=
-  (CurveTopo.finite (Sol.restrictC A) (Sol.isOpenEmbedding_restrict_away P.B P.s)
-    (P.finite_compl σ)).2.1
-
-lemma surjective_path (x y : Sol σ P.B) :
-    Function.Surjective (fun p : πpath x y => p.map (Sol.restrictC A)) :=
-  (CurveTopo.finite (Sol.restrictC A) (Sol.isOpenEmbedding_restrict_away P.B P.s)
-    (P.finite_compl σ)).2.2 x y
-
-end Projection
 
 end OAI.NumberTheory.Transcendence.Curves

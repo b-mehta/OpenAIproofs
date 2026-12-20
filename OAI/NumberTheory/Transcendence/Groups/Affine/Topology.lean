@@ -74,11 +74,6 @@ variable {I J : Ideal (coords X)}
 
 theorem mem_zeroLocus : x ∈ zeroLocus I ↔ ∀ f ∈ I, f.val x = 0 := .rfl
 
-theorem mem_zeroLocus_iff : x ∈ zeroLocus I ↔ I ≤ RingHom.ker (point x) := .rfl
-
-theorem zClosed_zeroLocus : ZClosed (zeroLocus I) :=
-  zClosed_setOf_forall fun f => zClosed_setOf_forall fun _ => zClosed_coord_eq_zero f
-
 theorem le_vanishingIdeal_iff : I ≤ vanishingIdeal s ↔ s ⊆ zeroLocus I :=
   ⟨fun h x hx _ hf => mem_vanishingIdeal.mp (h hf) x hx,
     fun h f hf => mem_vanishingIdeal.mpr fun _ hx => h hx f hf⟩
@@ -89,9 +84,6 @@ theorem le_vanishingIdeal_iff : I ≤ vanishingIdeal s ↔ s ⊆ zeroLocus I :=
 
 theorem vanishingIdeal_le_iff : vanishingIdeal s ≤ vanishingIdeal t ↔ t ⊆ zClosure s := by
   rw [le_vanishingIdeal_iff, zeroLocus_vanishingIdeal]
-
-@[simp] theorem zeroLocus_bot : zeroLocus (⊥ : Ideal (coords X)) = univ :=
-  eq_univ_of_forall fun _ => mem_zeroLocus_iff.mpr bot_le
 
 /-! ## Noetherianity -/
 
@@ -125,42 +117,11 @@ theorem exists_finite_iInter_zClosed {ι : Type*} {f : ι → Set X}
 
 end
 
-/-! ## Connectedness -/
-
-theorem ZConnected.isConnected (h : ZConnected s) : IsConnected s := h
-
-theorem ZConnected.nonempty (h : ZConnected s) : s.Nonempty := h.isConnected.nonempty
-
-theorem ZConnected.image (h : ZConnected s) {f : X → Y} (hf : Regular f) :
-    ZConnected (f '' s) :=
-  h.isConnected.image f hf.continuous.continuousOn
-
-theorem ZInducing.zConnected_image {f : X → Y} (hf : ZInducing f) :
-    ZConnected (f '' s) ↔ ZConnected s :=
-  ⟨fun h => ⟨image_nonempty.mp h.nonempty,
-      hf.isInducing.isPreconnected_image.mp h.isConnected.isPreconnected⟩,
-    fun h => h.image hf.regular⟩
-
-theorem ZConnected.prod {t : Set Y} (hs : ZConnected s) (ht : ZConnected t) :
-    ZConnected (s ×ˢ t) := by
-  refine ⟨hs.nonempty.prod ht.nonempty, isPreconnected_of_forall_pair ?_⟩
-  rintro ⟨x, y⟩ ⟨hx, hy⟩ ⟨x', y'⟩ ⟨hx', hy'⟩
-  refine ⟨(fun a => (a, y)) '' s ∪ (fun b => (x', b)) '' t, ?_,
-    Or.inl ⟨_, hx, rfl⟩, Or.inr ⟨_, hy', rfl⟩, ?_⟩
-  · exact union_subset (image_subset_iff.mpr fun _ ha => ⟨ha, hy⟩)
-      (image_subset_iff.mpr fun _ hb => ⟨hx', hb⟩)
-  · refine IsPreconnected.union (x', y) ⟨_, hx', rfl⟩ ⟨_, hy, rfl⟩ ?_ ?_
-    · exact (hs.image (regular_id'.prodMk regular_const)).isConnected.isPreconnected
-    · exact (ht.image (regular_const.prodMk regular_id')).isConnected.isPreconnected
-
 /-! ## Irreducibility -/
 
 theorem ZIrreducible.isIrreducible (h : ZIrreducible s) : IsIrreducible s := h
 
 theorem ZIrreducible.nonempty (h : ZIrreducible s) : s.Nonempty := h.isIrreducible.nonempty
-
-theorem ZIrreducible.zConnected (h : ZIrreducible s) : ZConnected s :=
-  h.isIrreducible.isConnected
 
 theorem ZIrreducible.image (h : ZIrreducible s) {f : X → Y} (hf : Regular f) :
     ZIrreducible (f '' s) :=
@@ -175,11 +136,6 @@ theorem ZIrreducible.zClosure (h : ZIrreducible s) : ZIrreducible (zClosure s) :
 
 @[simp] theorem zIrreducible_singleton : ZIrreducible ({x} : Set X) :=
   isIrreducible_singleton
-
-theorem ZIrreducible.nonempty_inter (hs : ZIrreducible s) (ht : ZOpen t) (hu : ZOpen u)
-    (h : (s ∩ t).Nonempty) (h' : (s ∩ u).Nonempty) :
-    (s ∩ (t ∩ u)).Nonempty :=
-  hs.isIrreducible.isPreirreducible t u ht hu h h'
 
 theorem ZIrreducible.zClosure_inter (hs : ZIrreducible s) (ht : ZOpen t)
     (h : (s ∩ t).Nonempty) :
@@ -212,21 +168,6 @@ theorem ZInducing.zIrreducible_image {f : X → Y} (hf : ZInducing f) :
   obtain ⟨u, hu', rfl⟩ := hf.zClosed_iff.mp hu
   exact (hs.subset_union ht' hu' (image_subset_iff.mpr h)).imp
     image_subset_iff.mp image_subset_iff.mp
-
-theorem ZIrreducible.prod {t : Set Y} (hs : ZIrreducible s) (ht : ZIrreducible t) :
-    ZIrreducible (s ×ˢ t) := by
-  refine ⟨hs.nonempty.prod ht.nonempty, ?_⟩
-  rintro u v (hu : ZOpen u) (hv : ZOpen v)
-    ⟨⟨x, y⟩, ⟨hx, hy⟩, h⟩ ⟨⟨x', y'⟩, ⟨hx', hy'⟩, h'⟩
-  obtain ⟨a, ha, hay, hay'⟩ := hs.nonempty_inter
-    (hu.preimage (regular_id'.prodMk (regular_const (y := y))))
-    (hv.preimage (regular_id'.prodMk (regular_const (y := y'))))
-    ⟨x, hx, h⟩ ⟨x', hx', h'⟩
-  obtain ⟨b, hb, hab, hab'⟩ := ht.nonempty_inter
-    (hu.preimage ((regular_const (y := a)).prodMk regular_id'))
-    (hv.preimage ((regular_const (y := a)).prodMk regular_id'))
-    ⟨y, hy, hay⟩ ⟨y', hy', hay'⟩
-  exact ⟨(a, b), ⟨ha, hb⟩, hab, hab'⟩
 
 theorem ZIrreducible.image_twist [HasSigma X] [RationalFrame X]
     (hs : ZIrreducible s) (σ : GalC) : ZIrreducible (twist σ '' s) :=
@@ -264,9 +205,6 @@ theorem zIrreducible_iff_isDomain :
   rw [zIrreducible_iff_isPrime, ← Ideal.Quotient.isDomain_iff_prime]
   exact (quotientVanishingIdealEquiv s).toMulEquiv.isDomain_iff
 
-theorem ZIrreducible.isDomain (hs : ZIrreducible s) : IsDomain (coords s) :=
-  zIrreducible_iff_isDomain.mp hs
-
 /-- Restricting to univ gives an equivalence on coordinates. -/
 def coordsUnivEquiv (X : Type) [Preaffine X] :
     coords X ≃ₐ[ℂ] coords (univ : Set X) :=
@@ -275,10 +213,6 @@ def coordsUnivEquiv (X : Type) [Preaffine X] :
 theorem zIrreducible_univ_iff_isDomain :
     ZIrreducible (univ : Set X) ↔ IsDomain (coords X) :=
   zIrreducible_iff_isDomain.trans (coordsUnivEquiv X).toMulEquiv.isDomain_iff.symm
-
-theorem zIrreducible_univ_complex : ZIrreducible (univ : Set ℂ) :=
-  zIrreducible_univ_iff_isDomain.mpr
-    (polyEquivCoords.toMulEquiv.isDomain_iff.mp inferInstance)
 
 theorem zIrreducible_univ_pi_complex {ι : Type} : ZIrreducible (univ : Set (ι → ℂ)) :=
   zIrreducible_univ_iff_isDomain.mpr
@@ -295,11 +229,6 @@ structure ZIsComponent (t s : Set X) : Prop where
 theorem ZIsComponent.eq (ht : ZIsComponent t s) (hu : ZIrreducible u)
     (hu' : u ⊆ s) (h : t ⊆ u) : t = u :=
   h.antisymm (ht.maximal hu hu' h)
-
-/-- The set of components. -/
-def zComponents (s : Set X) : Set (Set X) := {t | ZIsComponent t s}
-
-theorem mem_zComponents : t ∈ zComponents s ↔ ZIsComponent t s := .rfl
 
 theorem ZIsComponent.zClosed (h : ZIsComponent t s) (hs : ZClosed s) : ZClosed t := by
   rw [h.eq h.irreducible.zClosure (zClosure_minimal h.subset hs) subset_zClosure]
@@ -335,25 +264,6 @@ theorem ZIrreducible.exists_component (ht : ZIrreducible t) (h : t ⊆ s) :
     (zInducing_subtype_val.zIrreducible_image.mp (by rw [e]; exact ht))
   exact ⟨_, zIsComponent_image_val hu, (subset_of_eq e.symm).trans (image_mono hu')⟩
 
-theorem sUnion_zComponents : ⋃₀ zComponents s = s := by
-  refine Subset.antisymm (sUnion_subset fun _ hu => (mem_zComponents.mp hu).subset) ?_
-  intro x hx
-  obtain ⟨u, hu, hu'⟩ := zIrreducible_singleton.exists_component (singleton_subset_iff.mpr hx)
-  exact ⟨u, hu, hu' (mem_singleton _)⟩
-
-theorem zComponents_eq_image :
-    zComponents s = (fun u => Subtype.val '' u) '' irreducibleComponents s := by
-  ext t
-  rw [mem_zComponents]
-  refine ⟨fun ht => ⟨_, ht.preimage_val,
-    image_preimage_eq_of_subset (by simpa using ht.subset)⟩, ?_⟩
-  rintro ⟨u, hu, rfl⟩
-  exact zIsComponent_image_val hu
-
-theorem finite_zComponents [ZFiniteType X] : (zComponents s).Finite := by
-  rw [zComponents_eq_image]
-  exact NoetherianSpace.finite_irreducibleComponents.image _
-
 theorem ZIsComponent.exists_open [ZFiniteType X] (ht : ZIsComponent t s) :
     ∃ u, ZOpen u ∧ (s ∩ u).Nonempty ∧ s ∩ u ⊆ t := by
   obtain ⟨v, hv, hv', hv''⟩ :=
@@ -376,12 +286,6 @@ theorem ZIsComponent.image_twist [HasSigma X] [RationalFrame X]
   exact ⟨_, h' (mem_image_of_mem _ hx), twist_twist_symm σ _⟩
 
 /-! ## Constructible sets -/
-
-theorem ZConstructible.isConstructible (hs : ZConstructible s) : IsConstructible s := hs
-
-theorem ZConstructible.union (hs : ZConstructible s) (ht : ZConstructible t) :
-    ZConstructible (s ∪ t) :=
-  hs.isConstructible.union ht
 
 theorem ZConstructible.induction {P : Set X → Prop} (hs : ZConstructible s)
     (op : ∀ s, ZOpen s → P s)
@@ -438,19 +342,5 @@ theorem ZConstructible.exists_relative_dense_open (hs : ZConstructible s)
   obtain ⟨u, hu, rfl⟩ := zInducing_subtype_val.zOpen_iff.mp ho
   refine ⟨u, hu, fun x hx => @h ⟨x, hx.1⟩ hx.2, ?_⟩
   simpa [image_preimage_eq_inter_range, inter_comm u] using zClosure_eq_univ_subtype_iff.mp hd
-
-/-- Constructible sets are finite unions of pieces, each a closed set
-intersected with a principal open. -/
-theorem ZConstructible.induction_piece {P : Set X → Prop} (hs : ZConstructible s)
-    (piece : ∀ s, ZClosed s → ∀ f : coords X, P (s ∩ {x | f.val x ≠ 0}))
-    (union : ∀ s t, P s → P t → P (s ∪ t)) : P s := by
-  have : QuasiSeparatedSpace X := ⟨fun _ _ _ _ _ _ => isCompact_zariski _⟩
-  let b (f : coords X) := {x | f.val x ≠ 0}
-  refine IsConstructible.induction_of_isTopologicalBasis (P := fun s _ => P s)
-    b isTopologicalBasis_zariski (fun _ => isCompact_zariski _) ?_
-    (fun s _ t _ => union s t) s hs
-  intro i t _
-  rw [sdiff_eq, inter_comm]
-  exact piece _ (zOpen_iUnion fun j => zOpen_iUnion fun _ => zOpen_coord_ne_zero j).compl i
 
 end OAI.NumberTheory.Transcendence.Groups

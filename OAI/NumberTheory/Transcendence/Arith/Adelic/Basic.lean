@@ -22,22 +22,6 @@ namespace OAI.NumberTheory.Transcendence.Arith.Emb
 
 variable {K L : Type*} [Field K] [Field L]
 
-section
-
-variable [CharZero K] [CharZero L] [Algebra.IsAlgebraic ℚ L]
-
-lemma base_surjective : Function.Surjective (base (K := L)) :=
-  fun p ↦ ⟨⟨p, Classical.ofNonempty⟩, rfl⟩
-
-instance : Nonempty (Emb L) := base_surjective.nonempty
-
-lemma comap_surjective (i : K →+* L) : Function.Surjective (comap i) := by
-  rintro ⟨p, σ⟩
-  obtain ⟨τ, ht⟩ := exists_comp_eq i σ
-  exact ⟨⟨p, τ⟩, congrArg (mk p) ht⟩
-
-end
-
 /-! ## Domination -/
 
 section
@@ -153,10 +137,6 @@ lemma mean_mono (hf : light f) (hg : light g) (h : ∀ v, f v ≤ g v) :
   rw [← sub_nonneg, ← map_sub]
   exact mean_nonneg (hg.sub hf) (fun v ↦ sub_nonneg.mpr (h v))
 
-lemma contribution_le_mean (p : Option Nat.Primes) (hf : light f) (h : ∀ v, 0 ≤ f v) :
-    contribution p f ≤ mean K f :=
-  le_hasSum hf.hasSum _ (fun _ _ ↦ contribution_nonneg hf h)
-
 lemma mean_eq_of_supported (p : Option Nat.Primes) (h : ∀ v, v.base ≠ p → f v = 0) :
     mean K f = localMean K p (fun σ ↦ f ⟨p, σ⟩) := by
   rw [← contribution_apply]
@@ -171,9 +151,6 @@ lemma mean_eq_of_supported (p : Option Nat.Primes) (h : ∀ v, v.base ≠ p → 
 
 lemma mean_add (f g : Emb K → ℝ) :
     mean K (fun v ↦ f v + g v) = mean K f + mean K g := map_add _ f g
-
-lemma mean_sub (f g : Emb K → ℝ) :
-    mean K (fun v ↦ f v - g v) = mean K f - mean K g := map_sub _ f g
 
 lemma mean_const_mul (c : ℝ) (f : Emb K → ℝ) :
     mean K (fun v ↦ c * f v) = c * mean K f := map_smul (mean K) c f

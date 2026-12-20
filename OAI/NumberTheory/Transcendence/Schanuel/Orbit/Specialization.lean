@@ -15,9 +15,10 @@ points, these fibers are conjugate. We include any finite levels of
 analytic lifts to the Kummer tower.
 
 Argument: a Baire-generic point of the sheet has the fewest possible
-relations over ℚ. Along independent base points dimension cannot drop;
-their loci are therefore invariant. Use earlier affine geometry
-(`Groups.Affine.Locus`) in coordinates.
+relations over ℚ. At an independent base point a relation that holds there
+but not generically would give a polynomial relation among the base
+coordinates, so all independent points have the generic relations, and
+`conjugate_embeddings` conjugates them.
 -/
 
 noncomputable section
@@ -52,6 +53,14 @@ private lemma minimal {s : Set (Base)} (hs : IsOpen s) (hc : IsConnected s)
   by_contra ne
   exact hb (subset_closure ⟨hB, ne⟩)
 
+omit [Fintype ι] in
+private lemma isAlgebraic_aeval {K : IntermediateField ℚ ℂ} {x : ι → ℂ}
+    (P : MvPolynomial ι ℚ) (hx : ∀ i, IsAlgebraic K (x i)) : IsAlgebraic K (aeval x P) := by
+  induction P using MvPolynomial.induction_on with
+  | C a => simpa using (isAlgebraic_algebraMap (R := K) (A := ℂ) a)
+  | add p q hp hq => simpa using hp.add hq
+  | mul_X p i hp => simpa using hp.mul (hx i)
+
 private theorem conjugate {s : Set (Base)} (hs : IsOpen s) (hc : IsConnected s)
     (f : (Base) → ι → ℂ) (r : Fin m → ι)
     (hf : ∀ i, AnalyticOnNhd ℂ (fun A ↦ f A i) s)
@@ -70,25 +79,44 @@ private theorem conjugate {s : Set (Base)} (hs : IsOpen s) (hc : IsConnected s)
     apply h _ _ a ha
     rw [aeval_rename, hr C hC, hP]
 
-  have dim (A) (hA : A ∈ s) (iA : AlgebraicIndependent ℚ A) :
-      (zdim (zClosureOver ℚ {f A}) : Cardinal) = Cardinal.mk (Fin m) := by
-    rw [← zInducing_id.trdeg_zClosureOver_singleton equivariantOver_id, ← bot_relDegree]
-    apply relDegree_of_basis (ai_bot.mpr iA)
-    · intro i
-      rw [bot_sup_eq]
-      exact le_acl _ (subset_adjoin _ _ ⟨r i, congrFun (hr A hA) i⟩)
-    · rw [adjoinSet_bot, adjoin_le_iff]
-      rintro _ ⟨i, rfl⟩
-      exact mem_acl.mpr (alg A hA iA i)
-  have loc (A) (hA : A ∈ s) (iA : AlgebraicIndependent ℚ A) :
-      zClosureOver ℚ {f A} = zClosureOver ℚ {f C} :=
-    zClosureOver_singleton_eq_of_zdim_le
-      ((zInducing_id.mem_zClosureOver_iff_polynomial equivariantOver_id).mpr
-        (fun P hP => h P (hP _ rfl) A hA))
-      (Nat.cast_le.mp ((dim C hC ic).trans (dim A hA iA).symm).le)
-  obtain ⟨σ, hs, e⟩ := zClosureOver_singleton_eq_iff.mp
-    ((loc a ha ia).trans (loc b hb ib).symm)
-  exact ⟨{ σ with commutes' := hs }, congrFun e⟩
+  have key {A} (hA : A ∈ s) (iA : AlgebraicIndependent ℚ A) (P : MvPolynomial ι ℚ)
+      (hP : aeval (f A) P = 0) : aeval (f C) P = 0 := by
+    by_contra hu
+    obtain ⟨p, hp0, hpu⟩ := isAlgebraic_adjoin_iff.mp (isAlgebraic_aeval P (alg C hC ic))
+    obtain ⟨q, hpq, hq⟩ := p.exists_eq_pow_rootMultiplicity_mul_and_not_dvd hp0 0
+    rw [map_zero, sub_zero, Polynomial.X_dvd_iff] at hq
+    rw [hpq, Polynomial.C_0, sub_zero, map_mul, map_pow, Polynomial.aeval_X, mul_eq_zero,
+      Polynomial.aeval_eq_sum_range] at hpu
+    replace hpu := hpu.resolve_left (pow_ne_zero _ hu)
+    have hmem (j) : ∃ Q : MvPolynomial (Fin m) ℚ, aeval C Q = (q.coeff j : ℂ) := by
+      rw [← AlgHom.mem_range, ← Algebra.adjoin_range_eq_range_aeval]
+      exact (q.coeff j).2
+    choose Q hQ using hmem
+    have ev {B} (hB : B ∈ s) : aeval (f B) (∑ j ∈ Finset.range (q.natDegree + 1),
+        rename r (Q j) * P ^ j) = ∑ j ∈ Finset.range (q.natDegree + 1),
+          aeval B (Q j) * aeval (f B) P ^ j := by
+      simp [aeval_rename, hr B hB]
+    have hC0 : aeval (f C) (∑ j ∈ Finset.range (q.natDegree + 1),
+        rename r (Q j) * P ^ j) = 0 := by
+      rw [ev hC, ← hpu]
+      simp [hQ, Subalgebra.smul_def]
+    have h1 := ev hA ▸ h _ hC0 A hA
+    simp [hP, Finset.sum_range_succ'] at h1
+    refine hq (Subtype.ext ?_)
+    rw [← hQ, algebraicIndependent_iff.mp iA _ h1, map_zero, ZeroMemClass.coe_zero]
+  let I := RingHom.ker (aeval (R := ℚ) (f C))
+  have emb {A} (hA : A ∈ s) (iA : AlgebraicIndependent ℚ A) :
+      ∃ g : (MvPolynomial ι ℚ ⧸ I) →ₐ[ℚ] ℂ, Function.Injective g ∧
+        ∀ i, g (Ideal.Quotient.mk I (X i)) = f A i := by
+    refine ⟨Ideal.Quotient.liftₐ I (aeval (f A)) (fun P hP => h P hP A hA),
+      (injective_iff_map_eq_zero _).mpr fun x hx => ?_,
+      fun i => (Ideal.Quotient.lift_mk ..).trans (aeval_X ..)⟩
+    obtain ⟨P, rfl⟩ := Ideal.Quotient.mk_surjective x
+    exact Ideal.Quotient.eq_zero_iff_mem.mpr (key hA iA P hx)
+  obtain ⟨g, hg, eg⟩ := emb ha ia
+  obtain ⟨g', hg', eg'⟩ := emb hb ib
+  obtain ⟨σ, hσ⟩ := conjugate_embeddings hg hg'
+  exact ⟨σ, fun i => by rw [← eg, ← eg', hσ]⟩
 
 variable {t : Type} [Fintype t] {x : t → ℂ} {idx : Fin m → t}
   {S : Family x idx} {n : ℕ}

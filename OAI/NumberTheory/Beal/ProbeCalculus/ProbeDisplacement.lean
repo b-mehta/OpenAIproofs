@@ -258,11 +258,10 @@ namespace Raw
 structure Entry (K : PriceModel) (X : Type) where
   Y : Type
   [fin : Finite Y]
-  [grp : AddCommGroup Y]
   B : Env Y
   b : Body K (X × Y)
 
-attribute [instance] Entry.fin Entry.grp
+attribute [instance] Entry.fin
 
 def entry (P : Raw L X) (i : ι) : Entry (L.lab i) (X i) :=
   ⟨_, P.B i, P.b i⟩

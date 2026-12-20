@@ -2,16 +2,15 @@ module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.Statement
 public import OAI.NumberTheory.Transcendence.Schanuel.Counterexample
-public import OAI.NumberTheory.Transcendence.Exponential.Headline
 import OAI.NumberTheory.Transcendence.Schanuel.Ax.Tangents
 import OAI.NumberTheory.Transcendence.Fields.Kaehler
 import OAI.NumberTheory.Transcendence.Shared.FieldDerivation
+import Mathlib.LinearAlgebra.Dual.Lemmas
 
 
 /-! # Reduction to a special configuration
 
-Affine Ax-type step. Assuming `NoCounterexample` (and our existing independence
-theorem about logarithms of algebraic numbers), we prove a finite discrepancy
+Affine Ax-type step. Assuming `NoCounterexample`, we prove a finite discrepancy
 form of Schanuel; it implies Schanuel itself by dimension.
 -/
 
@@ -71,32 +70,13 @@ private theorem trdeg [Fintype ι] (y z : ι → ℂ)
   exact Nat.cast_le.mpr <| LinearMap.finrank_le_finrank_of_surjective
     (LinearMap.range_eq_top.mp ((disc_range_map_iff y' z' K.val.toRingHom).mp h))
 
-private theorem movable (hai : Exponential.LogAI.{0}) (z : ι → ℂ) (hli : LinearIndependent ℚ z)
-    (hb : LinearMap.range (disc (Complex.exp ∘ z) z) ≠ ⊤) :
-    ∃ i, Transcendental ℚ (Complex.exp (z i)) := by
-  unfold Transcendental
-  by_contra! halg
-  have ai : AlgebraicIndependent ℚ z :=
-    AlgebraicIndependent.restrictScalars (algebraMap ℚ qbar).injective <|
-      hai ι z (fun i => mem_algebraicClosure_iff.mpr (halg i)) hli
-  apply hb
-  apply LinearMap.range_eq_top.mpr
-  intro w
-  obtain ⟨D, hD⟩ := FieldDerivation.derivation_of_independent ai w
-  refine ⟨D, funext fun i => ?_⟩
-  rw [disc_apply, Function.comp_apply, FieldDerivation.deriv_zero_of_isAlgebraic D (halg i),
-    zero_div, sub_zero, hD]
-
-private theorem not_primitive [Fintype ι] (hai : Exponential.LogAI.{0}) (good : NoCounterexample)
+private theorem not_primitive [Fintype ι] (good : NoCounterexample)
     (z : Option ι → ℂ) (hli : LinearIndependent ℚ z) (hτ : z none = τ) :
     ¬ Primitive (Complex.exp ∘ z) z := by
   intro bad
   obtain ⟨K, hK⟩ : ∃ K, IntermediateField.adjoin ℚ
       (Set.range (Complex.exp ∘ z) ∪ Set.range z) = K := ⟨_, rfl⟩
   obtain ⟨y', z', hy', hz', gen⟩ := lift (Complex.exp ∘ z) z K hK
-  have mov : ∃ i, Transcendental ℚ ((K.val ∘ y') i) := by
-    rw [← hy']
-    exact movable hai z hli bad.bad
   rw [hy', hz'] at bad
   subst z
   have b := (primitive_map_iff y' z' K.val.toRingHom).mp bad
@@ -108,7 +88,6 @@ private theorem not_primitive [Fintype ι] (hai : Exponential.LogAI.{0}) (good :
     tau := hτ
     exp := congrFun hy'
     li := LinearIndependent.of_comp K.val.toLinearMap hli
-    mov := mov
     generated := gen
     trdeg := rk
     finite_der := fin
@@ -176,7 +155,7 @@ private theorem fill (V : Submodule ℚ ℂ) (hτ : τ ∈ V)
   change delta D (z i) + (f t - delta D t) * m i = w i
   linear_combination h
 
-private theorem achieve (hai : Exponential.LogAI.{0}) (good : NoCounterexample)
+private theorem achieve (good : NoCounterexample)
     (V : Submodule ℚ ℂ) [Module.Finite ℚ V] (hτ : τ ∈ V) :
     Good V := by
   induction hn : Module.finrank ℚ V using Nat.strong_induction_on generalizing V with
@@ -192,7 +171,7 @@ private theorem achieve (hai : Exponential.LogAI.{0}) (good : NoCounterexample)
     have surj : LinearMap.range (disc (Complex.exp ∘ z) z) = ⊤ := by
       by_contra bad
       -- If proper, we would have a primitive tuple.
-      refine not_primitive hai good z hli hb
+      refine not_primitive good z hli hb
         ⟨by rw [Function.comp_apply, hb, Complex.exp_two_pi_mul_I], bad,
           fill V hτ ?_ z hli (fun i => (b i).2) hb⟩
       intro U hU hτU
@@ -206,7 +185,7 @@ private theorem achieve (hai : Exponential.LogAI.{0}) (good : NoCounterexample)
     exact DFunLike.congr_fun this ⟨x, hx⟩
 
 /-- Discrepancy conclusion on any finite tuple. -/
-public theorem disc_complex [Finite ι] (hai : Exponential.LogAI.{0}) (good : NoCounterexample)
+public theorem disc_complex [Finite ι] (good : NoCounterexample)
     (z : ι → ℂ) (hz : LinearIndependent ℚ z) :
     LinearMap.range (disc (Complex.exp ∘ z) z) = ⊤ := by
   let V := Submodule.span ℚ (insert τ (Set.range z))
@@ -215,14 +194,14 @@ public theorem disc_complex [Finite ι] (hai : Exponential.LogAI.{0}) (good : No
   apply LinearMap.range_eq_top.mpr
   intro w
   obtain ⟨f, hf⟩ := Fields.exists_linearMap hz w
-  obtain ⟨D, hD⟩ := achieve hai good V (Submodule.subset_span (.inl rfl)) f
+  obtain ⟨D, hD⟩ := achieve good V (Submodule.subset_span (.inl rfl)) f
   exact ⟨D, funext fun i =>
     (hD _ (Submodule.subset_span (.inr ⟨i, rfl⟩))).trans (hf i)⟩
 
 end Ax
 
-public theorem Conjecture.of_noCounterexample : Exponential.LogAI.{0} → NoCounterexample → Conjecture := by
-  intro hai good n z hz
-  simpa using Ax.trdeg _ _ (Ax.disc_complex hai good z hz)
+public theorem Conjecture.of_noCounterexample : NoCounterexample → Conjecture := by
+  intro good n z hz
+  simpa using Ax.trdeg _ _ (Ax.disc_complex good z hz)
 
 end OAI.NumberTheory.Transcendence.Schanuel

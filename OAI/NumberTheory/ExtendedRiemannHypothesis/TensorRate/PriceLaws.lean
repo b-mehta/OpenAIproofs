@@ -44,23 +44,6 @@ class PriceCorrespondence : Prop where
   price {K S : Type} [Field K] (h : ¬ NumberField K) (p : Rates K S) :
     IsPrice (p : Obj K S → ℝ)
 
-  lift {K F S : Type} [Field K] [Field F] (σ : K →+* F)
-    (h : ¬ NumberField F) (p : Rates K S) :
-    ∃ q : Price F S, ∀ x, q (Obj.base σ x) = p x
-
-  base {K F S : Type} [Field K] [Field F] (σ : K →+* F) (p : Rates F S) :
-    IsRates (fun x => p (Obj.base σ x))
-
-  pull {K S T : Type} [Field K] (p : Rates K T) (f : S → T) :
-    IsRates (fun x => p (Obj.map f x))
-
-  direct {K S X I J : Type} [Field K] [Finite X] [Finite I] [Nonempty I] [Fintype J]
-    (p : Price K S)
-    (L : Layout S X) (t : J → X → K) (g : I → S)
-    (supp : L.supp ⊆ Set.range g)
-    (read : ∀ i, Reads L t (g i)) :
-    SoftEq (p.width g) (p.ρ (Raw.of L (∑ j, t j)).obj) (fun j => p.ρ (Raw.of L (t j)).obj)
-
 /-- CAT(0) geometry. -/
 class PriceHull : Prop where
   hull {K S : Type} [Field K] (p : Price K S) :

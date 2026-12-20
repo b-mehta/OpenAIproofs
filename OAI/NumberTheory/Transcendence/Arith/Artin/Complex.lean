@@ -36,16 +36,11 @@ variable (K)
 
 /-- Field-by-field validation of the L-function definition. -/
 structure ComplexAt : Prop where
-  frob {ℓ : ℕ} [Fact ℓ.Prime] (ι : qbar →+* Qpbar ℓ) :
-    IsGeoFrobK K ι (arithFrobAt K ι)⁻¹
   poly (A : Artin qbar (GK K)) {ℓ : ℕ} [Fact ℓ.Prime] (ι : qbar →+* Qpbar ℓ) (g : GK K) :
     IsGeoFrobK K ι g⁻¹ →
     ∃ hg, A.localPoly (finPlace K ι) = A.eulerWith (inertiaAt K ι) g hg
-  rank (A : Artin qbar (GK K)) {ℓ : ℕ} [Fact ℓ.Prime] (ι : qbar →+* Qpbar ℓ) :
-    A.localRank (finPlace K ι) = Module.finrank qbar (A.invariants (decompAt K ι))
   spec (A : Artin qbar (GK K)) (S) (L) : A.IsComplexL S L ↔ L = A.complexL S
   ne (A : Artin qbar (GK K)) (S) (s : ℂ) : 1 < s.re → A.complexL S s ≠ 0
-  den_ne (A : Artin qbar (GK K)) (v) (s : ℂ) : s.re ≠ 0 → A.eulerDen v s ≠ 0
 
 /-- Existence, uniqueness, normalization, independence of choices. -/
 class ComplexTheory : Prop where

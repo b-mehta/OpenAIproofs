@@ -134,11 +134,6 @@ lemma SmoothAt.comp (hf : f.SmoothAt x) (hg : g.SmoothAt (f x)) :
     (f ≫ g).SmoothAt x :=
   ⟨hf.fpAt.comp hg.fpAt, by rw [comp_mapOs]; exact hg.formal.comp hf.formal⟩
 
-lemma SmoothAt.of_comp (h : (f ≫ g).SmoothAt x) (hg : g.EtaleAt (f x)) :
-    f.SmoothAt x :=
-  ⟨h.fpAt.of_comp hg.fpAt,
-    .of_comp hg.formal.formallyUnramified (by rw [← comp_mapOs]; exact h.formal)⟩
-
 lemma Coord.comp (hf : f.Coord x z) (hg : g.Coord (f x) t) :
     (f ≫ g).Coord x (Sum.elim (f.mapOs x ∘ t) z) :=
   ⟨hf.fpAt.comp hg.fpAt, by rw [comp_mapOs]; exact hg.formal.comp hf.formal⟩

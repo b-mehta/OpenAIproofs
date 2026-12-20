@@ -28,8 +28,6 @@ structure Example (P : Params) (K : Type) [Field K] [NumberField K]
   /-- Integer-vector coordinates. -/
   Axis : Type
   [axisFin : Fintype Axis]
-  [axisDec : DecidableEq Axis]
-  [axisNe : Nonempty Axis]
   axis_bound : Fintype.card Axis ≤ P.Q
   z : P.Label → Axis → ℤ
   z_none (x) : |(z none x : ℝ)| ≤ exp (2 * P.H / P.k)
@@ -42,7 +40,7 @@ structure Example (P : Params) (K : Type) [Field K] [NumberField K]
       (P.σ.Cstar * P.T * (p : ℝ) ^ (P.s - 1))
       (P.σ.rho * P.T * (p : ℝ) ^ (P.s - 1))
 
-attribute [instance] Example.axisFin Example.axisDec Example.axisNe
+attribute [instance] Example.axisFin
 
 /-- **One-target criterion:** simultaneous data are impossible. -/
 def Criterion : Prop :=

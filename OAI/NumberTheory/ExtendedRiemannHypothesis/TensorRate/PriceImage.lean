@@ -470,11 +470,6 @@ lemma base_id (x : Obj K S) : Obj.base (RingHom.id K) x = x := by
   obtain ⟨r,rfl⟩ := x.exists_rep
   rfl
 
-lemma base_base (σ : K →+* F) (τ : F →+* E) (x : Obj K S) :
-    Obj.base τ (Obj.base σ x) = Obj.base (τ.comp σ) x := by
-  obtain ⟨r,rfl⟩ := x.exists_rep
-  rfl
-
 lemma base_ne (σ : K →+* F) {x : Obj K S} (hx : x ≠ 0) : Obj.base σ x ≠ 0 :=
   mt (Obj.base_eq_zero σ x).mp hx
 
@@ -562,20 +557,6 @@ lemma priced (σ : K →+* F) (φ : Point K S)
 lemma priced_nf (σ : K →+* F) (nf : ¬ NumberField F) (φ : Point K S) :
     ∃ p : Price F S, p.width id = 1 ∧ ∀ x, p.ρ (Obj.base σ x) = φ x :=
   priced σ φ (fun _ _ _ hy => PowerComparison.compare σ nf φ hy)
-
-lemma extension (σ : K →+* F) (f : Obj K S → ℝ) :
-    IsPoint f ↔ ∃ φ : Point F S, ∀ x, φ (Obj.base σ x) = f x := by
-  constructor
-  · intro h
-    obtain ⟨E,_,τ,nf,_⟩ := exists_big F
-    obtain ⟨p,hp,hp'⟩ := priced_nf (τ.comp σ) nf (⟨f,h⟩ : Point K S)
-    refine ⟨Point.base τ ⟨_, isPoint p hp⟩, fun x => ?_⟩
-    change p.ρ (Obj.base τ _) = _
-    rw [base_base]
-    exact hp' x
-  · rintro ⟨φ,hφ⟩
-    rw [← funext hφ]
-    exact (Point.base σ φ).prop
 
 end Full
 

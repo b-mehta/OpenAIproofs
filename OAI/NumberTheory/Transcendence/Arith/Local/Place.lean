@@ -107,8 +107,6 @@ theorem finrank_localField_eq : Module.finrank ℚ_[p] (localField K ι) =
   rw [finrank_localField, resDeg_eq_f]
   rfl
 
-theorem localField_eq_bot_iff : localField K ι = ⊥ ↔ (finPlace K ι).deg = 1 := by
-  rw [← finrank_localField, IntermediateField.finrank_eq_one_iff]
 
 theorem samePlace_iff_orbit_emb :
     SamePlace K ι ι' ↔ ∃ g : GQp p, ∀ x, g (emb K ι x) = emb K ι' x :=
@@ -289,18 +287,5 @@ theorem denseRange_qbar : DenseRange ι := by
   rw [UniformSpace.Completion.isDenseInducing_coe.isInducing.closure_eq_preimage_closure_image,
     ← Set.range_comp]
   exact denseRange_qbar_cp ((algebraMap (Qpbar p) ℂ_[p]).comp ι) _
-
-theorem resQ_injective : Function.Injective (resQ ι) := by
-  intro g h e
-  refine AlgEquiv.ext fun x => (denseRange_qbar ι).induction_on x
-    (isClosed_eq (continuous_const_smul g) (continuous_const_smul h)) ?_
-  show ∀ x : qbar, g (ι x) = h (ι x)
-  intro x; rw [← resQ_apply, ← resQ_apply, e]
-
-theorem resK_injective : Function.Injective (resK K ι) :=
-  fun _ _ h => Subtype.ext (resQ_injective ι (congrArg Subtype.val h))
-
-theorem isClosedEmbedding_resK : Topology.IsClosedEmbedding (resK K ι) :=
-  (continuous_resK K ι).isClosedEmbedding (resK_injective K ι)
 
 end OAI.NumberTheory.Transcendence.Arith.Local

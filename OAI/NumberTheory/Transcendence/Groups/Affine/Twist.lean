@@ -40,17 +40,12 @@ theorem twist_surjective (σ : GalC) : Function.Surjective (twist σ : X → X) 
 
 @[simp] theorem twist_complex (σ : GalC) (x : ℂ) : twist σ x = σ x := rfl
 
-@[simp] theorem twist_fst (σ : GalC) (p : X × Y) : (twist σ p).1 = twist σ p.1 := rfl
-
 @[simp] theorem twist_pi_apply {ι : Type} {A : ι → Type} [∀ i, HasSigma (A i)]
     (σ : GalC) (f : ∀ i, A i) (i : ι) :
     twist σ f i = twist σ (f i) := rfl
 
 @[simp] theorem twist_matrix_apply {m n : Type} (σ : GalC) (x : Matrix m n X)
     (i : m) (j : n) : twist σ x i j = twist σ (x i j) := rfl
-
-theorem twist_gl_eq_map {n : Type} [Fintype n] [DecidableEq n] (σ : GalC) (x : GL n ℂ) :
-    twist σ x = GeneralLinearGroup.map σ.toRingHom x := rfl
 
 /-! ## Algebraic operations -/
 
@@ -76,18 +71,6 @@ def twistMulEquiv [Mul X] [TwistMul X] (σ : GalC) : X ≃* X where
     twist σ (1 : X) = 1 :=
   map_one (twistMulEquiv σ : X ≃* X)
 
-@[to_additive (attr := simp)] theorem twist_inv [Group X] [TwistMul X] (σ : GalC) (x : X) :
-    twist σ x⁻¹ = (twist σ x)⁻¹ :=
-  map_inv (twistMulEquiv σ) x
-
-@[to_additive (attr := simp)] theorem twist_div [Group X] [TwistMul X] (σ : GalC) (x y : X) :
-    twist σ (x / y) = twist σ x / twist σ y :=
-  map_div (twistMulEquiv σ) x y
-
-@[to_additive (attr := simp)] theorem twist_pow [Monoid X] [TwistMul X]
-    (σ : GalC) (x : X) (n : ℕ) : twist σ (x ^ n) = twist σ x ^ n :=
-  map_pow (twistMulEquiv σ) x n
-
 @[to_additive (attr := simp)] theorem twist_finsetProd [CommMonoid X] [TwistMul X] {ι : Type*}
     (σ : GalC) (s : Finset ι) (f : ι → X) :
     twist σ (∏ i ∈ s, f i) = ∏ i ∈ s, twist σ (f i) :=
@@ -99,16 +82,9 @@ instance : TwistMul ℂ where
 instance : TwistAdd ℂ where
   twist_add σ := map_add σ
 
-@[to_additive] instance [Mul X] [Mul Y] [TwistMul X] [TwistMul Y] :
-    TwistMul (X × Y) where
-  twist_mul σ x y := Prod.ext (twist_mul σ x.1 y.1) (twist_mul σ x.2 y.2)
-
 @[to_additive] instance {ι : Type} {A : ι → Type} [∀ i, HasSigma (A i)]
     [∀ i, Mul (A i)] [∀ i, TwistMul (A i)] : TwistMul (∀ i, A i) where
   twist_mul σ x y := funext fun i => twist_mul σ (x i) (y i)
-
-instance : TwistMul ℂˣ where
-  twist_mul σ := map_mul (Units.map σ.toRingHom.toMonoidHom)
 
 section Matrices
 
@@ -126,9 +102,6 @@ instance [Add X] [TwistAdd X] : TwistAdd (Matrix m n X) :=
 instance [Fintype n] [AddCommMonoid X] [Mul X] [TwistAdd X] [TwistMul X] :
     TwistMul (Matrix n n X) where
   twist_mul := twist_matrix_mul
-
-instance [Fintype n] [DecidableEq n] : TwistMul (GL n ℂ) where
-  twist_mul σ := map_mul (GeneralLinearGroup.map σ.toRingHom)
 
 end Matrices
 
@@ -167,16 +140,6 @@ def Fixes.algEquiv {σ : GalC} (h : Fixes σ K) : ℂ ≃ₐ[K] ℂ where
   commutes' := h
 
 /-! ## Change of field -/
-
-section
-
-variable (L) [Algebra K L] [IsScalarTower K L ℂ]
-
-theorem DefinedOver.mono {s : Set X} (hs : DefinedOver K s) :
-    DefinedOver L s :=
-  fun σ hσ => hs σ (hσ.of_tower K)
-
-end
 
 theorem EquivariantOver.of_rat (K : Type) [Field K] [Algebra K ℂ]
     {f : X → Y} (hf : EquivariantOver ℚ f) : EquivariantOver K f :=
@@ -248,40 +211,10 @@ theorem isRationalPoint_algebraMap (x : K) :
     IsRationalPoint K (1 : X) :=
   fun σ _ => twist_one σ
 
-@[to_additive] theorem IsRationalPoint.mul [Mul X] [TwistMul X]
-    {x y : X} (hx : IsRationalPoint K x) (hy : IsRationalPoint K y) :
-    IsRationalPoint K (x * y) := by
-  intro σ h
-  rw [twist_mul, hx σ h, hy σ h]
-
-@[to_additive] theorem IsRationalPoint.inv [Group X] [TwistMul X] {x : X}
-    (hx : IsRationalPoint K x) : IsRationalPoint K x⁻¹ := by
-  intro σ h
-  rw [twist_inv, hx σ h]
-
-theorem isRationalPoint_prod_iff {x : X × Y} :
-    IsRationalPoint K x ↔ IsRationalPoint K x.1 ∧ IsRationalPoint K x.2 :=
-  ⟨fun h => ⟨fun σ hσ => congrArg Prod.fst (h σ hσ), fun σ hσ => congrArg Prod.snd (h σ hσ)⟩,
-    fun h σ hσ => Prod.ext (h.1 σ hσ) (h.2 σ hσ)⟩
-
 theorem isRationalPoint_pi_iff {ι : Type} {A : ι → Type} [∀ i, HasSigma (A i)] {x : ∀ i, A i} :
     IsRationalPoint K x ↔ ∀ i, IsRationalPoint K (x i) :=
   ⟨fun h i σ hσ => congrFun (h σ hσ) i,
     fun h σ hσ => funext fun i => h i σ hσ⟩
-
-theorem isRationalPoint_matrix_iff {m n : Type} {a : Matrix m n X} :
-    IsRationalPoint K a ↔ ∀ i j, IsRationalPoint K (a i j) :=
-  isRationalPoint_pi_iff.trans (forall_congr' fun _ => isRationalPoint_pi_iff)
-
-theorem isRationalPoint_units_iff {x : ℂˣ} :
-    IsRationalPoint K x ↔ IsRationalPoint K (x : ℂ) :=
-  ⟨fun h σ hσ => congrArg Units.val (h σ hσ),
-    fun h σ hσ => Units.ext (h σ hσ)⟩
-
-theorem isRationalPoint_gl_iff {n : Type} [Fintype n] [DecidableEq n] {g : GL n ℂ} :
-    IsRationalPoint K g ↔ IsRationalPoint K g.val :=
-  ⟨fun h σ hσ => congrArg Units.val (h σ hσ),
-    fun h σ hσ => Units.ext (h σ hσ)⟩
 
 /-! ## Functions -/
 

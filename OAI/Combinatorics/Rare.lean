@@ -36,12 +36,6 @@ theorem fst (h : Rare A p) (Y : Type*) : Rare A (fun z : X × Y => p z.1) := by
   rw [Rare, Nat.card_congr e, Nat.card_prod, Nat.card_prod, ← mul_assoc]
   exact Nat.mul_le_mul_right _ h
 
-theorem weaken (h : Rare A p) (hB : B ≤ A) : Rare B p :=
-  (Nat.mul_le_mul_right _ hB).trans h
-
-theorem snd (h : Rare A p) (Y : Type*) : Rare A (fun z : Y × X => p z.2) :=
-  (h.fst Y).equiv (Equiv.prodComm ..)
-
 theorem eval {Z : Y → Type*} {y : Y} {r : Z y → Prop} (h : Rare A r) :
     Rare A (fun f : (y' : Y) → Z y' => r (f y)) := by
   classical

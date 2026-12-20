@@ -76,7 +76,7 @@ theorem Retain.toClock {x y w : p.Bin} (h : x.Retain y w p.k) (hk : p.k = q) :
   have hg : p.g ≤ y.lo - x.hi := gap h.1 h.2.1 hx hy
   have hlen : p.mesh ≤ (y.lo - x.hi) / (q : ℝ) ^ 2 := by
     pulse_bound p [hg, p.mesh_le]
-  refine ⟨h.regX.seedBound, h.regY.seedBound, h.regW.seedBound, ?_,
+  refine ⟨h.regX.seedBound, h.regY.seedBound, ?_,
     h.regX.length.le.trans hlen, h.regY.length.le.trans hlen, fun a ha ↦ ?_⟩
   · apply le_trans _ hg
     pulse_bound p unfold [seedM]

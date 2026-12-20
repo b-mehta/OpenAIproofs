@@ -44,7 +44,6 @@ structure DigitPrime (K : Type) [Field K] [NumberField K] where
   prime_q : Nat.Prime q
   p : HeightOneSpectrum (𝓞 K)
   β : ℕ → 𝓞 K
-  β_zero : β 0 = 1
   span_β (j) : Ideal.span {β j} = p.asIdeal ^ j
   red (j : ℕ) : 𝓞 K →+* ZMod (q ^ j)
   ker_red (j) : RingHom.ker (red j) = p.asIdeal ^ j
@@ -63,7 +62,7 @@ abbrev HasDigitPrimes : Prop :=
 
 namespace DigitPrime
 
-attribute [simp] β_zero red_rep
+attribute [simp] red_rep
 
 variable {K : Type} [Field K] [NumberField K] (P : DigitPrime K)
 

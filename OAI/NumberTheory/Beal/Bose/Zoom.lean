@@ -445,18 +445,12 @@ theorem boseLaws : L.BoseLaws where
     simp only [μ_eq]
     exact (regular L I).zoom_add (regular L J) (regular L K)
       (fun x => angular_pot L x one_pos h) b
-  μ_partition {I} _ h b := by
-    simp only [μ_eq]
-    exact (regular L I).zoom_sum (regular L) (fun x => partition_pot L h x one_pos) b
   integrable_hinge I b h _ hs := by
     rw [μ_eq]; exact (regular L I).integrable_hinge h b hs
   cap_ask I a h {s b} hb hs := by
     have hp := div_pos hs hb
     rw [cap_ask_eq L I a h hp, μ_eq, (regular L I).integral_hinge h hb hs,
       F, ← pot_scale L I _ one_pos hp, mul_one, mul_div_cancel₀ _ hp.ne']
-  cap_ask_le I a h _ hs := by
-    rw [cap_ask_eq L I a h hs]
-    exact Asymptotic.const_le.mpr (pot_le L I h hs)
   ask_seed I h b _ _ _ _ _ emb hs := ask_seed L I emb h b hs
 
 private def shape (b x : ℝ) := L.pot I x b⁻¹ - x * L.pot I 1 b⁻¹

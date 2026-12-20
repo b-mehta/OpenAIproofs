@@ -59,7 +59,6 @@ structure TaperPack (L : ScaledModel v κ) (a : Angle) (D : Band)
     (H : ℝ) (N : ℕ) [NeZero N] where
   /-- First height: one layer. Second height: both layers. -/
   jet : Gal(K/ℚ) → ℝ → ℝ → Probe L.series a.mid (fun _ => ModO K N)
-  floor τ {t u} : 0 ≤ u → u ≤ t → t ≤ H → Probe.tap 0 ≤ jet τ t u
   ceil τ {t u} : 0 ≤ u → u ≤ t → t ≤ H → jet τ t u ≤ Probe.tap (up t)
   stable τ {t u} (c : ModO K N) : 0 ≤ u → u ≤ t → t ≤ H →
     (jet τ t u).pull 0 (fun _ => .mulLeft c) ≤ jet τ t u
@@ -92,7 +91,6 @@ structure SweepPack (L : ScaledModel v κ) (c : Cut) (P : Band) (H : ℝ) where
   N : ℕ
   [ne : NeZero N]
   jet : Slot K → ℝ → Probe L.series c.J (fun _ => ModO K N)
-  floor s {t} : s.band ≤ P → 0 ≤ t → t ≤ H → Probe.tap 0 ≤ jet s t
   ceil s {t} : s.band ≤ P → 0 ≤ t → t ≤ H → jet s t ≤ Probe.tap (up t)
   stable s {t} (a : ModO K N) : s.band ≤ P → 0 ≤ t → t ≤ H →
     (jet s t).pull 0 (fun _ => .mulLeft a) ≤ jet s t
@@ -139,7 +137,6 @@ attribute [instance] LeafPack.ne
 structure FlagOverlap (L : ScaledModel v κ) (hk : 0 < κ) (s : Spectral.Input K)
     (c : Cut) (d U₀ U loss : ℝ) (N : ℕ) [NeZero N] where
   probe : Probe L.series c.J (fun _ => overlapCoords s → ModO K N)
-  floor : Probe.tap (up d) ≤ probe
   ceil : probe ≤ Probe.tap (up (d + U))
   le_cap : Asymptotic.const L.U (c.J.mass *
     (Module.finrank ℚ K * (2 * s.band.len * U₀ + (s.flag v).psi s.band +

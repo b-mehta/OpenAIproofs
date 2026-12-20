@@ -373,13 +373,6 @@ private theorem has_coord_zero {W : World L.series} {x} (hs : 0 ≤ s) :
     · simpa using ht.map (fun _ => S.coord.symm)
     · simpa using hu.map (fun _ => S.coord.symm)
 
-theorem has_query_coord {W : World L.series} {x} (hs : 0 ≤ s) :
-    W.Has (L.query I S a c s) x ↔
-      ∀ d, W.Has (L.ask I a c (S.w d * s)) (fun i z => S.coord (x i z) d) := by
-  rw [has_shift_query hs, has_coord_zero hs]
-  exact forall_congr' fun d =>
-    (has_shift_query (S := Shape.id) (show 0 ≤ (S.w d : ℝ) * s by positivity)).symm
-
 section
 
 omit [Costs]
@@ -616,11 +609,9 @@ theorem queryLaws (L : LocalModel B p) : L.QueryLaws where
   pull_query_scale := pull_query_scale
   pull_query_unary_le := pull_query_unary_le
   pull_query_unary := pull_query_unary
-  has_query_coord := has_query_coord
   has_query_bilin := has_query_bilin
   cap_query := cap_query
   realizes_read_ask := realizes_read_ask
-  realizes_tap_sup_read_ask := realizes_tap_sup_read_ask
   ub_tap_read_ask := ub_tap_read_ask
 
 end OAI.NumberTheory.Beal.LocalModel.BoseImpl
@@ -787,12 +778,6 @@ theorem angular_pot (h : ℝ) (hs : 0 < s) :
   rw [res_radial _ _ hs.le hI.left_le, res_radial _ _ hs.le hI.right_le] at he
   simp_rw [len_radial _ _ _ hs, ← map_add] at he
   exact Asymptotic.const_inj.mp he
-
-theorem partition_pot {a} (hp : I.Partition a) (h : ℝ) (hs : 0 < s) :
-    L.pot I h s = ∑ J ∈ a, L.pot J h s := by
-  rw [← Asymptotic.const_inj (u := U B), ← len_radial _ _ _ hs, Probe.len_partition _ hp, map_sum]
-  exact Finset.sum_congr rfl fun _ hj => by
-    rw [res_radial _ _ hs.le (hp.le hj), len_radial _ _ _ hs]
 
 variable {G : ι B → Type} [∀ i, Finite (G i)] [∀ i, AddCommGroup (G i)]
 variable (f : ∀ i, G i →+ L.R i)

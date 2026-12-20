@@ -53,8 +53,6 @@ protected def symm : RegChart k Y X :=
 @[simp] lemma map_source (hx : x ∈ e.source) : e x ∈ e.target := e.map_source' hx
 @[simp] lemma map_target (hy : y ∈ e.target) : e.symm y ∈ e.source := e.map_target' hy
 @[simp] lemma left_inv (hx : x ∈ e.source) : e.symm (e x) = x := e.left_inv' hx
-@[simp] lemma right_inv (hy : y ∈ e.target) : e (e.symm y) = y := e.right_inv' hy
-
 lemma eventually_left_inv (hx : x ∈ e.source) : ∀ᶠ z in 𝓝 x, e.symm (e z) = z :=
   (e.open_source.eventually_mem hx).mono fun _ hz => e.left_inv hz
 
@@ -129,16 +127,6 @@ protected def restr : RegChart k X Y where
 
 end
 
-section
-variable (e' : RegChart k Z W)
-
-/-- Product charts. -/
-protected def prod : RegChart k (X × Z) (Y × W) where
-  toOpenPartialHomeomorph := e.toOpenPartialHomeomorph.prod e'.toOpenPartialHomeomorph
-  regOn _ h := ((e.regAt h.1).comp regAt_fst).prodMk ((e'.regAt h.2).comp regAt_snd)
-  regOn_symm _ h := ((e.symm_regAt h.1).comp regAt_fst).prodMk ((e'.symm_regAt h.2).comp regAt_snd)
-
-end
 
 section
 variable (h : X ≃ₜ Y) (h₁ : ∀ x, RegAt k h x) (h₂ : ∀ y, RegAt k h.symm y)

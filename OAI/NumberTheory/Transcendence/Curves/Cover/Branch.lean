@@ -60,10 +60,6 @@ theorem expand_coord (d : ℕ+) :
     expand d (coord x e) = coord x (d*e) := by
   cases x <;> simp
 
-theorem mapHom_coord (f : K →+* F) :
-    mapHom f (coord x e) = coord (x.map f) e := by
-  cases x <;> simp
-
 theorem rescale_coord (u : Kˣ) (hu : u ^ (e : ℕ) = 1) :
     rescale u (coord x e) = coord x e := by
   cases x <;> simp [hu]
@@ -329,14 +325,6 @@ theorem smul (r : L.R) (a : A) :
 theorem ext {p q : A.Branch ι x e} (h : ∀ a, p.val a = q.val a) : p = q :=
   Subtype.ext (DFunLike.ext _ _ h)
 
-/-- Coefficient extension. -/
-def map (f : K →+* F) : A.Branch (f.comp ι) (x.map f) e :=
-  ⟨⟨(mapHom f).comp p.val.toRingHom, by simp⟩,
-    show mapHom f (p.val A.t) = _ by rw [p.t, Line.mapHom_coord]⟩
-
-@[simp] theorem map_apply (f : K →+* F) (a : A) :
-    (p.map f).val a = mapHom f (p.val a) := rfl
-
 /-- Further ramify. -/
 def expand (d : ℕ+) : A.Branch ι x (d*e) :=
   ⟨⟨(LaurentSeries.expand d).toRingHom.comp p.val.toRingHom, by simp⟩,
@@ -357,12 +345,6 @@ def rescale (u : Kˣ) (hu : u ^ (e : ℕ) = 1) : A.Branch ι x e :=
 @[simp] theorem rescale_apply (u : Kˣ) (hu) (a : A) :
     (p.rescale u hu).val a = LaurentSeries.rescale u (p.val a) := rfl
 
-theorem rescale_bijective (u : Kˣ) (hu) :
-    Function.Bijective (fun p : A.Branch ι x e => p.rescale u hu) :=
-  (Finite.injective_iff_bijective).mp fun _ _ h =>
-    ext fun a => LaurentSeries.rescale_injective u
-      (DFunLike.congr_fun (congrArg Subtype.val h) a)
-
 end Branch
 
 theorem splitting_branches_of_injective {I : Type} [Fintype I]
@@ -380,11 +362,6 @@ theorem splitting_expand (d : ℕ+) :
 
 theorem expand (d : ℕ+) : A.Unwinds ι x (d*e) :=
   (h.splitting_expand d).unwinds
-
-theorem of_dvd {d : ℕ+} (hd : e ∣ d) : A.Unwinds ι x d := by
-  obtain ⟨c,rfl⟩ := hd
-  rw [mul_comm]
-  exact h.expand c
 
 theorem ext {a b : A} (hab : ∀ p : A.Branch ι x e, p.val a = p.val b) : a = b :=
   h.isSplitting.sol.isChange.injective (L.injective_subst ι x e) (funext hab)

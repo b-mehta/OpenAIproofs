@@ -178,17 +178,6 @@ lemma HasOrder.exists_coe_eq (hx : HasOrder x 0) :
     ∃ f : R⟦X⟧, (f : R⸨X⸩) = x :=
   hasOrder_zero_iff.mp hx
 
-lemma hasOrder_single_one_mul_iff :
-    HasOrder (single m 1 * x) n ↔ HasOrder x (n-m) := by
-  constructor
-  · intro h
-    have := (hasOrder_single (-m) 1).mul h
-    rw [← mul_assoc, single_mul_single, neg_add_cancel, one_mul,
-        show single (0:ℤ) (1:R) = 1 from rfl, one_mul] at this
-    exact this.mono (by omega)
-  · intro h
-    exact ((hasOrder_single _ _).mul h).mono (by omega)
-
 lemma HasOrder.exists_single_mul_eq (hx : HasOrder x m) :
     ∃ f : R⟦X⟧, single m 1 * (f : R⸨X⸩) = x := by
   obtain ⟨f,h⟩ := (((hasOrder_single (-m) 1).mul hx).mono (m := 0) (by omega)).exists_coe_eq
@@ -202,41 +191,7 @@ def mkOfBound (a : ℤ → R) (n : ℤ) (h : ∀ i < n, a i = 0) : R⸨X⸩ :=
 
 variable (f : R →+* S)
 
-private lemma hasOrder_map (hx : HasOrder x m) : HasOrder (x.map f) m :=
-  hasOrder_iff.mpr fun i hi =>
-    show f (x.coeff i) = 0 by rw [hx.coeff_eq_zero hi, map_zero]
-
-/-- Coefficient ring hom. -/
-def mapHom (f : R →+* S) : R⸨X⸩ →+* S⸨X⸩ where
-  toFun x := x.map f
-  map_zero' := by ext; exact map_zero f
-  map_add' x y := by ext; exact map_add f _ _
-  map_one' := by
-    ext i
-    change f ((1 : R⸨X⸩).coeff i) = _
-    simp [coeff_one, apply_ite f]
-  map_mul' x y := by
-    have hx := hasOrder_order x
-    have hy := hasOrder_order y
-    ext i
-    change f ((x*y).coeff i) = _
-    rw [hx.coeff_mul hy, map_sum, (hasOrder_map f hx).coeff_mul (hasOrder_map f hy)]
-    exact Finset.sum_congr rfl fun _ _ => map_mul f _ _
-
-@[simp]
-lemma coeff_mapHom (x : R⸨X⸩) (i : ℤ) :
-    (mapHom f x).coeff i = f (x.coeff i) := rfl
-
-@[simp]
-lemma mapHom_single (i : ℤ) (r : R) :
-    mapHom f (single i r) = single i (f r) := by
-  ext; rw [coeff_mapHom, coeff_single, coeff_single]; split <;> simp
-
 variable {f}
-
-lemma hasOrder_mapHom_iff (hf : Function.Injective f) :
-    HasOrder (mapHom f x) n ↔ HasOrder x n := by
-  simp [hasOrder_iff, map_eq_zero_iff f hf]
 
 /-! ## Expansion `X ↦ X^e` -/
 
@@ -366,23 +321,5 @@ lemma rescale_single (i : ℤ) (r : R) :
 
 lemma HasOrder.rescale (hx : HasOrder x n) : HasOrder (rescale u x) n :=
   RescaleAux.hasOrder_aux u hx
-
-@[simp]
-lemma rescale_one (x : R⸨X⸩) : rescale 1 x = x := by
-  ext; simp
-
-lemma rescale_mul (x : R⸨X⸩) :
-    rescale (u*v) x = rescale u (rescale v x) := by
-  ext; simp [mul_zpow, mul_assoc]
-
-/-- Rescale as an algebra automorphism. -/
-def rescaleEquiv (u : Rˣ) : R⸨X⸩ ≃ₐ[R] R⸨X⸩ where
-  __ := rescale u
-  invFun := rescale u⁻¹
-  left_inv x := by change rescale u⁻¹ (rescale u x) = x; simp [← rescale_mul]
-  right_inv x := by change rescale u (rescale u⁻¹ x) = x; simp [← rescale_mul]
-
-lemma rescale_injective : Function.Injective (rescale u) :=
-  (rescaleEquiv u).injective
 
 end LaurentSeries

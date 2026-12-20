@@ -20,7 +20,39 @@ public import OAI.NumberTheory.Transcendence.Schanuel.MatrixAction.LocalBound
 import OAI.NumberTheory.Transcendence.Schanuel.MatrixAction.Grading
 import OAI.NumberTheory.Transcendence.PadicLogarithms.Theorems
 import OAI.NumberTheory.Transcendence.Proofs.CurvePeriodFoundations
-import OAI.NumberTheory.Transcendence.Proofs.ExponentialAndLogarithmIndependence
+import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+import OAI.NumberTheory.Transcendence.Groups.Affine.Defs
+import Mathlib.Basic.Complex.Basic
+import Mathlib.Algebra.MvPolynomial.Eval
+import Mathlib.Algebra.Algebra.Rat
+import OAI.NumberTheory.Transcendence.Basic
+import Mathlib.RingTheory.AlgebraicIndependent.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import OAI.NumberTheory.Transcendence.Groups.Affine.Regular
+import OAI.NumberTheory.Transcendence.Shared.TatePeriod
+import Mathlib.Analysis.SpecialFunctions.Complex.Log
+import OAI.NumberTheory.Transcendence.Curves.Integrals.Comparison
+import OAI.NumberTheory.Transcendence.Curves.Paths.GalMatrix
+import OAI.NumberTheory.Transcendence.Torsion.ZHat
+import Mathlib.NumberTheory.NumberField.Basic
+import Mathlib.GroupTheory.Index
+import Mathlib.NumberTheory.Padics.PadicNumbers
+import OAI.NumberTheory.Transcendence.Shared.ZariskiCurve
+import OAI.NumberTheory.Transcendence.Arith.AlgHeight.Defs
+import Mathlib.Algebra.Polynomial.Taylor
+import Mathlib.Analysis.Analytic.OfScalars
+import Mathlib.Analysis.Analytic.Order
+import Mathlib.Analysis.Analytic.Polynomial
+import Mathlib.Analysis.Complex.Exponential
+import Mathlib.Analysis.Complex.TaylorSeries
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.NumberTheory.ArithmeticFunction.Misc
+import Mathlib.Order.Filter.Curry
+import Mathlib.RingTheory.PowerSeries.Derivative
+import Mathlib.RingTheory.PowerSeries.Inverse
+import Mathlib.RingTheory.PowerSeries.Order
+import Mathlib.RingTheory.PowerSeries.Substitution
 import OAI.NumberTheory.Transcendence.Proofs.ExponentialPi
 import Mathlib.Algebra.Algebra.Bilinear
 import Mathlib.Algebra.Algebra.Shrink
@@ -139,16 +171,14 @@ import Mathlib.Topology.Instances.AddCircle.Real
 import Mathlib.Topology.SeparatedMap
 import OAI.NumberTheory.Transcendence.Deep.Et.Map
 import OAI.NumberTheory.Transcendence.Deep.TraySh.PLDiagram
-import OAI.NumberTheory.Transcendence.Geo.An.Eval
-import OAI.NumberTheory.Transcendence.Geo.An.HolFamily
 import OAI.NumberTheory.Transcendence.Geo.Log.LogSch
 import OAI.NumberTheory.Transcendence.Geo.Point.Local
 import OAI.NumberTheory.Transcendence.Geo.Log.FormsSh
 import OAI.NumberTheory.Transcendence.Geo.Proj.LinePull
 import OAI.NumberTheory.Transcendence.Geo.Topos.AbStep
 import OAI.NumberTheory.Transcendence.Groups.Affine.Topology
-import OAI.NumberTheory.Transcendence.Groups.RSys.Reindex
-import OAI.NumberTheory.Transcendence.Groups.RSys.Restrict
+import OAI.NumberTheory.Transcendence.Groups.RSys.RectField
+import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
 import OAI.NumberTheory.Transcendence.Tensor.Robust.Labels
 import Mathlib.Analysis.Meromorphic.NormalForm
 import Mathlib.GroupTheory.FiniteAbelian.Duality
@@ -971,7 +1001,6 @@ theorem NoCounterexample.holds :
 theorem Conjecture.holds :
     Conjecture :=
   @Conjecture.of_noCounterexample
-    (@OAI.NumberTheory.Transcendence.Exponential.LogAI.assembled.{0})
     (@NoCounterexample.holds)
 
 end OAI.NumberTheory.Transcendence.Schanuel

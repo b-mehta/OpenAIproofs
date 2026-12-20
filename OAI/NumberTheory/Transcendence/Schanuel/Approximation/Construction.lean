@@ -97,7 +97,66 @@ private lemma span_all [Fintype ι]
       (Germ.coe_eq.mpr (.of_forall fun n => (Finset.sum_apply ..).trans (on_plane _ D i).symm))
   · refine ⟨i₀, fun h => ?_⟩
     obtain ⟨n, hn⟩ := (Germ.coe_eq.mp (hf _ (.inl ⟨_, rfl⟩) ▸ h)).exists
-    exact hD (by rwa [← (C.day n).moves])
+    exact hD (by rwa [← (C.day n).fixed i₀ (.inl rfl)])
+
+/-- When every `y i` is algebraic, the pivots are all indices and the plane is everything. -/
+private lemma cols_top [Fintype ι] (adv : Counterexample y z K.val.toRingHom)
+    (halg : ∀ i, IsAlgebraic ℚ (y i : ℂ)) :
+    Submodule.span (UltraGerm U ℂ) (Set.range fun j i => seqGerm U (C.dir i j)) = ⊤ := by
+  classical
+  let P := C.day 0
+  have hp : (P.p : ℂ) ≠ 0 := by exact_mod_cast P.pos.ne'
+  -- At the center, the logarithms are the `z i`.
+  have hL (i) : P.L 1 i = z i := by
+    obtain ⟨m, hm⟩ := Complex.exp_eq_exp_iff_exists_int.mp
+      (((P.exp P.center i).trans (P.fixed i (.inr (halg i)))).trans (adv.exp i).symm)
+    have hm' : P.L 1 i = (z i : ℂ) + m * (2 * Real.pi * Complex.I) := hm
+    have hd := P.L_close P.center i
+    rw [hm', dist_eq_norm, add_sub_cancel_left, norm_mul, Complex.norm_intCast] at hd
+    have h2π : ‖2 * (Real.pi : ℂ) * Complex.I‖ = 2 * Real.pi := by
+      simp [Real.pi_pos.le]
+    rw [h2π] at hd
+    have h1 : Real.exp (-((P.k : ℝ) ^ (1 + C.η))) ≤ 1 :=
+      Real.exp_le_one_iff.mpr (neg_nonpos.mpr (by positivity))
+    have : m = 0 := by
+      by_contra hm0
+      have : (1 : ℝ) ≤ |(m : ℝ)| := by exact_mod_cast Int.one_le_abs hm0
+      nlinarith [Real.two_le_pi]
+    rw [hm', this, Int.cast_zero, zero_mul, add_zero]
+  -- Every index is a pivot.
+  have hli : LinearIndependent ℚ (fun i => (z i : ℂ)) :=
+    adv.li.map' (K.val.toLinearMap) (LinearMap.ker_eq_bot.mpr K.val.injective)
+  have surj (i) : i ∈ Set.range (col C.J) := by
+    by_contra hi
+    apply hli.notMem_span_image hi
+    have rel := P.linear P.center i
+    simp only [hL] at rel
+    have : (z i : ℂ) = ∑ j, ((P.W i j : ℚ) / P.p) • (z (col C.J j) : ℂ) := by
+      simp only [Rat.smul_def]
+      push_cast
+      rw [eq_comm, ← mul_right_inj' hp, Finset.mul_sum, rel]
+      exact Finset.sum_congr rfl fun j _ => by field_simp
+    rw [this]
+    exact Submodule.sum_mem _ fun j _ =>
+      Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, ⟨j, rfl⟩, rfl⟩)
+  -- The columns are the standard basis.
+  have col_eq (j) : (fun i => seqGerm U (C.dir i j)) = Pi.single (col C.J j) 1 := by
+    funext i
+    obtain ⟨j', rfl⟩ := surj i
+    have inj : Function.Injective (col C.J) := Option.map_injective Subtype.val_injective
+    rw [Pi.single_apply]
+    by_cases h : j' = j
+    · subst h
+      rw [if_pos rfl]
+      exact Germ.coe_eq.mpr (.of_forall fun n => by
+        simp [dir, (C.day n).pivot, (show ((C.day n).p : ℂ) ≠ 0 by exact_mod_cast (C.day n).pos.ne')])
+    · rw [if_neg (inj.ne h)]
+      exact Germ.coe_eq.mpr (.of_forall fun n => by simp [dir, (C.day n).offdiag h])
+  refine eq_top_iff.mpr
+    ((Pi.basisFun (UltraGerm U ℂ) (Option ι)).span_eq ▸ Submodule.span_le.mpr ?_)
+  rintro _ ⟨i, rfl⟩
+  obtain ⟨j, rfl⟩ := surj i
+  exact Submodule.subset_span ⟨j, (col_eq j).trans (Pi.basisFun_apply _ _ _).symm⟩
 
 private lemma k_grows : Tendsto (fun n => (C.day n).k) U atTop :=
   (tendsto_atTop_mono C.grows tendsto_id).mono_left Nat.hyperfilter_le_atTop
@@ -127,7 +186,7 @@ private lemma shadow (a : K) (ha : a ∈ Set.range y ∪ Set.range z) :
     (.of_forall fun n _ ⟨_,h⟩ => (C.day n).close h a ha)
 
 private theorem finish [Fintype ι] (adv : Counterexample y z K.val.toRingHom)
-    (ht : Transcendental ℚ (y i₀ : ℂ)) :
+    (ht : Transcendental ℚ (y i₀ : ℂ) ∨ ∀ i, IsAlgebraic ℚ (y i : ℂ)) :
     ∃ P : ApproxData (Pivots C.J) y z U, ∀ n, good (P.μ n) := by
   -- Embed K coherently
   obtain ⟨f, hf⟩ := C.bundle.extend K _ adv.generated (fun a ha => ⟨_, C.shadow a ha⟩)
@@ -197,8 +256,10 @@ private theorem finish [Fintype ι] (adv : Counterexample y z K.val.toRingHom)
     tame := fun a ha => by
       have h := ((C.bundle.mem_field _).mp ha).tame
       simpa only [one_mul] using! (C.bundle.cap.sub_seqGerm a).mp h 1 one_pos
-    transverse := (Ax.disc_cover_map_iff _ _ _ C.bundle.field.subtype).mp
-      (C.span_all adv ht (C.bundle.field.subtype.comp f) lift_eq)
+    transverse := (Ax.disc_cover_map_iff _ _ _ C.bundle.field.subtype).mp (by
+      rcases ht with ht | halg
+      · exact C.span_all adv ht (C.bundle.field.subtype.comp f) lift_eq
+      · exact eq_top_iff.mpr (le_sup_of_le_right (C.cols_top adv halg).ge))
   }, fun n => (C.day n).approved⟩
 
 end PacketSequence
@@ -207,9 +268,13 @@ end Approximation
 public theorem NoCounterexample.of_estimates :
     Sheets → SheetOrbits → PacketBound → NoApproxData → NoCounterexample := by
   rintro sheets stations service ⟨good, hg, no⟩ ι _ K y z adv
-  obtain ⟨i, hi⟩ := adv.mov
-  obtain ⟨C⟩ := Approximation.calendar hg adv i hi
-  obtain ⟨P, hP⟩ := C.finish adv hi
+  obtain ⟨i₀, ht⟩ : ∃ i₀, Transcendental ℚ (y i₀ : ℂ) ∨ ∀ i, IsAlgebraic ℚ (y i : ℂ) := by
+    by_cases h : ∀ i, IsAlgebraic ℚ (y i : ℂ)
+    · exact ⟨none, .inr h⟩
+    · obtain ⟨i, hi⟩ := not_forall.mp h
+      exact ⟨i, .inl hi⟩
+  obtain ⟨C⟩ := Approximation.calendar hg adv i₀
+  obtain ⟨P, hP⟩ := C.finish adv ht
   exact no ι _ K y z _ P hP
 
 end OAI.NumberTheory.Transcendence.Schanuel

@@ -66,24 +66,4 @@ theorem represents_logCanonicalBundle (π : X ⟶ sp k) [IsProper π] [Smooth π
   rw [logCanonicalBundle_eq π h]
   exact Comparison.represents_logCanonicalBundle π h
 
-lemma logFacts (π : X ⟶ sp k) [IsProper π] [Smooth π] : LogFacts π where
-  snc := (Comparison.logFacts π).snc
-  empty := (Comparison.logFacts π).empty
-  empty_log L h := by
-    have f := Comparison.logFacts π
-    rw [logCanonicalBundle_eq π (f.snc _ f.empty)]
-    exact f.empty_log L h.forget_rank
-  divisor := (Comparison.logFacts π).divisor
-  geometric := (Comparison.logFacts π).geometric
-  canonical D h := by
-    rw [logCanonicalBundle_eq π h]
-    obtain ⟨line, unique⟩ := (Comparison.logFacts π).canonical D h
-    exact ⟨line, fun L => (logCanonical_iff h).trans (unique L)⟩
-
-theorem variety (π : X ⟶ sp k) [IsProper π] : VarietyFacts π where
-  dim := (Comparison.variety π).dim
-  finite := (Comparison.variety π).finite
-  positivity := (Comparison.variety π).positivity
-  log _ := logFacts π
-
 end OAI.NumberTheory.Vojta.FixedRank

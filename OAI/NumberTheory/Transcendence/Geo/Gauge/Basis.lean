@@ -64,9 +64,6 @@ def toGL : GL i R where
   val_inv := by rw [← toMatrix_comp]; simp [toMatrix_id]
   inv_val := by rw [← toMatrix_comp]; simp [toMatrix_id]
 
-@[simp] lemma toGL_symm : toGL c b e.symm = (toGL b c e)⁻¹ :=
-  Units.ext rfl
-
 end LinearEquiv
 
 

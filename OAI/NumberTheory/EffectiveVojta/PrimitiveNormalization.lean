@@ -47,15 +47,6 @@ lemma exists_rep_eq_one (e : ProjectiveEmbedding π) [IsLocalRing R] (x : X.pt R
   obtain ⟨i, hi⟩ := PSpace.exists_inChart (e.j.pt x)
   exact ⟨_, rep_comp hi.rep, e.index.symm i, by simpa using hi.normVec_self⟩
 
-lemma exists_rep (e : ProjectiveEmbedding π) [IsLocalRing R] (x : X.pt R) :
-    ∃ u, e.Rep x u := by
-  obtain ⟨u, hu, _⟩ := e.exists_rep_eq_one x
-  exact ⟨u, hu⟩
-
-lemma Rep.exists_isUnit [IsLocalRing R] (h : e.Rep x u) : ∃ i, IsUnit (u i) := by
-  obtain ⟨i, hi⟩ := (PSpace.Rep.unimod h).exists_isUnit
-  exact ⟨_, hi⟩
-
 end ProjectiveEmbedding
 
 end OAI.NumberTheory.EffectiveVojta
@@ -101,13 +92,6 @@ private lemma normalize (v : Valuation F Γ) {u : ι → F} (s : Finset ι)
   · rw [h, map_zero]
     exact hpos.le
   · exact hi k (hs h)
-
-theorem exists_primitive_rep (v : Valuation F Γ) (e : ProjectiveEmbedding π)
-    (x : X.pt F) : ∃ u, e.Rep x u ∧ Primitive v u := by
-  obtain ⟨u, hu⟩ := e.exists_rep x
-  obtain ⟨j, hj⟩ := hu.exists_isUnit
-  obtain ⟨i, hi, hi'⟩ := normalize v (u := u) Finset.univ (by simp) ⟨j, hj.ne_zero⟩
-  exact ⟨_, hu.unit_smul (Units.mk0 _ (inv_ne_zero hi)), hi'⟩
 
 /-- Can normalize coefficient vectors even with scalars from the ground field. -/
 theorem exists_primitiveScale (v : Valuation F Γ) (r : K →+* F)

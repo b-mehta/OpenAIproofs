@@ -150,14 +150,6 @@ end Disjoint
 /-- Blocking distinct summands gives readable pieces; padding a summand
 doesn't change its token. -/
 structure ReadingRules (K S : Type) [Field K] [Finite S] : Prop where
-  embed {J : Type} (A : J → S → Type) (j : J) (t : (∀ s, A j s) → K) :
-    (∀ x, block A j t (embedBlock A j x) = t x) ∧
-    (∀ y ∉ Set.range (embedBlock A j), block A j t y = 0)
-  pad {J : Type} [Finite J] (A : J → S → Type) [∀ j s, Finite (A j s)]
-    (j : J) (t : (∀ s, A j s) → K) :
-    tensorClass (Raw.of (cart _) (block A j t)).obj = tensorClass (Raw.of (cart _) t).obj
-  reads {J : Type} (A : J → S → Type) (t : ∀ j, (∀ s, A j s) → K) (s : S) :
-    Reads (cart _) (fun j => block A j (t j)) s
   exists_rep {J : Type} [Finite J] (x : J → TensorClass K S) :
     ∃ (X : Type) (_ : Finite X) (L : Layout S X) (t : J → X → K),
       (∀ s, Reads L t s) ∧ ∀ j, tensorClass (Raw.of L (t j)).obj = x j
@@ -170,11 +162,6 @@ structure TensorClassOps (K S : Type) [Field K] [Finite S] [CommSemiring (Tensor
   direct {J X : Type} [Fintype J] [Finite X]
     (L : Layout S X) (t : J → X → K) (_ : ∀ s, Reads L t s) :
     tensorClass (Raw.of L (∑ j, t j)).obj = ∑ j, tensorClass (Raw.of L (t j)).obj
-  diag (A : Type) [Fintype A] :
-    tensorClass (Raw.label K id A).obj = (Fintype.card A : TensorClass K S)
-
-  copies (x : Obj K S) (n : ℕ) :
-    tensorClass ((Raw.label K id (Fin n)).obj * x) = n • tensorClass x
 
 open scoped NNReal
 
@@ -334,9 +321,6 @@ lemma reads_block (t : ∀ j, (∀ s, A j s) → K) (s : S) :
 end Disjoint
 
 lemma readingRules (K S : Type) [Field K] [Finite S] : ReadingRules K S where
-  embed _ _ _ := ⟨block_embed _ _ _,block_zero _ _ _⟩
-  pad A _ j t := tensorClass_block A j t
-  reads := reads_block
   exists_rep x := by
     choose z hz using fun j => tensorClass_onto (x j)
     choose A hfin u hu using fun j => obj_cart (z j)

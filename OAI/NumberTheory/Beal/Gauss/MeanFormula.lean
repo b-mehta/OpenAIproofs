@@ -409,25 +409,6 @@ private theorem cold (pf : H.ProductFormula) (he : Extending a) (i : K →+* A) 
   exact le_antisymm ((b v).upper _ _ hi)
     (sub_nonpos.mp (Set.mem_iInter.mp hs ⟨X,L,T,hn,hi,M,h⟩))
 
-omit [IsAlgClosed A] in
-private theorem Exact.av {p : PriceAt B} (eq : Exact H a p) (x : A) :
-    p.av (a.emb x) = trivAV A x := by
-  have one (x : A) (hn : x ≠ 0) (hi : IsIntegral ℤ x) : p.av (a.emb x) = 1 := by
-    let L : Layout Plane Unit := .atom 0 _
-    have he : logBot (p.av (a.emb x)) = logBot (trivAV A x) := by
-      rw [← p.price.val_const L, ← H.val_const L, p.price.val_eq_real _
-          (fun e => ((map_ne_zero a.emb).mpr hn) (congrFun e ())),
-          H.val_eq_real _ (fun e => hn (congrFun e ()))]
-      exact congrArg _ (eq L (fun _ => hi))
-    simpa [expBot_logBot (p.av.nonneg _), trivAV_eq_one hn] using congrArg expBot he
-  rcases eq_or_ne x 0 with rfl | hn
-  · simp
-  obtain ⟨d,hd,hi⟩ := denominator x
-  have nd : (d : A) ≠ 0 := by exact_mod_cast hd
-  have e := one _ (mul_ne_zero nd hn) hi
-  rw [map_mul,map_mul,one d nd (isIntegral_intCast _),one_mul] at e
-  exact e.trans (trivAV_eq_one hn).symm
-
 public theorem core_of_prices [CharZero B] (pf : H.ProductFormula) (he : Extending a) (i : K →+* A) :
     ∃ S : System i, Core S := by
   obtain ⟨p,hp,eq⟩ := cold pf he i
@@ -439,9 +420,7 @@ public theorem core_of_prices [CharZero B] (pf : H.ProductFormula) (he : Extendi
     Ω := fun v t => (b t v).Ω
     lab := fun {v t} => (b t v).lab
     mean := fun v t => M t v
-    cold_emb := eq.av
     av_base := fun ht => (hm _ ht).1 _
-    generic_cold := hp.generic
     generic_lab := fun {v t} s => ((b t v).good s).generic
   }
   refine ⟨S,hp,fun {v t} => (b t v).good, ?_, ?_, ?_, ?_⟩

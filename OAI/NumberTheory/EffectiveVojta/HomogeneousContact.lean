@@ -40,25 +40,6 @@ theorem reduction_of_hit (h : c.hit x w)
   rw [map_mul, ha.val_eq hb, primitive_eval_val_eq hr hr' hu hu' hd, ← map_mul]
   exact hlt
 
-/-- The choice-independent reading of homogeneous contact, including
-existence of all the normalizations. -/
-theorem foundations (c : HomogContact π D) (x : X.pt F) (w : FinPlace F)
-    (hw : w.comap (π.pt x).toRingHom ∉ c.S) :
-    let r := (π.pt x).toRingHom
-    let v := w.valuation F
-    (∃ u, c.embedding.Rep x u ∧ Primitive v u) ∧
-    (∀ p ∈ c.equations, p ≠ 0 → ∃ a, PrimitiveScale v r p a) ∧
-    (∀ u, c.embedding.Rep x u → Primitive v u →
-      ∀ a : MvPolynomial (Fin c.embedding.n) K → F,
-      (∀ p ∈ c.equations, p ≠ 0 → PrimitiveScale v r p (a p)) →
-      (c.hit x w ↔ ∀ p ∈ c.equations, p ≠ 0 → v (a p * p.eval₂ r u) < 1)) := by
-  intro r v
-  refine ⟨exists_primitive_rep v _ _, fun p _ hp => ?_, fun u hr hu a ha => ?_⟩
-  · obtain ⟨a, ha⟩ := exists_primitiveScale v r hp
-    exact ⟨_, ha⟩
-  · exact ⟨fun h p hp hn => reduction_of_hit h hr hu hp hn (ha p hp hn),
-      fun h => ⟨hw, u, hr, hu, fun p hp hn => ⟨a p, ha p hp hn, h p hp hn⟩⟩⟩
-
 private lemma eventually_val_one {a : F} (ha : a ≠ 0) :
     ∀ᶠ w : FinPlace F in cofinite, w.valuation F a = 1 := by
   filter_upwards [Place.eventually_iff_fin.mp (Place.eventually_one ha)] with w hw

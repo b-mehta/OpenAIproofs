@@ -35,23 +35,10 @@ variable (K s)
 theorem adjoinSet_eq : K.adjoinSet s = K ⊔ adjoin F s := by
   rw [adjoinSet, restrictScalars_adjoin, adjoin_union, adjoin_self]
 
-theorem le_adjoinSet : K ≤ K.adjoinSet s := by rw [adjoinSet_eq]; exact le_sup_left
-
-theorem subset_adjoinSet : s ⊆ K.adjoinSet s := subset_adjoin K s
-
-@[simp] theorem adjoinSet_bot : (⊥ : IntermediateField F E).adjoinSet s = adjoin F s := by
-  simp [adjoinSet_eq]
-
 @[simp] theorem adjoinSet_coe (L : IntermediateField F E) :
     K.adjoinSet (L : Set E) = K ⊔ L := by simp [adjoinSet_eq]
 
 end
-
-theorem adjoinSet_le_iff : K.adjoinSet s ≤ L ↔ K ≤ L ∧ s ⊆ L := by
-  rw [adjoinSet_eq, sup_le_iff, adjoin_le_iff]
-
-theorem adjoinSet_mono (h : K ≤ L) (hst : s ⊆ t) : K.adjoinSet s ≤ L.adjoinSet t :=
-  adjoinSet_le_iff.mpr ⟨h.trans (le_adjoinSet ..), hst.trans (subset_adjoinSet ..)⟩
 
 /-! ## Change of base -/
 
@@ -162,59 +149,6 @@ theorem acl_bot : (⊥ : IntermediateField F E).acl = algebraicClosure F E := by
 
 /-! ## Finitary character -/
 
-section
-variable {ι : Type*} [Nonempty ι] {A : ι → IntermediateField F E} (hA : Directed (· ≤ ·) A)
-include hA
-
-theorem mem_directed_iSup : x ∈ iSup A ↔ ∃ i, x ∈ A i := by
-  rw [← SetLike.mem_coe, coe_iSup_of_directed hA, mem_iUnion]
-  rfl
-
-theorem exists_of_finite_mem {J : Type*} [Finite J] (a : J → E) (h : ∀ j, a j ∈ iSup A) :
-    ∃ i, ∀ j, a j ∈ A i := by
-  choose f hf using fun j => (mem_directed_iSup hA).mp (h j)
-  obtain ⟨i, hi⟩ := hA.finite_le f
-  exact ⟨i, fun j => hi j (hf j)⟩
-
-theorem ai_iSup {J : Type*} {a : J → E} :
-    AlgebraicIndependent ↥(iSup A) a ↔ ∀ i, AlgebraicIndependent (A i) a := by
-  refine ⟨fun h i => h.mono_base (le_iSup ..), fun h => algebraicIndependent_iff.mpr ?_⟩
-  intro p hp
-  obtain ⟨i, hi⟩ := exists_of_finite_mem hA (fun x : p.coeffs => x.1.1) (fun x => x.1.2)
-  let f := (inclusion (le_iSup A i)).toRingHom
-  have hm : p ∈ range (MvPolynomial.map f) :=
-    MvPolynomial.mem_range_map_iff_coeffs_subset.mpr fun x hx => ⟨⟨x, hi ⟨x, hx⟩⟩, rfl⟩
-  obtain ⟨q, rfl⟩ := hm
-  rw [(h i).eq_zero_of_aeval_eq_zero q
-    ((MvPolynomial.eval₂_map f a (algebraMap _ E) q).symm.trans hp), map_zero]
-
-theorem mem_acl_iSup : x ∈ (iSup A).acl ↔ ∃ i, x ∈ (A i).acl := by
-  rw [← not_iff_not, not_exists]
-  simp only [mem_acl, ← Transcendental.eq_def, ← algebraicIndependent_iff_transcendental,
-    ai_iSup hA]
-
-end
-
-section
-
-variable {ι : Type*} {a : ι → E}
-
-theorem adjoinSet_finite (K : IntermediateField F E) (a : ι → E) :
-    K.adjoinSet (range a) = ⨆ t : Finset ι, K.adjoinSet (a '' t) := by
-  let f := fun t : Finset ι => K.adjoinSet (a '' t)
-  refine le_antisymm (adjoinSet_le_iff.mpr
-    ⟨(le_adjoinSet ..).trans (le_iSup f ∅), ?_⟩)
-    (iSup_le fun t => adjoinSet_mono le_rfl (image_subset_range ..))
-  rintro _ ⟨i, rfl⟩
-  exact le_iSup f {i} (subset_adjoinSet _ _ ⟨i, Finset.mem_singleton_self _, rfl⟩)
-
-theorem mem_acl_adjoinSet_range : x ∈ (K.adjoinSet (range a)).acl ↔
-    ∃ t : Finset ι, x ∈ (K.adjoinSet (a '' t)).acl := by
-  rw [adjoinSet_finite]
-  exact mem_acl_iSup (Monotone.directed_le fun _ _ h =>
-    adjoinSet_mono le_rfl (image_mono h))
-
-end
 /-! ## Relative transcendence degree -/
 
 open AlgebraicIndependent
@@ -281,10 +215,6 @@ theorem relDegree_mono (h : L ≤ M) : K.relDegree L ≤ K.relDegree M :=
     K.relDegree L.acl = K.relDegree L :=
   le_antisymm (relDegree_le (acl_mono le_sup_right)) (relDegree_mono L.le_acl)
 
-theorem relDegree_adjoinSet (K : IntermediateField F E) (s : Set E) :
-    K.relDegree (K.adjoinSet s) = Algebra.trdeg K (adjoin K s) := by
-  rw [relDegree_eq_cRk, trdeg_eq_cRk]; rfl
-
 theorem bot_relDegree (L : IntermediateField F E) :
     relDegree ⊥ L = Algebra.trdeg F L := by
   rw [relDegree_eq_cRk, trdeg_eq_cRk]
@@ -303,11 +233,6 @@ theorem exists_ai_of_le_cRk (h : #I ≤ (matroid F E).cRk s) :
   obtain ⟨f⟩ := h
   exact ⟨_, (matroid_indep.mp ht.indep).comp f f.injective, fun i => ht.subset (f i).2⟩
 
-theorem trdeg_adjoin_le (F : Type*) [Field F] [Algebra F E] (a : I → E) :
-    Algebra.trdeg F (adjoin F (range a)) ≤ #I := by
-  rw [trdeg_adjoin_eq_cRk]
-  exact ((matroid F E).cRk_le_cardinalMk _).trans mk_range_le
-
 theorem ai_of_le_trdeg [Finite I] (h : #I ≤ Algebra.trdeg F (adjoin F (range a))) :
     AlgebraicIndependent F a := by
   rw [trdeg_adjoin_eq_cRk] at h
@@ -324,23 +249,10 @@ theorem le_relDegree_iff :
   rw [relDegree_eq_cRk]
   exact ⟨exists_ai_of_le_cRk, fun ⟨_, h, hm⟩ => mk_le_cRk h hm⟩
 
-theorem relDegree_adjoinSet_le (K : IntermediateField F E) (a : I → E) :
-    K.relDegree (K.adjoinSet (range a)) ≤ #I := by
-  rw [relDegree_adjoinSet]
-  exact trdeg_adjoin_le ..
-
 theorem mk_le_relDegree (ha : AlgebraicIndependent K a)
     (hr : ∀ i, a i ∈ (K ⊔ L).acl) : #I ≤ K.relDegree L := by
   rw [← relDegree_sup, ← relDegree_acl]
   exact le_relDegree_iff.mpr ⟨a, ha, hr⟩
-
-theorem relDegree_le_mk (h : L ≤ (K.adjoinSet (range a)).acl) : K.relDegree L ≤ #I :=
-  (relDegree_mono h).trans (by rw [relDegree_acl]; exact relDegree_adjoinSet_le ..)
-
-theorem relDegree_of_basis (ha : AlgebraicIndependent K a)
-    (hr : ∀ i, a i ∈ (K ⊔ L).acl)
-    (hs : L ≤ (K.adjoinSet (range a)).acl) : K.relDegree L = #I :=
-  le_antisymm (relDegree_le_mk hs) (mk_le_relDegree ha hr)
 
 theorem exists_basis_subset (F : Type*) [Field F] [Algebra F E] (s : Set E) :
     ∃ t ⊆ s, AlgebraicIndependent F ((↑) : t → E) ∧ s ⊆ (adjoin F t).acl := by

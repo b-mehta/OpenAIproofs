@@ -58,18 +58,10 @@ instance : CharZero (closureAt p) := by cases p <;> infer_instance
 instance : CharZero (completedAt p) := by cases p <;> infer_instance
 
 instance : IsAlgClosed (closureAt p) := by cases p <;> infer_instance
-instance : IsAlgClosed (completedAt p) := by cases p <;> infer_instance
-
 instance : NormedAlgebra (closureAt p) (completedAt p) := by cases p <;> infer_instance
 
 lemma closureAt.isUltrametricDist {p : Option Nat.Primes} (h : p ≠ none) :
     IsUltrametricDist (closureAt p) := by
-  cases p with
-  | none => exact (h rfl).elim
-  | some _ => infer_instance
-
-lemma completedAt.isUltrametricDist {p : Option Nat.Primes} (h : p ≠ none) :
-    IsUltrametricDist (completedAt p) := by
   cases p with
   | none => exact (h rfl).elim
   | some _ => infer_instance
@@ -85,17 +77,9 @@ namespace Emb
 
 variable {K L : Type*} [Field K] [Field L] (v : Emb K)
 
-def cHom : K →+* completedAt v.base :=
-  (algebraMap _ _).comp v.hom
-
-lemma cHom_apply (x : K) : v.cHom x = algebraMap _ _ (v.hom x) := rfl
-
 def abv : AbsoluteValue K ℝ := NumberField.place v.hom
 
 @[simp] lemma norm_hom (x : K) : ‖v.hom x‖ = v.abv x := rfl
-
-@[simp] lemma norm_cHom (x : K) : ‖v.cHom x‖ = v.abv x := by
-  rw [cHom_apply, norm_algebraMap', norm_hom]
 
 lemma isNonarchimedean (h : v.base ≠ none) : IsNonarchimedean v.abv := by
   have := closureAt.isUltrametricDist h
@@ -107,17 +91,6 @@ lemma isNonarchimedean (h : v.base ≠ none) : IsNonarchimedean v.abv := by
 def arch (c : ℝ) : ℝ := if v.base = none then c else 0
 
 lemma arch_nonneg {c : ℝ} (h : 0 ≤ c) : 0 ≤ v.arch c := by
-  unfold arch
-  split
-  · exact h
-  · exact le_rfl
-
-lemma arch_add (a b : ℝ) : v.arch (a + b) = v.arch a + v.arch b := by
-  unfold arch
-  split <;> simp
-
-lemma arch_mono : Monotone v.arch := by
-  intro a b h
   unfold arch
   split
   · exact h

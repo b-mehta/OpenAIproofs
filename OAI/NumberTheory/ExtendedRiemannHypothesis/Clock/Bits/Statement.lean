@@ -65,7 +65,6 @@ structure Bits {K : Type} [Field K] [NumberField K] (Q : DigitPrime K) (p : Para
     (low (a, j, b, i)).x e = Q.β p.r * bit a j b e + pad a j b i e
   low_width (k e) : WidthLE ((low k).x e) ((p.B : ℝ) ^ 2 + p.r * Q.c)
   eta_le : p.r * Q.c ≤ (p.B : ℝ) ^ 402
-  low_cell (k) : (low k).cell = U k.1
   low_v (k) : (low k).v = p.V
   cover (l : ℝ) (hl : 1 / (u : ℝ) ≤ l) (hl' : l ≤ u) :
     ∃ i, ∀ s : ℝ, p.a / 4 ≤ s → s ≤ 8 * p.b →

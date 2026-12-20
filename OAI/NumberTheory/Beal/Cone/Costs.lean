@@ -21,23 +21,13 @@ class Costs : Prop where
   ord_eq {L : PriceModel} {X : Type} [Finite X] {b : Body L X} {t : Fam L.K X}
     (h : b.Gen t) : b.ord = L.price.real t.lay t.total
 
-  total_ne_zero {L : PriceModel} {X : Type} [Finite X] [Nonempty X] {b : Body L X}
-    {t : Fam L.K X} (h : b.Gen t) (hb : b.Sep) : t.total ≠ 0
-
   ord_shift {L : PriceModel} {X : Type} [Finite X] (b : Body L X) (a : Plane) :
     (b.shift a).ord = b.ord
-
-  ord_prod {L : PriceModel} {X Y : Type} [Finite X] [Finite Y] [Nonempty X] [Nonempty Y]
-    {b : Body L X} {c : Body L Y} (hb : b.Sep) (hc : c.Sep) :
-    (b.comap Prod.fst + c.comap Prod.snd).ord = b.ord + c.ord
 
   ord_pi {L : PriceModel} {ι : Type} [Fintype ι] {X : ι → Type}
     [∀ i, Finite (X i)] [∀ i, Nonempty (X i)] {b : ∀ i, Body L (X i)}
     (hb : ∀ i, (b i).Sep) :
     (∑ i, (b i).comap (fun x : ∀ i, X i => x i)).ord = ∑ i, (b i).ord
-
-  ord_equiv {L : PriceModel} {X Y : Type} [Finite X] [Finite Y]
-    (b : Body L Y) (e : X ≃ Y) : (b.comap e).ord = b.ord
 
   ord_mono {L : PriceModel} {X : Type} [Finite X] [Nonempty X]
     {b c : Body L X} (hb : b.Sep) (h : b ≤ c) : b.ord ≤ c.ord
@@ -46,11 +36,6 @@ class Costs : Prop where
   tendsto_cost {L : PriceModel} {X : Type} [Finite X] [Nonempty X] {b : Body L X}
     (R : Rows X) (hb : b.Sep) :
     Tendsto (fun r => (b.backed R r).ord - r * R.base) atTop (𝓝 (b.cost R.env))
-
-  /-- The limit is approached from above. -/
-  cost_le_stage {L : PriceModel} {X : Type} [Finite X] [Nonempty X] {b : Body L X}
-    (R : Rows X) (hb : b.Sep) {r : ℝ} (hr : 0 ≤ r) :
-    b.cost R.env ≤ (b.backed R r).ord - r * R.base
 
   cost_shift {L : PriceModel} {X : Type} [Finite X] [Nonempty X] {b : Body L X}
     (A : Env X) (hb : b.Sep) (a : Plane) :
@@ -132,28 +117,6 @@ class Costs : Prop where
     (a : Plane) (u : L.K) (hu : u ≠ 0)
     (h : ∀ f ∈ M.space, u • f ∈ N.space) :
     (M.atSite a).FrameLE (N.atSite a) (-Real.log (L.av u))
-
-  /-- The other direction for wires: extract a diagonal. -/
-  ord_diag_le {L : PriceModel} {X I : Type} [Fintype X] [Nonempty X]
-    [Fintype I] [Nonempty I] [DecidableEq I]
-    (M : Leg L X) (f g : I → X → L.K) (d : I → L.K)
-    (hf : ∀ i, f i ∈ M.space)
-    (hg : ∀ i x, g i x ∈ L.int)
-    (hd : ∀ i, d i ≠ 0)
-    (h : ∀ i j, ∑ x, g i x * f j x = if i = j then d i else 0)
-    {a p : Plane} (hne : a ≠ p) :
-    dist a p * Real.log (∑ i, Real.exp (Real.log (L.av (d i)) / dist a p)) ≤
-      (tap L a id + M.atSite p).ord
-
-  /-- Lower bound allowing approximate shear. -/
-  cost_ge_ord {L : PriceModel} {X : Type} [Finite X] [AddCommGroup X]
-    (b : Body L X) (I : Sector) (p : Plane) (ε : ℝ)
-    (hzero : b + tap L 0 id ≤ b)
-    (hle : b ≤ tap L 0 id + tap L p id)
-    (hshear : (b.comap Prod.fst + b.comap (fun x : X × X => x.1 + x.2)).FrameLE
-      (b.comap Prod.fst + b.comap Prod.snd) ε) :
-    b.ord ≤ b.cost (.atom I X)
-      + (dist 0 p - I.w {0, p}) * Real.log (Nat.card X) + ε
 
   /-- Projection of a power to a subset of assignment words (with backs). -/
   ord_batch_le {L : PriceModel} {X : Type} [Finite X] [Nonempty X] (b : Body L X)

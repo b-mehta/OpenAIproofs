@@ -34,8 +34,6 @@ namespace LowRank
 
 theorem mono (h : LowRank r A) (hrs : r ≤ s) : LowRank s A := le_trans h hrs
 
-theorem nonneg (h : LowRank r A) : 0 ≤ r := le_trans (Nat.cast_nonneg _) h
-
 theorem zero : LowRank 0 (0 : Matrix m n K) := by simp [LowRank]
 
 theorem eq_zero (h : LowRank 0 A) : A = 0 := by
@@ -69,22 +67,12 @@ theorem mul [Fintype p] (A : Matrix m p K) (B : Matrix p n K) :
     LowRank (Fintype.card p) (A * B) :=
   (width A).mul_right B
 
-theorem smul (h : LowRank r A) (c : K) : LowRank r (c • A) := by
-  classical
-  simpa only [Matrix.mul_smul, Matrix.mul_one] using
-    h.mul_right (c • (1 : Matrix n n K))
-
-theorem neg (h : LowRank r A) : LowRank r (-A) := by simpa using h.smul (-1)
-
 theorem transpose [Fintype m] (h : LowRank r A) : LowRank r Aᵀ := by
   simpa only [LowRank, rank_transpose] using h
 
 theorem submatrix [Fintype q] (h : LowRank r A) (f : p → m) (g : q → n) :
     LowRank r (A.submatrix f g) :=
   (Nat.cast_le.mpr (A.rank_submatrix_le f g)).trans h
-
-theorem reindex [Fintype q] (h : LowRank r A) (f : m ≃ p) (g : n ≃ q) :
-    LowRank r (reindex f g A) := h.submatrix _ _
 
 theorem finset_sum {T : Finset ι} {A : ι → Matrix m n K} {r : ι → ℝ}
     (h : ∀ i ∈ T, LowRank (r i) (A i)) :
@@ -96,17 +84,6 @@ theorem finset_sum {T : Finset ι} {A : ι → Matrix m n K} {r : ι → ℝ}
     rw [Finset.sum_insert hi, Finset.sum_insert hi]
     exact (h _ (Finset.mem_insert_self ..)).add
       (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
-
-theorem sum [Fintype ι] {A : ι → Matrix m n K} {r : ι → ℝ}
-    (h : ∀ i, LowRank (r i) (A i)) :
-    LowRank (∑ i, r i) (∑ i, A i) :=
-  finset_sum (fun i _ => h i)
-
-theorem mul_sub_mul [Fintype p] {B B' : Matrix n p K}
-    (h : LowRank r (A-A')) (h' : LowRank s (B-B')) :
-    LowRank (r+s) (A*B - A'*B') := by
-  simpa only [Matrix.sub_mul, Matrix.mul_sub, sub_add_sub_cancel] using
-    (h.mul_right B).add (h'.mul_left A')
 
 /-- Rank bound by number of possibly nonzero columns. -/
 theorem of_cols (P : n → Prop) [DecidablePred P]
@@ -145,18 +122,6 @@ theorem norm_mul_le_exp {x y : K} (hx : ‖x‖ ≤ exp a) (hy : ‖y‖ ≤ exp
   rw [norm_mul, Real.exp_add]
   exact mul_le_mul hx hy (norm_nonneg _) (Real.exp_pos _).le
 
-theorem norm_add_le_exp {x y : K} (hx : ‖x‖ ≤ exp a) (hy : ‖y‖ ≤ exp b) :
-    ‖x+y‖ ≤ exp (max a b + 1) := by
-  rw [Real.exp_add]
-  calc
-    _ ≤ ‖x‖ + ‖y‖ := norm_add_le _ _
-    _ ≤ exp (max a b) + exp (max a b) :=
-      add_le_add (hx.trans (Real.exp_le_exp.mpr (le_max_left ..)))
-        (hy.trans (Real.exp_le_exp.mpr (le_max_right ..)))
-    _ ≤ _ := by
-      simpa only [mul_add, mul_one] using
-        mul_le_mul_of_nonneg_left (Real.add_one_le_exp 1) (Real.exp_pos (max a b)).le
-
 theorem norm_finset_sum_le_exp {T : Finset ι} {f : ι → K}
     (h : ∀ i ∈ T, ‖f i‖ ≤ exp a) :
     ‖∑ i ∈ T, f i‖ ≤ exp (a + log T.card) := by
@@ -173,47 +138,15 @@ theorem norm_sum_le_exp [Fintype ι] {f : ι → K} (h : ∀ i, ‖f i‖ ≤ ex
 
 namespace MatSmall
 
-theorem mono (h : MatSmall a A) (hab : a ≤ b) : MatSmall b A :=
-  fun i j => (h i j).trans (Real.exp_le_exp.mpr hab)
-
-theorem zero : MatSmall a (0 : Matrix m n K) := by
-  intro i j; simpa using (Real.exp_pos a).le
-
-theorem neg (h : MatSmall a A) : MatSmall a (-A) := by
-  intro i j; simpa using h i j
-
-theorem add (h : MatSmall a A) (h' : MatSmall b B) :
-    MatSmall (max a b + 1) (A+B) :=
-  fun i j => norm_add_le_exp (h i j) (h' i j)
-
-theorem sub (h : MatSmall a A) (h' : MatSmall b B) :
-    MatSmall (max a b + 1) (A-B) := by rw [sub_eq_add_neg]; exact h.add h'.neg
-
 theorem mul [Fintype n] {B : Matrix n p K}
     (h : MatSmall a A) (h' : MatSmall b B) :
     MatSmall (a+b + log (Fintype.card n)) (A*B) := by
   intro i j; rw [Matrix.mul_apply]
   exact norm_sum_le_exp (fun k => norm_mul_le_exp (h i k) (h' k j))
 
-theorem transpose (h : MatSmall a A) : MatSmall a Aᵀ := fun i j => h j i
-
 theorem submatrix (h : MatSmall a A) (f : p → m) (g : q → n) :
     MatSmall a (A.submatrix f g) :=
   fun i j => h (f i) (g j)
-
-theorem reindex (h : MatSmall a A) (f : m ≃ p) (g : n ≃ q) :
-    MatSmall a (reindex f g A) := h.submatrix _ _
-
-theorem diagonal [DecidableEq m] {f : m → K} (h : ∀ i, ‖f i‖ ≤ exp a) :
-    MatSmall a (diagonal f) := by
-  intro i j
-  rw [diagonal_apply]
-  split
-  · exact h _
-  · simpa using (Real.exp_pos a).le
-
-theorem one [DecidableEq m] : MatSmall 0 (1 : Matrix m m K) := by
-  intro i j; rw [Matrix.one_apply]; split <;> simp
 
 end MatSmall
 end small
@@ -222,98 +155,14 @@ section near
 
 variable [NormedField K] [Fintype n]
 
-theorem MatSmall.near (h : MatSmall a (A-B)) : Near 0 a A B :=
-  ⟨0, LowRank.zero, by simpa⟩
-
 namespace Near
-
-theorem mono (h : Near r a A B) (hrs : r ≤ s) (hab : a ≤ b) : Near s b A B := by
-  obtain ⟨X, hX, e⟩ := h
-  exact ⟨X, hX.mono hrs, e.mono hab⟩
-
-theorem refl (a : ℝ) (A : Matrix m n K) : Near 0 a A A :=
-  MatSmall.near (by rw [sub_self]; exact MatSmall.zero)
-
-@[symm]
-theorem symm (h : Near r a A B) : Near r a B A := by
-  obtain ⟨X, hX, e⟩ := h
-  exact ⟨-X, hX.neg, by rw [show B-A - -X = -(A-B-X) by abel]; exact e.neg⟩
-
-theorem small (h : Near 0 a A B) : MatSmall a (A-B) := by
-  obtain ⟨X, hX, e⟩ := h
-  simpa [hX.eq_zero] using e
-
-theorem of_corrected {C : Matrix m n K} (e : MatSmall a (A-C)) (h : LowRank r (C-B)) :
-    Near r a A B := ⟨_, h, by simpa⟩
-
-/-- Correct the right matrix by low rank. -/
-theorem corrected (h : Near r a A B) :
-    ∃ C, MatSmall a (A-C) ∧ LowRank r (C-B) := by
-  obtain ⟨X, hX, e⟩ := h
-  exact ⟨B+X, by rwa [← sub_sub], by simpa⟩
-
-theorem trans (h : Near r a A B) (h' : Near s b B B') :
-    Near (r+s) (max a b + 1) A B' := by
-  obtain ⟨X, hX, e⟩ := h
-  obtain ⟨Y, hY, f⟩ := h'
-  refine ⟨_, hX.add hY, ?_⟩
-  rw [show A-B'-(X+Y) = (A-B-X)+(B-B'-Y) by abel]
-  exact e.add f
-
-theorem trans_lowRank (h : Near r a A B) (h' : LowRank s (B-B')) :
-    Near (r+s) a A B' := by
-  obtain ⟨C, e, hC⟩ := h.corrected
-  exact of_corrected e (by simpa using hC.add h')
 
 theorem submatrix [Fintype q] (h : Near r a A A') (f : p → m) (g : q → n) :
     Near r a (A.submatrix f g) (A'.submatrix f g) := by
   obtain ⟨X, hX, e⟩ := h
   exact ⟨_, hX.submatrix f g, e.submatrix f g⟩
 
-theorem reindex [Fintype q] (h : Near r a A A') (f : m ≃ p) (g : n ≃ q) :
-    Near r a (reindex f g A) (reindex f g A') := h.submatrix _ _
-
-theorem mul_right [Fintype p] {B : Matrix n p K} (h : Near r a A A') (hB : MatSmall b B) :
-    Near r (a+b + log (Fintype.card n)) (A*B) (A'*B) := by
-  obtain ⟨X, hX, e⟩ := h
-  exact ⟨_, hX.mul_right B, by simpa only [Matrix.sub_mul] using e.mul hB⟩
-
-theorem mul_left [Fintype m] {B : Matrix p m K} (h : Near r a A A') (hB : MatSmall b B) :
-    Near r (b+a + log (Fintype.card m)) (B*A) (B*A') := by
-  obtain ⟨X, hX, e⟩ := h
-  exact ⟨_, hX.mul_left B, by simpa only [Matrix.mul_sub] using hB.mul e⟩
-
 variable [Fintype p] {B B' : Matrix n p K} {e f : ℝ}
-
-theorem error_arithmetic (a b e f d : ℝ) :
-    max (e+b+d) (max a e + 1 + f + d) + 1 ≤
-      max (e+b) (max (a+f) (e+f)) + d + 2 := by
-  rw [max_add_add_right a e f]
-  rw [← max_add_add_right _ _ 1]
-  exact max_le (by linarith [le_max_left (e+b) (max a e + f)])
-    (by linarith [le_max_right (e+b) (max a e + f)])
-
-/-- Product rule using size bounds on the left matrices only. -/
-theorem mul (h : Near r e A A') (h' : Near s f B B')
-    (hA : MatSmall a A) (hB : MatSmall b B) :
-    Near (r+s) (max (e+b) (max (a+f) (e+f)) + log (Fintype.card n) + 2) (A*B) (A'*B') := by
-  obtain ⟨C, hC, rC⟩ := h.corrected
-  obtain ⟨D, hD, rD⟩ := h'.corrected
-  refine of_corrected ?_ (rC.mul_sub_mul rD)
-  have hCs : MatSmall (max a e + 1) C := by simpa using hA.sub hC
-  have hsum := (hC.mul hB).add (hCs.mul hD)
-  rw [Matrix.sub_mul, Matrix.mul_sub, sub_add_sub_cancel] at hsum
-  exact hsum.mono (error_arithmetic ..)
-
-/-- Product rule for precisions expressed as a common number of nats
-relative to neither matrix itself but chosen upper size bounds. -/
-theorem mul_precision {c : ℝ} (h : Near r (a-c) A A') (h' : Near s (b-c) B B')
-    (hA : MatSmall a A) (hB : MatSmall b B) (hc : 0 ≤ c) :
-    Near (r+s) (a+b + log (Fintype.card n) + 2 - c) (A*B) (A'*B') := by
-  refine (h.mul h' hA hB).mono le_rfl ?_
-  rw [max_eq_left (show a-c+(b-c) ≤ a+(b-c) by linarith),
-      max_eq_left (show a+(b-c) ≤ a-c+b by linarith)]
-  linarith
 
 end Near
 end near

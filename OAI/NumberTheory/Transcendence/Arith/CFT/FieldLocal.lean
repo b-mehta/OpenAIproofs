@@ -12,8 +12,8 @@ public import OAI.NumberTheory.Transcendence.Arith.CFT.Char
 
 For an inclusion of number fields, relate the finite indices in
 the pointed decomposition/inertia groups to relative local field
-degrees and ramification indices. For Galois inclusions identify
-the image of the decomposition group with the stabilizer.
+degrees and ramification indices. For Galois inclusions count
+the image of the inertia group.
 
 Apply to kernel fields to compute the split and unramified places.
 -/
@@ -62,31 +62,8 @@ lemma decompAt_le_GKrel_iff :
 
 variable [(GKrel K L).Normal]
 
-lemma card_map_restrictRel_decompAt :
-    Nat.card ((decompAt K ι).map (restrictRel h)) = (finPlace L ι).place.relDeg (inc h) := by
-  rw [← Subgroup.relIndex_ker, ker_restrictRel, relIndex_GKrel_decompAt h]
-
 lemma card_map_restrictRel_inertiaAt :
     Nat.card ((inertiaAt K ι).map (restrictRel h)) = (finPlace L ι).relE (inc h) := by
   rw [← Subgroup.relIndex_ker, ker_restrictRel, relIndex_GKrel_inertiaAt h]
-
-lemma map_restrictRel_decompAt :
-    letI := incAlg h
-    (decompAt K ι).map (restrictRel h) = MulAction.stabilizer Gal(L/K) (finPlace L ι).place := by
-  let := incAlg h
-  have : IsGalois K L := galoisRel h
-  apply Subgroup.eq_of_le_of_card_ge
-  · rintro _ ⟨σ, hσ, rfl⟩
-    rw [MulAction.mem_stabilizer_iff, Place.smul_eq_iff]
-    apply Place.ext
-    intro x
-    rw [Place.abv_comap]
-    change (finPlace L ι).abv (restrictRel h σ x) = (finPlace L ι).abv x
-    rw [abv_finPlace, abv_finPlace]
-    change ‖ι (inclAlg L (restrictRel h σ x))‖ = _
-    rw [inclAlg_restrictRel]
-    exact (mem_range_resK ..).mp hσ _
-  · rw [Place.card_stabilizer, card_map_restrictRel_decompAt]
-    exact le_rfl
 
 end OAI.NumberTheory.Transcendence.Arith

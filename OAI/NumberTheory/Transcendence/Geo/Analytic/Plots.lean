@@ -357,11 +357,6 @@ lemma regAt_subtype_val {p : X → Prop} {x : Subtype p} :
     RegAt k (fun y => y.1) x :=
   regAt_induced Subtype.val continuous_subtype_val
 
-@[fun_prop]
-lemma RegAt.subtype_mk {p : Y → Prop} (hf : RegAt k f x) (hp : ∀ x, p (f x)) :
-    RegAt k (fun x => (⟨f x, hp x⟩ : Subtype p)) x :=
-  regAt_subtype.mpr hf
-
 end Subtype
 
 /-! ## Products -/
@@ -377,12 +372,6 @@ instance : Plots (X × Y) where
 
 lemma plotAt_prod {n : ℕ} {p : Cn n → X × Y} {t : Cn n} :
     PlotAt k p t ↔ PlotAt k (Prod.fst ∘ p) t ∧ PlotAt k (Prod.snd ∘ p) t := Iff.rfl
-
-lemma regAt_fst {xy : X × Y} : RegAt k Prod.fst xy :=
-  Eventually.of_forall fun _ => ⟨continuous_fst.continuousAt, fun _ _ _ _ _ _ hp => hp.1⟩
-
-lemma regAt_snd {xy : X × Y} : RegAt k Prod.snd xy :=
-  Eventually.of_forall fun _ => ⟨continuous_snd.continuousAt, fun _ _ _ _ _ _ hp => hp.2⟩
 
 @[fun_prop]
 lemma RegAt.prodMk {h : X → Z} (hf : RegAt k f x) (hh : RegAt k h x) :
@@ -416,11 +405,6 @@ lemma regAt_pi [Finite I] :
     RegAt k h x ↔ ∀ i, RegAt k (fun x => h x i) x :=
   ⟨fun hh => hh.apply,
     fun hh => regAt_pi'.mpr (eventually_all.mpr fun i => (hh i).eventually)⟩
-
-@[fun_prop]
-lemma RegAt.pi [Finite I] (hh : ∀ i, RegAt k (fun x => h x i) x) :
-    RegAt k (fun x i => h x i) x :=
-  regAt_pi.mpr hh
 
 lemma plotAt_pi [Finite I] {n : ℕ} {p : Cn n → ∀ i, T i} {t : Cn n} :
     PlotAt k p t ↔ ∀ i, PlotAt k (fun t => p t i) t := by

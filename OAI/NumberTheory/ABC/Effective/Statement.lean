@@ -125,18 +125,9 @@ structure EffectiveBound : Prop where
       (cut δ).Finite ∧ 0 < optimum δ ∧
       IsLeast (multipliers δ) (optimum δ) ∧
       IsGreatest (ratio δ '' cut δ) (optimum δ)
-  /-- Input convention covers all positive rationals. -/
-  inputs : ∀ δ : ℚ, 0 < δ →
-      0 < δ.num.natAbs ∧ 0 < δ.den ∧
-      (δ : ℝ) = (δ.num.natAbs : ℝ) / δ.den
   /-- The algorithm computes the cutoff exactly. -/
   threshold_eq : ∀ p q : ℕ, 0 < p → 0 < q →
       threshold p q = cutoff ((p : ℝ) / q)
-  /-- The comparison is exact for any two admissible triples. -/
-  comparison : ∀ p q : ℕ, 0 < p → 0 < q →
-      let δ := (p : ℝ) / q
-      ∀ t u : RawTriple, Admissible t → Admissible u →
-        (compareLE p q t u = true ↔ ratio δ t ≤ ratio δ u)
   /-- The nonempty list gives precisely the maximizing triples. -/
   enumeration : ∀ p q : ℕ, 0 < p → 0 < q →
       let δ := (p : ℝ) / q

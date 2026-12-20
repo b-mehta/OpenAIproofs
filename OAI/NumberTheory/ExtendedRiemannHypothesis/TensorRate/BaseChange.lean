@@ -2,7 +2,6 @@ module
 
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Basic
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.PriceImage
-public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Normalization
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.PriceLaws
 
 section
@@ -171,96 +170,8 @@ lemma IsRates.base (σ : K →+* F) {p : Obj F S → ℝ} (h : IsRates p) :
   simp_rw [← Obj.map_base]
   exact (h s).base σ
 
-lemma PriceLift.rates {σ : K →+* F} {p : Obj K S → ℝ} {q : Price F S}
-    (h : PriceLift σ p q) : IsRates p := by
-  rw [← funext h]
-  exact (Full.rates q).base σ
-
-lemma PriceLift.pull {σ : K →+* F} {p : Obj K S → ℝ} {q : Price F S}
-    (h : PriceLift σ p q) (f : T → S) :
-    PriceLift σ (fun x => p (Obj.map f x)) (q.pull f) := by
-  intro x; rw [Price.pull_apply,Obj.map_base,h]
-
-lemma Rates.is_pull (p : Rates K S) (f : T → S) :
-    IsRates (fun x => p (Obj.map f x)) := by
-  obtain ⟨_,_,_,_,_,_,g⟩ := p.big
-  exact (g.pull f).rates
-
-lemma finite_rates [Finite S] (p : Obj K S → ℝ) :
-    Scaled p ↔ IsRates p := by
-  obtain ⟨E,_,σ,nf,_⟩ := exists_big K
-  constructor
-  · intro h
-    obtain ⟨_,hq⟩ := h.lift σ nf
-    exact hq.rates
-  · intro h
-    obtain ⟨q,hq⟩ := h.lift σ nf
-    rw [← funext hq]
-    exact (Full.scaled q).base σ
-
 theorem priceCorrespondence : PriceCorrespondence where
   rates := Full.rates
   price h p := price_id (p.2.lift _ h)
-  lift σ h p := p.2.lift σ h
-  base σ p := p.2.base σ
-  pull := Rates.is_pull
-  direct p L t g := Full.direct p L t g
-
-instance : T2Space (Rates K S) := inferInstanceAs (T2Space {p : Obj K S → ℝ // IsRates p})
-
-variable [Finite S]
-
-lemma Point.atWidth_rates (φ : Point K S) {w : ℝ} (hw : 0 ≤ w) :
-    IsRates (φ.atWidth w) := by
-  apply (finite_rates _).mp
-  rcases hw.eq_or_lt with rfl|hw
-  · exact Or.inl (fun _ => zero_mul _)
-  exact Or.inr ⟨φ,w,hw,fun _ => rfl⟩
-
-lemma Rates.collapsed (p : Rates K S) (h : p.width id ≤ 0) (x) : p x = 0 := by
-  obtain ⟨_,_,_,_,_,q,g⟩ := p.big
-  have le : q.width id ≤ 0 := (g.width id).le.trans h
-  rw [← g]
-  exact Full.collapsed q (le_antisymm le (q.width_nonneg id)) _
-
-variable [Nonempty S]
-
-lemma Point.bit_width (φ : Point K S) (w : ℝ) : φ.atWidth w (coin K S) = w := by
-  rw [atWidth,φ.bit]; norm_num
-
-open Topology in
-lemma width_homeo {w : ℝ} (hw : 0 < w) :
-    ∃ e : Point K S ≃ₜ {p : Rates K S // p.width id = w},
-      ∀ φ x, (e φ).val x = φ.atWidth w x := by
-  let f (φ : Point K S) : {p : Rates K S // p.width id = w} :=
-    ⟨⟨φ.atWidth w, φ.atWidth_rates hw.le⟩, φ.bit_width w⟩
-  have inj : f.Injective := fun φ ψ h => Subtype.ext <| funext fun x => by
-    by_cases hx : x = 0
-    · rw [hx, φ.2.zero, ψ.2.zero]
-    · exact Real.logb_injOn_pos one_lt_two (φ.pos hx) (ψ.pos hx)
-        (mul_left_cancel₀ hw.ne' (congrArg (·.1.1 x) h))
-  have surj : f.Surjective := fun p => by
-    rcases (finite_rates _).mpr p.1.2 with g | ⟨φ, a, -, g⟩
-    · exact absurd (p.2.symm.trans (g _)) hw.ne'
-    have : a = w := by simpa [Rates.width, g, coin, φ.diag] using p.2
-    exact ⟨φ, Subtype.ext <| Subtype.ext <| funext fun x => (this ▸ g x).symm⟩
-  have hf : Continuous f := by
-    refine ((continuous_pi fun x => ?_).subtype_mk _).subtype_mk _
-    by_cases hx : x = 0
-    · exact (continuous_const (y := (0 : ℝ))).congr fun φ => by simp [Point.atWidth, hx, φ.2.zero]
-    · exact continuous_const.mul ((Point.continuous_eval x).logb fun φ => (φ.pos hx).ne')
-  exact ⟨(hf.homeoOfEquivCompactToT2 (f := Equiv.ofBijective f ⟨inj, surj⟩)), fun _ _ => rfl⟩
-
-theorem widthScale : WidthScale where
-  of_point φ _ hw := ⟨φ.atWidth_rates hw,φ.bit_width _⟩
-  collapsed := Rates.collapsed
-  homeo _ _ _ _ _ _ hw := width_homeo hw
-  rho {K S} _ _ _ p := by
-    refine ⟨fun h => ?_, Full.isPoint p⟩
-    change p (coin K S) = 1
-    have b : p.ρ (coin K S) = 2 := Point.bit ⟨_,h⟩
-    rw [← Full.log,b]; norm_num
-  ordinary h φ := by simpa only [base_id] using Full.priced_nf (RingHom.id _) h φ
-  notNF K _ := not_nf_real_card _ (algebraMap ℝ K).injective
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate

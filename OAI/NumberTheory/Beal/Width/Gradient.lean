@@ -424,10 +424,6 @@ private theorem tame {B ε C c : ℝ} (hB : 0 ≤ B)
     (n : ℕ) : P.stage.Tame (P.leaf n) c := by
   have hx := P.signal_le hB hlo hs (zero_le_one.trans hR) hR' n
   constructor
-  · intro σ x i
-    rw [exp_add, mul_comm]
-    exact (hx x i σ).trans (mul_le_mul_of_nonneg_right
-      ((le_self_pow₀ hR (by decide)).trans hc) (exp_pos _).le)
   · intro σ x y i
     rw [exp_add, two_mul, exp_add, ← pow_two, mul_comm]
     have hM : ∀ i, Small R (P.S.M i) := fun i j τ =>

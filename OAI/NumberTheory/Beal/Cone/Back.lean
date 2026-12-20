@@ -283,29 +283,6 @@ theorem frame_tap [Finite X] [Finite Y] [Nonempty Y]
   refine send Leg.gen_tap (fun _ => 1) Leg.gen_tap.mem (by simp) ?_
   simp [soft_const,Nat.card_eq_fintype_card]
 
-theorem ord_diag_le [Fintype X] [Nonempty X] [Fintype I] [Nonempty I] [DecidableEq I]
-    (M : Leg L X) (f g : I → X → L.K) (d : I → L.K)
-    (hf : ∀ i, f i ∈ M.space)
-    (hg : ∀ i x, g i x ∈ L.int)
-    (hd : ∀ i, d i ≠ 0)
-    (h : ∀ i j, ∑ x, g i x * f j x = if i = j then d i else 0)
-    (hne : a ≠ p) :
-    dist a p * Real.log (∑ i, Real.exp (Real.log (L.av (d i)) / dist a p)) ≤
-      (tap L a id + M.atSite p).ord := by
-  have hs : (tap L a id).out.Sim L.int (Fam.atom a g) := by
-    rw [← Leg.tap_atSite]
-    exact sim_atSite a (fun i => ⟨hg i, fun _ _ e => congrArg _ e⟩)
-  rw [← WithBot.coe_le_coe, ← val_ord ((tap L a id).out_gen.add (M.atSite p).out_gen)
-    ((sep_tap _).add_right _)]
-  refine le_trans ?_ (val_le_of_sim (hs.tmul (sim_atSite p hf)))
-  have et : ((Fam.atom a g).tmul (Fam.atom p f)).total =
-      fun v => if v.1 = v.2 then d v.1 else 0 :=
-    funext fun v => (Fam.total_apply _ v).trans (h v.1 v.2)
-  rw [et]
-  refine le_trans ?_ (diag a p d).ge
-  simp only [fun i => logBot_of_ne_zero (L.av.ne_zero (hd i))]
-  exact (soft_real (dist_ne_zero.mpr hne) _).ge
-
 end OAI.NumberTheory.Beal.Cone.Proof
 end
 end

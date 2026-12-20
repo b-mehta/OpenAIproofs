@@ -109,12 +109,9 @@ public structure SplitData (x y z : ℤ) (n e : ℕ)
     (s : ℤ) (β : Eisenstein) : Prop where
   e_le : e ≤ 1
   e_sum : e = 1 ↔ 3 ∣ x+y
-  e_z : e = 1 ↔ 3 ∣ z
   sum_eq : x+y = 3^(e*(n-1))*s^n
   norm_eq : x^2 - x*y + y^2 = 3^e * β.norm^n
-  z_eq : z = 3^e * s * β.norm
   s_pos : 0 < s
-  norm_pos : 0 < β.norm
   coprime : IsCoprime β (star β)
   coprime_three : IsCoprime β.norm 3
   coprime_sum : IsCoprime β.norm (x+y)
@@ -139,12 +136,6 @@ private theorem splitRest {w : ℤ} {e : ℕ}
   apply mul_left_cancel₀ hp.ne'
   rw [h',mul_pow,pow_mul, ← mul_assoc, ← pow_succ', Nat.sub_add_cancel (by omega : 1 ≤ n)]
 
-private theorem three_z (hn : n ≠ 0) (he : x^3+y^3 = z^n) :
-    3 ∣ x+y ↔ 3 ∣ z := by
-  have h : (x+y)^3 = z^n + 3*(x*y*(x+y)) := by rw [← he]; ring
-  rw [← Int.prime_three.dvd_pow_iff_dvd hn (a := z),
-    ← Int.prime_three.dvd_pow_iff_dvd (by decide : 3 ≠ 0), h, dvd_add_left (dvd_mul_right ..)]
-
 /-- Eisenstein power factorization for a primitive two-cube solution, up to sign. -/
 public theorem split_pm (hn : ¬3 ∣ n) (hc : IsCoprime x y) (hz : 0 < z)
     (he : x^3+y^3 = z^n) :
@@ -166,7 +157,7 @@ public theorem split_pm (hn : ¬3 ∣ n) (hc : IsCoprime x y) (hz : 0 < z)
     rcases hβ with rfl | ⟨_,rfl⟩ <;> simp
   rw [ht] at hq hp hs h3
   obtain ⟨hw,s,hsp,hze,hse⟩ := splitRest hn0 hz (norm_nonneg _) he1 hp
-  refine ⟨e,s,β,⟨he1,hes,hes.trans (three_z hn0 he),hse,hq,hze,hsp,hw,hcβ,
+  refine ⟨e,s,β,⟨he1,hes,hse,hq,hsp,hcβ,
     h3.of_isCoprime_of_dvd_left (dvd_pow_self _ hn0),
     hs.of_isCoprime_of_dvd_left (dvd_pow_self _ hn0)⟩, ?_⟩
   rcases hβ with rfl | ⟨hno,rfl⟩

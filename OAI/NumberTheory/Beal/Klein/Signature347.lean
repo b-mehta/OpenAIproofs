@@ -22,6 +22,6 @@ theorem finite347 : HeightExclusion := by
   have := geometryTheory
   intro u v z eqn hu hv hz gcd ub vb zb
   exact Elimination.conclude Sieve.boxGoal (Initial.candidateGoal Sieve.siftGoal)
-    Elimination.verified ⟨u, v, z, eqn, hu, hv, hz, gcd, ub, vb, zb⟩
+    Elimination.verified ⟨u, v, z, eqn, hu, hv, hz, gcd, vb, zb⟩
 
 end OAI.NumberTheory.Beal.Klein

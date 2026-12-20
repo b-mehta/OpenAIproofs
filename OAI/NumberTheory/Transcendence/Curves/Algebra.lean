@@ -59,16 +59,6 @@ lemma omegaMapTo_smul (f : A →ₐ[k] B) (a : A) (w : Ω[A⁄k]) :
   rw [algebraMap_smul]
   exact LinearMap.map_smul (KaehlerDifferential.map k K A B) a w
 
-lemma omegaMapTo_toAlgHom [Algebra A B] [IsScalarTower k A B] :
-    omegaMapTo K (IsScalarTower.toAlgHom k A B) =
-      (KaehlerDifferential.map k K A B).restrictScalars k := by
-  refine LinearMap.ext ?_
-  intro w
-  change _ = KaehlerDifferential.map k K A B w
-  induction w using omega_induction with
-  | term a b => rw [omegaMapTo_smul, omegaMapTo_D,
-      LinearMap.map_smul, map_D, IsScalarTower.toAlgHom_apply, algebraMap_smul]; rfl
-  | add w v hw hv => rw [map_add, map_add, hw, hv]
 end
 
 /-- Pullback of regular forms. -/
@@ -84,73 +74,16 @@ lemma omegaMap_smul (f : A →ₐ[k] B) (a : A) (w : Ω[A⁄k]) :
     omegaMap f (a • w) = f a • omegaMap f w :=
   omegaMapTo_smul _ f a w
 
-lemma omegaMap_comp (g : B →ₐ[k] C) (f : A →ₐ[k] B) (w : Ω[A⁄k]) :
-    omegaMap (g.comp f) w = omegaMap g (omegaMap f w) := by
-  induction w using omega_induction <;> simp [*]
-
 end Omega
 
 variable {k A B C : Type*} [Field k]
 variable [CommRing A] [Algebra k A] [CommRing B] [Algebra k B] [CommRing C] [Algebra k C]
-
-lemma classOf_eq_zero (w : Ω[A⁄k]) :
-    classOf k A w = 0 ↔ ∃ a, D k A a = w :=
-  Submodule.Quotient.mk_eq_zero _
-
-@[simp]
-lemma classOf_D (a : A) : classOf k A (D k A a) = 0 :=
-  (classOf_eq_zero _).mpr ⟨a,rfl⟩
-
-variable (k A) in
-lemma classOf_surjective : Function.Surjective (classOf k A) :=
-  Submodule.mkQ_surjective _
-
-namespace HdR
-
-section
-variable (K : Type*) [Field K] [Algebra k K] [Algebra K B] [IsScalarTower k K B]
-
-def mapTo (f : A →ₐ[k] B) : HdR k A →ₗ[k] HdR K B :=
-  Submodule.liftQ _ (((classOf K B).restrictScalars k).comp (omegaMapTo K f)) <| by
-    rintro _ ⟨x,rfl⟩
-    change classOf K B (omegaMapTo K f (D k A x)) = 0
-    rw [omegaMapTo_D, classOf_D]
-
-@[simp]
-lemma mapTo_classOf (f : A →ₐ[k] B) (w : Ω[A⁄k]) :
-    mapTo K f (classOf k A w) = classOf K B (omegaMapTo K f w) := rfl
-
-end
-
-end HdR
 
 section Pushout
 
 variable (k K A B : Type*) [Field k] [Field K] [CommRing A] [CommRing B]
   [Algebra k K] [Algebra k A] [Algebra k B] [Algebra K B] [Algebra A B]
   [IsScalarTower k K B] [IsScalarTower k A B]
-
-namespace HdR
-
-def mapBase : HdR k A →ₗ[k] HdR K B :=
-  mapTo K (IsScalarTower.toAlgHom k A B)
-
-@[simp]
-lemma mapBase_classOf (w : Ω[A⁄k]) :
-    mapBase k K A B (classOf k A w) = classOf K B (KaehlerDifferential.map k K A B w) := by
-  rw [mapBase, mapTo_classOf, omegaMapTo_toAlgHom]; rfl
-
-/-- Cohomology is compatible with field extension. -/
-lemma isBaseChange [h : Algebra.IsPushout k K A B] :
-    IsBaseChange K (mapBase k K A B) := by
-  refine IsBaseChange.of_right_exact K _ _ _ (f := (D k A).toLinearMap)
-    (g := classOf k A) (f' := (D K B).toLinearMap) (g' := classOf K B)
-    ?_ ?_ h.out (KaehlerDifferential.isBaseChange k K A B)
-    classOf_eq_zero (classOf_surjective k A) classOf_eq_zero (classOf_surjective K B)
-  · exact LinearMap.ext fun a => map_D k K A B a
-  · exact LinearMap.ext fun w => mapBase_classOf k K A B w
-
-end HdR
 
 lemma SmoothCurve.of_isPushout [Algebra.IsPushout k K A B] [SmoothCurve k A] :
     SmoothCurve K B := by
@@ -168,13 +101,6 @@ instance (K : Type*) [Field K] [Algebra k K] [SmoothCurve k A] :
     SmoothCurve K (K ⊗[k] A) :=
   SmoothCurve.of_isPushout k K A _
 
-attribute [local instance] Algebra.TensorProduct.rightAlgebra in
-lemma HdR.isBaseChange_tensor (k K A : Type*) [Field k] [Field K] [Algebra k K]
-    [CommRing A] [Algebra k A] :
-    IsBaseChange K (HdR.mapTo K (Algebra.TensorProduct.includeRight :
-      A →ₐ[k] (K ⊗[k] A))) :=
-  HdR.isBaseChange k K A _
-
 variable (k A B) in
 lemma SmoothCurve.of_etale [SmoothCurve k A] [Algebra A B] [IsScalarTower k A B]
     [Algebra.Etale A B] : SmoothCurve k B := by
@@ -184,9 +110,6 @@ lemma SmoothCurve.of_etale [SmoothCurve k A] [Algebra A B] [IsScalarTower k A B]
   rw [Module.rankAtStalk_eq_of_equiv (tensorKaehlerEquivOfFormallyEtale k A B).symm,
     Module.rankAtStalk_baseChange x, SmoothCurve.rankAtStalk]
   rfl
-
-instance [SmoothCurve k A] (a : A) : SmoothCurve k (Localization.Away a) :=
-  SmoothCurve.of_etale k A _
 
 instance (k : Type*) [Field k] : SmoothCurve k (Polynomial k) where
   rankAtStalk := by

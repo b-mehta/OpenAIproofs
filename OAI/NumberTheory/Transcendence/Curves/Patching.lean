@@ -84,18 +84,6 @@ theorem mv_inj {s t : R} (h : IsCoprime s t)
   rw [← one_smul R x, ← one_smul R y, ← e]
   simp only [add_smul, mul_smul, hn, hm]
 
-theorem mv_surj {s t : R} (h : IsCoprime s t)
-    (f : N →ₗ[R] Q) (g : P →ₗ[R] Q)
-    [IsLocalizedModule (powers t) f] [IsLocalizedModule (powers s) g]
-    (x : Q) : ∃ y z, x = f y + g z := by
-  obtain ⟨⟨y, _, m, rfl⟩, hm⟩ := IsLocalizedModule.surj (powers t) f x
-  obtain ⟨⟨z, _, n, rfl⟩, hn⟩ := IsLocalizedModule.surj (powers s) g x
-  change t^m • x = f y at hm
-  change s^n • x = g z at hn
-  obtain ⟨a, b, e⟩ := h.symm.pow (m := m) (n := n)
-  refine ⟨a • y, b • z, ?_⟩
-  rw [map_smul, map_smul, ← hm, ← hn, ← mul_smul, ← mul_smul, ← add_smul, e, one_smul]
-
 private theorem mv_half (s : R)
     (f : M →ₗ[R] N) (g : M →ₗ[R] P) (f' : N →ₗ[R] Q) (g' : P →ₗ[R] Q)
     [IsLocalizedModule (powers s) f] [IsLocalizedModule (powers s) g']
@@ -204,11 +192,6 @@ lemma glue_funcs {p : T.P.B} {q : T.Q.B}
     (fun a => (IsScalarTower.algebraMap_apply A T.P.B T.R a).symm.trans
       (IsScalarTower.algebraMap_apply A T.Q.B T.R a)) h
 
-lemma split_funcs (x : T.R) :
-    ∃ p q, x = algebraMap T.P.B T.R p + algebraMap T.Q.B T.R q :=
-  mv_surj T.coprime ((Algebra.linearMap T.P.B T.R).restrictScalars A)
-    ((Algebra.linearMap T.Q.B T.R).restrictScalars A) x
-
 end Pair
 end Projection
 
@@ -220,67 +203,15 @@ variable (k A B R : Type) [Field k] [CommRing A] [CommRing B] [CommRing R]
 attribute [local instance] SMulCommClass.of_commMonoid
 open KaehlerDifferential
 
-/-- Differential pullback in a tower. -/
-abbrev omegaPull : Ω[A⁄k] →ₗ[A] Ω[B⁄k] := KaehlerDifferential.map k k A B
-
-lemma omegaMap_eq_pull (w) : omegaMap (IsScalarTower.toAlgHom k A B) w = omegaPull k A B w := by
-  rw [omegaMap, omegaMapTo_toAlgHom]
-  rfl
-
-lemma omegaPull_D (a : A) :
-    omegaPull k A B (D k A a) = D k B (algebraMap A B a) :=
-  map_D k k A B a
-
-lemma omegaPull_tower (w) :
-    omegaPull k B R (omegaPull k A B w) = omegaPull k A R w := by
-  rw [← omegaMap_eq_pull, ← omegaMap_eq_pull, ← omegaMap_eq_pull, ← omegaMap_comp]
-  apply congrArg (fun f => omegaMap f w)
-  exact AlgHom.ext fun a => (IsScalarTower.algebraMap_apply A B R a).symm
-
-omit [Algebra k A] [IsScalarTower k A B] [IsScalarTower k A R] in
-private lemma locForm (s : A) [IsLocalization.Away (algebraMap A B s) R] :
-    IsLocalizedModule (Submonoid.powers s) ((omegaPull k B R).restrictScalars A) :=
-  IsLocalizedModule.restrictScalars_powers s _
-
 end Pull
 
 namespace Projection.Pair
 
 variable (T : Projection.Pair k A)
 
-attribute [local instance] locForm
-
 open KaehlerDifferential
 
-lemma ext_forms {a b : Ω[A⁄k]}
-    (h : omegaPull k A T.P.B a = omegaPull k A T.P.B b)
-    (h' : omegaPull k A T.Q.B a = omegaPull k A T.Q.B b) :
-    a = b :=
-  mv_inj T.coprime (omegaPull k A T.P.B) (omegaPull k A T.Q.B) h h'
-
-lemma glue_forms {p : Ω[T.P.B⁄k]} {q : Ω[T.Q.B⁄k]}
-    (h : omegaPull k T.P.B T.R p = omegaPull k T.Q.B T.R q) :
-    ∃ a : Ω[A⁄k], omegaPull k A T.P.B a = p ∧ omegaPull k A T.Q.B a = q :=
-  mv_glue T.coprime (omegaPull k A T.P.B) (omegaPull k A T.Q.B)
-    ((omegaPull k T.P.B T.R).restrictScalars A) ((omegaPull k T.Q.B T.R).restrictScalars A)
-    (fun a => (omegaPull_tower k A T.P.B T.R a).trans
-      (omegaPull_tower k A T.Q.B T.R a).symm) h
-
 variable [SmoothCurve k A] (ι : k →+* ℂ)
-
-lemma connected_iff [CurveTopo] :
-    ConnectedSpace (Sol ι T.R) ↔ ConnectedSpace (Sol ι A) := by
-  refine (CurveTopo.finite (Sol.restrictC A)
-    (Sol.isOpenEmbedding_restrict_away T.R (T.Q.s*T.P.s)) ?_).2.1
-  have hp := T.P.finite_compl ι
-  have hq := T.Q.finite_compl ι
-  rw [Sol.range_restrict_away T.P.s] at hp
-  rw [Sol.range_restrict_away T.Q.s] at hq
-  rw [Sol.coe_restrictC, Sol.range_restrict_away (T.Q.s*T.P.s)]
-  refine (hq.union hp).subset ?_
-  rw [← Set.compl_inter]
-  exact Set.compl_subset_compl.mpr fun x h =>
-    show IsUnit (x (T.Q.s*T.P.s)) from map_mul x _ _ ▸ IsUnit.mul h.1 h.2
 
 /-- A covering pair of projections including a finite set of complex points
 in the overlap. -/

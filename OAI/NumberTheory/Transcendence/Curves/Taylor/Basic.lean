@@ -112,18 +112,6 @@ theorem taylor_eq (f : A →+* M⟦X⟧)
 
 variable {A}
 
-@[simp] theorem taylor_pull {B : Cover L} (f : A →ₐ[L.R] B) (q : B.Pt ι) (x : A) :
-    A.taylor (pull f q) x = B.taylor q (f x) := by
-  apply taylor_eq _ _ ((B.taylor q).toRingHom.comp f.toRingHom) _ _ _ x
-  · intro c
-    rw [RingHom.comp_apply,
-        show f.toRingHom (algebraMap _ _ c) = _ from (f.restrictScalars k).commutes c]
-    exact taylor_algebraMap ..
-  · rw [RingHom.comp_apply,
-        show f.toRingHom A.t = B.t from f.commutes _, z_pull]
-    exact taylor_t ..
-  · simp
-
 end Taylor
 
 section Hasse
@@ -131,8 +119,6 @@ section Hasse
 /-- Universal Taylor series (positive formal translation). -/
 def τ : A.Pt (C.comp (algebraMap k A)) :=
   A.taylor ⟨RingHom.id A, fun _ => rfl⟩
-
-@[simp] theorem τ_t : A.τ A.t = C A.t + X := taylor_t _ _
 
 theorem τ_poly (f : k[X]) :
     A.τ (algebraMap _ _ f) = Polynomial.taylor A.t (f.map (algebraMap _ _)) :=
@@ -178,19 +164,6 @@ theorem hasse_poly (n : ℕ) (f : k[X]) :
     simp [Polynomial.hasseDeriv_coeff]
   rw [← coeff_τ, τ_poly, Polynomial.coeff_coe, Polynomial.taylor_coeff, e,
       Polynomial.eval_map, ← Polynomial.aeval_def, aeval_t]
-
-/-- Naturality with simultaneous change of cover and of base field. -/
-theorem hasse_naturality {k' : Type} [Field k'] {L' : Line k'} (B : Cover L')
-    (σ : k →+* k') (f : A →+* B)
-    (hk : ∀ c, f (algebraMap k A c) = algebraMap k' B (σ c)) (ht : f A.t = B.t)
-    (n : ℕ) (x : A) : B.hasse n (f x) = f (A.hasse n x) := by
-  let p : A.Pt ((algebraMap k' B).comp σ) := ⟨f, hk⟩
-  have : A.taylor p x = B.τ (f x) := by
-    apply taylor_eq _ _ (B.τ.toRingHom.comp f) _ _ _ x
-    · simp [hk]
-    · simp [z, p, ht]
-    · simp [p]
-  rw [← coeff_τ, ← this, coeff_taylor]; rfl
 
 end Hasse
 
@@ -245,24 +218,6 @@ theorem derivation_apply (d : Derivation k A N) (x : A) :
     rw [δ_t, one_smul, sub_self]
   exact sub_eq_zero.mp (derivation_zero A _ ht x)
 
-/-- Identification with Kähler differentials, sending `a` to `a dt`. -/
-def ω : A ≃ₗ[A] Ω[A⁄k] := by
-  refine LinearEquiv.ofLinearMap (LinearMap.toSpanSingleton A _ (D k A A.t))
-    A.δ.liftKaehlerDifferential ?_ ?_
-  · ext x
-    change A.δ.liftKaehlerDifferential (D k A x) • D k A A.t = _
-    rw [Derivation.liftKaehlerDifferential_comp_D]
-    exact (derivation_apply A (D k A) x).symm
-  · apply LinearMap.ext
-    intro x
-    change A.δ.liftKaehlerDifferential (x • D k A A.t) = x
-    rw [map_smul, Derivation.liftKaehlerDifferential_comp_D, δ_t, smul_eq_mul, mul_one]
-
-theorem ω_apply (x : A) : A.ω x = x • D k A A.t := by rfl
-
-@[simp] theorem ω_δ (x : A) : A.ω (A.δ x) = D k A x := by
-  rw [ω_apply]; exact (derivation_apply ..).symm
-
 end Derivation
 
 /-- Chain rule test along a point; no explicit algebra instances on the target needed. -/
@@ -307,44 +262,5 @@ theorem iterate_δ (n : ℕ) (x : A) :
     rw [Function.iterate_succ_apply, ih, hasse_δ, Nat.factorial_succ]
     simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_one]
     ac_rfl
-
-section Jets
-variable (a : k) (l : ℕ)
-
-/-- Window of ordinary jets, truncation length `l`. -/
-@[expose] def jets : A →ₗ[k] (A.Fiber (.id k) a × Fin l → k) where
-  toFun x i := coeff (i.2 : ℕ) (A.taylor i.1.1 x)
-  map_add' _ _ := by ext; simp
-  map_smul' _ _ := by ext; simp [taylor_smul]
-
-theorem jets_apply (x : A) (i) :
-    A.jets a l x i = coeff (i.2 : ℕ) (A.taylor i.1.1 x) := rfl
-
-theorem jets_zero_iff (x : A) :
-    A.jets a l x = 0 ↔
-      ∀ (p : A.Fiber (.id k) a) (n : ℕ), n < l → coeff n (A.taylor p.1 x) = 0 := by
-  constructor
-  · intro h p n hn
-    exact congrFun h (p, ⟨n, hn⟩)
-  · intro h
-    ext i
-    exact h _ _ i.2.2
-
-theorem fiber_taylor_poly (p : A.Fiber (.id k) a) (f : k[X]) :
-    A.taylor p.1 (algebraMap _ _ f) = Polynomial.taylor a f := by
-  rw [taylor_poly, Polynomial.map_id, p.2]
-
-theorem fiber_taylor_sub (p : A.Fiber (.id k) a) :
-    A.taylor p.1 (A.t - algebraMap k A a) = X := by
-  rw [map_sub, taylor_t, taylor_algebraMap, p.2, RingHom.id_apply, add_sub_cancel_left]
-
-theorem jets_shift (x : A) (m : ℕ) (i) :
-    A.jets a l ((A.t - algebraMap k A a)^m * x) i =
-      if m ≤ i.2 then
-        A.jets a l x (i.1, ⟨i.2 - m, lt_of_le_of_lt (Nat.sub_le ..) i.2.2⟩)
-      else 0 := by
-  simp only [jets_apply, map_mul, map_pow, fiber_taylor_sub, coeff_X_pow_mul']
-
-end Jets
 
 end OAI.NumberTheory.Transcendence.Curves.Cover

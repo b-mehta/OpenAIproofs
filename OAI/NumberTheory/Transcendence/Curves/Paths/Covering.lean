@@ -287,14 +287,6 @@ theorem exists_homeo (i : (action hp).Iso (action hq)) :
     rw [show g b = _ from eg (q b) ⟨b,rfl⟩, ef]
     simp
 
-theorem exists_homeo_loops [PathConnectedSpace X]
-    (e : Pfiber p x ≃ Pfiber q x)
-    (he : ∀ (γ : πpath x x) a, hq.monodromy γ (e a) = e (hp.monodromy γ a)) :
-    ∃ f : E ≃ₜ D, (∀ a, q (f a) = p a) ∧ ∀ a : Pfiber p x, f a = (e a).val := by
-  obtain ⟨i,rfl⟩ := PathAction.isoOfLoops (action hp) (action hq) e he
-  obtain ⟨f,hf,ef⟩ := exists_homeo hp hq i
-  exact ⟨f,hf,ef x⟩
-
 end
 
 end Covering
@@ -310,18 +302,6 @@ namespace PathAction
 
 variable {F : X → Type u} {G : Y → Type u}
   {T : PathAction F} {S : PathAction G}
-
-theorem Map.proAct_pull {f : C(X,Y)} {g : ∀ x, F x → G (f x)}
-    (h : T.Map (S.pull f) g) [Finite (F x)] [Finite (G (f x))]
-    (p : ProPath x y) (a : F x) :
-    S.proAct (p.map f) (g x a) = g y (T.proAct p a) := by
-  induction p using ProPath.induction
-  · let : TopologicalSpace (G (f y)) := ⊥
-    have : DiscreteTopology (G (f y)) := ⟨rfl⟩
-    exact isClosed_eq ((S.lc _).continuous.comp (ProPath.continuous_map f))
-      ((T.lc a).comp (g y)).continuous
-  · rw [ProPath.map_of, proAct_of, proAct_of]
-    exact h _ _
 
 variable {H : X → Type u} {R : PathAction H} [Finite (F x)] [Finite (H x)]
 
@@ -387,74 +367,6 @@ theorem proAct_eq_iff [Finite (Pfiber p x)] (γ : ProPath x y)
       erw [Path.Homotopic.Quotient.cast_cast, Path.Homotopic.Quotient.cast_rfl_rfl]
 
 /-! Uniqueness via induced action. -/
-
-section
-variable {F : E → Type u} (T : PathAction F)
-
-/-- Fibers for induced action. -/
-abbrev IndFiber (p : E → X) (F : E → Type u) (x : X) := Σ a : Pfiber p x, F a
-
-def indMap (γ : πpath x y) (b : IndFiber p F x) : IndFiber p F y :=
-  ⟨hp.monodromy γ b.1, T.act (hp.liftPathQuotient γ b.1) b.2⟩
-
-theorem indMap_eq {γ : πpath x y} {a : Pfiber p x} {b : Pfiber p y}
-    (Γ : πpath a.val b.val)
-    (h : Γ.map ⟨p,hp.continuous⟩ = γ.cast a.property b.property)
-    (i : F a) : indMap hp T γ ⟨a,i⟩ = ⟨b,T.act Γ i⟩ := by
-  have := hp.monodromy_eq_of_map_eq Γ h
-  subst b
-  have h' : Γ = hp.liftPathQuotient γ a :=
-    hp.injective_path_homotopic_map _ _ (h.trans (hp.map_liftPathQuotient ..).symm)
-  subst Γ
-  rfl
-
-@[simp] theorem indMap_refl (b : IndFiber p F x) :
-    indMap hp T (.refl x) b = b := by
-  obtain ⟨⟨a,h⟩,i⟩ := b
-  change p a = x at h
-  subst x
-  simpa using indMap_eq hp T (a := ⟨a,rfl⟩) (b := ⟨a,rfl⟩)
-    (γ := .refl _) (.refl a) rfl i
-
-theorem indMap_trans {z : X} (γ : πpath x y) (δ : πpath y z) (b : IndFiber p F x) :
-    indMap hp T (γ.trans δ) b = indMap hp T δ (indMap hp T γ b) := by
-  obtain ⟨a,i⟩ := b
-  rw [indMap_eq hp T
-    ((hp.liftPathQuotient γ a).trans (hp.liftPathQuotient δ (hp.monodromy γ a))) _ i,
-    T.act_trans]
-  · rfl
-  · rw [πpath.map_trans, hp.map_liftPathQuotient, hp.map_liftPathQuotient]
-    erw [← πpath.cast_trans]
-
-/-- Induced path action. -/
-def induced : PathAction (IndFiber p F) where
-  act γ :=
-    { toFun := indMap hp T γ
-      invFun := indMap hp T γ.symm
-      left_inv _ := by simp [← indMap_trans]
-      right_inv _ := by simp [← indMap_trans] }
-  act_trans := indMap_trans hp T
-
-theorem map_induced : T.Map ((induced hp T).pull ⟨p,hp.continuous⟩)
-    (fun a i => ⟨⟨a,rfl⟩,i⟩) :=
-  fun a b γ => indMap_eq hp T (γ := γ.map ⟨p,hp.continuous⟩) (a := ⟨a,rfl⟩) (b := ⟨b,rfl⟩) γ (by simp)
-
-theorem proAct_induced {a b : E} [Finite (Pfiber p (p a))] [∀ a, Finite (F a)]
-    (Γ : ProPath a b) (i : F a) :
-    (induced hp T).proAct (Γ.map ⟨p,hp.continuous⟩) ⟨⟨a,rfl⟩,i⟩ =
-      ⟨⟨b,rfl⟩,T.proAct Γ i⟩ :=
-  (map_induced hp T).proAct_pull _ _
-
-end
-
-theorem proMap_injective (a b : E) [Finite (Pfiber p (p a))] :
-    Injective (ProPath.map ⟨p,hp.continuous⟩ : ProPath a b → _) := by
-  intro γ δ h
-  apply ProPath.ext
-  intro A hA T i
-  have e := proAct_induced hp T γ i
-  rw [h, proAct_induced] at e
-  exact congrArg (fun b : IndFiber p (fun _ => A) (p b) => b.2) e.symm
 
 include hp in
 theorem t2Space [T2Space X] : T2Space E := by
@@ -524,50 +436,5 @@ theorem restrictPreimage (s : Set X) : FinCovering (s.restrictPreimage p) where
     (fun _ h => congrArg Subtype.val h)
 
 end FinCovering
-
-namespace Covering
-
-variable {p : E → X} (hp : IsCoveringMap p)
-
-section
-variable (A : Type*) [TopologicalSpace A] [DiscreteTopology A]
-
-theorem covering_fst : IsCoveringMap (Prod.fst : X × A → X) := by
-  intro x
-  apply IsEvenlyCovered.to_isEvenlyCovered_preimage (I := A)
-  let e : ((Prod.fst : X × A → X) ⁻¹' univ) ≃ₜ ↥(univ : Set X) × A :=
-    { toFun := fun a => (⟨a.val.1,trivial⟩,a.val.2)
-      invFun := fun a => ⟨(a.1,a.2),trivial⟩
-      left_inv _ := rfl
-      right_inv _ := rfl }
-  exact ⟨inferInstance,univ,trivial,isOpen_univ,isOpen_univ,e,fun _ => rfl⟩
-
-theorem monodromy_fst (γ : πpath x y) (a : A) :
-    (covering_fst A).monodromy γ ⟨(x,a),rfl⟩ = ⟨(y,a),rfl⟩ := by
-  simpa using monodromy_lift (covering_fst A) (.id X) (·,a) (by fun_prop) (fun _ => rfl) γ
-
-end
-
-theorem trivial_of_monodromy [PathConnectedSpace X] [LocallyPathConnectedSpace X]
-    (x : X) (h : ∀ (γ : πpath x x) (a : Pfiber p x), hp.monodromy γ a = a) :
-    ∃ e : E ≃ₜ (X × Pfiber p x), ∀ a, (e a).1 = p a := by
-  have := (hp x).discreteTopology_fiber
-  let e : Pfiber p x ≃ Pfiber (Prod.fst : X × Pfiber p x → X) x :=
-    { toFun := fun a => ⟨(x,a),rfl⟩
-      invFun := fun a => a.val.2
-      left_inv _ := rfl
-      right_inv a := Subtype.ext (Prod.ext a.property.symm rfl) }
-  obtain ⟨f,hf,_⟩ := exists_homeo_loops hp (covering_fst _) e (fun γ a => by
-    rw [h]
-    exact monodromy_fst _ γ a)
-  exact ⟨f,hf⟩
-
-include hp in
-theorem trivial_of_simplyConnected [SimplyConnectedSpace X] [LocallyPathConnectedSpace X]
-    (x : X) : ∃ e : E ≃ₜ (X × Pfiber p x), ∀ a, (e a).1 = p a :=
-  trivial_of_monodromy hp x (fun γ a => by
-    rw [Subsingleton.elim γ (.refl x), hp.monodromy_refl]; rfl)
-
-end Covering
 
 end OAI.NumberTheory.Transcendence.Curves

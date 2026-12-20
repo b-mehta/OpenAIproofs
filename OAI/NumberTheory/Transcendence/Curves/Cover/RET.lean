@@ -46,10 +46,6 @@ theorem card_fiber_proj (x : U (L.poles ι)) :
 variable {A ι}
 variable {B : Cover L}
 
-@[simp] theorem proj_pull (f : A →ₐ[L.R] B) (p : B.Pt ι) :
-    A.proj ι (pull f p) = B.proj ι p :=
-  Subtype.ext (z_pull f p)
-
 theorem pull_injective (ι : k →+* ℂ) :
     Function.Injective (fun f : A →ₐ[L.R] B => pull f (ι := ι)) := by
   intro f g e

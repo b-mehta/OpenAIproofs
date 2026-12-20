@@ -102,70 +102,7 @@ structure Tree (T : Set E) : Prop where
 
 variable {l r}
 
-private structure Partial (l r : E → V) (T : Set E) (s : Set V) : Prop where
-  ends : ∀ e ∈ T, l e ∈ s ∧ r e ∈ s
-  joins : Joins l r T s
-  sync : Sync l r T
-  card : T.ncard + 1 = s.ncard
-  ne : s.Nonempty
-
-private lemma Partial.flip {T : Set E} {s : Set V} (h : Partial l r T s) :
-    Partial r l T s where
-  ends e he := (h.ends e he).symm
-  joins P hp := h.joins P fun e he => (hp e he).symm
-  sync := by
-    intro G _ f
-    obtain ⟨g, hg⟩ := h.sync (fun e => (f e).symm)
-    exact ⟨g, fun e he => by rw [← hg e he, Equiv.apply_symm_apply]⟩
-  card := h.card
-  ne := h.ne
-
 variable [Finite V] [Finite E]
-
-private lemma Partial.step {T : Set E} {s : Set V} (h : Partial l r T s)
-    {e} (hl : l e ∈ s) (hr : r e ∉ s) : Partial l r (insert e T) (insert (r e) s) where
-  ends := by
-    rintro d (rfl|hd)
-    · exact ⟨.inr hl, .inl rfl⟩
-    · exact ⟨.inr (h.ends d hd).1, .inr (h.ends d hd).2⟩
-  joins := by
-    intro P hp
-    have j := h.joins P fun d hd => hp d (.inr hd)
-    have k : ∀ x ∈ insert (r e) s, P (l e) ↔ P x := by
-      rintro x (rfl|hx)
-      · exact hp e (.inl rfl)
-      · exact ⟨j _ hl _ hx, j _ hx _ hl⟩
-    exact fun a ha b hb => ((k a ha).symm.trans (k b hb)).mp
-  ne := insert_nonempty ..
-  card := by
-    rw [ncard_insert_of_notMem hr, ncard_insert_of_notMem
-      (show e ∉ T from fun he => hr (h.ends e he).2), h.card]
-  sync := by
-    classical
-    intro G _ f
-    obtain ⟨g, hg⟩ := h.sync f
-    refine ⟨fun v => if v ∈ s then g v else f e (g (l e)), ?_⟩
-    rintro d (rfl|hd) <;> dsimp only
-    · rw [ite_eq_left hl, ite_eq_right hr]
-    · rw [ite_eq_left (h.ends d hd).1, ite_eq_left (h.ends d hd).2, hg d hd]
-
-lemma exists_tree [Nonempty V] (connected : Joins l r univ univ) :
-    ∃ T, Tree l r T ∧ Nat.card T + 1 = Nat.card V := by
-  let S := {s | ∃ T, Partial l r T s}
-  have ne : S.Nonempty := by
-    obtain ⟨v⟩ := (inferInstance : Nonempty V)
-    refine ⟨{v}, ∅, ⟨by simp, by simp [Joins], ?_, by simp, singleton_nonempty v⟩⟩
-    intro G _ f
-    exact ⟨fun _ => Classical.ofNonempty, by simp⟩
-  obtain ⟨s, ⟨T, h⟩, max⟩ := S.toFinite.exists_maximal ne
-  have edge (e) : l e ∈ s ↔ r e ∈ s := by
-    constructor <;> intro hl <;> by_contra hr
-    · exact hr (max ⟨_, h.step hl hr⟩ (subset_insert ..) (.inl rfl))
-    · exact hr (max ⟨_, (h.flip.step hl hr).flip⟩ (subset_insert ..) (.inl rfl))
-  obtain ⟨v, hv⟩ := h.ne
-  obtain rfl : s = univ := eq_univ_of_forall fun b =>
-    connected _ (fun e _ => edge e) v trivial b trivial hv
-  exact ⟨T, ⟨h.joins, h.sync⟩, by simpa using h.card⟩
 
 end Tree
 
@@ -307,19 +244,6 @@ lemma agree {x : X} {Z : Type} {f : A ⊕ B → Z}
 def vertex (x : X) : A ⊕ B := (D.covers_patch x).choose
 lemma vertex_mem (x) : x ∈ D.patch (D.vertex x) := (D.covers_patch x).choose_spec
 
-lemma joins [PreconnectedSpace X] : Joins D.l D.r univ univ := by
-  intro P h i _ j _
-  have a {x k} (mx : x ∈ D.patch k) : P (D.vertex x) = P k :=
-    D.agree (fun e _ => propext (h e trivial)) (D.vertex_mem x) mx
-  have lc : IsLocallyConstant (P ∘ D.vertex) := by
-    rw [IsLocallyConstant.iff_eventually_eq]
-    intro x
-    filter_upwards [(D.open_patch _).mem_nhds (D.vertex_mem x)] with y hy using a hy
-  obtain ⟨x, hx⟩ := (D.patch_sc i).isPathConnected.nonempty
-  obtain ⟨y, hy⟩ := (D.patch_sc j).isPathConnected.nonempty
-  rw [← a hx, ← a hy]
-  exact Eq.mp (lc.apply_eq_of_preconnectedSpace x y)
-
 /-- Flat frames, with transition conventions taking left coords to right. -/
 structure Frames (t : Trace X G) (s : E → G) (f : A ⊕ B → X → G) : Prop where
   flat (i) : t.Flat (D.patch i) (f i)
@@ -455,20 +379,6 @@ lemma tree_basis (tree : Tree D.l D.r T) (lab : ↥(Tᶜ) ≃ α) :
   exact tv p hp
 
 variable (D)
-
-include D in
-/-- Basis rank + #vertices = 1 + #edges. -/
-lemma rank [ConnectedSpace X] [Finite A] [Finite B] [Finite E] :
-    ∃ α : Type, Finite α ∧ Nonempty (PathBasis X α) ∧
-      Nat.card α + (Nat.card A + Nat.card B) = 1 + Nat.card E := by
-  have : Nonempty (A ⊕ B) := ⟨D.vertex Classical.ofNonempty⟩
-  obtain ⟨T, tree, c⟩ := exists_tree D.joins
-  obtain ⟨b, -⟩ := tree_basis tree (Equiv.refl _)
-  refine ⟨_, inferInstance, ⟨b⟩, ?_⟩
-  rw [← Nat.card_sum, ← c]
-  have := Set.ncard_add_ncard_compl T
-  rw [Nat.card_coe_set_eq, Nat.card_coe_set_eq]
-  omega
 
 end Split
 end Bipartite

@@ -186,9 +186,6 @@ def pull (f : A →ₐ[L.R] B) {ι : k →+* M} (p : B.Pt ι) : A.Pt ι :=
 @[simp] theorem z_pull (f : A →ₐ[L.R] B) {ι : k →+* M} (p : B.Pt ι) :
     A.z (pull f p) = B.z p := by simp [z, t]
 
-@[fun_prop] theorem continuous_pull [TopologicalSpace M] (f : A →ₐ[L.R] B) (ι : k →+* M) :
-    Continuous (pull f (ι := ι)) := Sol.continuous_comp _
-
 /-- Identity cover. -/
 def unit (L : Line k) : Cover L where carrier := L.R
 

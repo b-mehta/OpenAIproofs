@@ -33,7 +33,6 @@ structure Prism where
   norm_ev_le_one (i) (x : R) : ‖ev i x‖ ≤ 1
   /-- Submonoid of Teichmüller representatives. -/
   isTeich : R → Prop
-  teich_zero : isTeich 0
   teich_one : isTeich 1
   teich_mul {x y} : isTeich x → isTeich y → isTeich (x * y)
   teich_ne {x} : isTeich x → x ≠ 0 → ∀ i, ev i x ≠ 0
@@ -48,12 +47,10 @@ structure Prism where
   xi_def (s) : xi s = p.val - teich s p.val
   eta : Slot p E → R
   xi_eq_prod (s) : xi s = ∏ σ, eta (s, σ)
-  xi_regular (s) : xi s ∈ nonZeroDivisors _
   ker (i x) : ev i x = 0 ↔ eta i ∣ x
   ev_eta_ne {i j} : i ≠ j → ev i (eta j) ≠ 0
   /-- First-order error. -/
   D : ℂ_[p] → ℂ_[p]
-  D_zero : D 0 = 0
   D_add (x y) : ‖D (x+y) - D x - D y‖ ≤ max ‖x‖ ‖y‖
   D_mul (x y) : ‖D (x*y) - x * D y - y * D x‖ ≤ ‖x‖ * ‖y‖
   /-- First-order comparison, cleared with a bracket killing denominators.

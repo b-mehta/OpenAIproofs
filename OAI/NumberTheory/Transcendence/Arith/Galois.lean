@@ -138,9 +138,6 @@ section Instances
 variable {L M : Type*} [Field L] [CharZero L] [Field M] [CharZero M]
   (S T : IntermediateField ℚ L) [NumberField S] [NumberField T]
 
-instance numberField_bot : NumberField (⊥ : IntermediateField ℚ L) :=
-  NumberField.of_module_finite ℚ _
-
 instance numberField_sup : NumberField ↥(S ⊔ T) :=
   NumberField.of_module_finite ℚ _
 
@@ -191,11 +188,6 @@ theorem mem_GK_iff_incl {g : GQ} :
 theorem apply_inclQbar (g : GK K) (x : K) : (g : GQ) (inclQbar K x) = inclQbar K x :=
   (mem_GK_iff_incl K).mp g.prop x
 
-theorem galRes_mem_GK {g : Gal(ℂ/ℚ)} :
-    galRes g ∈ GK K ↔ ∀ x ∈ K, g x = x := by
-  simp_rw [mem_GK_iff_incl, Subtype.ext_iff, coe_galRes, coe_inclQbar]
-  exact Subtype.forall
-
 variable (L : IntermediateField ℚ ℂ) [NumberField L]
 
 omit [NumberField K] in
@@ -219,21 +211,6 @@ theorem GK_sup : GK (K ⊔ L) = GK K ⊓ GK L := by
   rw [qPart_sup, fixingSubgroup_sup]
 
 end Finite
-
-/-- Every identity neighborhood contains some `GK`, even imposing that its field be
-Galois and contain a given number field. -/
-theorem exists_galois_GK_subset [NumberField K] {s : Set GQ} (hs : s ∈ 𝓝 (1 : GQ)) :
-    ∃ L : IntermediateField ℚ ℂ, NumberField L ∧ IsGalois ℚ L ∧ K ≤ L ∧
-      (GK L : Set GQ) ⊆ s := by
-  obtain ⟨L, hL, hLn, hLs⟩ := (krullTopology_mem_nhds_one_iff_of_normal ℚ qbar _).mp
-    (inter_mem hs ((isOpen_GK K).mem_nhds (GK K).one_mem))
-  have hnf : NumberField L := NumberField.of_module_finite ℚ _
-  have : IsGalois ℚ L := ⟨⟩
-  have hex : (GK (L.map qbar.val) : Set GQ) ⊆ s ∩ (GK K : Set GQ) := by
-    rw [GK_map]
-    exact hLs
-  exact ⟨_, inferInstance, IsGalois.of_algEquiv (L.equivMap qbar.val),
-    (GK_le_iff _ _).mp (hex.trans Set.inter_subset_right), hex.trans Set.inter_subset_left⟩
 
 /-- Every open subgroup is some `GK`. -/
 theorem exists_GK_eq (U : Subgroup GQ) (h : IsOpen (U : Set GQ)) :

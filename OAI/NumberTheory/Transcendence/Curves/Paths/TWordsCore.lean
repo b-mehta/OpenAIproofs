@@ -87,8 +87,6 @@ abbrev Word (α : Type*) (n : ℕ) := BWord α (.fin n)
 
 @[simp] theorem BWord.allows_length (w : BWord α b) : b.Allows w.val.length := w.isLe
 
-@[simp] theorem Word.length_le (w : Word α n) : w.val.length ≤ n := w.isLe
-
 /-- Algebra of (possibly truncated) series of words. -/
 structure Series (R : Type*) (α : Type*) (b : Bound) where
   ofFn ::

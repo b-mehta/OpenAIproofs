@@ -46,7 +46,6 @@ variable [NumberField K]
 width step `log D`, and shaping slack `ε`. -/
 structure Good (c : Cost K) (g : Rate) (D : ℕ) (ε : ℝ) : Prop where
   q_lo : g.n 10000000 ≤ F.q
-  q_hi : F.q ≤ g.n 100000000
   eta_eq : F.angle.η = g.r (-1000000000)
   dvd_pow : ∃ k : ℕ, (D : 𝓞 K) ∣ F.stage.δ ^ k
   width_zero : (F.leaf 0).width ≤ g.r 10
@@ -79,12 +78,6 @@ end Family
 
 /-- API required of cold prices on tests. -/
 structure API [NumberField K] (c : Cost K) : Prop where
-  slice {q : ℕ} {A L : Type} [Fintype A] [Fintype L] [DecidableEq L]
-      (P : Packet K q (A × L)) (s : A → Multiset (Slot K)) (top : ℝ)
-      (B : Matrix A A (𝓞 K)) (h : A → ℝ) :
-    c (P.markers (fun a => s a.1) top + P.taps (B ⊗ₖ 1) (fun a => h a.1)) =
-      ∑ l, c ((P.slice l).markers s top + (P.slice l).taps B h)
-
   slice_reserve {q : ℕ} {A L : Type} [Fintype A] [Fintype L] [DecidableEq L]
       (P : Packet K q (A × L)) (s : A → Multiset (Slot K)) (top : ℝ)
       (B : Matrix A A (𝓞 K)) (h : A → ℝ) (H : ℝ) (m : ℕ) :

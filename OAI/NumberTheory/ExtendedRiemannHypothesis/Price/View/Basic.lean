@@ -27,22 +27,8 @@ theorem rel_finset_sup {J : Type*} (t : Finset J) (V : J → View S X) (s : S) (
   | empty => simp
   | insert j t _ ih => simp [ih]
 
-@[simp]
-theorem join_le_iff [Finite I] {V : I → View S X} {W : View S X} :
-    join V ≤ W ↔ ∀ i, V i ≤ W :=
-  ⟨fun h i _ _ _ k => h k i, fun h _ _ _ k i => h i k⟩
-
 theorem le_join [Finite I] (V : I → View S X) (i : I) : V i ≤ join V :=
   fun _ _ _ h => h i
-
-theorem join_le [Finite I] {V : I → View S X} {W : View S X}
-    (h : ∀ i, V i ≤ W) : join V ≤ W :=
-  join_le_iff.mpr h
-
-@[gcongr]
-theorem join_mono [Finite I] {V W : I → View S X} (h : ∀ i, V i ≤ W i) :
-    join V ≤ join W :=
-  join_le fun i => (h i).trans (le_join _ i)
 
 theorem join_eq_sup {J : Type*} [Fintype J] (V : J → View S X) :
     join V = Finset.univ.sup V := by
@@ -195,20 +181,12 @@ theorem map_prod (V : View S X) (W : View S Y) (p : S → S') :
 section
 variable {J : Type} [Finite J] {D : J → Type}
 
-@[gcongr]
-theorem pi_mono {V W : ∀ j, View S (D j)} (h : ∀ j, V j ≤ W j) :
-    pi V ≤ pi W :=
-  join_mono fun j => comap_mono (h j) _
-
 theorem map_pi (V : ∀ j, View S (D j)) (p : S → S') :
     (pi V).map p = pi fun j => (V j).map p :=
   map_join _ _
 
 end
 
-@[gcongr]
-theorem pow_mono (h : V ≤ W) (n : ℕ) : V.pow n ≤ W.pow n :=
-  pi_mono fun _ => h
 
 theorem map_pow (V : View S X) (n : ℕ) (p : S → S') :
     (V.pow n).map p = (V.map p).pow n :=

@@ -10,7 +10,6 @@ public import Mathlib.CategoryTheory.Preadditive.Basic
 public import Mathlib.RingTheory.Etale.Basic
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import Mathlib.RingTheory.RingHom.Smooth
-public import OAI.NumberTheory.Transcendence.Geo.An.Basic
 public import OAI.NumberTheory.Transcendence.Geo.Point.Local
 public import OAI.NumberTheory.Transcendence.Geo.Point.SFT
 import Mathlib.Analysis.Complex.OpenMapping

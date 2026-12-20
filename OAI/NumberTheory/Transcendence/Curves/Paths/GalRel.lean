@@ -238,24 +238,6 @@ theorem trans {q : ProPath y z} {q' : ProPath y' z'}
   rw [FinEt.tr_trans, FinEt.tr_trans]
   exact h'.tr B (h.tr B e)
 
-theorem map (h : GalRel σ p p')
-    {l R : Type} [Field l] [CommRing R] [Algebra l R] {j j' : l →+* ℂ}
-    (φ : R →+* A)
-    {f : C(Sol ι A, Sol j R)} {f' : C(Sol ι' A, Sol j' R)}
-    (hf : ∀ x a, f x a = x (φ a)) (hf' : ∀ x a, f' x a = x (φ a)) :
-    GalRel σ (p.map f) (p'.map f') := by
-  refine ⟨fun a => by rw [hf,hf']; exact h.source _,
-    fun a => by rw [hf,hf']; exact h.target _, fun D u u' e d => ?_⟩
-  obtain ⟨B,ψ,hψ⟩ := D.baseChange k φ
-  let v : B.Fiber x :=
-    (hψ.sol x.toRingHom).symm (u.ofEq (RingHom.ext (hf x)))
-  have hv (b) : u b = v (ψ b) :=
-    (hψ.sol_symm_apply x.toRingHom (u.ofEq (RingHom.ext (hf x))) b).symm
-  have hv' (b) : u' b = Sol.conj σ h.source v (ψ b) := by rw [← e b, hv]; rfl
-  rw [B.tr_natural D f φ hf ψ hψ.commutes p v u hv d,
-    B.tr_natural D f' φ hf' ψ hψ.commutes p' _ u' hv' d, h.tr_conj]
-  rfl
-
 end GalRel
 
 end ProPath
@@ -408,13 +390,6 @@ theorem algebraic_extend {k : Type*} [Field k] [NumberField k] [Algebra k A]
   fun a => mem_algebraicClosure_iff.mpr
     ((Algebra.IsAlgebraic.isAlgebraic (x a)).algHom ⟨ι, fun r => by simp⟩)
 
-theorem conj_extend_fixed
-    {K : IntermediateField ℚ ℂ} [NumberField K] [Algebra K A]
-    (x : Sol (RingHom.id K) A)
-    (h : galRes σ ∈ GK K) :
-    Conj σ (x.extend (algebraMap K ℂ)) (x.extend (algebraMap K ℂ)) :=
-  conj_extend x (fun a => (galRes_mem_GK K).mp h _ a.property)
-
 end Sol
 namespace Curves
 
@@ -446,54 +421,6 @@ theorem continuous_gal {X : Type*} [TopologicalSpace X]
   GalRel.continuous (fun _ => galRel ..) hp
     (fun B u => (B.algebraic hx u).continuous_conj g hc hx')
     (fun B u => (B.algebraic hy u).continuous_conj g hc hy')
-
-end ProPath
-
-/-- Arbitrary extension; formulas do not depend on this choice. -/
-def liftGQ (g : GQ) : Gal(ℂ/ℚ) := (galRes_surjective g).choose
-
-@[simp] theorem galRes_liftGQ (g : GQ) : galRes (liftGQ g) = g :=
-  (galRes_surjective g).choose_spec
-
-theorem liftGQ_apply (g : GQ) (x : qbar) : liftGQ g (x : ℂ) = (g x : ℂ) := by
-  rw [← coe_galRes, galRes_liftGQ]
-namespace ProPath
-
-section
-variable {K : IntermediateField ℚ ℂ} [NumberField K]
-    {R : Type} [CommRing R] [Algebra K R]
-    [ProGalois] [SmoothCurve K R]
-
-local notation "ι₀" => algebraMap K ℂ
-
-/-- Action for rational endpoints. -/
-def galK (x y : Sol (RingHom.id K) R) (g : GK K) :
-    ProPath (x.extend ι₀) (y.extend ι₀) ≃ₜ ProPath (x.extend ι₀) (y.extend ι₀) :=
-  gal (liftGQ g)
-    (x.conj_extend_fixed (by rw [galRes_liftGQ]; exact g.property))
-    (y.conj_extend_fixed (by rw [galRes_liftGQ]; exact g.property))
-
-variable (x y z : Sol (RingHom.id K) R)
-
-theorem galK_rel (g : GK K) (p : ProPath (x.extend ι₀) (y.extend ι₀))
-    (h : galRes σ = g) :
-    GalRel σ p (galK x y g p) := by
-  unfold galK
-  exact (galRel ..).of_galRes_eq (x.algebraic_extend _) (y.algebraic_extend _)
-    (by rw [galRes_liftGQ,h])
-
-theorem continuous_galK {X : Type*} [TopologicalSpace X] {g : X → GK K}
-    {p : X → ProPath (x.extend ι₀) (y.extend ι₀)}
-    (hc : Continuous g) (hp : Continuous p) :
-    Continuous (fun t => galK x y (g t) (p t)) := by
-  exact continuous_gal (x.algebraic_extend _) (y.algebraic_extend _)
-    (g := fun t => liftGQ (g t))
-    (fun t => x.conj_extend_fixed (by rw [galRes_liftGQ]; exact (g t).property))
-    (fun t => y.conj_extend_fixed (by rw [galRes_liftGQ]; exact (g t).property))
-    (by simpa [Function.comp_def] using continuous_subtype_val.comp hc)
-    hp
-
-end
 
 end ProPath
 

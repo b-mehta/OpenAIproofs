@@ -15,7 +15,7 @@ with those in `OAI.NumberTheory.Transcendence.Artin`. We pass to an algebraic mo
 (`ArtinScalars`) and transport the Galois extension to subfields of ℂ
 (`LFunction.Galois`). We match *all* finite primes and choices of
 arithmetic Frobenius by choosing appropriate absolute Frobenius lifts
-(`finiteLevelAt`) and checking the Euler polynomials. Thus the
+(`exists_restrictRel_frob`) and checking the Euler polynomials. Thus the
 meromorphic continuation and strip-divisor assertion carry over.
 
 The inflation argument follows OpenAI's proof of `eulerWith_comp`
@@ -74,10 +74,10 @@ private theorem exists_abs [ComplexTheory] (A : Artin qbar Gal(L/K)) :
   -- Lift the Frobenius element.
   have hi : (inertiaAt k ι).map f = w.asIdeal.inertia Gal(L/K) := by
     unfold f
-    rw [← Subgroup.map_map, (finiteLevelAt h ι).inertia, hl, e.inertia]
+    rw [← Subgroup.map_map, map_restrictRel_inertiaAt h ι, hl, e.inertia]
   obtain ⟨g', rfl⟩ := e.gal.surjective g
-  rw [← e.frob, ← hl, ← (finiteLevelAt h ι).frobenius] at hg
-  obtain ⟨σ, hσ, rfl⟩ := hg
+  rw [← e.frob, ← hl] at hg
+  obtain ⟨σ, hσ, rfl⟩ := exists_restrictRel_frob h ι _ hg
   -- Poly under inflation.
   obtain ⟨hn, heq⟩ := (ComplexTheory.atField k).poly (A.comp f hf) ι σ hσ
   rw [hk, heq]

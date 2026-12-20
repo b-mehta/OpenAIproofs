@@ -60,22 +60,19 @@ public import Mathlib.RingTheory.RootsOfUnity.Complex
 public import Mathlib.Topology.Algebra.InfiniteSum.Order
 public import Mathlib.Topology.MetricSpace.Bounded
 public import OAI.NumberTheory.Transcendence.Arith.AlgHeight.Degree
-public import OAI.NumberTheory.Transcendence.Arith.Gauge.Absolute
+public import OAI.NumberTheory.Transcendence.Arith.Adelic.Defs
+public import OAI.NumberTheory.Transcendence.Arith.Gauge.Defs
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 public import OAI.NumberTheory.Transcendence.Curves.Cover.Branch
 public import OAI.NumberTheory.Transcendence.Curves.Integrals.Line
 public import OAI.NumberTheory.Transcendence.Curves.Taylor.FiberMap
 public import OAI.NumberTheory.Transcendence.Deep.Gauss.Core
-public import OAI.NumberTheory.Transcendence.Drive.RSys
-public import OAI.NumberTheory.Transcendence.Geo.An.Basic
 public import OAI.NumberTheory.Transcendence.Geo.Point.AChart
 public import OAI.NumberTheory.Transcendence.Geo.Point.SFT
 public import OAI.NumberTheory.Transcendence.Geo.Smooth.RingTangent
 public import OAI.NumberTheory.Transcendence.Geo.Smooth.TangentDefs
 public import OAI.NumberTheory.Transcendence.Groups.Affine.Regular
 public import OAI.NumberTheory.Transcendence.Groups.Affine.Twist
-public import OAI.NumberTheory.Transcendence.MatrixApprox.Coords
-public import OAI.NumberTheory.Transcendence.Shared.AGL.Tile
 public import OAI.NumberTheory.Transcendence.Shared.ModCyc
 public import OAI.NumberTheory.Transcendence.Shared.PolyAction.Coords
 public import OAI.NumberTheory.Transcendence.Tensor.Price
@@ -145,24 +142,30 @@ import Mathlib.Topology.Algebra.MvPolynomial
 import Mathlib.Topology.Covering.Quotient
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Topology.SeparatedMap
-import OAI.NumberTheory.Transcendence.Arc.Defs
+import OAI.NumberTheory.Transcendence.Arith.Galois
+import OAI.NumberTheory.Transcendence.Arith.AlgHeight.Defs
+import OAI.NumberTheory.Transcendence.Curves.Localization.Defs
+import OAI.NumberTheory.Transcendence.Shared.JetMat
+import OAI.NumberTheory.Transcendence.Shared.TaylorSeries
+import OAI.NumberTheory.Transcendence.MatrixApprox.Defs
+import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+import Mathlib.Basic.Complex.Basic
+import Mathlib.Algebra.MvPolynomial.Eval
+import Mathlib.Algebra.Algebra.Rat
+import OAI.NumberTheory.Transcendence.Shared.Matrix.BlockUnitriangular
+import OAI.NumberTheory.Transcendence.Shared.MvPolynomial.Norm
 import OAI.NumberTheory.Transcendence.Arith.Gauge.Det
 import OAI.NumberTheory.Transcendence.Arith.Gauge.NF
 import OAI.NumberTheory.Transcendence.Arith.Place.Value
-import OAI.NumberTheory.Transcendence.Arith.Scale.Basic
 import OAI.NumberTheory.Transcendence.Curves.Cover.Frame
 import OAI.NumberTheory.Transcendence.Curves.RCost.SplitDiagonal
-import OAI.NumberTheory.Transcendence.Curves.RCost.Wjets
+import OAI.NumberTheory.Transcendence.Curves.RCost.TaylorSplit
 import OAI.NumberTheory.Transcendence.Deep.ProjectiveLine.Global
-import OAI.NumberTheory.Transcendence.Geo.An.Eval
-import OAI.NumberTheory.Transcendence.Geo.An.HolFamily
-import OAI.NumberTheory.Transcendence.Geo.An.SolEquiv
-import OAI.NumberTheory.Transcendence.Geo.Limit.Defs
 import OAI.NumberTheory.Transcendence.Geo.Proj.LinePull
 import OAI.NumberTheory.Transcendence.Geo.Scheme.Sheaf
-import OAI.NumberTheory.Transcendence.Groups.RSys.Restrict
+import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
 import OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Upper
-import OAI.NumberTheory.Transcendence.PadicLogarithms.LogData
+import OAI.NumberTheory.Transcendence.Basic
 import OAI.NumberTheory.Transcendence.Shared.Compound
 import OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLogic
 import OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskSpec

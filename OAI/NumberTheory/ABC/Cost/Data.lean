@@ -96,9 +96,7 @@ structure Residue (d : Data K σ) (p : ℕ) [Fact p.Prime] where
   B : Type
   [finV : Fintype V]
   [finB : Fintype B]
-  [decV : DecidableEq V]
   [decB : DecidableEq B]
-  [inhV : Nonempty V]
   [inhB : Nonempty B]
   aspect : log (card V) ≤ σ.S ^ 5 + log (card B)
   π : Matrix B V (ZMod p)
@@ -111,7 +109,7 @@ structure Residue (d : Data K σ) (p : ℕ) [Fact p.Prime] where
       (Transport.red p (d.R i j)))
   decode : Decoder.HasDecode σ.beta (fun i a => (d.probe i a).map red) d.first π Fplus
 
-attribute [instance] Residue.finV Residue.finB Residue.decV Residue.decB Residue.inhV Residue.inhB
+attribute [instance] Residue.finV Residue.finB Residue.decB Residue.inhB
 
 variable (d : Data K σ)
 

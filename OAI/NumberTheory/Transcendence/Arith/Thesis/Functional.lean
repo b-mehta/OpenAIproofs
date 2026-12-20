@@ -122,10 +122,6 @@ lemma localZeta_dilate (v : Place K) (f : v.Completion → ℂ) (a : v.Completio
   rw [Units.val_mul, Units.val_inv_eq_inv_val, mul_inv_cancel_left₀ a.ne_zero,
     map_mul,mul_left_comm]
 
-lemma localZeta_mul (v : Place K) (f : v.Completion → ℂ) (c : ℂ) (s) :
-    ψ.localZeta v (fun x => c * f x) s = c * ψ.localZeta v f s := by
-  simp only [localZeta,mul_assoc,integral_const_mul]
-
 lemma localZeta_sub {v : Place K} {f g : v.Completion → ℂ}
     (hf : v.Test f) (hg : v.Test g) {s : ℂ} (hs : 0 < s.re) :
     ψ.localZeta v (fun x => f x - g x) s = ψ.localZeta v f s - ψ.localZeta v g s := by
@@ -185,19 +181,6 @@ lemma localZeta_basic (h : ψ.Unramified w) {s : ℂ} (hs : 0 < s.re) :
   split
   · next hx => simp [h x ((mem_subgroup_fin ..).mpr hx)]
   rfl
-
-lemma localZeta_basic_ram (h : ¬ ψ.Unramified w) (s : ℂ) :
-    ψ.localZeta (fin w) (fin w).basic s = 0 := by
-  unfold Unramified at h
-  push Not at h
-  obtain ⟨a,ha,hn⟩ := h
-  have e := ψ.localZeta_dilate (fin w) (fin w).basic a⁻¹ s
-  have hx := (mem_subgroup_fin ..).mp ha
-  rw [funext (basic_dilate (a⁻¹).val (by simp [hx])),
-    inv_inv,localTwist_apply,moduleCharacter_def,hx,one_pow,
-    Complex.ofReal_one,Complex.one_cpow,mul_one] at e
-  by_contra h
-  exact hn (Subtype.ext ((mul_eq_right₀ h).mp e.symm))
 
 private lemma one_lt_q : 1 < (w.asIdeal.absNorm : ℝ) := by
   exact_mod_cast HeightOneSpectrum.one_lt_absNorm w
@@ -262,26 +245,6 @@ lemma localZeta_entire_of_vanish (hf : (fin w).Test f) (h0 : f 0 = 0) (s) :
   simp_rw [mul_assoc, ← localTwist_apply]
   have hfc := hf.continuous
   exact Continuous.integrable_of_hasCompactSupport (by fun_prop) hc.mul_right
-
-lemma exists_localZeta_num (hf : (fin w).Test f) :
-    ∃ F : ℂ → ℂ, (∀ s, AnalyticAt ℂ F s) ∧
-      ∀ s : ℂ, 0 < s.re → ψ.localZeta (fin w) f s = F s * (ψ.eulerDen w s)⁻¹ := by
-  let g (x) := f x - f 0 * (fin w).basic x
-  have hg : (fin w).Test g := by
-    unfold g
-    simp_rw [sub_eq_add_neg, ← neg_mul]
-    exact hf.add ((test_basic w).const_mul _)
-  have h0 : g 0 = 0 := by simp [g,basic]
-  refine ⟨fun s => ψ.localZeta (fin w) g s * ψ.eulerDen w s +
-      (if ψ.Unramified w then f 0 else 0), fun s => ?_, fun s hs => ?_⟩
-  · exact ((ψ.localZeta_entire_of_vanish hg h0 s).mul
-      (ψ.analyticAt_eulerDen w s)).add analyticAt_const
-  have e := ψ.localZeta_sub hf ((test_basic w).const_mul (f 0)) hs
-  rw [localZeta_mul] at e
-  rw [add_mul,mul_assoc,mul_inv_cancel₀ (ψ.den_ne w hs.ne'),mul_one,e]
-  split
-  · next h => rw [localZeta_basic _ _ h hs, sub_add_cancel]
-  · next h => simp [localZeta_basic_ram _ _ h]
 
 end CFT.Hecke
 

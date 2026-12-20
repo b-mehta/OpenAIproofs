@@ -15,8 +15,8 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 Here in the form counting primes of degree 1. We need the Dedekind
 zeta function (`Thesis.LTheory`) with simple pole. Use the classical
-3-4-1 trick for nonvanishing on the edge. See `Tauberian` for the last
-step to the natural mean.
+3-4-1 trick for nonvanishing on the edge. Mathlib's Wiener–Ikehara theorem
+(`WienerIkehara.tendsto_sum_div`) gives the last step to the natural mean.
 -/
 
 noncomputable section

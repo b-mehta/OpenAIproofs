@@ -122,10 +122,6 @@ lemma Flat.unique (h : Flat ω H) (h' : Flat ω H')
     refine derivative.ext ?_ (hc _)
     rw [h.deriv_cons _ _ hl, h'.deriv_cons _ _ hl, ih hl.le]
 
-lemma Flat.eq_frame (h : Flat ω H)
-    (h₀ : Series.map constantCoeff H = 1) : H = frame n ω :=
-  h.unique (flat_frame _) (h₀.trans (constantCoeff_frame ..).symm)
-
 lemma Flat.factor (h : Flat ω H) :
     H = frame n ω * Series.map C (Series.map constantCoeff H) := by
   refine h.unique ((flat_frame _).mul_right _) ?_

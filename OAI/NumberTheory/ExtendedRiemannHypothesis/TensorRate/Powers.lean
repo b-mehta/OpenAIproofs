@@ -262,8 +262,6 @@ theorem ops : TensorClassOps K S where
   one := tensorClass_one
   mul := tensorClass_mul
   direct := direct
-  diag X _ := diag K S X
-  copies x n := by rw [tensorClass_mul,diag_fin,nsmul_eq_mul]
 
 end TensorClass
 
@@ -352,13 +350,6 @@ lemma monotone : Monotone φ.value := by
   obtain ⟨y,rfl⟩ := tensorClass_onto y
   rw [value_tensorClass,value_tensorClass,tensorClass_le]
   exact φ.res
-
-lemma diag (X : Type) [Fintype X] :
-    φ (Raw.label K id X).obj = Fintype.card X := by
-  rw [← value_tensorClass,TensorClass.diag,map_natCast]
-
-lemma bit : φ (coin K S) = 2 := by
-  rw [coin, φ.diag]; norm_num
 
 end Point
 

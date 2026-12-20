@@ -4,7 +4,6 @@ import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Copy.Cost
 import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Entropy
 import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.FlatLaw
 import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Triangle
-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.StrictComparison
 
 /-!
 # Unconditional spectral-space inputs
@@ -23,10 +22,7 @@ theorem spectralPrice : SpectralPrice where
   placements := placementRules
   flat := flatLaw_of_jointConvexity jointConvexity triangleWidthLaw
   copy := entropyCopyLaw
-  joint := jointConvexity
   triangle := triangleWidthLaw
   cloning := labelCopyBound
-  widthScale := widthScale
-  spectral := spectralComparison
 
 end OAI.NumberTheory.ExtendedRiemannHypothesis

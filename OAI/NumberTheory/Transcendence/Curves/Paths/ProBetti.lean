@@ -55,9 +55,6 @@ def proBetti (R : Type u) [CommRing R] [TopologicalSpace R] [IsTopologicalRing R
     Continuous (b.proBetti R n : ProPath x y → _) :=
   b.extendable_betti.continuous_extension
 
-@[simp] theorem proBetti_cast (p : ProPath w x) (h : y = w) (k : z = x) :
-    b.proBetti R n (p.cast h k) = b.proBetti R n p := by subst_vars; rfl
-
 @[simp] theorem aug_proBetti (p : ProPath x y) : aug (b.proBetti R n p) = 1 := by
   induction p using ProPath.induction
   · exact isClosed_eq (by fun_prop) continuous_const
@@ -107,13 +104,6 @@ theorem exists_betti_eq [Finite R] (p : ProPath x y) :
     ∃ q : πpath x y, b.betti R n q = b.proBetti R n p :=
   show b.proBetti R n p ∈ Set.range (b.betti R n : πpath x y → _) from
     b.range_proBetti_of_finite.subset (Set.mem_range_self p)
-
-@[simp] theorem push_proBetti (b' : PathBasis Y β) (f : C(X,Y)) (p : ProPath x y) :
-    b.push R n b' f x y (b.proBetti R n p) =
-      b'.proBetti R n (p.map f) := by
-  induction p using ProPath.induction
-  · exact isClosed_eq ((continuous_linear _).comp b.continuous_proBetti) (by fun_prop)
-  · simp
 
 theorem matrix_ext_pro (x y : X) {ι : Type*} {A B : Matrix ι (Word α n) R}
     (h : ∀ p : ProPath x y,
@@ -385,15 +375,5 @@ theorem labelGL_val (a : magnusImage R α n) :
     (labelGL a).val = leftMatrix a.val := rfl
 
 end Series
-
-namespace PathBasis
-
-variable [Finite α] [DecidableEq α] (b : PathBasis X α)
-
-theorem transportGL_same_eq (a : X) (p : πpath x y) :
-    b.transportGL R n b a p = labelGL (b.bettiLabel R n p) :=
-  Units.ext (b.transportGL_same a p)
-
-end PathBasis
 
 end OAI.NumberTheory.Transcendence.Curves

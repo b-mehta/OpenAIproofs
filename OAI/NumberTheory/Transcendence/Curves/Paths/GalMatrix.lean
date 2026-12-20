@@ -165,21 +165,6 @@ theorem map_galMatrix_eq {φ : ZHat →+* R} (hc : Continuous φ)
         (gal_map_surjective σ hx.base x y) := by
   rw [(b.isGalMatrix_proPush n b' σ hx hy).eq, map_proPushGL _ _ _ _ hc]
 
-theorem galMatrix_natural {l D : Type} [Field l] [CommRing D] [Algebra l D]
-    [SmoothCurve l D] {j j' : l →+* ℂ} [Finite β] [DecidableEq β]
-    (d : PathBasis (Sol j D) β) (d' : PathBasis (Sol j' D) β)
-    (φ : D →+* A)
-    {f : C(Sol ι A, Sol j D)} {f' : C(Sol ι' A, Sol j' D)}
-    (hf : ∀ x a, f x a = x (φ a)) (hf' : ∀ x a, f' x a = x (φ a))
-    (hx : Sol.Conj σ x x') (hy : Sol.Conj σ y y') :
-    (d.galMatrix n d' (f x) (f y) (f' x') (f' y') σ).val * toMatrix (b.push ZHat n d f x y)
-      = toMatrix (b'.push ZHat n d' f' x' y') * (b.galMatrix n b' x y x' y' σ).val := by
-  apply b.matrix_ext_pro x y
-  intro p
-  have h := ProPath.galRel σ hx hy p
-  simp only [← mulVec_mulVec, toMatrix_mulVec, push_proBetti,
-    d.galMatrix_proBetti n d' (h.map φ hf hf'), b.galMatrix_proBetti n b' h]
-
 theorem galMatrix_transport {z : Sol ι A} {z' : Sol ι' A}
     (hz : Sol.Conj σ z z') {p : ProPath x y} {p' : ProPath x' y'}
     (h : ProPath.GalRel σ p p') :
@@ -210,88 +195,5 @@ end PathBasis
 end
 
 /-! ## Absolute Galois action for rational endpoints -/
-
-namespace PathBasis
-
-variable {K : IntermediateField ℚ ℂ}
-    {A : Type} [CommRing A] [Algebra K A]
-    {α : Type} [Finite α] [DecidableEq α]
-
-local notation "ι₀" => algebraMap K ℂ
-
-variable (b : PathBasis (Sol (algebraMap K ℂ) A) α) (n : ℕ) (x y : Sol (RingHom.id K) A)
-
-/-- Galois representation in path coordinates at rational endpoints.
-For smooth affine curves over number fields, the guard succeeds and the
-representation acts on actual paths as expected (`gal_proBetti`). -/
-def gal (b : PathBasis (Sol (algebraMap K ℂ) A) α) (n : ℕ) (x y : Sol (RingHom.id K) A) :
-    GK K →* GL (Word α n) ZHat := by
-  classical
-  exact if h : ∃ g : GK K →* GL (Word α n) ZHat,
-    ∀ (τ : GK K) (σ : Gal(ℂ/ℚ)), galRes σ = τ →
-      g τ = b.galMatrix n b (x.extend ι₀) (y.extend ι₀) (x.extend ι₀) (y.extend ι₀) σ then
-    h.choose else 1
-
-variable [ProGalois] [NumberField K] [SmoothCurve K A]
-
-theorem gal_apply (τ : GK K) {σ : Gal(ℂ/ℚ)} (h : galRes σ = τ) :
-    b.gal n x y τ =
-      b.galMatrix n b (x.extend ι₀) (y.extend ι₀) (x.extend ι₀) (y.extend ι₀) σ := by
-  unfold gal
-  split
-  · rename_i hh; exact hh.choose_spec τ σ h
-  · rename_i hh; exfalso; apply hh
-    let M := b.galMatrix n b (x.extend ι₀) (y.extend ι₀) (x.extend ι₀) (y.extend ι₀)
-    have hr (g : GK K) : galRes (liftGQ g) ∈ GK K := by rw [galRes_liftGQ]; exact g.property
-    have e (g : GK K) (σ : Gal(ℂ/ℚ)) (h : galRes σ = g) : M (liftGQ g) = M σ :=
-      b.galMatrix_ext n b (x.algebraic_extend _) (y.algebraic_extend _)
-        (x.conj_extend_fixed (hr g)) (y.conj_extend_fixed (hr g))
-        (by rw [galRes_liftGQ,h])
-    refine ⟨MonoidHom.mk' (fun g => M (liftGQ g)) (fun g f => ?_), e⟩
-    exact (e (g*f) (liftGQ g * liftGQ f) (by simp)).trans
-      (b.galMatrix_mul n b b
-        (x.conj_extend_fixed (hr f)) (y.conj_extend_fixed (hr f))
-        (x.conj_extend_fixed (hr g)) (y.conj_extend_fixed (hr g)))
-
-theorem gal_proBetti (τ : GK K) (p : ProPath (x.extend ι₀) (y.extend ι₀)) :
-    (b.gal n x y τ).val *ᵥ (b.proBetti ZHat n p).coeff =
-      (b.proBetti ZHat n (ProPath.galK x y τ p)).coeff := by
-  rw [b.gal_apply n x y τ (galRes_liftGQ _)]
-  exact b.galMatrix_proBetti n b (ProPath.galK_rel x y τ p (galRes_liftGQ _))
-
-theorem map_gal_proBetti {R : Type} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]
-    [CompactSpace R] [TotallyDisconnectedSpace R] {φ : ZHat →+* R} (hc : Continuous φ)
-    (τ : GK K) (p : ProPath (x.extend ι₀) (y.extend ι₀)) :
-    (GeneralLinearGroup.map φ (b.gal n x y τ)).val *ᵥ (b.proBetti R n p).coeff =
-      (b.proBetti R n (ProPath.galK x y τ p)).coeff := by
-  rw [b.gal_apply n x y τ (galRes_liftGQ _)]
-  exact b.map_galMatrix_proBetti n b hc (ProPath.galK_rel x y τ p (galRes_liftGQ _))
-
-theorem continuous_gal : Continuous (b.gal n x y) := by
-  rw [b.continuous_gl_iff (x.extend ι₀) (y.extend ι₀)]
-  intro p
-  simp_rw [gal_proBetti]
-  exact Series.continuous_coeff.comp (b.continuous_proBetti.comp
-    (ProPath.continuous_galK x y continuous_id' continuous_const))
-
-/-- Naturality, including field extension. -/
-theorem gal_natural {L : IntermediateField ℚ ℂ} [NumberField L]
-    {D : Type} [CommRing D] [Algebra L D] [SmoothCurve L D]
-    {β : Type} [Finite β] [DecidableEq β]
-    (d : PathBasis (Sol (algebraMap L ℂ) D) β) (u v : Sol (RingHom.id L) D)
-    (φ : D →+* A)
-    {f : C(Sol ι₀ A, Sol (algebraMap L ℂ) D)}
-    (hf : ∀ x a, f x a = x (φ a))
-    (hx : f (x.extend ι₀) = u.extend (algebraMap L ℂ))
-    (hy : f (y.extend ι₀) = v.extend (algebraMap L ℂ))
-    (τ : GK K) (τ' : GK L) (hτ : (τ : GQ) = τ') :
-    (d.gal n u v τ').val * toMatrix (b.push ZHat n d f (x.extend ι₀) (y.extend ι₀)) =
-      toMatrix (b.push ZHat n d f (x.extend ι₀) (y.extend ι₀)) * (b.gal n x y τ).val := by
-  rw [b.gal_apply n x y τ (galRes_liftGQ _),
-    d.gal_apply n u v τ' ((galRes_liftGQ τ).trans hτ), ← hx, ← hy]
-  have e : galRes (liftGQ τ) ∈ GK K := by rw [galRes_liftGQ]; exact τ.property
-  exact b.galMatrix_natural n b d d φ hf hf (x.conj_extend_fixed e) (y.conj_extend_fixed e)
-
-end PathBasis
 
 end OAI.NumberTheory.Transcendence.Curves

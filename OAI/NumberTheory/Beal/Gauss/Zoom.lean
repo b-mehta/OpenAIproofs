@@ -55,7 +55,6 @@ public theorem exists_zoom {K A : Type} [Field K] [NumberField K] [Field A]
     Z := fun v κ => R.Z (v,some κ)
     pr := fun {v κ} => R.pr (p := (v,some κ))
     mean := fun v κ => R.mean (v,some κ)
-    calm := ?_
     fatou := fun {v κ} f hb hn {g} hg h =>
       R.fatou (p := (v,some κ)) f hb hn g hg h
   }⟩
@@ -66,9 +65,5 @@ public theorem exists_zoom {K A : Type} [Field K] [NumberField K] [Field A]
     intro s hs
     apply mem_curry_iff.mpr
     exact Eventually.of_forall fun n => ((h _ (Nat.succ_pos n)).comp tt') hs
-  · intro v κ y f hb hn h
-    exact R.calm (p := (v,some κ)) y (fun x => f (b x))
-      (fun x => hb _ (Nat.succ_pos _))
-      (fun x => hn _ (Nat.succ_pos _)) (h.comp tb)
 
 end OAI.NumberTheory.Beal.Gauss

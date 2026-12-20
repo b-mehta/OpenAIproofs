@@ -126,16 +126,6 @@ lemma test_frob {p : ℕ} [Fact p.Prime] {ι : qbar →+* Qpbar p}
     (by rw [ho, ← Char.pow_apply, pow_orderOf_eq_one, Char.one_apply])
   exact ⟨m, inferInstance, φ, hm, hφ⟩
 
-omit [NumberField K] in
-lemma test_arch (g : GQ) (h : archConj g ∈ GK K) :
-    ∃ φ : (ZMod 3)ˣ →* qbar, cycChar K φ ⟨_,h⟩ = χ ⟨_,h⟩ := by
-  simp only [cycChar_apply, modCyc_archConj]
-  apply exists_char_eq
-  have he : orderOf (-1 : (ZMod 3)ˣ) = 2 :=
-    orderOf_eq_prime (by decide) (by decide)
-  rw [he, sq, ← map_mul, show (⟨_,h⟩ : GK K) * ⟨_,h⟩ = 1 from Subtype.ext (archConj_mul_self g),
-    map_one]
-
 private lemma rich_root (p : ℕ) [Fact p.Prime] :
     ∃ φ : (ZMod p)ˣ →* qbar, ∀ z : qbar, z ^ (p-1) = 1 → ∃ u, φ u = z := by
   obtain ⟨a,ha⟩ := IsCyclic.exists_ofOrder_eq_natCard (α := (ZMod p)ˣ)

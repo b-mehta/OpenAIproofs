@@ -56,7 +56,6 @@ def IsRates (p : Obj K S → ℝ) : Prop :=
 /-- A spectral space is a metric space with such rates, d = dist. -/
 def Rates (K S : Type) [Field K] := {p : Obj K S → ℝ // IsRates p}
 
-instance : TopologicalSpace (Rates K S) := by unfold Rates; infer_instance
 instance : CoeFun (Rates K S) (fun _ => Obj K S → ℝ) := ⟨Subtype.val⟩
 
 def Rates.d (p : Rates K S) (a b : S) : ℝ :=

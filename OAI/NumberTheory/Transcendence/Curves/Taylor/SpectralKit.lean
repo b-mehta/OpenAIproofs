@@ -36,8 +36,6 @@ def spectral : A → ℝ := A.spectralAt ι 0 1
 
 theorem spectralAt_nonneg (x : A) : 0 ≤ A.spectralAt ι c r x := le_max_left ..
 
-theorem spectral_nonneg (x : A) : 0 ≤ A.spectral ι x := spectralAt_nonneg ..
-
 private theorem poly_bdd (f : k[X]) :
     ∃ M : ℝ≥0, ∀ p : A.Pt ι, ‖A.z p - c‖ ≤ r → ‖p (algebraMap _ _ f)‖ ≤ M := by
   induction f using Polynomial.induction_on' with
@@ -137,10 +135,6 @@ namespace SpectralBounds
 variable {A ι} {loss : ℝ} (h : SpectralBounds A ι loss)
 include h
 
-theorem growth {n : ℕ} {x : A} (hx : x ∈ A.W n) (p : A.Pt ι) :
-    ‖p x‖ ≤ A.spectral ι x * (max 1 ‖A.z p‖) ^ n := by
-  simpa [spectral] using h.growthAt hx 0 zero_lt_one p
-
 /-- If a disk is contained in the dilation of another by s,
 the norm there is at most s^n times the norm on the other for degree n. -/
 theorem compare {n : ℕ} {x : A} (hx : x ∈ A.W n)
@@ -166,10 +160,6 @@ open PowerSeries
 /-- Degree of a regular splitting cover, or the crude factorial bound. -/
 def SplittingBudget (g : ℕ) : Prop :=
   (∃ T : Cover L, A.SplitBy T ∧ T.Regular ∧ T.deg = g) ∨ g = A.deg.factorial
-
-theorem SplitBy.budget {A T : Cover L} (h : A.SplitBy T) (hT : T.Regular) :
-    A.SplittingBudget T.deg :=
-  Or.inl ⟨T,h,hT,rfl⟩
 
 theorem SplittingBudget.ne_zero {A : Cover L} {g : ℕ} (h : A.SplittingBudget g) :
     g ≠ 0 := by

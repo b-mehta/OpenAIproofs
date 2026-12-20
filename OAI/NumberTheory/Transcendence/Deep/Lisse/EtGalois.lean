@@ -989,9 +989,6 @@ theorem root_pow : P.root ^ P.n = algebraMap R P.Alg P.t := by
 def lift (σ : R →+* S) (a : S) (h : a ^ P.n = σ P.t) : Sol σ P.Alg :=
   ⟨AdjoinRoot.lift σ a (by simp [poly, h]), fun _ => AdjoinRoot.lift_of ..⟩
 
-@[simp] theorem lift_root (σ : R →+* S) (a : S) (h) : P.lift σ a h P.root = a :=
-  AdjoinRoot.lift_root (h := by simp [poly, h]) ..
-
 end EtRoot
 
 end OAI.NumberTheory.Transcendence

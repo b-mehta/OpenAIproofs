@@ -43,7 +43,6 @@ structure Setup extends Params where
   [dec : DecidableEq C]
   t : C → ℝ
   cells : (Fintype.card C : ℝ) ≤ Real.exp ((B : ℝ) ^ 4)
-  span (i j : C) : t i - t j ≤ 4 / q
 
 attribute [instance] Setup.finite Setup.dec
 

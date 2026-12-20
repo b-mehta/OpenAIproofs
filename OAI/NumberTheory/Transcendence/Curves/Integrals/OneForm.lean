@@ -137,18 +137,6 @@ def ofFun (f g : C → ℂ) (hf : ∀ x, HolAt f x) (hg : ∀ x, HolAt g x) : On
 
 end
 
-/-- Pullback by holomorphic map. -/
-def pull (f : C → D) (hf : ∀ x, HolAt f x) (ω : OneForm D) : OneForm C :=
-  ofLaws (fun p => ω.eval (f ∘ p)) {
-    analytic := fun hp => ω.analytic ((hf _).comp hp)
-    congr := fun hp e => ω.congr ((hf _).comp hp) (e.fun_comp _)
-    comp := fun hp hg => ω.comp ((hf _).comp hp) hg
-  }
-
-theorem pull_eval (f : C → D) (hf : ∀ x, HolAt f x) (ω : OneForm D) (hp : HolAt p z) :
-    (pull f hf ω).eval p z = ω.eval (f ∘ p) z :=
-  ofLaws_eval _ _ hp
-
 end OneForm
 
 end OAI.NumberTheory.Transcendence.Curves
@@ -220,54 +208,6 @@ theorem oneForm_D (a : A) :
     oneForm ι (D k A a) = d _ (fun x => x.regAt_apply a) :=
   (oneFormDerivation ι).liftKaehlerDifferential_comp_D a
 
-theorem oneForm_smul (a : A) (ω : Ω[A⁄k]) :
-    oneForm ι (a • ω) = OneForm.mul _ (fun x => x.regAt_apply a) (oneForm ι ω) :=
-  (oneFormDerivation ι).liftKaehlerDifferential.map_smul a ω
-
 end
-
-theorem oneForm_eval_D {p : ℂ → Sol ι A} {z : ℂ} (hp : HolAt p z) (a : A) :
-    (oneForm ι (D k A a)).eval p z = deriv (fun t => p t a) z := by
-  rw [oneForm_D, d_eval _ _ hp]
-  rfl
-
-theorem oneForm_eval_smul (a : A) (ω : Ω[A⁄k]) (p z) :
-    (oneForm ι (a • ω)).eval p z = p z a * (oneForm ι ω).eval p z := by
-  rw [oneForm_smul, OneForm.mul_eval]
-
-/-- Induction on algebraic forms via the universal derivation. -/
-@[elab_as_elim] theorem differential_induction {motive : Ω[A⁄k] → Prop}
-    (d : ∀ a, motive (D k A a))
-    (add : ∀ a b, motive a → motive b → motive (a + b))
-    (smul : ∀ (a : A) b, motive b → motive (a • b)) (ω : Ω[A⁄k]) :
-    motive ω := by
-  have h : ω ∈ Submodule.span A (Set.range (D k A)) := by
-    rw [span_range_derivation]
-    exact Submodule.mem_top
-  induction h using Submodule.span_induction with
-  | mem _ h => obtain ⟨a, rfl⟩ := h; exact d a
-  | zero => simpa using d 0
-  | add _ _ _ _ h₁ h₂ => exact add _ _ h₁ h₂
-  | smul _ _ _ h => exact smul _ _ h
-
-/-- Compatibility with any map of affine schemes over a map on base rings,
-and in particular with base extension. -/
-theorem oneForm_map {L B : Type*} [CommRing L] [CommRing B]
-    [Algebra L B] [Algebra A B] [Algebra k L] [Algebra k B]
-    [IsScalarTower k A B] [IsScalarTower k L B] [SMulCommClass L A B]
-    (κ : L →+* ℂ)
-    (f : Sol κ B → Sol ι A) (hf : ∀ x, HolAt f x)
-    (hf' : ∀ x a, f x a = x (algebraMap A B a)) (ω : Ω[A⁄k]) :
-    oneForm κ (KaehlerDifferential.map k L A B ω) = pull f hf (oneForm ι ω) := by
-  ext p z hp
-  rw [pull_eval _ _ _ hp]
-  induction ω using differential_induction with
-  | d a =>
-    rw [map_D, oneForm_eval_D _ hp, oneForm_eval_D _ ((hf _).comp hp)]
-    simp only [Function.comp_apply, hf']
-  | add _ _ h₁ h₂ => simp only [map_add, add_eval, h₁, h₂]
-  | smul a ω h =>
-    rw [map_smul, ← IsScalarTower.algebraMap_smul B a, oneForm_eval_smul, oneForm_eval_smul, h]
-    simp only [Function.comp_apply, hf']
 
 end OAI.NumberTheory.Transcendence.Curves

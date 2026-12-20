@@ -94,9 +94,6 @@ structure QueryLaws (L : LocalModel B p) : Prop where
   pull_query_unary {I S T a c s} {m n : ℕ} {g : Shape.Unary m n S T}
       (hg : g.Reflects) (hs : 0 ≤ s) :
     (L.query I T a c (n*s)).pull a (fun _ => g.f) = L.query I S a c (m*s)
-  has_query_coord {W : World L.series} {I S a c s x} (hs : 0 ≤ s) :
-    W.Has (L.query I S a c s) x ↔
-      ∀ d, W.Has (L.ask I a c (S.w d * s)) (fun i z => S.coord (x i z) d)
   has_query_bilin {W : World L.series} {I S T V a c s t x y} (g : Shape.Bilin S T V)
       (hs : 0 ≤ s) (ht : 0 ≤ t) (hx : W.Has (L.query I S a c s) x)
       (hy : W.Has (L.query I T a c t) y) :
@@ -110,14 +107,6 @@ structure QueryLaws (L : LocalModel B p) : Prop where
       (hu : L.av u = Real.exp (-s)) (hs : 0 ≤ s) :
     ((L.ask I 0 c s).read (fun i z => L.red i (x i z)) : Read L.series A).Realizes
       (fun i => (Leg.power L.lab (fun z => u * x i z)).atSite c)
-  /-- Likewise at general floor `a`, including an auxiliary tap on the actual lift at `a`. -/
-  realizes_tap_sup_read_ask {I a c s u} {X : ι B → Type} [∀ i, Finite (X i)]
-      [∀ i, Nonempty (X i)] {A : ∀ i, Env (X i)} {x : ∀ i, X i → B}
-      (hx : ∀ᶠ i in U B, (A i).Typed I (x i) ∧ ∀ z, x i z ∈ L.S i)
-      (hu : L.av u = Real.exp (-s)) (hs : 0 ≤ s) :
-    (Read.tap a x ⊔ (L.ask I a c s).read (fun i z => L.red i (x i z)) :
-      Read L.series A).Realizes
-        (fun i => Body.tap L.lab a (x i) + (Leg.power L.lab (fun z => u * x i z)).atSite c)
   /-- Vandermonde rescue for labels with distinct residues. -/
   ub_tap_read_ask {I a c s} {X : ι B → Type} [∀ i, Finite (X i)] [∀ i, Nonempty (X i)]
       {A : ∀ i, Env (X i)} {Y : Type} [Finite Y]
@@ -139,15 +128,11 @@ structure BoseLaws (L : LocalModel B p) : Prop extends QueryLaws L where
     L.μ I (b*t) = (L.μ I b).map (fun r => t*r)
   μ_split {I J K : Sector} (h : I.Split J K) (b) :
     L.μ I b = L.μ J b + L.μ K b
-  μ_partition {I : Sector} {s} (h : I.Partition s) (b) :
-    L.μ I b = ∑ J ∈ s, L.μ J b
   integrable_hinge (I b h) {s} (hs : 0 < s) :
     Integrable (fun r => max (h - s / r) 0) (L.μ I b)
   cap_ask (I a h) {s b} (hb : 0 < b) (hs : 0 < s) :
     (L.ask I a (a + up h) (s/b)).cap a =
       Asymptotic.const (U B) (∫ r, max (h - s / r) 0 ∂L.μ I b)
-  cap_ask_le (I a h) {s} (hs : 0 < s) :
-    (L.ask I a (a + up h) s).cap a ≤ Asymptotic.const (U B) (boseCost h s)
   ask_seed (I h b) {s} {A : Type} [Field A] [CharZero A] [IsAlgClosed A]
       (emb : A →+* B) (hs : 0 < s) :
     (L.ask I 0 (up h) s).cap 0 ≤

@@ -120,10 +120,6 @@ lemma mod_prime_pow (p : Nat.Primes) (k : ℕ) (x : ZHat) :
     mod (p.val ^ k) x = PadicInt.toZModPow k (x p) :=
   DFunLike.congr_fun (eq_mod _ ((PadicInt.toZModPow k).comp (proj p))).symm _
 
-lemma mod_prime (p : Nat.Primes) (x : ZHat) :
-    mod p.val x = PadicInt.toZMod (x p) :=
-  DFunLike.congr_fun (eq_mod _ (PadicInt.toZMod.comp (proj p))).symm _
-
 lemma eq_of_mod {x y : ZHat} (h : ∀ m : ℕ, [NeZero m] → mod m x = mod m y) :
     x = y := by
   funext p

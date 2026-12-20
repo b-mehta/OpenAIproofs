@@ -106,7 +106,6 @@ structure Regular (g : Rate) (ε : ℝ) : Prop where
   d_bounds (x : A) : S.d x ∈ Set.Icc 0 (g.r 12000)
   top : S.top = g.r 200000
   q_lo : g.n 10000000 ≤ q
-  q_hi : q ≤ g.n 100000000
   eta : S.P.angle.η = g.r (-1000000000)
   width_le (i) : (S.P.leaf i).width ≤ g.r 510000
   width_flat (x : A) (i j : Coord s.m) :

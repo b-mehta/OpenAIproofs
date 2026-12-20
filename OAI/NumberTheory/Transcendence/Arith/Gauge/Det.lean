@@ -234,24 +234,6 @@ lemma log_le_of_le_exp_mul {x y c : ℝ} (hx : 0 < x) (h : x ≤ exp c * y) :
   rw [log_le_iff_le_exp hx, add_comm, exp_add]
   exact h.trans (mul_le_mul_of_nonneg_left (le_exp_log _) (exp_pos _).le)
 
-namespace IsGauge
-
-variable (hg : IsGauge v g)
-include hg
-
-theorem logDet_le_add (c : ℝ) (hle : ∀ x, g x ≤ exp c * h x) (b : Basis ι K V) :
-    logDet v g b ≤ logDet v h b + finrank K V * c := by
-  rw [← sub_le_iff_le_add]
-  refine le_logDet fun a => sub_le_iff_le_add.mpr ((hg.logDet_le_frameCost b a).trans ?_)
-  have hf := Finset.sum_le_sum (s := Finset.univ) (fun i _ =>
-    log_le_of_le_exp_mul (hg.pos (a.ne_zero i)) (hle _))
-  rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at hf
-  unfold frameCost
-  rw [Module.finrank_eq_card_basis a]
-  linear_combination hf
-
-end IsGauge
-
 end
 
 /-! ## Global cost -/
@@ -288,12 +270,6 @@ theorem cost_le_sum_height (b : Basis ι K V) : cost g ≤ ∑ i, height g (b i)
     (fun v => (hg.isGauge v).logDet_le_sum b)
 
 variable [FiniteDimensional K V]
-
-theorem cost_le_add (hh : Good h) {E : P → ℝ} (hE : Light E)
-    (hle : ∀ v x, g v x ≤ exp (E v) * h v x) : cost g ≤ cost h + finrank K V * mean E :=
-  (hg.hasMean_logDet (Module.finBasis K V)).le
-    ((hh.hasMean_logDet (Module.finBasis K V)).add (hE.hasMean.const_mul _))
-    (fun v => (hg.isGauge v).logDet_le_add _ (hle v) _)
 
 end Good
 
@@ -341,26 +317,6 @@ theorem logDet_sup_le_zero (v : P) :
     logDet v (sup v) (Pi.basisFun K ι) ≤ 0 :=
   (isGauge_sup v).logDet_le_zero _ (fun _ => by simp)
 
-theorem le_logDet_sup (v : P) :
-    - (Fintype.card ι * arch v (log (Fintype.card ι))) ≤
-      logDet v (sup v) (Pi.basisFun K ι) := by
-  have h (x : ι → K) (i) :
-      abv v ((Pi.basisFun K ι).repr x i) ≤ exp 0 * sup v x := by
-    rw [Pi.basisFun_repr, exp_zero, one_mul]
-    exact le_sup ..
-  simpa only [Module.finrank_pi, zero_add] using le_logDet_of_repr_const _ 0 h
-
-omit [Fintype ι] [DecidableEq ι] in
-theorem cost_sup_le_zero [Finite ι] [Laws P] :
-    cost (sup (P := P) (ι := ι)) ≤ 0 := by
-  cases nonempty_fintype ι
-  exact (good_sup.hasMean_logDet _).le hasMean_zero logDet_sup_le_zero
-
-omit [DecidableEq ι] in
-theorem le_cost_sup [Laws P] :
-    - (Fintype.card ι * log (Fintype.card ι)) ≤ cost (sup (P := P) (ι := ι)) :=
-  ((hasMean_arch _).const_mul _).neg.le (good_sup.hasMean_logDet _) le_logDet_sup
-
 /-! ## Pivoting -/
 
 open Function (update)
@@ -399,36 +355,10 @@ theorem frame_update (v : P) (g : V → ℝ) (b a : Basis ι K V)
     rw [Function.update_of_ne hj, sub_self]
   linear_combination e
 
-/-- An Auerbach-type estimate, with deterioration factor contained in `ε`. -/
-def Auerbach (v : P) (g : V → ℝ) (a : Basis ι K V) (ε : ℝ) : Prop :=
-  ∀ x i, abv v (a.repr x i) * g (a i) ≤ exp ε * g x
-
 namespace IsGauge
 
 variable {g : V → ℝ} (hg : IsGauge v g)
 include hg
-
-theorem auerbach {b a : Basis ι K V} {ε : ℝ}
-    (h : frameCost v g b a ≤ logDet v g b + ε) :
-    Auerbach v g a ε := by
-  intro x i
-  by_cases hx : x = 0
-  · simp [hx, hg.map_zero]
-  by_cases hd : a.repr x i = 0
-  · rw [hd, map_zero, zero_mul]
-    exact mul_nonneg (exp_pos _).le (hg.nonneg _)
-  obtain ⟨a', -, e⟩ := frame_update v g b a hd
-  have h' := hg.logDet_le_frameCost b a'
-  suffices log (abv v (a.repr x i)) + log (g (a i)) ≤ ε + log (g x) by
-    rwa [← exp_le_exp, exp_add, exp_add, exp_log ((abv v).pos hd),
-      exp_log (hg.pos (a.ne_zero _)), exp_log (hg.pos hx)] at this
-  rw [e] at h'
-  linear_combination h + h'
-
-theorem exists_auerbach [FiniteDimensional K V] {ε : ℝ} (hε : 0 < ε) :
-    ∃ a : Basis (Fin (finrank K V)) K V, Auerbach v g a ε := by
-  obtain ⟨a, ha⟩ := exists_frame v g (Module.finBasis K V) hε
-  exact ⟨a, hg.auerbach ha⟩
 
 /-- Pivoting with controlled cost. -/
 theorem exists_exchange (b a : Basis ι K V) {x : V} (hx : x ≠ 0) :
@@ -452,13 +382,5 @@ theorem exists_exchange (b a : Basis ι K V) {x : V} (hx : x ≠ 0) :
   linear_combination hl
 
 end IsGauge
-
-omit [Fintype ι] [DecidableEq ι] in
-theorem Auerbach.repr_le {g : V → ℝ} {a : Basis ι K V} {ε : ℝ}
-    (h : Auerbach v g a ε) (hg : IsGauge v g) (x i) :
-    abv v (a.repr x i) ≤ exp (ε - log (g (a i))) * g x := by
-  rw [exp_sub, exp_log (hg.pos (a.ne_zero _)), div_mul_eq_mul_div,
-    le_div_iff₀ (hg.pos (a.ne_zero _))]
-  exact h x i
 
 end OAI.NumberTheory.Transcendence.Arith.Gauge

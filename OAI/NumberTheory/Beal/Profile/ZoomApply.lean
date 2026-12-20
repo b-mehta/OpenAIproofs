@@ -538,11 +538,6 @@ lemma win_sup (hf : Radial a f) (hg : Radial a g) :
   rw [win, win, win, ← Probe.pack_sup]
   exact Probe.pack_congr (.of_forall fun i => raster_sup (radial Z hf i) (radial Z hg i))
 
-lemma win_inf (hf : Radial a f) (hg : Radial a g) :
-    Z.win I S a f ⊓ Z.win I S a g = Z.win I S a (fun r => min (f r) (g r)) := by
-  rw [win, win, win, ← Probe.pack_inf]
-  exact Probe.pack_congr (.of_forall fun i => raster_inf (radial Z hf i) (radial Z hg i))
-
 lemma win_raise (hf : Radial a f) (hab : a ≤ b) :
     Z.win I S a f ⊔ Probe.tap (up b) = Z.win I S b (fun r => max b (f r)) := by
   rw [← win_const Z, win, win, win, ← Probe.pack_sup]
@@ -838,71 +833,6 @@ lemma has_view_bilin_mixed
   rw [view_shift Z hh]
   exact has_bilin Z (hf.shift _) (hg.shift _) (hh.shift _)
     (by gcongr) (by gcongr) hI hJ (he.add (.const _)) β (by simp) hx hy
-end
-
-omit [Bose] in
-lemma low_phys (he : ∀ r, 0 < r → r * (f r - a) ≤ κ * Real.log v.resPrime.val) (i : Z.I) :
-    ∀ r, 0 < r → r * (phys Z i f r - a) ≤ -Real.log ((Z.lab i).av v.resPrime.val) := by
-  intro r hr
-  apply le_of_mul_le_mul_left _ (Z.b_pos i)
-  unfold phys
-  rw [← mul_assoc]
-  refine (he _ (mul_pos (Z.b_pos i) hr)).trans ?_
-  rw [← map_natCast Z.emb, Z.av_emb, Real.log_rpow, v.abv_resPrime]
-  · rw [Real.log_inv, mul_neg (Z.t i), neg_neg, ← mul_assoc]
-    apply mul_le_mul_of_nonneg_right _ (Real.log_nonneg (by exact_mod_cast v.resPrime.prop.one_lt.le))
-    rcases lt_or_ge 0 κ with h|h
-    · exact (Z.bt_eq h i).ge
-    · exact h.trans (mul_pos (Z.b_pos i) (Z.t_pos i)).le
-  · exact v.abv.pos (Nat.cast_ne_zero.mpr v.resPrime.prop.ne_zero)
-
-section
-variable (hf : Radial a f) (he : ∀ r, 0 < r → r * (f r - a) ≤ κ * Real.log v.resPrime.val)
-    (q : ℕ) (hq : ∃ n : ℕ, q = v.resPrime.val ^ n)
-include hf he hq
-
-lemma read_frob
-    {x : ∀ j, X j → Z.R j}
-    (hx : ∀ᶠ j in Z.U, (A j).Typed I (x j)) :
-    ((Z.win I .id a f).read (fun j w => x j w ^ q) : Read Z.series A) ≤
-      (Z.win I .id a (fun r => f (q * r))).read x := by
-  have hy : ∀ᶠ j in Z.U, (A j).Typed I (fun w => x j w ^ q) :=
-    hx.mono fun _ hi => hi.post _
-  rw [read_win (S := Shape.id) Z hx, read_win (S := Shape.id) Z hy]
-  apply Read.pack_mono
-  rw [Z.eventually_iff] at hx hy
-  filter_upwards [hx, hy] with i hx hy
-  unfold frame
-  rw [phys_dilate, Read.le_iff]
-  intro W x
-  rw [World.sees_read hx, World.sees_read hy]
-  rintro ⟨ha, hx⟩
-  exact ⟨ha, H.has_raster_frob (radial Z hf i) (low_phys Z he i) q hq hx⟩
-
-omit hf he [Bose] in
-lemma pow_pos_real : (0 : ℝ) < q := by
-  obtain ⟨n, rfl⟩ := hq
-  exact_mod_cast pow_pos v.resPrime.prop.pos n
-
-lemma has_frob (ha : 0 ≤ a)
-    {x : W.Val Z.R} (hx : W.Has (Z.win I .id a (fun r => f (q * r))) x) :
-    W.Has (Z.win I .id a f) (fun j ω => x j ω ^ q) := by
-  have h₁ : ∀ᶠ j in Z.U, (Env.atom I (Z.R j)).Typed I id :=
-    Eventually.of_forall fun _ => Env.typed_atom
-  have h₂ : ∀ᶠ j in Z.U, (Env.atom I (Z.R j)).Typed I (fun w => id w ^ q) :=
-    Eventually.of_forall fun _ => Env.typed_atom
-  have hr := Read.le_iff.mp (read_frob Z hf he q hq h₁) W x
-  rw [World.sees_read h₁, World.sees_read h₂] at hr
-  exact (hr ⟨assign Z (hf.dilate (pow_pos_real q hq)) ha hx, hx⟩).2
-
-lemma has_win_frob
-    {x : W.Val Z.R} (hx : W.Has (Z.win I .id a (fun r => f (q * r))) x) :
-    W.Has (Z.win I .id a f) (fun j ω => x j ω ^ q) := by
-  rw [← World.has_shift (a := up (-a))] at hx ⊢
-  rw [win_shift Z (hf.dilate (pow_pos_real q hq))] at hx
-  rw [win_shift Z hf]
-  exact has_frob Z (hf.shift _) (by simpa [sub_eq_add_neg] using he) q hq (by simp) hx
-
 end
 
 end OAI.NumberTheory.Beal.ScaledModel.Zooming

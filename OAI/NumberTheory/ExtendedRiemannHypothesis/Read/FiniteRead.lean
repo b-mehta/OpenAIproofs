@@ -71,12 +71,6 @@ class FiniteRead : Prop where
       (V : View Plane E) (W : View Plane F) (x : E → G) (f : Profile) :
       p.readCost (V.prod W) (x ∘ Prod.fst) f = p.readCost V x f
 
-  readCost_prod_snd {K : Type} [Field K] (p : ColdPrice K)
-      {E F G : Type} [Finite E] [Nonempty E] [Finite F] [Nonempty F]
-      [AddCommGroup G] [Finite G]
-      (V : View Plane E) (W : View Plane F) (x : F → G) (f : Profile) :
-      p.readCost (V.prod W) (x ∘ Prod.snd) f = p.readCost W x f
-
   /-- Swapping two reads preserves the total cost. -/
   readCost_swap {K : Type} [Field K] (p : ColdPrice K)
       {E G H : Type} [Finite E] [Nonempty E]
@@ -99,7 +93,7 @@ class FiniteRead : Prop where
 namespace ColdPrice
 
 export FiniteRead (baseline_eq readCost_mask readCost_nonneg readCost_zero readCost_sub_le
-  convexOn_readCost readCost_diag readCost_prod_fst readCost_prod_snd readCost_swap le_cost_read)
+  convexOn_readCost readCost_diag readCost_prod_fst readCost_swap le_cost_read)
 
 variable [FiniteRead]
 variable {K E G : Type} [Field K] (p : ColdPrice K)

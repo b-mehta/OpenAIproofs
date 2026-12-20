@@ -111,13 +111,6 @@ theorem pack_pull (a : Plane) (f : ∀ i j, Y i j →+ X i j) :
   simp_rw [pull]
   rw [pack_ask, pack_tap]
 
-theorem pack_transfer (R : ∀ i, Probe (L i) I (Y i)) (f : ∀ i j, Y i j →+ X i j) :
-    pack u (fun i => (P i).transfer (f i) (R i)) =
-      (pack u P).transfer (fun z => f z.1 z.2) (pack u R) := by
-  show pack u (fun i => mk I ((R i).rep.tr I (P i).rep (f i))) =
-    (mk I _).tr (mk I _) _
-  rw [← mk_pack, ← mk_tr _ _ _ le_rfl]
-
 theorem pack_res (h : J ≤ I) :
     pack u (fun i => (P i).res J) = (pack u P).res J := by
   show pack u (fun i => mk J (P i).rep) = (mk I _).res J
@@ -125,9 +118,6 @@ theorem pack_res (h : J ≤ I) :
 
 theorem pack_sup : pack u (fun i => P i ⊔ Q i) = pack u P ⊔ pack u Q :=
   pack_ask u P Q (fun _ _ => .id _)
-
-theorem pack_inf : pack u (fun i => P i ⊓ Q i) = pack u P ⊓ pack u Q :=
-  pack_transfer u Q P (fun _ _ => .id _)
 
 theorem pack_focus (a : Plane) (h : I ≤ J) :
     pack u (fun i => (P i).focus J a) = (pack u P).focus J a := by

@@ -35,38 +35,18 @@ structure FI where
   [dec : DecidableEq α]
   [fin : Fintype α]
 
-attribute [instance] FI.dec FI.fin
-
 instance : CoeSort FI Type := ⟨FI.α⟩
-
-/-- Bundle up. -/
-abbrev FI.of (n : Type) [DecidableEq n] [Fintype n] : FI := ⟨n⟩
 
 section linear
 
 variable {m n R S : Type*} [CommRing R] [CommRing S]
 variable [DecidableEq m] [Fintype m] [DecidableEq n] [Fintype n]
 
-/-- Direct sum of invertible matrices. -/
-def glSum : GL m R × GL n R →* GL (m ⊕ n) R :=
-  MonoidHom.toHomUnits
-    { toFun := fun x ↦ fromBlocks x.1.val 0 0 x.2.val
-      map_one' := fromBlocks_one
-      map_mul' := fun x y ↦ by simp [fromBlocks_multiply] }
-
-@[simp]
-lemma glSum_val (x : GL m R × GL n R) :
-    (glSum x).val = fromBlocks x.1.val 0 0 x.2.val := rfl
-
 /-- Kronecker product of invertible matrices. -/
 def glTens : GL m R × GL n R →* GL (m × n) R where
   toFun x := x.1.kronecker x.2
   map_one' := Units.ext one_kronecker_one
   map_mul' x y := Units.ext (mul_kronecker_mul x.1.val y.1.val x.2.val y.2.val)
-
-@[simp]
-lemma glTens_val (x : GL m R × GL n R) :
-    (glTens x).val = x.1.val ⊗ₖ x.2.val := rfl
 
 /-- Contragredient. -/
 def glDual : GL n R →* GL n R :=
@@ -86,26 +66,6 @@ def glReindex (e : m ≃ n) : GL m R ≃* GL n R :=
 lemma glReindex_val (e : m ≃ n) (x : GL m R) :
     (glReindex e x).val = reindex e e x.val := rfl
 
-lemma map_glSum (σ : R →+* S) (x : GL m R) (y : GL n R) :
-    GeneralLinearGroup.map σ (glSum (x, y)) =
-      glSum (GeneralLinearGroup.map σ x, GeneralLinearGroup.map σ y) := by
-  ext i j
-  cases i <;> cases j <;> first | rfl | exact map_zero σ
-
-lemma map_glTens (σ : R →+* S) (x : GL m R) (y : GL n R) :
-    GeneralLinearGroup.map σ (glTens (x, y)) =
-      glTens (GeneralLinearGroup.map σ x, GeneralLinearGroup.map σ y) := by
-  ext i j
-  exact map_mul σ _ _
-
-lemma map_glReindex (σ : R →+* S) (e : m ≃ n) (x : GL m R) :
-    GeneralLinearGroup.map σ (glReindex e x) = glReindex e (GeneralLinearGroup.map σ x) :=
-  rfl
-
-/-- Invertible matrices vs linear automorphisms of column vectors. -/
-def glLinear : GL n R ≃* ((n → R) ≃ₗ[R] (n → R)) :=
-  GeneralLinearGroup.toLin.trans (LinearMap.GeneralLinearGroup.generalLinearEquiv ..)
-
 end linear
 
 /-! ## Column vectors and the usual direct sum, tensor product and dual
@@ -114,24 +74,6 @@ We give the correspondence also on general rectangular matrices (not just GL).
 -/
 
 variable {m n m' n' R : Type*} [CommRing R]
-
-section sum
-
-variable [Fintype m] [Fintype n]
-
-lemma fromBlocks_mulVec_sumElim
-    (A : Matrix m' m R) (B : Matrix m' n R) (C : Matrix n' m R) (D : Matrix n' n R)
-    (x : m → R) (y : n → R) :
-    fromBlocks A B C D *ᵥ Sum.elim x y =
-      Sum.elim (A *ᵥ x + B *ᵥ y) (C *ᵥ x + D *ᵥ y) :=
-  fromBlocks_mulVec ..
-
-lemma fromBlocks_mulVec_sumElim_diag
-    (A : Matrix m' m R) (D : Matrix n' n R) (x : m → R) (y : n → R) :
-    fromBlocks A 0 0 D *ᵥ Sum.elim x y = Sum.elim (A *ᵥ x) (D *ᵥ y) := by
-  rw [fromBlocks_mulVec_sumElim, zero_mulVec, zero_mulVec, add_zero, zero_add]
-
-end sum
 
 section tensor
 

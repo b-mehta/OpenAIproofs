@@ -125,10 +125,6 @@ public theorem finiteRead : FiniteRead where
     obtain ⟨_, _, _, s, rfl⟩ := f.exists_mask
     rw [eval_mask, eval_mask]
     exact p.maskCost_prod_fst V W x s
-  readCost_prod_snd p := fun V W x f => by
-    obtain ⟨_, _, _, s, rfl⟩ := f.exists_mask
-    rw [eval_mask, eval_mask]
-    exact p.maskCost_prod_snd V W x s
   readCost_swap p := fun V x s y t => by
     simp only [eval_mask]
     exact p.maskCost_swap V x s y t

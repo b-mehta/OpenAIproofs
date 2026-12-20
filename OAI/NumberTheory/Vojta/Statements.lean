@@ -78,10 +78,6 @@ def tensor (L M : X.Modules) : X.Modules :=
 def tensorPow (L : X.Modules) (n : ℕ) : X.Modules :=
   (fun M => tensor M L)^[n] (.unit X.ringCatSheaf)
 
-def Ample (L : X.Modules) : Prop :=
-  ∀ x : X, ∃ (n : ℕ) (_ : 0 < n), let M := tensorPow L n
-    ∃ (s : Γ(M, ⊤)) (U : X.affineOpens), x ∈ U.1 ∧ (∀ y, y ∈ U.1 ↔ Generates M s y trivial)
-
 abbrev globals (π : X ⟶ sp k) (L : X.Modules) : Module k Γ(L, ⊤) :=
   Module.compHom _ (π.appTop.hom.comp (Scheme.ΓSpecIso (.of k)).inv.hom)
 
@@ -189,54 +185,9 @@ attribute [local instance] FieldOfDefinition.num
 def normalizedLogDiscriminant (F : Type) [Field F] [NumberField F] : ℝ :=
   Real.log |NumberField.discr F| / Module.finrank ℚ F
 
-abbrev Primes (F : Type) [Field F] [NumberField F] :=
-  IsDedekindDomain.HeightOneSpectrum (𝓞 F)
-
-variable {F : Type} [Field F] [NumberField F] [Algebra k F]
-
-abbrev dvr (w : Primes F) := (w.valuation F).valuationSubring
-
 /-- Use arbitrary bases at stalks, hence also in fibres. -/
 abbrev StalkCoordinates (L : X.Modules) := ∀ x, stalk L x ≃ₗ[O x] O x
 
 end Arithmetic
-
-/-! ### The exceptional locus -/
-
-abbrev barMap (k : Type) [Field k] := spMap (algebraMap k (AlgebraicClosure k))
-abbrev proj (π : X ⟶ sp k) := pullback.fst π (barMap k)
-/-! ### Threshold -/
-
-/-! ### Theorems B and C -/
-
-attribute [local instance] FieldOfDefinition.num
-
-/-! ### Setup
-
-Further results to go with A, B, C; see `Setup` at the end.
--/
-
-/-- For smooth proper integral varieties (in char zero). -/
-structure LogFacts (π : X ⟶ sp k) : Prop where
-  snc (D : X.IdealSheafData) : HasSimpleNormalCrossings D → HasNormalCrossings D
-  empty : HasSimpleNormalCrossings (vanishing (X := X) ∅)
-  empty_log (L : X.Modules) (h : Canonical π L) :
-    Nonempty (logCanonicalBundle π (vanishing ∅) ≅ L)
-  divisor (D : X.IdealSheafData) : HasNormalCrossings D →
-    IsReduced D.subscheme ∧ IsEffectiveCartier D ∧ D = vanishing (D.support : Set X)
-  geometric (D : X.IdealSheafData) : HasNormalCrossings D ↔ HasNormalCrossings (D.comap (proj π))
-  canonical (D : X.IdealSheafData) (hD : HasNormalCrossings D) :
-    IsLine (logCanonicalBundle π D) ∧
-    ∀ L, IsLogCanonicalBundle π D L ↔ Nonempty (logCanonicalBundle π D ≅ L)
-
-/-- For proper integral X in characteristic zero. -/
-structure VarietyFacts (π : X ⟶ sp k) : Prop where
-  dim : ∃ d : ℕ, topologicalKrullDim X = d
-  finite (L : X.Modules) (h : IsLine L) :
-    letI := globals π L
-    FiniteDimensional k Γ(L, ⊤)
-  positivity (L M : X.Modules) (h : IsLine L) (e : L ≅ M) :
-    (Big π L ↔ Big π M) ∧ (Ample L ↔ Ample M)
-  log : Smooth π → LogFacts π
 
 end OAI.NumberTheory.Vojta

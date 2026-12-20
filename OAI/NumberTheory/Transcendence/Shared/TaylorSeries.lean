@@ -244,29 +244,6 @@ lemma taylorSeries_comp_const_add (x c f) :
     taylorSeries x (fun z => f (c + z)) = taylorSeries (c + x) f := by
   ext; rw [coeff_taylorSeries, coeff_taylorSeries, iteratedDeriv_comp_const_add]
 
-lemma taylorSeries_comp_add_const (x c f) :
-    taylorSeries x (fun z => f (z + c)) = taylorSeries (x + c) f := by
-  ext; rw [coeff_taylorSeries, coeff_taylorSeries, iteratedDeriv_comp_add_const]
-
-lemma taylorSeries_zero_polynomial (p : Polynomial ℂ) :
-    taylorSeries 0 (fun z => p.eval z) = p := by
-  induction p using Polynomial.induction_on' with
-  | add p q ip iq =>
-    simp only [Polynomial.eval_add, Polynomial.coe_add]
-    rw [taylorSeries_fun_add (AnalyticOnNhd.eval_polynomial p 0 trivial)
-      (AnalyticOnNhd.eval_polynomial q 0 trivial), ip, iq]
-  | monomial n c =>
-    rw [← Polynomial.C_mul_X_pow_eq_monomial]
-    simp only [Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_C]
-    rw [taylorSeries_const_mul, taylorSeries_fun_pow (f := fun z => z) analyticAt_id]
-    simp
-
-lemma taylorSeries_polynomial (x) (p : Polynomial ℂ) :
-    taylorSeries x (fun z => p.eval z) = Polynomial.taylor x p := by
-  rw [← taylorSeries_zero_polynomial]
-  simp_rw [Polynomial.taylor_eval]
-  simpa using (taylorSeries_comp_add_const 0 x (fun z => p.eval z)).symm
-
 /-! ## Composition -/
 
 private lemma split_center (hf : AnalyticAt ℂ f x) :
@@ -322,18 +299,5 @@ lemma taylorSeries_comp_zero (hf : AnalyticAt ℂ f 0) (hg : AnalyticAt ℂ g x)
   rw [taylorSeries_comp (h.symm ▸ hf) hg, h, map_zero, sub_zero]
 
 variable {R : Type*} [CommSemiring R] [Algebra R ℂ]
-
-lemma taylorSeries_aeval_mvPolynomial {f : ℂ → ι → ℂ}
-    (hf : ∀ i, AnalyticAt ℂ (fun z => f z i) x) (p : MvPolynomial ι R) :
-    taylorSeries x (fun z => MvPolynomial.aeval (f z) p) =
-      MvPolynomial.aeval (fun i => taylorSeries x (fun z => f z i)) p := by
-  induction p using MvPolynomial.induction_on with
-  | C => simp [PowerSeries.algebraMap_apply]
-  | add p q ip iq =>
-    simp_rw [map_add]
-    rw [taylorSeries_fun_add (.aeval_mvPolynomial hf p) (.aeval_mvPolynomial hf q), ip, iq]
-  | mul_X p i ih =>
-    simp_rw [map_mul, MvPolynomial.aeval_X]
-    rw [taylorSeries_fun_mul (.aeval_mvPolynomial hf p) (hf i), ih]
 
 end OAI.NumberTheory.Transcendence

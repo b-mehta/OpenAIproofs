@@ -3,13 +3,12 @@ module
 public import OAI.NumberTheory.Transcendence.Curves.Cover.RET
 public import OAI.NumberTheory.Transcendence.Curves.SolMaps
 public import OAI.NumberTheory.Transcendence.Geo.An.Immersion
-import OAI.NumberTheory.Transcendence.Geo.An.Etale
-import OAI.NumberTheory.Transcendence.Geo.An.SolEquiv
+public import OAI.NumberTheory.Transcendence.Curves.SolEtale
 
 /-!
 # Analytic finite covers
 
-Using local holomorphic inverse for étale maps (`Geo.An.Etale`),
+Using local holomorphic inverse for étale maps (`Curves.SolEtale`),
 we show complex points of any finite cover give a covering space of
 the punctured line, with projection holomorphic local isomorphism.
 -/
@@ -20,25 +19,6 @@ noncomputable section
 open Filter Topology OAI.NumberTheory.Transcendence.Analytic
 
 namespace OAI.NumberTheory.Transcendence.Sol
-open AlgebraicGeometry
-
-theorem holIsoAt_restrict {R : Type} [CommRing R] (A : Type) [CommRing A] [Algebra R A]
-    {B : Type} [CommRing B] [Algebra R B] [Algebra A B] [IsScalarTower R A B]
-    [Algebra.Etale A B] {ι : R →+* ℂ} (p : Sol ι B) :
-    HolIsoAt (restrict A) p := by
-  have : Etale (Sp.map (algebraMap A B)) :=
-    (HasRingHomProperty.Spec_iff (P := @Etale)).mpr (RingHom.etale_algebraMap.mpr inferInstance)
-  have w : CategoryTheory.CategoryStruct.comp (Sp.map (algebraMap A B))
-      (Sp.map (algebraMap R A)) = Sp.map (algebraMap R B) := by
-    rw [IsScalarTower.algebraMap_eq R A B, Sp.map_comp]
-  have hb : HolIsoAt (ptHomeo ι B) p :=
-    .ofHomeomorph _ (regAt_ptHomeo _) (regAt_ptHomeo_symm _)
-  have ha : HolIsoAt (ptHomeo ι A) (restrict A p) :=
-    .ofHomeomorph _ (regAt_ptHomeo _) (regAt_ptHomeo_symm _)
-  rw [← ha.postcomp_iff (continuous_restrict A).continuousAt]
-  refine (((Sp.map _).holIsoAt_an w _).comp hb).congr (.of_forall fun q => ?_)
-  apply Subtype.ext
-  exact (pt_comp q (IsScalarTower.toAlgHom R A B)).symm
 
 theorem isCoveringMap_restrict {R : Type} [CommRing R]
     (A : Type) [CommRing A] [Algebra R A]
@@ -107,30 +87,6 @@ theorem isCoveringMap : IsCoveringMap (A.proj ι) :=
 
 lemma isLocalHomeomorph_z : IsLocalHomeomorph (A.z (ι := ι)) :=
   HolIsoAt.isLocalHomeomorph (A.holIsoAt_z ι)
-
-def chart (x : A.Pt ι) : Chart (A.Pt ι) ℂ :=
-  (A.holIsoAt_z ι x).exists_chart.choose
-
-lemma mem_chart_source (x : A.Pt ι) : x ∈ (A.chart ι x).source :=
-  (A.holIsoAt_z ι x).exists_chart.choose_spec.1
-
-lemma coe_chart (x : A.Pt ι) : ⇑(A.chart ι x) = A.z :=
-  (A.holIsoAt_z ι x).exists_chart.choose_spec.2
-
-lemma chart_apply (x y : A.Pt ι) : A.chart ι x y = A.z y :=
-  congrFun (A.coe_chart ι x) y
-
-lemma z_chart_symm (x : A.Pt ι) {w : ℂ} (hw : w ∈ (A.chart ι x).target) :
-    A.z ((A.chart ι x).symm w) = w :=
-  (A.chart_apply ..).symm.trans ((A.chart ι x).right_inv hw)
-
-lemma z_mem_chart_target (x : A.Pt ι) : A.z x ∈ (A.chart ι x).target := by
-  rw [← A.chart_apply ι x x]
-  exact (A.chart ι x).map_source (A.mem_chart_source ι x)
-
-lemma chart_symm_z (x : A.Pt ι) : (A.chart ι x).symm (A.z x) = x := by
-  rw [← A.chart_apply ι x x]
-  exact (A.chart ι x).left_inv (A.mem_chart_source ι x)
 
 variable {ι}
 

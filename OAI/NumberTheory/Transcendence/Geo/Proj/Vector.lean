@@ -161,13 +161,6 @@ variable {v w : ι → R}
 lemma unimod_of_isUnit (h : IsUnit (v i)) : Unimod v :=
   Ideal.eq_top_of_isUnit_mem _ (Ideal.subset_span (Set.mem_range_self i)) h
 
-lemma Unimod.exists_isUnit [IsLocalRing R] (h : Unimod v) : ∃ i, IsUnit (v i) := by
-  by_contra! hh
-  have e : Ideal.span (Set.range v) ≤ IsLocalRing.maximalIdeal R :=
-    Ideal.span_le.mpr (by rintro _ ⟨i, rfl⟩; exact hh i)
-  rw [h] at e
-  exact Ideal.IsPrime.ne_top inferInstance (top_unique e)
-
 lemma Unimod.map (h : Unimod v) (f : R →+* S) : Unimod (f ∘ v) := by
   rw [Unimod, Set.range_comp, ← Ideal.map_span, h, Ideal.map_top]
 

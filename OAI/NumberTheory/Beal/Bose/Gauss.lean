@@ -19,9 +19,6 @@ open Cone Gauss
 
 /-- Law class: Bose universality. -/
 class UnivBose : Prop where
-  μ_eq_of_scale {B : Type} [Field B] [CharZero B] {p p'}
-      (L : LocalModel B p) (L' : LocalModel B p') {g} (hg : 0 < g)
-      (h : L'.toPriceAt = L.toPriceAt.scale hg) : L.μ = L'.μ
   μ_eq {K A : Type} [Field K] [NumberField K] [Field A] [CharZero A] [IsAlgClosed A]
       {i : K →+* A} {S : Gauss.System i} (hv : S.Valid)
       {v v' t t'} (ht : 0 < t) (ht' : 0 < t') (s : S.Ω v t) (s' : S.Ω v' t')

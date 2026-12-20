@@ -261,21 +261,6 @@ theorem norm_le_of_power_sum_polynomials [CharZero K] {I : Type*} [Fintype I]
 
 /-! ## Rational growth -/
 
-/-- Lower bound at distance at least r from all roots. -/
-theorem norm_eval_ge {p : K[X]} (hp : p.Splits)
-    {t : K} {r : ℝ} (hr : 0 ≤ r) (ht : ∀ a ∈ p.roots, r ≤ dist t a) :
-    ‖p.leadingCoeff‖ * r ^ p.natDegree ≤ ‖p.eval t‖ := by
-  rw [hp.eval_eq_prod_roots, norm_mul, hp.natDegree_eq_card_roots]
-  refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
-  generalize p.roots = m at *
-  induction m using Multiset.induction_on with
-  | empty => simp
-  | @cons a m ih =>
-    rw [Multiset.map_cons, Multiset.prod_cons, Multiset.card_cons, pow_succ', norm_mul,
-        ← dist_eq_norm]
-    exact mul_le_mul (ht _ (Multiset.mem_cons_self ..))
-      (ih (fun _ ha => ht _ (Multiset.mem_cons_of_mem ha))) (by positivity) dist_nonneg
-
 /-- Constant modulus on an ultrametric open disk free of roots. -/
 theorem norm_eval_eq [IsUltrametricDist K] {p : K[X]} (hp : p.Splits)
     {c : K} {r : ℝ} (h : ∀ t, ‖t - c‖ < r → p.eval t ≠ 0)
@@ -300,87 +285,6 @@ end
 
 end DiskEstimates
 
-namespace Line
-
-open DiskEstimates Polynomial
-
-variable {k : Type} [Field k] (L : Line k) (ι : k →+* ℂ)
-
-theorem inv_norm_eval_d_le {R : ℝ} (hR : 0 < R) (t : ℂ)
-    (h : ∀ a ∈ L.poles ι, 1/R ≤ dist t a) :
-    ‖L.d.eval₂ ι t‖⁻¹ ≤ ‖ι L.d.leadingCoeff‖⁻¹ * R^L.d.natDegree := by
-  have hb := norm_eval_ge (IsAlgClosed.splits (L.d.map ι))
-    (show 0 ≤ 1/R by positivity) (fun a ha => h a (Multiset.mem_toFinset.mpr ha))
-  rw [eval_map, leadingCoeff_map, natDegree_map] at hb
-  have hl : 0 < ‖ι L.d.leadingCoeff‖ :=
-    norm_pos_iff.mpr (ι.injective.ne (leadingCoeff_ne_zero.mpr L.ne) |>.trans_eq (map_zero _))
-  simpa [one_div, mul_comm] using one_div_le_one_div_of_le (by positivity) hb
-
-theorem exists_growth_bound (x : L.R) :
-    ∃ (C : ℝ) (n : ℕ), 0 ≤ C ∧ ∀ (R : ℝ), 1 ≤ R → ∀ p : Sol ι L.R,
-      ‖p L.t‖ ≤ R → (∀ a ∈ L.poles ι, 1/R ≤ dist (p L.t) a) → ‖p x‖ ≤ C * R^n := by
-  obtain ⟨m,f,hf⟩ := IsLocalization.Away.surj L.d x
-  let g := f.map ι
-  obtain ⟨M,hM⟩ := (g.finite_range_coeff.image norm).bddAbove
-  have hc (i) : ‖g.coeff i‖ ≤ M := hM ⟨_,⟨i,rfl⟩,rfl⟩
-  have hM0 := (norm_nonneg _).trans (hc 0)
-  refine ⟨(g.natDegree+1 : ℝ)*M * (‖ι L.d.leadingCoeff‖⁻¹)^m,
-    g.natDegree + L.d.natDegree * m, by positivity, fun R hR p hp h => ?_⟩
-  have hx := congrArg p hf
-  rw [_root_.map_mul, _root_.map_pow, L.sol_poly, L.sol_poly, ← eval_map (p := f)] at hx
-  have hd := (L.eval_isUnit p).ne_zero
-  calc
-    ‖p x‖ = ‖g.eval (p L.t)‖ * (‖L.d.eval₂ ι (p L.t)‖⁻¹) ^ m := by
-      rw [show g = f.map ι from rfl, ← hx, norm_mul, norm_pow, inv_pow,
-          mul_inv_cancel_right₀ (pow_ne_zero m (norm_ne_zero_iff.mpr hd))]
-    _ ≤ ((g.natDegree+1 : ℝ)*(M*R^g.natDegree)) *
-        (‖ι L.d.leadingCoeff‖⁻¹ * R ^ L.d.natDegree) ^ m := by
-      have hr0 : 0 < R := by linarith
-      exact mul_le_mul
-        (norm_eval_le le_rfl zero_lt_one (by simpa) (p L.t) hR (by simpa))
-        (pow_le_pow_left₀ (by positivity) (L.inv_norm_eval_d_le ι hr0 _ h) _)
-        (by positivity) (by positivity)
-    _ = _ := by rw [pow_add, pow_mul, mul_pow]; ring
-
-end Line
-
 open Polynomial
-
-theorem DiskEstimates.norm_le_of_monic_root {K : Type*} [NormedField K]
-    {p : K[X]} (hp : p.Monic) {z : K} (hz : p.IsRoot z)
-    {M : ℝ} (hM : 0 ≤ M) (h : ∀ i < p.natDegree, ‖p.coeff i‖ ≤ M) :
-    ‖z‖ ≤ M + 1 := by
-  let m : NNReal := ⟨M,hM⟩
-  exact NNReal.coe_le_coe.mpr ((hz.norm_lt_cauchyBound hp.ne_zero).le.trans
-    (show p.cauchyBound ≤ m + 1 by
-      rw [cauchyBound, hp.leadingCoeff, nnnorm_one, div_one]
-      exact add_le_add (Finset.sup_le fun _ hi => h _ (Finset.mem_range.mp hi)) le_rfl))
-
-namespace Cover
-
-variable {k : Type} [Field k] {L : Line k} (A : Cover L) (ι : k →+* ℂ)
-
-theorem exists_growth_bound (x : A) :
-    ∃ (C : ℝ) (n : ℕ), 0 ≤ C ∧ ∀ (R : ℝ), 1 ≤ R → ∀ p : A.Pt ι,
-      ‖A.z p‖ ≤ R → (∀ a ∈ L.poles ι, 1/R ≤ dist (A.z p) a) → ‖p x‖ ≤ C * R^n := by
-  obtain ⟨f,hf,hx⟩ := Algebra.IsIntegral.isIntegral (R := L.R) x
-  choose c n hc h using L.exists_growth_bound ι
-  obtain ⟨C,hC⟩ := (f.finite_range_coeff.image c).bddAbove
-  obtain ⟨N,hN⟩ := (f.finite_range_coeff.image n).bddAbove
-  have hC0 : 0 ≤ C := (hc _).trans (hC ⟨_,⟨0,rfl⟩,rfl⟩)
-  refine ⟨C+1,N, by positivity, fun R hR p hp hd => ?_⟩
-  let g := p.toRingHom.comp (algebraMap L.R A)
-  have hz : (f.map g).IsRoot (p.toRingHom x) := by
-    rw [IsRoot, eval_map, ← hom_eval₂, hx, map_zero]
-  rw [add_mul,one_mul]
-  have hr0 : 0 ≤ R := by linarith
-  refine (DiskEstimates.norm_le_of_monic_root (M := C*R^N) (hf.map g)
-    hz (by positivity) ?_).trans (add_le_add le_rfl (one_le_pow₀ hR))
-  intro i _
-  rw [coeff_map]
-  exact (h _ R hR (A.res p) hp hd).trans (mul_le_mul (hC ⟨_,⟨i,rfl⟩,rfl⟩)
-    (pow_le_pow_right₀ hR (hN ⟨_,⟨i,rfl⟩,rfl⟩)) (by positivity) hC0)
-
-end Cover
 
 end OAI.NumberTheory.Transcendence.Curves

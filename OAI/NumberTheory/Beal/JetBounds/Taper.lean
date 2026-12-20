@@ -341,7 +341,6 @@ def pack [Profiles] (C : Chart b κ B H) (c : Cut) (h : Ready T)
     (hu : v.abv (discr K) = 1) : L.SweepPack c B H where
   N := v.resPrime.val ^ b.n
   jet i t := (probe T C c i t).raw
-  floor _ _ _ _ _ := floor _
   ceil _ _ _ ht _ := (T.ceil_jet _ _ _ (C.wants ht).1).pull ht _
   stable i _ a _ _ _ := stable T C c i _ (fun _ => a)
   supply _ _ _ hx _ ht _ :=
@@ -569,7 +568,6 @@ theorem cap_joint (t u : Gal(K/ℚ) → ℝ) (fit : ∀ τ ∈ s, Fits H (t τ) 
 
 def pack [Profiles] (S : Taper T a D H N) : L.TaperPack a D H N where
   jet τ t u := (S.probe τ t u).raw
-  floor _ _ _ _ _ _ := floor _
   ceil τ _ _ hu h ht := S.ceil_probe τ ⟨hu, h, ht⟩
   stable τ _ _ c hu h ht := by
     obtain ⟨c, rfl⟩ := modO_surjective c

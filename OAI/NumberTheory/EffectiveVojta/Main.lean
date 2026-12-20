@@ -70,7 +70,6 @@ public import OAI.NumberTheory.Transcendence.Geo.ModSh.Exterior
 public import OAI.NumberTheory.Vojta.Geometry.ArithmeticJacobian.FunctionField
 import OAI.NumberTheory.EffectiveVojta.AffinePresentation
 import OAI.NumberTheory.EffectiveVojta.Patch.PrincipalOpens
-import OAI.NumberTheory.Vojta.Comparison.Counting
 public import OAI.NumberTheory.Transcendence.Arith.AlgHeight.Basic
 public import OAI.NumberTheory.EffectiveVojta.Jacobian.IntegerEstimate
 import OAI.NumberTheory.EffectiveVojta.Jacobian.ChartBound
@@ -869,45 +868,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.GeometricFoundations
-
-/-! # Foundations for both modes -/
-
-public section
-
-open AlgebraicGeometry CategoryTheory OAI.NumberTheory.Vojta OAI.NumberTheory.Transcendence.Arith
-
-namespace OAI.NumberTheory.EffectiveVojta
-
-theorem foundations : Foundations where
-  variety π := FixedRank.variety π
-  patches π _ U := Patch.exists_patch π U.2
-  coverage := Problem.coverage
-  equation P α q p F _ _ x := by
-    have h : P.π.pt (Comparison.schemePoint x) = Sp.pt (algebraMap P.K F) :=
-      Scheme.pt.ext x.property
-    change (Comparison.schemePoint x).support ∉ q.outside α p ↔ _
-    rw [q.mem_outside α p h, not_and, not_ne_iff]
-    rfl
-  field P x :=
-    have := P.proper
-    ⟨⟨Comparison.field x⟩, Comparison.fieldOfDefinition_subsingleton x⟩
-  height g _ _ _ _ x :=
-    ⟨g.nonempty_valueLists x, fun _ h =>
-      ⟨g.exists_ne_zero_mem x h, (g.coordHeight_eq x h).symm⟩⟩
-  normalization ys _ _ _ _ i := by
-    conv_lhs => rw [← List.ofFn_get ys, List.map_ofFn, coordHeight_ofFn]
-    rw [Function.comp_def, projectiveHeight_map, projectiveHeight_eq (Set.finite_range _)]
-  finite P _ _ _ x := P.contact.finite_hit x
-  reduction _ m _ _ _ x := m.reduction x
-  homogeneous _ m _ _ _ x := m.foundations x
-
-end OAI.NumberTheory.EffectiveVojta
-end
-
-end
-
-section
 -- merged from OAI.NumberTheory.EffectiveVojta.Jacobian.IntegerBound
 
 /-!
@@ -932,8 +892,8 @@ end
 
 The searches `solve` and `prescribe` use a single finite configuration.
 `algorithms_correct` proves partial recursiveness and termination with the
-specified output on every promised input. The last three theorems package
-these witnesses and the geometric foundations of Theorem A.
+specified output on every promised input. The last two theorems state the
+two solver specifications.
 -/
 
 public section
@@ -986,9 +946,5 @@ theorem solve_correct : UniformSolver := algorithms_correct.theorems.1
 /-- Uniform solver returning the equation of the exception
 for any prescribed integer constant, for positive dimension. -/
 theorem prescribed_correct : PrescribedConstantSolver := algorithms_correct.theorems.2
-
-/-- Theorem A of *Effective truncated Vojta inequalities and the Subspace Theorem*. -/
-theorem effective_truncated_height_inequality : EffectiveTruncatedHeightInequality :=
-  ⟨solve_correct, prescribed_correct, foundations⟩
 
 end OAI.NumberTheory.EffectiveVojta

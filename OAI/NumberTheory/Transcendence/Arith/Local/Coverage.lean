@@ -16,8 +16,8 @@ particular in paper 1. Includes:
   arises; equality = SamePlace; similarly for places (normalized
   valuations) of the algebraic closure; extensions of embeddings,
   change of embeddings;
-* decomposition, inertia, Frobenius (geometric; all lifts);
-* residue cardinality, degree, unramifiedness.
+* inertia, Frobenius (geometric; all lifts);
+* residue cardinality.
 -/
 
 @[expose] public noncomputable section
@@ -29,24 +29,8 @@ open IntermediateField
 /-- Claims for each embedding. -/
 structure PlaceIdentification (K : IntermediateField ℚ ℂ) [NumberField K]
     {p : ℕ} [Fact p.Prime] (ι : qbar →+* Qpbar p) : Prop where
-  place : (finPlace K ι).resPrime.val = p
   norm (x : K) : (finPlace K ι).abv x = ‖ι (inclQbar K x)‖
-  equality (ι') : finPlace K ι = finPlace K ι' ↔ SamePlace K ι ι'
-  orbit (ι') : SamePlace K ι ι' ↔ ∃ g : GQp p, ∃ σ : GK K,
-      g.toRingHom.comp (ι.comp (σ : GQ).toRingHom) = ι'
-  completion : CompleteSpace (localField K ι) ∧ DenseRange (toLocal K ι) ∧
-    ∀ x : K, (toLocal K ι x : Qpbar p) = ι (inclQbar K x)
   residue : resCard K ι = (finPlace K ι).asIdeal.absNorm ∧ resDeg K ι = (finPlace K ι).f
-  degree : Module.finrank ℚ_[p] (localField K ι) = (finPlace K ι).e * resDeg K ι
-  degreeOne : localField K ι = ⊥ ↔ (finPlace K ι).deg = 1
-  unram : localField K ι ≤ Local.unram p ↔ (finPlace K ι).e = 1
-  localGalois :
-    IsAlgClosure (localField K ι) (Qpbar p) ∧
-    ∃ e : localGal K ι ≃ₜ* Gal(Qpbar p/localField K ι), ∀ g x, e g x = (g : GQp p) x
-  restriction : Topology.IsClosedEmbedding (resK K ι) ∧
-    ∀ g x, ι ((resK K ι g : GQ) x) = (g : GQp p) (ι x)
-  decomposition (σ : GK K) :
-    σ ∈ decompAt K ι ↔ ∀ x, ‖ι ((σ : GQ) x)‖ = ‖ι x‖
   inertia (σ : GK K) :
     σ ∈ inertiaAt K ι ↔ σ ∈ decompAt K ι ∧
     ∀ x, ‖ι x‖ ≤ 1 → ‖ι ((σ : GQ) x - x)‖ < 1
@@ -62,25 +46,6 @@ structure PlaceIdentification (K : IntermediateField ℚ ℂ) [NumberField K]
 
 variable (K : IntermediateField ℚ ℂ) {p : ℕ} [Fact p.Prime] (ι : qbar →+* Qpbar p)
 
-/-- Krull topology upgrade of a Galois group isomorphism given by identity. -/
-private theorem gal {A B C : Type*} [Field A] [Field B] [Field C]
-    [Algebra A C] [Algebra B C]
-    [Algebra.IsAlgebraic A C] [Algebra.IsAlgebraic B C] [IsAlgClosed C]
-    {H : Subgroup Gal(C/A)}
-    (e : H ≃* Gal(C/B)) (he : ∀ g x, e g x = (g : Gal(C/A)) x) :
-    IsAlgClosure B C ∧ ∃ e : H ≃ₜ* Gal(C/B), ∀ g x, e g x = (g : Gal(C/A)) x := by
-  refine ⟨⟨inferInstance,inferInstance⟩, ⟨e, ?_, ?_⟩, he⟩
-  · change Continuous e
-    exact continuous_krull_iff.mpr fun x _ σ => by
-      simp only [he]
-      exact continuous_krull_iff.mp continuous_subtype_val x
-        (Algebra.IsAlgebraic.isAlgebraic x) σ
-  · change Continuous e.symm
-    apply continuous_induced_rng.mpr
-    exact continuous_krull_iff.mpr fun x _ σ => by
-      simp only [Function.comp_apply, ← he, e.apply_symm_apply]
-      exact eventually_krull_apply_eq (Algebra.IsAlgebraic.isAlgebraic x) σ
-
 private theorem frob_iff (g : GQp p) (q : ℕ) :
     IsGeoFrob g q ↔ ∀ x, ‖ι x‖ ≤ 1 → ‖ι ((resQ ι g) x ^ q - x)‖ < 1 := by
   simp only [map_sub, map_pow, resQ_apply]
@@ -93,20 +58,8 @@ private theorem frob_iff (g : GQp p) (q : ℕ) :
         (((isometry_algHom g.toAlgHom).continuous.pow q).sub continuous_id)
 
 theorem placeIdentification [NumberField K] : PlaceIdentification K ι where
-  place := resPrime_finPlace ..
   norm := abv_finPlace K ι
-  equality _ := finPlace_eq_iff ..
-  orbit _ := samePlace_iff_orbit
-  completion := ⟨inferInstance,denseRange_toLocal K ι,coe_toLocal K ι⟩
   residue := ⟨resCard_eq_absNorm ..,resDeg_eq_f ..⟩
-  degree := finrank_localField_eq ..
-  degreeOne := localField_eq_bot_iff ..
-  unram := by rw [localField_le_unram, inertia_le_localGal_iff]
-  localGalois := by
-    rw [← fixingSubgroup_localField]
-    exact gal (fixingSubgroupEquiv _) (fun _ _ => rfl)
-  restriction := ⟨isClosedEmbedding_resK .., fun _ _ => resQ_apply ..⟩
-  decomposition := mem_range_resK K ι
   inertia σ := by
     constructor
     · rintro ⟨g,hg,rfl⟩

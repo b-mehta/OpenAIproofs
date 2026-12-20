@@ -1,13 +1,14 @@
 module
 
-import all OAI.NumberTheory.Transcendence.Arith.Prime.Tauberian
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Chebotarev
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.FrobAPI
+import Mathlib.NumberTheory.Chebyshev
+import Mathlib.NumberTheory.LSeries.WienerIkehara
 
 /-!
 # Chebotarev lower bound from the prime-weight analytic input
 
-Use the Wiener–Ikehara style theorem already in `OAI.NumberTheory.Transcendence` to get
+Mathlib's Wiener–Ikehara theorem `WienerIkehara.tendsto_sum_div` gives
 the asymptotic for partial sums with weight `p * w p`. We need only the
 lower-bound consequence of partial summation, so we subdivide into
 short logarithmic intervals and estimate the factor `1 / p` from below.
@@ -19,18 +20,20 @@ namespace OAI.NumberTheory.ExtendedRiemannHypothesis.Primes
 
 open Filter Real
 open scoped Topology
-open OAI.NumberTheory.Transcendence.Arith.Prime.PIT
 
 namespace ChebAux
 
 variable {w : Nat.Primes → ℝ} {a b t s : ℝ}
 
+/-- The primes `p` with `s * p ≤ a`. -/
 def segment (s a : ℝ) : Finset Nat.Primes :=
-  primes ⌊a / s⌋₊
+  (Finset.Icc 0 ⌊a / s⌋₊).subtype Nat.Prime
 
 lemma mem_segment {p : Nat.Primes} (hs : 0 < s) :
     p ∈ segment s a ↔ s * (p.val : ℝ) ≤ a := by
-  rw [segment, mem_primes, Nat.le_floor_iff' p.prop.ne_zero, le_div_iff₀' hs]
+  refine Finset.mem_subtype.trans ?_
+  rw [Finset.mem_Icc, Nat.le_floor_iff' p.prop.ne_zero, le_div_iff₀' hs]
+  exact and_iff_right (Nat.zero_le _)
 
 lemma segment_mono (hs : 0 < s) (h : a ≤ b) :
     segment s a ⊆ segment s b :=
@@ -40,22 +43,6 @@ structure DensityOne (w : Nat.Primes → ℝ) : Prop where
   nn : ∀ p, 0 ≤ w p
   limit {a : ℝ} : 0 < a →
     Tendsto (fun s ↦ ∑ p ∈ segment s a, s * p.val * w p) (𝓝[>] 0) (𝓝 a)
-
-lemma DensityOne.of_boundary (nn : ∀ p, 0 ≤ w p)
-    {m : Nat.Primes → ℝ} {C : ℝ} (hm : Tauberian.Weight m C)
-    (eq : ∀ p, (p.val : ℝ) * w p = m p * log p.val)
-    (bd : Boundary m) : DensityOne w where
-  nn := nn
-  limit {a} ha := by
-    have tendsto : Tendsto (fun s ↦ a / s) (𝓝[>] 0) atTop :=
-      tendsto_inv_nhdsGT_zero.const_mul_atTop ha
-    have h := ((hm.theta_tendsto bd).comp tendsto).const_mul a
-    rw [mul_one] at h
-    apply h.congr'
-    filter_upwards with s
-    simp only [Function.comp_apply, div_div_eq_mul_div, Tauberian.theta,
-      segment, mul_assoc, eq, ← Finset.mul_sum]
-    field_simp
 
 /-- On a short interval, use `sp ≤ b` to pass to the logarithmic weight. -/
 lemma DensityOne.short (hw : DensityOne w) (ha : 0 < a) (hab : a < b) (ht : b * t ≤ a) :
@@ -95,23 +82,41 @@ lemma DensityOne.interval (hw : DensityOne w) (ha : 0 < a) (hab : a < b) (ht : t
 
 variable {d : ℕ} {r : ℂ → ℂ}
 
-/-- Put the residue-one boundary hypothesis of `Tauberian` in the weight
-convention of this proof. Our `w` includes the `log p / p` scale. -/
+/-- Mathlib's Wiener–Ikehara theorem for the weight `p * (d * w p)`, extended by zero
+from the primes to `ℕ`. Our `w` includes the `log p / p` scale. -/
 lemma densityOne (hd : 0 < d) (hw : PrimeAnalytic w r d) :
     DensityOne (fun p ↦ d * w p) := by
   have dp : (0 : ℝ) < d := Nat.cast_pos.mpr hd
   have pp (p : Nat.Primes) : (0 : ℝ) < p.val := Nat.cast_pos.mpr p.prop.pos
-  have lp (p : Nat.Primes) : 0 < log p.val := log_pos (by exact_mod_cast p.prop.one_lt)
-  let m (p : Nat.Primes) := p.val * (d * w p) / log p.val
-  have eq (p : Nat.Primes) : m p * log p.val = p.val * (d * w p) := div_mul_cancel₀ _ (lp p).ne'
   have nn (p : Nat.Primes) : 0 ≤ d * w p := mul_nonneg dp.le (hw.nonneg _)
-  apply DensityOne.of_boundary nn ⟨fun p ↦ div_nonneg (mul_nonneg (pp p).le (nn p)) (lp p).le,
-    fun p ↦ (div_le_iff₀ (lp p)).mpr <| mul_left_comm (p.val : ℝ) d (w p) ▸
-      mul_le_mul_of_nonneg_left ((le_div_iff₀' (pp p)).mp (hw.le p)) dp.le, dp.le⟩
-    (fun p ↦ (eq p).symm)
+  let f (n : ℕ) : ℝ := if h : n.Prime then n * (d * w ⟨n, h⟩) else 0
+  have fp (p : Nat.Primes) : f p = p.val * (d * w p) := dite_eq_left p.prop
+  have f0 {n : ℕ} (h : ¬ n.Prime) : f n = 0 := dite_eq_right h
+  have hpos : 0 ≤ f := fun n ↦ by
+    by_cases h : n.Prime
+    · exact (fp ⟨n, h⟩).trans_ge (mul_nonneg (pp _).le (nn _))
+    · exact (f0 h).ge
+  have sum_eq (N : ℕ) : ∑ n ∈ .Icc 0 N, f n = ∑ p ∈ (Finset.Icc 0 N).subtype Nat.Prime,
+      p.val * (d * w p) := by
+    rw [← Finset.sum_filter_of_ne fun n _ h ↦ by_contra fun hn ↦ h (f0 hn),
+      ← Finset.subtype_map, Finset.sum_map]
+    exact Finset.sum_congr rfl fun p _ ↦ fp p
+  have bound (n : ℕ) : ∑ i ∈ .range n, f i ≤ d * log 4 * n := by
+    calc ∑ i ∈ .range n, f i ≤ ∑ i ∈ .Icc 0 n, f i :=
+          Finset.sum_le_sum_of_subset_of_nonneg (fun i hi ↦ by simp at hi ⊢; omega)
+            fun i _ _ ↦ hpos i
+      _ ≤ d * Chebyshev.theta n := by
+        rw [sum_eq, Chebyshev.theta_eq_sum_Icc, Nat.floor_natCast, Finset.mul_sum,
+          ← Finset.subtype_map, Finset.sum_map]
+        refine Finset.sum_le_sum fun p _ ↦ ?_
+        rw [mul_left_comm]
+        exact mul_le_mul_of_nonneg_left ((le_div_iff₀' (pp p)).mp (hw.le p)) dp.le
+      _ ≤ d * log 4 * n := by
+        rw [mul_assoc]
+        exact mul_le_mul_of_nonneg_left (Chebyshev.theta_le_log4_mul_x n.cast_nonneg) dp.le
   obtain ⟨F, hF, hsum⟩ := hw.hasResidues
-  refine ⟨fun z ↦ d * (F z - r 1 / (z - 1)), fun z hz ↦ ?_, fun z hz ↦ ?_⟩
-  · have h := (hF z ((by norm_num : (1 : ℝ) / 2 < 1).trans_le hz)).continuousAt
+  have hG : ContinuousOn (fun z ↦ d * (F z - r 1 / (z - 1))) {z | 1 ≤ z.re} := fun z hz ↦ by
+    have h := (hF z ((by norm_num : (1 : ℝ) / 2 < 1).trans_le hz)).continuousAt
     refine ContinuousAt.continuousWithinAt (.const_mul ?_ _)
     by_cases e : z = 1
     · exact e ▸ h
@@ -119,13 +124,33 @@ lemma densityOne (hd : 0 < d) (hw : PrimeAnalytic w r d) :
       (fun hz => (hw.boundary z hz.symm).trans (ite_eq_right e)) fun hz => (hsum z hz).1
     exact (show ContinuousAt F z by simpa only [rz, zero_div, sub_zero] using h).sub
       (continuousAt_const.div (continuousAt_id.sub continuousAt_const) (sub_ne_zero.mpr e))
-  · dsimp only
+  have hG' : Set.EqOn (fun z ↦ d * (F z - r 1 / (z - 1)))
+      (fun z ↦ LSeries (fun n ↦ (f n : ℂ)) z - 1 / (z - 1)) {z | 1 < z.re} := fun z hz ↦ by
+    dsimp only
     rw [mul_sub, ← mul_div_assoc, (hw.boundary 1 rfl).trans (ite_eq_left rfl),
-      mul_one_div_cancel (Nat.cast_ne_zero.mpr hd.ne'), sub_add_cancel]
-    refine ((hsum z hz).2.mul_left (d : ℂ)).congr_fun fun p => ?_
-    rw [eq, sub_eq_add_neg, add_mul, one_mul, Complex.exp_add, ← Complex.ofReal_exp,
-      exp_log (pp p), Complex.ofReal_mul, Complex.ofReal_mul, Complex.ofReal_natCast d]
-    ring
+      mul_one_div_cancel (Nat.cast_ne_zero.mpr hd.ne')]
+    congr 1
+    refine (((Subtype.val_injective.hasSum_iff fun n hn ↦ ?_).mp
+      (((hsum z hz).2.mul_left (d : ℂ)).congr_fun fun p ↦ ?_)).tsum_eq).symm
+    · rw [LSeries.term_def, f0 fun h ↦ hn ⟨⟨n, h⟩, rfl⟩]
+      simp
+    · change LSeries.term _ z p.val = _
+      rw [LSeries.term_of_ne_zero p.prop.ne_zero, fp,
+        Complex.cpow_def_of_ne_zero (Nat.cast_ne_zero.mpr p.prop.ne_zero),
+        ← Complex.natCast_log, mul_comm _ z, sub_mul, one_mul, Complex.exp_sub,
+        ← Complex.ofReal_exp, Real.exp_log (pp p)]
+      push_cast
+      ring
+  have h := WienerIkehara.tendsto_sum_div (A := 1) bound hG
+    (by simpa only [Complex.ofReal_one] using hG') hpos
+  refine ⟨nn, fun {a} ha ↦ ?_⟩
+  have := (h.comp (tendsto_inv_nhdsGT_zero.const_mul_atTop ha)).const_mul a
+  rw [mul_one] at this
+  refine this.congr' (Eventually.of_forall fun s ↦ ?_)
+  simp only [Function.comp_apply, sum_eq, segment, mul_assoc]
+  field_simp
+  rw [Finset.mul_sum]
+  exact Finset.sum_congr rfl fun _ _ ↦ by ring
 
 lemma exists_aux_prime (hd : 0 < d) (hw : PrimeAnalytic w r d) :
     ∀ᶠ x in atTop, ∃ p : Nat.Primes, x ≤ log p.val ∧ log p.val ≤ 2 * x ∧ w p ≠ 0 := by

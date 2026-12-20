@@ -46,13 +46,6 @@ theorem toMatrix_mulVec (x : TWords R α n) :
     toMatrix f *ᵥ x.coeff = (f x).coeff := by
   simpa using LinearMap.toMatrix_mulVec_equivFun (basis R α n) (basis R β m) f x
 
-theorem toMatrix_comp [DecidableEq β] (g : TWords R β m →ₗ[R] TWords R γ k) :
-    toMatrix (g.comp f) = toMatrix g * toMatrix f :=
-  LinearMap.toMatrix_comp ..
-
-theorem toMatrix_id :
-    toMatrix (LinearMap.id : TWords R α n →ₗ[R] TWords R α n) = 1 := LinearMap.toMatrix_id _
-
 theorem isUnit_toMatrix (g : TWords R α n →ₗ[R] TWords R α n) :
     IsUnit (toMatrix g) ↔ Bijective g :=
   (LinearMap.isUnit_toMatrix_iff _).trans (Module.End.isUnit_iff _)
@@ -80,31 +73,6 @@ abbrev toGL (e : TWords R α n ≃ₗ[R] TWords R α n) : GL (Word α n) R :=
   LinearEquiv.toGL (basis R α n) (basis R α n) e
 
 variable (e d : TWords R α n ≃ₗ[R] TWords R α n)
-
-theorem toGL_symm : toGL e.symm = (toGL e)⁻¹ := LinearEquiv.toGL_symm ..
-
-theorem toGL_map_iff [CommRing S] (e' : TWords S α n ≃ₗ[S] TWords S α n)
-    (φ : R →+* S) :
-    GeneralLinearGroup.map φ (toGL e) = toGL e' ↔
-      ∀ x, map φ (e x) = e' (map φ x) :=
-  Units.ext_iff.trans (toMatrix_map_iff e.toLinearMap e'.toLinearMap φ)
-
-theorem toMatrix_triangular_iff :
-    (∀ v w, v.val.length < w.val.length → toMatrix f v w = 0) ↔
-      (∀ x i, x.OrderGE i → (f x).OrderGE i) := by
-  constructor
-  · intro h x i hx v hv
-    rw [← sum_W x, map_sum, sum_apply]
-    refine Finset.sum_eq_zero fun w _ => ?_
-    rw [map_smul, smul_apply]
-    by_cases hw : w.val.length < i
-    · rw [hx _ hw, zero_smul]
-    by_cases hm : v.length ≤ m
-    · rw [← toMatrix_apply f ⟨v, hm⟩ w, h _ _ (hv.trans_le (not_lt.mp hw)), smul_zero]
-    · rw [apply_of_length_gt _ (not_le.mp hm), smul_zero]
-  · intro h v w hvw
-    rw [toMatrix_apply]
-    exact h _ _ (orderGE_W _) _ hvw
 
 end
 
@@ -158,16 +126,6 @@ theorem prod_leading {x : α → Series R β b} (hx : ∀ i, aug (x i) = 0)
     exact OrderGE.mul_append (l := [j]) (orderGE_one.mpr (hx _))
       (he.symm ▸ orderGE_prod hx l) hq
 
-section
-variable [Finite α] (x : α → Series R β b) (hx : ∀ i, aug (x i) = 0)
-
-theorem subst_leading {l : List α} {q : List β} (he : q.length = l.length)
-    (hq : b.Allows q.length) :
-    subst x hx (W l) q = (List.zipWith (fun j i => x i [j]) q l).prod := by
-  rw [subst_W, prod_leading hx he hq]
-
-end
-
 theorem prod_triangle [DecidableEq α]
     {x : α → Series R α b} (hx : ∀ i, aug (x i) = 0)
     {r : R} (hd : b.Allows 1 → ∀ j i, x i [j] = if j = i then r else 0)
@@ -207,48 +165,6 @@ theorem bijective_subst_id_linear [DecidableEq α] [Finite α]
   rw [prod_triangle hx hd (le_of_not_gt hvw) v.isLe]
   simp [BWord.ext_iff]
 
-section
-variable [Fintype α] [Finite β] [DecidableEq β]
-
-private theorem bijective_subst_comp
-    (x : α → TWords R β n) (hx : ∀ i, aug (x i) = 0)
-    (y : β → TWords R α n) (hy : ∀ i, aug (y i) = 0)
-    (h : 1 ≤ n →
-      Matrix.of (fun j i => x i [j]) * Matrix.of (fun j i => y i [j]) = 1) :
-    Bijective (subst x hx ∘ subst y hy) := by
-  simp only [Function.comp_def, subst_subst]
-  apply bijective_subst_id_linear
-  intro hn j i
-  rw [subst_single, ← Matrix.one_apply, ← h hn]
-  rfl
-
-end
-
-/-- Invertible linear terms suffice to make a substitution invertible. -/
-theorem bijective_subst [Fintype α] [Finite β]
-    (x : α → TWords R β n) (hx : ∀ i, aug (x i) = 0)
-    (h : 1 ≤ n → Bijective (Matrix.of (fun j i => x i [j])).mulVec) :
-    Bijective (subst x hx) := by
-  classical
-  let := Fintype.ofFinite β
-  let M := Matrix.of (fun j i => x i [j])
-  obtain ⟨N, hN⟩ : ∃ N : Matrix α β R, 1 ≤ n → M * N = 1 ∧ N * M = 1 := by
-    by_cases hn : 1 ≤ n
-    · have hM : Bijective M.mulVec := h hn
-      obtain ⟨N,hN⟩ := mulVec_surjective_iff_exists_right_inverse.mp hM.2
-      refine ⟨N, fun _ => ⟨hN, Matrix.ext_of_mulVec_single fun i => hM.1 ?_⟩⟩
-      rw [mulVec_mulVec, mulVec_mulVec, ← Matrix.mul_assoc, hN, Matrix.one_mul, Matrix.mul_one]
-    · exact ⟨0, fun h => (hn h).elim⟩
-  let y (j : β) : TWords R α n := ∑ i, N i j • X i
-  have hy : ∀ j, aug (y j) = 0 := by simp [y]
-  have hy' (hn : 1 ≤ n) : Matrix.of (fun i j => y j [i]) = N := by
-    ext; simp [y, hn]
-  constructor
-  · exact (bijective_subst_comp y hy x hx (fun hn => by rw [hy' hn]; exact (hN hn).2)).1.of_comp
-  · exact (bijective_subst_comp x hx y hy (fun hn => by rw [hy' hn]; exact (hN hn).1)).2.of_comp
-
-
-
 /-! ## Left regular representation -/
 
 section
@@ -259,8 +175,6 @@ abbrev leftMatrix : TWords R α n →ₐ[R] Matrix (Word α n) (Word α n) R :=
   Algebra.leftMulMatrix (basis R α n)
 
 variable (f : TWords R α n)
-
-theorem leftMatrix_eq : leftMatrix f = toMatrix (LinearMap.mulLeft R f) := rfl
 
 theorem leftMatrix_apply (v w : Word α n) :
     leftMatrix f v w = (f * W w : TWords R α n) v :=
@@ -306,37 +220,7 @@ theorem liftLoop_single [Fintype α] (x : C) (f : TWords R α n) (j : β) :
     b.liftLoop s x f [j] = ∑ i, b.firstMatrix s x j i * f [i] := by
   simp only [liftLoop, subst_single, single_gen_sub]
 
-theorem bijective_liftLoop [Fintype α] [Finite β] (x : C)
-    (h : 1 ≤ n → Bijective (b.firstMatrix s x).mulVec) :
-    Bijective (b.liftLoop s x) := by
-  apply bijective_subst
-  simp only [single_gen_sub]
-  exact h
-
-theorem bijective_lift [Fintype α] [Finite β] (x y : C)
-    (h : 1 ≤ n → Bijective (b.firstMatrix s x).mulVec) :
-    Bijective (b.lift s x y) :=
-  (IsUnit.isUnit_iff_mulLeft_bijective.mp (s.isUnit_app (b.refPath x y))).comp
-    (b.bijective_liftLoop s x h)
-
-theorem lift_leading [Finite α] (x y : C)
-    {l : List α} {q : List β} (he : q.length = l.length) (hq : q.length ≤ n) :
-    b.lift s x y (W l) q = (List.zipWith (b.firstMatrix s x) q l).prod := by
-  rw [lift_apply, liftLoop, ((orderGE_W l).subst _ _ |>.mono he.le).leading_mul_left,
-      s.aug_app, one_mul, subst_leading _ _ he (Bound.fin_allows.mpr hq)]
-  simp only [single_gen_sub]
-
 variable [Finite α] [Finite β] [DecidableEq α]
-
-theorem toMatrix_lift_leading (x y : C) (v : Word β n) (w : Word α n)
-    (he : v.val.length = w.val.length) :
-    toMatrix (b.lift s x y) v w = (List.zipWith (b.firstMatrix s x) v.val w.val).prod := by
-  rw [toMatrix_apply, lift_leading _ _ _ _ he v.isLe]
-
-theorem toMatrix_lift_triangular (x y : C) (v : Word β n) (w : Word α n)
-    (h : v.val.length < w.val.length) :
-    toMatrix (b.lift s x y) v w = 0 :=
-  (toMatrix_triangular_iff _).mpr (fun _ _ => b.orderGE_lift s x y) v w h
 
 theorem tri_lift (s : PathSeries C R α n) (x y : C) {r : R}
     (hd : 1 ≤ n → ∀ j i, b.firstMatrix s x j i = if j = i then r else 0)
@@ -347,43 +231,6 @@ theorem tri_lift (s : PathSeries C R α n) (x y : C) {r : R}
       subst_W, prod_triangle (r := r) (by simp) _ he v.isLe]
   · simp only [BWord.ext_iff]
   · simpa only [single_gen_sub, Bound.fin_allows] using hd
-
-end
-
-section
-variable (b : PathBasis C α) [Finite α] [DecidableEq α]
-
-/-- Transport matrix. -/
-def transportGL (R : Type*) [CommRing R] (n : ℕ) (b' : PathBasis C α)
-    (a : C) {x y : C} (p : πpath x y) : GL (Word α n) R :=
-  toGL (b.transport R n b' a p)
-
-variable (b' : PathBasis C α) (a : C) {x y z : C}
-
-theorem transportGL_val (p : πpath x y) :
-    (b.transportGL R n b' a p).val = toMatrix (b.transport R n b' a p).toLinearMap := rfl
-
-theorem transportGL_symm (p : πpath x y) :
-    b.transportGL R n b' a p.symm = (b'.transportGL R n b a p)⁻¹ := by
-  rw [transportGL, transportGL, ← toGL_symm, transport_symm]
-
-@[simp] theorem map_transportGL [CommRing S] (φ : R →+* S) (p : πpath x y) :
-    GeneralLinearGroup.map φ (b.transportGL R n b' a p) =
-      b.transportGL S n b' a p :=
-  (toGL_map_iff ..).mpr (b.map_transport b' φ a p)
-
-theorem transportGL_same (p : πpath x y) :
-    (b.transportGL R n b a p).val = leftMatrix (b.betti R n p) := by
-  rw [transportGL_val, leftMatrix_eq]
-  exact congrArg _ (LinearMap.ext fun v => b.transport_same a p v)
-
-theorem toMatrix_lift_mul_transportGL [Finite β] [DecidableEq β]
-    (s : PathSeries C R β n) (p : πpath x y) :
-    toMatrix (b'.lift s a y) * (b.transportGL R n b' a p).val =
-      leftMatrix (s.app p) * toMatrix (b.lift s a x) := by
-  rw [transportGL_val, leftMatrix_eq, ← toMatrix_comp, ← toMatrix_comp]
-  apply congrArg
-  exact b.betti_ext a x (by simp [-betti_trans])
 
 end
 

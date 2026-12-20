@@ -43,10 +43,6 @@ variable {X : Type} [Finite X] [Nonempty X] {A : Env X}
 variable {J D : Type} [Fintype J] [Fintype D] {N : ℕ} (P : Mux K A J D N)
 
 structure Page : Prop where
-  bounded (v : FinPlace K) (κ : ℝ) (δ : D → ℝ) :
-    ∃ M : ℝ, ∀ L : ScaledModel v κ, |P.cost L δ| ≤ M
-  equal (v v' : FinPlace K) (δ : D → ℝ) :
-    P.cost (Z.coldLab v) δ = P.cost (Z.coldLab v') δ
   dom (v₀ : FinPlace K) (hd : ∀ i, (P.win i).d = 1)
       {v : FinPlace K} {κ : ℝ} (hk : 0 < κ) (z : Z.Z v κ) (δ : D → ℝ) :
     P.cost (Z.thermalLab hk z) δ ≤ P.cost (Z.coldLab v₀) δ
@@ -207,9 +203,6 @@ private lemma dominance (v₀ : FinPlace K) (hd : ∀ i, (P.win i).d = 1)
 variable [Costs] [Degree.PenaltyTheory]
 
 private theorem page : Z.Page P where
-  bounded := (hf P).2
-  equal v v' δ :=
-    (ice_net Z P hf hs v one_pos δ).eq (ice_net Z P hf hs v' one_pos δ) (fun _ => rfl)
   dom v₀ hd _ _ hk := dominance Z P hf hs v₀ hd hk
   hom := homogeneous Z P hf hs
   cold_scale v := covary P hf e (Z.coldLab v) S.arena rfl (fun k => S.generic_lab (Z.cold v k))

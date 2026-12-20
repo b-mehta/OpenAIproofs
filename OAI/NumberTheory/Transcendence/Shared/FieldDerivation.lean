@@ -199,12 +199,6 @@ theorem deriv_zero_of_isAlgebraic_adjoin
     leibniz' := D.leibniz }
   exact deriv_zero_of_isAlgebraic d hy
 
-theorem deriv_eq_of_isAlgebraic_adjoin
-    (hy : IsAlgebraic (adjoin K s) y) (h : ∀ x ∈ s, D x = D' x) : D y = D' y := by
-  rw [← sub_eq_zero, ← Derivation.sub_apply]
-  exact deriv_zero_of_isAlgebraic_adjoin hy fun x hx =>
-    by rw [Derivation.sub_apply, sub_eq_zero, h x hx]
-
 open scoped IntermediateField.algebraAdjoinAdjoin in
 theorem algebraicIndependent_iff_deriv {ι : Type*} {x : ι → E} :
     AlgebraicIndependent K x ↔
@@ -222,27 +216,6 @@ theorem algebraicIndependent_iff_deriv {ι : Type*} {x : ι → E} :
   apply deriv_zero_of_isAlgebraic_adjoin his
   rintro _ ⟨j, hj, rfl⟩
   rw [hD, ite_eq_left hj]
-
-/-- Intertwining derivations extends from generators to all elements
-algebraic over those generators. -/
-theorem deriv_intertwine_of_isAlgebraic_adjoin
-    {L : Type*} [Field L] [Algebra K L] {D₂ : Derivation K L L}
-    (e : E ≃ₐ[K] L)
-    (hy : IsAlgebraic (adjoin K s) y)
-    (h : ∀ x ∈ s, e (D x) = D₂ (e x)) : e (D y) = D₂ (e y) := by
-  let d : Derivation K E E := {
-    toFun x := e.symm (D₂ (e x))
-    map_add' := by intros; simp
-    map_smul' := by intros; simp
-    map_one_eq_zero' := by change e.symm (D₂ (e 1)) = 0; simp
-    leibniz' := by
-      intro a b
-      change e.symm (D₂ (e _)) = a * e.symm (D₂ (e b)) + b * e.symm (D₂ (e a))
-      simp [D₂.leibniz, smul_eq_mul] }
-  apply e.symm.injective
-  rw [e.symm_apply_apply]
-  exact deriv_eq_of_isAlgebraic_adjoin (D' := d) hy fun x hx =>
-    show D x = e.symm (D₂ (e x)) by rw [← h x hx, e.symm_apply_apply]
 
 end
 

@@ -8,7 +8,6 @@ public import OAI.NumberTheory.Transcendence.Geo.Point.Basic
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.Algebra.Category.ModuleCat.Differentials.Presheaf
 public import OAI.NumberTheory.Vojta.Geometry.Logarithmic.NormalCrossings
-import OAI.NumberTheory.Vojta.Geometry.Logarithmic.CrossingsDescent
 import OAI.NumberTheory.Vojta.Geometry.Logarithmic.RegularParameters
 import OAI.NumberTheory.Transcendence.LogFam.DifferentialSheaf
 import OAI.NumberTheory.Transcendence.ModSh.TensorOperations
@@ -78,11 +77,6 @@ structure Facts (π : X ⟶ Sp k) : Prop where
   coordinates (D : Set X) :
     (NC π D ↔ EtaleLocallyCrossing π D) ∧
       (SNC π D ↔ ZariskiLocallyCrossing π D)
-  geometric [Smooth π] {K : Type} [Field K] [Algebra k K] [Algebra.IsAlgebraic k K]
-      {X' : Scheme.{0}} {p : X' ⟶ X} {π' : X' ⟶ Sp K} :
-    IsPullback p π' π (Sp.map (algebraMap k K)) →
-    (∀ D, NC π D ↔ NC π' (p ⁻¹' D)) ∧
-      ∀ I : X.IdealSheafData, ParameterNC I ↔ ParameterNC (I.comap p)
   subset (D : Set X) : SNC π D → NC π D
   empty [Smooth π] : SNC π ∅ ∧ (logCanonical π ∅).Isomorphic (canonical π)
   divisor (D : Set X) : NC π D →
@@ -247,24 +241,6 @@ lemma facts {k : Type} [Field k] [CharZero k] [IsIntegral X] [CompactSpace X]
   sncIdeal _ := parameterSNC_iff π
   ncIdeal _ := parameterNC_iff π
   coordinates _ := ⟨nc_iff_etaleLocallyCrossing, snc_iff_zariskiLocallyCrossing⟩
-  geometric := by
-    intro _ K _ _ _ X' p π' sq
-    refine ⟨nc_iff_baseChange sq, fun I => ?_⟩
-    have : CharZero K := charZero_of_injective_algebraMap (algebraMap k K).injective
-    have : Smooth π' := MorphismProperty.of_isPullback (P := @Smooth) sq ‹Smooth π›
-    rw [parameterNC_iff π, parameterNC_iff π',
-      show ((I.comap p).support : Set X') = p ⁻¹' I.support from
-        Set.ext (fun _ => mem_support_comap ..), ← nc_iff_baseChange sq]
-    refine and_congr_right fun h => ?_
-    rw [h.boundaryIdeal_baseChange sq]
-    refine ⟨fun e => congrArg (fun J : X.IdealSheafData => J.comap p) e,
-      fun e => ext_stalk fun x => ?_⟩
-    have : Surjective (Sp.map (algebraMap k K)) :=
-      ⟨fun _ => ⟨Classical.ofNonempty, Subsingleton.elim _ _⟩⟩
-    have : Surjective p := MorphismProperty.of_isPullback (P := @Surjective) sq.flip this
-    have : Flat p := MorphismProperty.of_isPullback (P := @Flat) sq.flip inferInstance
-    obtain ⟨y, rfl⟩ := p.surjective x
-    exact ideal_map_injective p y (by rw [← stalk_comap, ← stalk_comap, e])
   subset _ := SNC.nc
   empty := ⟨snc_empty _, ((LineBundle.Isomorphic.refl _).mul boundaryLine_empty).trans
     (by rw [mul_one])⟩

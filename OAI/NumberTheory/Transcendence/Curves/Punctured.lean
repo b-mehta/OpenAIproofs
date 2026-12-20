@@ -161,14 +161,6 @@ lemma segPathRep_mem (h : segment ℝ (x : E) y ⊆ s) (b : unitInterval) :
   rw [segPathRep_apply, Path.segment_same]
   rfl
 
-lemma segPath_symm (h : segment ℝ (x : E) y ⊆ s) :
-    (segPath x y h).symm = segPath y x (by rwa [segment_symm]) := by
-  unfold segPath
-  rw [← mk_symm]
-  apply congrArg mk
-  ext b
-  exact congrArg (fun p => p b) (Path.segment_symm (x : E) y)
-
 lemma segPath_trans (ht : Convex ℝ t) (hts : t ⊆ s)
     (hx : (x : E) ∈ t) (hy : (y : E) ∈ t) (hz : (z : E) ∈ t) :
     (segPath x y ((ht.segment_subset hx hy).trans hts)).trans
@@ -273,13 +265,6 @@ lemma direct_eq (h : segment ℝ (x : ℂ) y ⊆ U A) :
   rw [segment_same]
   exact singleton_subset_iff.mpr x.prop
 
-lemma direct_symm (x y : U A) : (direct x y).symm = direct y x := by
-  by_cases h : segment ℝ (x : ℂ) y ⊆ U A
-  · rw [direct_eq h, direct_eq (by rwa [segment_symm]), segPath_symm]
-  · unfold direct
-    rw [dite_eq_right h, dite_eq_right (by rwa [segment_symm])]
-    simp
-
 lemma direct_trans {s : Set ℂ} (hs : Convex ℝ s) (hsU : s ⊆ U A)
     (hx : (x : ℂ) ∈ s) (hy : (y : ℂ) ∈ s) (hz : (z : ℂ) ∈ s) :
     (direct x y).trans (direct y z) = direct x z := by
@@ -287,9 +272,6 @@ lemma direct_trans {s : Set ℂ} (hs : Convex ℝ s) (hsU : s ⊆ U A)
     direct_eq ((hs.segment_subset hy hz).trans hsU),
     direct_eq ((hs.segment_subset hx hz).trans hsU)]
   exact segPath_trans hs hsU hx hy hz
-
-lemma direct_cast {x' y' : U A} (hx : x' = x) (hy : y' = y) :
-    (direct x y).cast hx hy = direct x' y' := by subst x' y'; simp
 
 lemma eq_direct {s : Set ℂ} (hs : Convex ℝ s) (hsU : s ⊆ U A)
     {p : Path x y} (hp : ∀ b, (p b : ℂ) ∈ s) : mk p = direct x y := by
@@ -304,11 +286,5 @@ lemma eventually_direct_trans (h : segment ℝ (x : ℂ) y ⊆ U A) :
   obtain ⟨t, hsub, ho, hc, hx, hy⟩ := exists_open_convex_of_segment_subset (isOpen_U A) h
   exact (continuous_subtype_val.continuousAt.eventually (ho.eventually_mem hy)).mono
     fun z hz => direct_trans hc hsub hx hy hz
-
-lemma eventually_direct_trans_left (h : segment ℝ (y : ℂ) z ⊆ U A) :
-    ∀ᶠ x in 𝓝 y, (direct x y).trans (direct y z) = direct x z := by
-  obtain ⟨t, hsub, ho, hc, hy, hz⟩ := exists_open_convex_of_segment_subset (isOpen_U A) h
-  exact (continuous_subtype_val.continuousAt.eventually (ho.eventually_mem hy)).mono
-    fun x hx => direct_trans hc hsub hx hy hz
 
 end OAI.NumberTheory.Transcendence.Curves

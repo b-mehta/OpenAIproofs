@@ -292,12 +292,6 @@ variable [SeminormedCommRing R] [SeminormedCommRing S]
 
 variable {B : ℝ}
 
-lemma norm_eval₂Hom_le {φ : R →+* S} {x : σ → S}
-    (hφ : ∀ a, ‖φ a‖ ≤ ‖a‖) (hx : ∀ i, ‖x i‖ ≤ 1) (p : MvPolynomial σ R) :
-    ‖eval₂Hom φ x p‖ ≤ ‖p‖ :=
-  eval₂Hom_le_l1 (v := SeminormedRing.toRingSeminorm R) (w := SeminormedRing.toRingSeminorm S)
-    (r := 1) hφ hx p
-
 lemma norm_eval₂Hom_le_pow {φ : R →+* S} {x : σ → S}
     (hφ : ∀ a, ‖φ a‖ ≤ ‖a‖) (hB : 1 ≤ B) (hx : ∀ i, ‖x i‖ ≤ B)
     (p : MvPolynomial σ R) :
@@ -310,11 +304,6 @@ lemma norm_eval₂Hom_le_pow {φ : R →+* S} {x : σ → S}
 lemma norm_eval_le_pow {x : σ → R} (hB : 1 ≤ B) (hx : ∀ i, ‖x i‖ ≤ B)
     (p : MvPolynomial σ R) : ‖eval x p‖ ≤ ‖p‖ * B ^ p.totalDegree :=
   norm_eval₂Hom_le_pow (φ := RingHom.id R) (fun _ => le_rfl) hB hx p
-
-lemma norm_bind₁_le {x : σ → MvPolynomial τ R}
-    (hx : ∀ i, ‖x i‖ ≤ 1) (p : MvPolynomial σ R) :
-    ‖bind₁ x p‖ ≤ ‖p‖ :=
-  norm_eval₂Hom_le (φ := C) (fun _ => (norm_C _).le) hx p
 
 lemma norm_bind₁_le_pow {x : σ → MvPolynomial τ R}
     (hB : 1 ≤ B) (hx : ∀ i, ‖x i‖ ≤ B) (p : MvPolynomial σ R) :

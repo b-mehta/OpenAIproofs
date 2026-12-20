@@ -46,15 +46,13 @@ public import Mathlib.Topology.UnitInterval
 public import OAI.NumberTheory.Transcendence.Arith.Galois
 public import OAI.NumberTheory.Transcendence.Deep.Et.Map
 public import OAI.NumberTheory.Transcendence.Deep.TraySh.PLDiagram
-public import OAI.NumberTheory.Transcendence.Geo.An.Eval
-public import OAI.NumberTheory.Transcendence.Geo.An.HolFamily
 public import OAI.NumberTheory.Transcendence.Geo.Log.LogSch
 public import OAI.NumberTheory.Transcendence.Geo.Point.Local
 public import OAI.NumberTheory.Transcendence.Geo.Log.FormsSh
 public import OAI.NumberTheory.Transcendence.Geo.Point.SFT
 public import OAI.NumberTheory.Transcendence.Geo.QC.BaseChange
 public import OAI.NumberTheory.Transcendence.Geo.Topos.AbStep
-public import OAI.NumberTheory.Transcendence.Groups.RSys.Defs
+public import OAI.NumberTheory.Transcendence.Groups.Affine.Defs
 public import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 public import Mathlib.GroupTheory.FreeAbelianGroup
 import Mathlib.Data.Finsupp.Encodable

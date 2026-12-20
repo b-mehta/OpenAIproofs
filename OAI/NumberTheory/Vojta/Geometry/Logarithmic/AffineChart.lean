@@ -262,11 +262,6 @@ lemma supports (h : CrossingChart f D a J) (x : X) :
 lemma snc (h : CrossingChart f D a J) : SNC f D :=
   ⟨_, _, h.labels, h.supports⟩
 
-lemma precomp (h : CrossingChart f D a J) (p : Y ⟶ X) [Etale p] :
-    CrossingChart (p ≫ f) (p ⁻¹' D) (p ≫ a) J :=
-  have := h.etale
-  ⟨h.finite, inferInstance, by rw [Category.assoc, h.over], fun y => h.mem_iff (p y)⟩
-
 end CrossingChart
 
 open Filter Topology

@@ -208,8 +208,4 @@ lemma Emb.abv_le (v : Emb K) (a : K) :
   rw [← jointDegree_const (ι := Unit)]
   exact v.abv_le_affineHeight Set.finite_range_const ()
 
-lemma norm_map_le (f : K →+* ℂ) (a : K) :
-    ‖f a‖ ≤ exp ((minpoly ℚ a).natDegree * height a) :=
-  Emb.abv_le ⟨none, f⟩ a
-
 end OAI.NumberTheory.Transcendence.Arith

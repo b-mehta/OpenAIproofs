@@ -47,35 +47,14 @@ theorem ZInducing.of_comp {f : X → Y} {g : Y → Z}
   hf.zInducing_iff.mpr <| Function.Surjective.of_comp
     (show Function.Surjective (hf.pull ∘ hg.pull) from h.surjective_pull)
 
-theorem ZInducing.comp_iff {g : Y → Z} (hg : ZInducing g) {f : X → Y} :
-    ZInducing (g ∘ f) ↔ ZInducing f :=
-  ⟨fun h => h.of_comp (hg.regular_iff.mpr h.regular) hg.regular, hg.comp⟩
-
-theorem ZInducing.of_factors {f : X → Y} {g : Y → Z} {h : X → Z}
-    (hh : ZInducing h) (hf : Regular f) (hg : Regular g)
-    (he : ∀ x, g (f x) = h x) : ZInducing f :=
-  ZInducing.of_comp ((funext he : g ∘ f = h).symm ▸ hh) hf hg
-
 theorem ZInducing.restrict {f : X → Y} (hf : ZInducing f) (s : Set X) :
     ZInducing (s.domRestrict f) :=
   hf.comp zInducing_subtype_val
-
-theorem zInducing_inclusion {s t : Set X} (h : s ⊆ t) :
-    ZInducing (inclusion h) :=
-  zInducing_subtype_val.comp_iff.mp zInducing_subtype_val
 
 theorem ZInducing.fg {f : X → Y} (hf : ZInducing f) (hy : (coords Y).FG) :
     (coords X).FG := by
   rw [hf]
   exact hy.map _
-
-/-- Pullback from the factors generates the coordinate ring. -/
-theorem sup_range_pull_prod :
-    (regular_fst (X := X) (Y := Y)).pull.range ⊔ regular_snd.pull.range = ⊤ := by
-  apply Subalgebra.map_injective (f := (coords (X × Y)).val) Subtype.val_injective
-  rw [Algebra.map_sup, Regular.map_range_pull, Regular.map_range_pull, Algebra.map_top,
-    Subalgebra.range_val]
-  rfl
 
 variable {ι : Type} {A : ι → Type} [∀ i, Preaffine (A i)]
 
@@ -164,10 +143,6 @@ theorem zInducing_coord_iff {f : ι → coords X} :
   rw [adjoin_eq_top_iff, ← range_comp, zInducing_pi_complex_iff]
   rfl
 
-theorem ZInducing.adjoin_eq_top {g : X → ι → ℂ} (hg : ZInducing g) :
-    Algebra.adjoin ℂ (range fun i => (hg.regular.apply i).coord) = ⊤ :=
-  zInducing_coord_iff.mp hg
-
 /-- Evaluating polynomials into the coordinate ring is surjective iff the
 chosen presentation is inducing. -/
 theorem zInducing_iff_surjective_aeval {f : ι → coords X} :
@@ -187,10 +162,6 @@ variable {R : Type*} [CommSemiring R] [Algebra R ℂ]
 theorem coord_mv_aeval_apply (g : ι → coords X) (p : MvPolynomial ι R) (x : X) :
     (MvPolynomial.aeval g p).val x = MvPolynomial.aeval (fun i => (g i).val x) p :=
   MvPolynomial.comp_aeval_apply g ((point x).restrictScalars R) p
-
-theorem coord_aeval_apply (g : coords X) (p : Polynomial R) (x : X) :
-    (Polynomial.aeval g p).val x = Polynomial.aeval (g.val x) p :=
-  (Polynomial.aeval_algHom_apply ((point x).restrictScalars R) g p).symm
 
 theorem ZInducing.regular_iff_polynomial {g : X → ι → ℂ} (hg : ZInducing g) {f : X → ℂ} :
     Regular f ↔ ∃ p : MvPolynomial ι ℂ, ∀ x, MvPolynomial.eval (g x) p = f x := by
@@ -220,32 +191,6 @@ theorem adjoin_complex_coord :
   rw [adjoin_eq_top_iff, image_singleton]
   rfl
 
-/-- Coordinates of `ℂ` are precisely polynomials. -/
-def polyEquivCoords : Polynomial ℂ ≃ₐ[ℂ] coords ℂ :=
-  AlgEquiv.ofBijective (Polynomial.aeval regular_id.coord)
-    ⟨by
-      intro p q h
-      apply Polynomial.funext
-      intro x
-      have hx := congrFun (congrArg Subtype.val h) x
-      rw [coord_aeval_apply, coord_aeval_apply] at hx
-      exact hx, by
-      rw [← AlgHom.range_eq_top, ← Algebra.adjoin_singleton_eq_range_aeval]
-      exact adjoin_complex_coord⟩
-
-@[simp] theorem polyEquivCoords_apply (p : Polynomial ℂ) (x : ℂ) :
-    (polyEquivCoords p).val x = p.eval x :=
-  coord_aeval_apply regular_id.coord p x
-
-@[simp] theorem eval_polyEquivCoords_symm (f : coords ℂ) (x : ℂ) :
-    (polyEquivCoords.symm f).eval x = f.val x := by
-  rw [← polyEquivCoords_apply, AlgEquiv.apply_symm_apply]
-
-theorem regular_complex_iff {f : ℂ → ℂ} :
-    Regular f ↔ ∃ p : Polynomial ℂ, ∀ x, p.eval x = f x :=
-  ⟨fun hf => ⟨_, eval_polyEquivCoords_symm hf.coord⟩,
-   fun ⟨p, hp⟩ => (regular_id.poly_eval p).congr hp⟩
-
 /-! ## Rational frames -/
 
 section
@@ -260,32 +205,13 @@ theorem Regular.map_le_adjoin_rat [RationalFrame Y]
   rintro g ⟨hg, he'⟩
   exact Algebra.subset_adjoin ⟨hf hg, he'.comp he⟩
 
-theorem ZInducing.rationalFrame [RationalFrame Y] {f : X → Y}
-    (hf : ZInducing f) (he : EquivariantOver ℚ f) :
-    RationalFrame X :=
-  ⟨(le_of_eq hf).trans (hf.regular.map_le_adjoin_rat he)⟩
-
 instance : RationalFrame ℂ where
   generated :=
     Algebra.adjoin_mono (singleton_subset_iff.mpr ⟨regular_id.mem_coords, equivariantOver_id⟩)
 
-instance [RationalFrame X] [RationalFrame Y] : RationalFrame (X × Y) where
-  generated := sup_le
-    (regular_fst.map_le_adjoin_rat fun _ _ _ => rfl)
-    (regular_snd.map_le_adjoin_rat fun _ _ _ => rfl)
-
 instance [∀ i, HasSigma (A i)] [∀ i, RationalFrame (A i)] :
     RationalFrame (∀ i, A i) where
   generated := iSup_le fun i => (regular_apply i).map_le_adjoin_rat fun _ _ _ => rfl
-
-instance {m n : Type} [RationalFrame X] : RationalFrame (Matrix m n X) :=
-  inferInstanceAs (RationalFrame (m → n → X))
-
-instance : RationalFrame ℂˣ :=
-  zInducing_units.rationalFrame fun _ _ _ => rfl
-
-instance {n : Type} [Fintype n] [DecidableEq n] : RationalFrame (GL n ℂ) :=
-  zInducing_units.rationalFrame fun _ _ _ => rfl
 
 variable [RationalFrame X]
 
@@ -337,9 +263,6 @@ instance (priority := 100) [Affine X] : ZFiniteType X := ⟨Affine.fg X⟩
 instance : ZFiniteType ℂ :=
   ⟨Subalgebra.fg_def.mpr ⟨_, finite_singleton _, coords_complex.symm⟩⟩
 
-instance [ZFiniteType X] [ZFiniteType Y] : ZFiniteType (X × Y) :=
-  ⟨((ZFiniteType.fg X).map _).sup ((ZFiniteType.fg Y).map _)⟩
-
 theorem subalgebra_fg_iSup {k R : Type*} [CommSemiring k] [Semiring R] [Algebra k R]
     [Finite ι] {S : ι → Subalgebra k R} (h : ∀ i, (S i).FG) :
     (⨆ i, S i).FG := by
@@ -350,19 +273,12 @@ theorem subalgebra_fg_iSup {k R : Type*} [CommSemiring k] [Semiring R] [Algebra 
 instance [Finite ι] [∀ i, ZFiniteType (A i)] : ZFiniteType (∀ i, A i) :=
   ⟨subalgebra_fg_iSup fun i => (ZFiniteType.fg (A i)).map _⟩
 
-instance {m n : Type} [Finite m] [Finite n] [ZFiniteType X] :
-    ZFiniteType (Matrix m n X) :=
-  inferInstanceAs (ZFiniteType (m → n → X))
-
 theorem ZInducing.finiteType [ZFiniteType Y] {f : X → Y} (hf : ZInducing f) :
     ZFiniteType X :=
   ⟨hf.fg (ZFiniteType.fg Y)⟩
 
 instance [ZFiniteType X] {p : X → Prop} : ZFiniteType (Subtype p) :=
   zInducing_subtype_val.finiteType
-
-instance [ZFiniteType X] [Monoid X] : ZFiniteType Xˣ :=
-  zInducing_units.finiteType
 
 /-! ## Separating points -/
 
@@ -398,21 +314,11 @@ theorem Regular.zSeparated [ZSeparated Y] {f : X → Y}
 instance : ZSeparated ℂ :=
   ⟨fun _ _ h => DFunLike.congr_fun h regular_id.coord⟩
 
-instance [ZSeparated X] [ZSeparated Y] : ZSeparated (X × Y) :=
-  ⟨fun _ _ h => Prod.ext (regular_fst.congr_of_point_eq h)
-    (regular_snd.congr_of_point_eq h)⟩
-
 instance [∀ i, ZSeparated (A i)] : ZSeparated (∀ i, A i) :=
   ⟨fun _ _ h => funext fun i => (regular_apply i).congr_of_point_eq h⟩
 
-instance {m n : Type} [ZSeparated X] : ZSeparated (Matrix m n X) :=
-  inferInstanceAs (ZSeparated (m → n → X))
-
 instance [ZSeparated X] {p : X → Prop} : ZSeparated (Subtype p) :=
   regular_subtype_val.zSeparated Subtype.val_injective
-
-instance [ZSeparated X] [Monoid X] : ZSeparated Xˣ :=
-  regular_units_val.zSeparated Units.val_injective
 
 /-! ## Algebra points and affineness -/
 
@@ -423,19 +329,6 @@ variable {S : Type*} [Semiring S] [Algebra ℂ S]
 theorem coords_complex_hom_ext {φ ψ : coords ℂ →ₐ[ℂ] S}
     (h : φ regular_id.coord = ψ regular_id.coord) : φ = ψ :=
   AlgHom.ext_of_adjoin_eq_top adjoin_complex_coord (by rintro _ rfl; exact h)
-
-theorem coords_prod_hom_ext {φ ψ : coords (X × Y) →ₐ[ℂ] S}
-    (h₁ : φ.comp regular_fst.pull = ψ.comp regular_fst.pull)
-    (h₂ : φ.comp regular_snd.pull = ψ.comp regular_snd.pull) :
-    φ = ψ := by
-  have h : ⊤ ≤ φ.equalizer ψ := by
-    rw [← sup_range_pull_prod]
-    apply sup_le
-    · rintro _ ⟨x, rfl⟩
-      exact DFunLike.congr_fun h₁ x
-    · rintro _ ⟨x, rfl⟩
-      exact DFunLike.congr_fun h₂ x
-  exact AlgHom.ext fun _ => h Algebra.mem_top
 
 theorem coords_pi_hom_ext {φ ψ : coords (∀ i, A i) →ₐ[ℂ] S}
     (h : ∀ i, φ.comp (regular_apply i).pull = ψ.comp (regular_apply i).pull) :
@@ -459,22 +352,11 @@ theorem affine_of_point_surjective [ZFiniteType X] [ZSeparated X]
 instance : Affine ℂ :=
   affine_of_point_surjective fun φ => ⟨φ regular_id.coord, coords_complex_hom_ext rfl⟩
 
-instance [Affine X] [Affine Y] : Affine (X × Y) := by
-  apply affine_of_point_surjective
-  intro φ
-  obtain ⟨x, hx⟩ := point_surjective (φ.comp regular_fst.pull)
-  obtain ⟨y, hy⟩ := point_surjective (φ.comp regular_snd.pull)
-  exact ⟨(x, y), coords_prod_hom_ext hx hy⟩
-
 instance [Finite ι] [∀ i, Affine (A i)] : Affine (∀ i, A i) := by
   apply affine_of_point_surjective
   intro φ
   choose x hx using fun i => point_surjective (φ.comp (regular_apply i).pull)
   exact ⟨x, coords_pi_hom_ext hx⟩
-
-instance {m n : Type} [Finite m] [Finite n] [Affine X] :
-    Affine (Matrix m n X) :=
-  inferInstanceAs (Affine (m → n → X))
 
 end OAI.NumberTheory.Transcendence.Groups
 end
@@ -521,12 +403,7 @@ theorem ZClosed.isClosed (h : ZClosed s) : IsClosed s := h
 
 theorem ZClosed.compl (h : ZClosed s) : ZOpen sᶜ := h.isClosed.isOpen_compl
 
-theorem ZOpen.compl (h : ZOpen s) : ZClosed sᶜ := h.isOpen.isClosed_compl
-
 @[simp] theorem zOpen_compl_iff : ZOpen sᶜ ↔ ZClosed s := isOpen_compl_iff
-
-theorem ZClosed.inter (hs : ZClosed s) (ht : ZClosed t) : ZClosed (s ∩ t) :=
-  hs.isClosed.inter ht
 
 theorem ZOpen.inter (hs : ZOpen s) (ht : ZOpen t) : ZOpen (s ∩ t) :=
   hs.isOpen.inter ht
@@ -537,9 +414,6 @@ variable {ι : Sort*} {u : ι → Set X}
 
 theorem zClosed_iInter (hu : ∀ i, ZClosed (u i)) : ZClosed (⋂ i, u i) :=
   isClosed_iInter hu
-
-theorem zOpen_iUnion (hu : ∀ i, ZOpen (u i)) : ZOpen (⋃ i, u i) :=
-  isOpen_iUnion hu
 
 theorem zClosed_iUnion [Finite ι] (hu : ∀ i, ZClosed (u i)) : ZClosed (⋃ i, u i) :=
   isClosed_iUnion_of_finite hu
@@ -565,8 +439,6 @@ theorem zClosure_mono (h : s ⊆ t) : zClosure s ⊆ zClosure t := closure_mono 
   zClosed_zClosure.zClosure_eq
 
 @[simp] theorem zClosure_univ : zClosure (univ : Set X) = univ := zClosed_univ.zClosure_eq
-
-theorem zClosure_union : zClosure (s ∪ t) = zClosure s ∪ zClosure t := closure_union
 
 @[simp] theorem zClosure_nonempty : (zClosure s).Nonempty ↔ s.Nonempty := closure_nonempty_iff
 
@@ -650,26 +522,9 @@ theorem ZInducing.isInducing {f : X → Y} (hf : ZInducing f) : IsInducing f := 
 
 variable {u : Set Y}
 
-theorem ZClosed.preimage {f : X → Y} (h : ZClosed u) (hf : Regular f) :
-    ZClosed (f ⁻¹' u) :=
-  h.isClosed.preimage hf.continuous
-
 theorem ZOpen.preimage {f : X → Y} (h : ZOpen u) (hf : Regular f) :
     ZOpen (f ⁻¹' u) :=
   h.isOpen.preimage hf.continuous
-
-theorem Regular.mapsTo_zClosure {f : X → Y} (hf : Regular f) (h : MapsTo f s u) :
-    MapsTo f (zClosure s) (zClosure u) :=
-  h.closure hf.continuous
-
-theorem Regular.image_zClosure_subset {f : X → Y} (hf : Regular f) :
-    f '' zClosure s ⊆ zClosure (f '' s) :=
-  (hf.mapsTo_zClosure (mapsTo_image _ _)).image_subset
-
-theorem Regular.zClosure_image_zClosure {f : X → Y} (hf : Regular f) :
-    zClosure (f '' zClosure s) = zClosure (f '' s) :=
-  Subset.antisymm (zClosure_minimal hf.image_zClosure_subset zClosed_zClosure)
-    (zClosure_mono (image_mono subset_zClosure))
 
 theorem ZInducing.zClosure_eq {f : X → Y} (hf : ZInducing f) :
     zClosure s = f ⁻¹' zClosure (f '' s) :=
@@ -716,19 +571,6 @@ theorem Regular.injective_pull_iff {f : X → Y} (hf : Regular f) :
 
 /-! ## Products -/
 
-theorem ZClosed.prod (hs : ZClosed s) (hu : ZClosed u) : ZClosed (s ×ˢ u) :=
-  (hs.preimage regular_fst).inter (hu.preimage regular_snd)
-
-theorem zClosure_prod : zClosure (s ×ˢ u) = zClosure s ×ˢ zClosure u := by
-  refine Subset.antisymm (zClosure_minimal (prod_mono subset_zClosure subset_zClosure)
-    (zClosed_zClosure.prod zClosed_zClosure)) ?_
-  rintro ⟨x, y⟩ ⟨hx, hy⟩
-  refine zClosure_minimal ?_ (zClosed_zClosure.preimage
-    (regular_id'.prodMk (regular_const (y := y)))) hx
-  intro x' hx'
-  exact ((regular_const (y := x')).prodMk regular_id').mapsTo_zClosure
-    (u := s ×ˢ u) (fun _ hu => ⟨hx', hu⟩) hy
-
 /-! ## Equality loci -/
 
 theorem Regular.zClosed_eq [ZSeparated Y] {f g : X → Y}
@@ -740,9 +582,6 @@ theorem Regular.zClosed_eq [ZSeparated Y] {f g : X → Y}
   rw [e]
   exact zClosed_setOf_forall fun p =>
     (((regular_coord p).comp hf).sub ((regular_coord p).comp hg)).zClosed_eq_zero
-
-@[simp] theorem zClosed_singleton [ZSeparated X] : ZClosed ({x} : Set X) :=
-  regular_id.zClosed_eq regular_const
 
 /-! ## Affine subspaces -/
 
@@ -780,41 +619,12 @@ theorem ZInducing.affine [Affine Y] {f : X → Y}
 theorem ZClosed.affine [Affine X] (h : ZClosed s) : Affine s :=
   zInducing_subtype_val.affine Subtype.val_injective (by simpa using h)
 
-instance [Monoid X] [RegularMul X] [Affine X] : Affine Xˣ := by
-  apply zInducing_units.affine
-  · exact fun _ _ h => Units.ext (congrArg Prod.fst h)
-  · have e : range (fun x : Xˣ => ((x : X), (↑(x⁻¹) : X))) =
-        {p | p.1 * p.2 = 1} ∩ {p | p.2 * p.1 = 1} := by
-      ext p
-      constructor
-      · rintro ⟨x, rfl⟩
-        exact ⟨x.val_inv, x.inv_val⟩
-      · exact fun h => ⟨⟨p.1, p.2, h.1, h.2⟩, rfl⟩
-    rw [e]
-    exact (regular_mul.zClosed_eq regular_const).inter
-      ((regular_snd.mul regular_fst).zClosed_eq regular_const)
-
 /-! ## Inducing maps with dense range -/
 
 /-- A dense inducing map gives an isomorphism on coordinates. -/
 def ZInducing.coordsEquiv {f : X → Y} (hf : ZInducing f) (hd : zClosure (range f) = univ) :
     coords Y ≃ₐ[ℂ] coords X :=
   AlgEquiv.ofBijective hf.regular.pull ⟨hf.regular.injective_pull_iff.mpr hd, hf.surjective_pull⟩
-
-theorem zClosure_range_inclusion (h : s ⊆ t) :
-    zClosure (range (inclusion h)) = Subtype.val ⁻¹' zClosure s := by
-  rw [range_inclusion]
-  exact zClosure_subtype_preimage h
-
-theorem zClosure_range_inclusion_eq_univ (h : s ⊆ t) (h' : t ⊆ zClosure s) :
-    zClosure (range (inclusion h)) = univ := by
-  rw [zClosure_range_inclusion]
-  exact eq_univ_of_forall fun x => h' x.prop
-
-/-- Restriction from the closure gives an isomorphism on coordinates. -/
-def coordsZClosureEquiv (s : Set X) : coords (zClosure s) ≃ₐ[ℂ] coords s :=
-  (zInducing_inclusion subset_zClosure).coordsEquiv
-    (zClosure_range_inclusion_eq_univ _ (Subset.refl _))
 
 /-! ## Fields of definition -/
 
@@ -859,22 +669,6 @@ theorem zClosureOver_anti_of_fixes (h : ∀ σ : GalC, Fixes σ L → Fixes σ K
 theorem zClosureOver_anti [Algebra K L] [IsScalarTower K L ℂ] :
     zClosureOver L s ⊆ zClosureOver K s :=
   zClosureOver_anti_of_fixes fun _ hσ => hσ.of_tower K
-
-theorem Regular.mapsTo_zClosureOver_on [HasSigma Y] {v : Set t} {f : t → Y}
-    (hf : Regular f) (he : RationalOn K f) (ht : DefinedOver K t)
-    (h : MapsTo f v u) :
-    MapsTo f (Subtype.val ⁻¹' zClosureOver K (Subtype.val '' v)) (zClosureOver K u) := by
-  let w := ⋃ σ : GalC, ⋃ (_ : Fixes σ K), twist σ '' (Subtype.val '' v)
-  have hw : w ⊆ t := by
-    intro x hx
-    obtain ⟨σ, hσ, _, ⟨y, -, rfl⟩, rfl⟩ := mem_iUnion₂.mp hx
-    exact ht σ hσ y.prop
-  change MapsTo f (Subtype.val ⁻¹' zClosure w) _
-  rw [← zClosure_subtype_preimage hw]
-  apply hf.mapsTo_zClosure
-  intro x hx
-  obtain ⟨σ, hσ, _, ⟨y, hy, rfl⟩, e⟩ := mem_iUnion₂.mp hx
-  exact mem_iUnion₂.mpr ⟨σ, hσ, _, h hy, he.twist_eq hσ e⟩
 
 variable [RationalFrame X]
 

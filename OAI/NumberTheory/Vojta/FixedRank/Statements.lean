@@ -31,29 +31,6 @@ def logCanonicalBundle (π : X ⟶ sp k) (D : X.IdealSheafData) : X.Modules :=
   letI : Nonempty X.Modules := ⟨.unit X.ringCatSheaf⟩
   Classical.epsilon (IsLogCanonicalBundle π D)
 
-/-- For smooth proper integral varieties (in char zero). -/
-structure LogFacts (π : X ⟶ sp k) : Prop where
-  snc (D : X.IdealSheafData) : HasSimpleNormalCrossings D → HasNormalCrossings D
-  empty : HasSimpleNormalCrossings (vanishing (X := X) ∅)
-  empty_log (L : X.Modules) (h : Canonical π L) :
-    Nonempty (logCanonicalBundle π (vanishing ∅) ≅ L)
-  divisor (D : X.IdealSheafData) : HasNormalCrossings D →
-    IsReduced D.subscheme ∧ IsEffectiveCartier D ∧ D = vanishing (D.support : Set X)
-  geometric (D : X.IdealSheafData) : HasNormalCrossings D ↔ HasNormalCrossings (D.comap (proj π))
-  canonical (D : X.IdealSheafData) (hD : HasNormalCrossings D) :
-    IsLine (logCanonicalBundle π D) ∧
-    ∀ L, IsLogCanonicalBundle π D L ↔ Nonempty (logCanonicalBundle π D ≅ L)
-
-/-- For proper integral X in characteristic zero. -/
-structure VarietyFacts (π : X ⟶ sp k) : Prop where
-  dim : ∃ d : ℕ, topologicalKrullDim X = d
-  finite (L : X.Modules) (h : IsLine L) :
-    letI := globals π L
-    FiniteDimensional k Γ(L, ⊤)
-  positivity (L M : X.Modules) (h : IsLine L) (e : L ≅ M) :
-    (Big π L ↔ Big π M) ∧ (Ample L ↔ Ample M)
-  log : Smooth π → LogFacts π
-
 variable {R : Type} [CommRing R] {L : X.Modules}
 
 /-- Section pullback. -/

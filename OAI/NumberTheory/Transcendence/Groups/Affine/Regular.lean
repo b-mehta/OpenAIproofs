@@ -36,10 +36,6 @@ theorem Regular.comp {f : X → Y} {g : Y → Z}
     (hg : Regular g) (hf : Regular f) : Regular (g ∘ f) :=
   fun _ hp => hf (hg hp)
 
-@[fun_prop] theorem Regular.comp' {f : X → Y} {g : Y → Z}
-    (hg : Regular g) (hf : Regular f) : Regular fun x => g (f x) :=
-  hg.comp hf
-
 theorem Regular.congr {f g : X → Y} (hf : Regular f) (h : ∀ x, f x = g x) :
     Regular g :=
   funext h ▸ hf
@@ -86,21 +82,11 @@ def Regular.coord {f : X → ℂ} (hf : Regular f) : coords X := ⟨f, hf.mem_co
 @[fun_prop] theorem regular_snd : Regular (Prod.snd : X × Y → Y) :=
   regular_iff_map_le.mpr le_sup_right
 
-theorem Regular.fst {f : X → Y × Z} (hf : Regular f) :
-    Regular fun x => (f x).1 := regular_fst.comp hf
-
-theorem Regular.snd {f : X → Y × Z} (hf : Regular f) :
-    Regular fun x => (f x).2 := regular_snd.comp hf
-
 @[fun_prop] theorem Regular.prodMk {f : X → Y} {g : X → Z}
     (hf : Regular f) (hg : Regular g) : Regular fun x => (f x, g x) :=
   regular_iff_le_comap.mpr <| sup_le
     (Subalgebra.map_le.mpr fun _ h => hf h)
     (Subalgebra.map_le.mpr fun _ h => hg h)
-
-theorem regular_prod_iff {f : X → Y × Z} :
-    Regular f ↔ Regular (fun x => (f x).1) ∧ Regular (fun x => (f x).2) :=
-  ⟨fun h => ⟨h.fst, h.snd⟩, fun h => h.1.prodMk h.2⟩
 
 section Pi
 
@@ -176,44 +162,11 @@ theorem zInducing_subtype_val {p : X → Prop} : ZInducing (@Subtype.val X p) :=
     Regular fun x => (⟨f x, h x⟩ : Subtype p) :=
   zInducing_subtype_val.regular_iff.mpr hf
 
-theorem Regular.subtype_val {p : Y → Prop} {f : X → Subtype p}
-    (hf : Regular f) : Regular (fun x => (f x).val) :=
-  regular_subtype_val.comp hf
-
-theorem regular_subtype_iff {p : Y → Prop} {f : X → Subtype p} :
-    Regular f ↔ Regular (fun x => (f x).val) :=
-  zInducing_subtype_val.regular_iff
-
 @[fun_prop] theorem Regular.restrict {f : X → Y} (hf : Regular f) (s : Set X) :
     Regular (s.domRestrict f) :=
   hf.comp regular_subtype_val
 
-@[fun_prop] theorem Regular.codRestrict {f : X → Y} (hf : Regular f) {s : Set Y}
-    (h : ∀ x, f x ∈ s) : Regular (s.codRestrict f h) :=
-  hf.subtype_mk h
-
 /-! ## Units -/
-
-section Units
-
-variable [Monoid Y]
-
-theorem zInducing_units : ZInducing (fun x : Yˣ => ((x : Y), (↑(x⁻¹) : Y))) := rfl
-
-theorem regular_units_iff {f : X → Yˣ} :
-    Regular f ↔ Regular (fun x => (f x : Y)) ∧ Regular (fun x => (↑((f x)⁻¹) : Y)) :=
-  zInducing_units.regular_iff.trans regular_prod_iff
-
-@[fun_prop] theorem regular_units_val : Regular (fun x : Yˣ => (x : Y)) :=
-  zInducing_units.regular.fst
-
-@[fun_prop] theorem regular_units_inv : Regular (@Units.inv Y _) :=
-  zInducing_units.regular.snd
-
-theorem Regular.units_val {f : X → Yˣ} (hf : Regular f) : Regular (fun x => (f x : Y)) :=
-  regular_units_val.comp hf
-
-end Units
 
 /-! ## Operations -/
 
@@ -264,13 +217,6 @@ export RegularSMul (regular_smul)
     Regular fun x => f x • g x :=
   regular_smul.comp (hf.prodMk hg)
 
-@[to_additive (attr := fun_prop)] theorem Regular.pow [Monoid Y] [RegularMul Y]
-    {f : X → Y} (hf : Regular f) (n : ℕ) :
-    Regular fun x => (f x)^n := by
-  induction n with
-  | zero => simpa only [pow_zero] using (regular_const (X := X) (y := (1 : Y)))
-  | succ _ ih => simpa only [pow_succ] using ih.mul hf
-
 @[to_additive (attr := fun_prop)] theorem regular_finsetProd
     [CommMonoid Y] [RegularMul Y] {ι : Type*} (s : Finset ι)
     {f : ι → X → Y} (hf : ∀ i ∈ s, Regular (f i)) :
@@ -292,66 +238,13 @@ instance : RegularAdd ℂ where
 instance : RegularNeg ℂ where
   regular_neg := regular_iff.mpr <| (coords ℂ).neg_mem regular_id.mem_coords
 
-@[to_additive]
-instance [Mul X] [Mul Y] [RegularMul X] [RegularMul Y] : RegularMul (X × Y) where
-  regular_mul := (regular_fst.fst.mul regular_snd.fst).prodMk
-    (regular_fst.snd.mul regular_snd.snd)
-
-@[to_additive]
-instance [Inv X] [Inv Y] [RegularInv X] [RegularInv Y] : RegularInv (X × Y) where
-  regular_inv := regular_fst.inv.prodMk regular_snd.inv
-
-instance [Monoid X] : RegularInv Xˣ where
-  regular_inv := regular_units_iff.mpr
-    ⟨regular_units_inv, by simpa only [inv_inv] using (regular_units_val (Y := X))⟩
-
-instance [Monoid X] [RegularMul X] : RegularMul Xˣ where
-  regular_mul := regular_units_iff.mpr
-    ⟨regular_fst.units_val.mul regular_snd.units_val,
-      by simp only [_root_.mul_inv_rev, Units.val_mul]; fun_prop⟩
-
 /-! ## More operations -/
 
 /-! ## Matrices -/
 
 variable {l m n o : Type}
 
-/-- Entrywise test for regularity into matrix space. -/
-theorem regular_matrix_iff {A : X → Matrix m n Y} :
-    Regular A ↔ ∀ i j, Regular fun x => A x i j :=
-  show Regular (fun x i j => A x i j) ↔ _ by simp only [regular_pi_iff]
-
-theorem regular_matrix {A : X → Matrix m n Y}
-    (h : ∀ i j, Regular fun x => A x i j) : Regular A :=
-  regular_matrix_iff.mpr h
-
-theorem Regular.matrix_apply {A : X → Matrix m n Y} (h : Regular A)
-    (i : m) (j : n) : Regular fun x => A x i j :=
-  regular_matrix_iff.mp h i j
-
-@[fun_prop] theorem Regular.matrix_of {A : X → m → n → Y} (h : Regular A) :
-    Regular fun x => Matrix.of (A x) :=
-  h
-
-@[fun_prop] theorem Regular.matrix_mul [Fintype n] [Mul Y] [AddCommMonoid Y]
-    [RegularMul Y] [RegularAdd Y] {A : X → Matrix m n Y} {B : X → Matrix n o Y}
-    (hA : Regular A) (hB : Regular B) :
-    Regular fun x => A x * B x := by
-  apply regular_matrix
-  intro i j
-  simp only [Matrix.mul_apply]
-  exact regular_finsetSum _ fun k _ => (hA.matrix_apply i k).mul (hB.matrix_apply k j)
-
-instance [Fintype n] [Mul X] [AddCommMonoid X] [RegularMul X] [RegularAdd X] :
-    RegularMul (Matrix n n X) where
-  regular_mul := regular_fst.matrix_mul regular_snd
-
 /-! ## Evaluation `fun_prop` rules for function-valued coercions -/
-
-@[fun_prop] theorem Regular.gl_row [Fintype n] [DecidableEq n] [Semiring Y]
-    {A : X → GL n Y} (h : Regular A) (i : n) :
-    Regular fun x => A x i :=
-  regular_pi fun j => h.units_val.matrix_apply i j
 
 /-! ## Polynomials -/
 
@@ -359,15 +252,6 @@ section
 
 variable [CommSemiring Y] [RegularAdd Y] [RegularMul Y]
     {R : Type*} [CommSemiring R] [Algebra R Y]
-
-@[fun_prop] theorem Regular.aeval {f : X → Y} (hf : Regular f) (p : Polynomial R) :
-    Regular fun x => Polynomial.aeval (f x) p := by
-  induction p using Polynomial.induction_on with
-  | C r => simpa only [Polynomial.aeval_C] using regular_const
-  | add _ _ hp hq => simpa only [map_add] using hp.add hq
-  | monomial n r _ =>
-    simpa only [map_mul, Polynomial.aeval_C, map_pow, Polynomial.aeval_X] using
-      (regular_const (y := algebraMap R Y r)).mul (hf.pow (n+1))
 
 @[fun_prop] theorem Regular.mv_aeval {f : X → n → Y} (hf : Regular f)
     (p : MvPolynomial n R) : Regular fun x => MvPolynomial.aeval (f x) p := by
@@ -379,10 +263,6 @@ variable [CommSemiring Y] [RegularAdd Y] [RegularMul Y]
 @[fun_prop] theorem Regular.mv_eval {f : X → n → Y} (hf : Regular f)
     (p : MvPolynomial n Y) : Regular fun x => MvPolynomial.eval (f x) p :=
   hf.mv_aeval p
-
-@[fun_prop] theorem Regular.poly_eval {f : X → Y} (hf : Regular f)
-    (p : Polynomial Y) : Regular fun x => Polynomial.eval (f x) p :=
-  hf.aeval p
 
 end
 

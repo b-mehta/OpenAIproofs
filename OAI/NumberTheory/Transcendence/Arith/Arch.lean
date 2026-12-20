@@ -28,8 +28,6 @@ def conjQ : GQ :=
   rw [conjQ, coe_galRes]
   rfl
 
-@[simp] theorem conjQ_mul_self : conjQ * conjQ = 1 := by ext; simp
-
 /-- Complex conjugation with respect to g, regarded as an embedding qbar → ℂ. -/
 def archConj (g : GQ) : GQ :=
   g⁻¹ * conjQ * g
@@ -38,8 +36,6 @@ def archConj (g : GQ) : GQ :=
     g (archConj g x) = conjQ (g x) := by
   simp [archConj]
 
-@[simp] theorem archConj_mul_self (g : GQ) :
-    archConj g * archConj g = 1 := by simp [archConj, mul_assoc, ← mul_assoc conjQ conjQ]
 
 variable (K : IntermediateField ℚ ℂ) [NumberField K]
 

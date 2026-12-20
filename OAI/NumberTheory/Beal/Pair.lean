@@ -104,7 +104,8 @@ private theorem four : Exclude 4 4 4 := by
   · exact fermatLastTheoremFour x z y px pz py e.symm
   · exact fermatLastTheoremFour x y z px py pz e.symm
 
-private theorem allFour (rb : RationalBounds)
+/-- Reduced signatures with all exponents at least four. -/
+public theorem allFour (rb : RationalBounds)
     (hi : ReducedExponent i) (hj : ReducedExponent j) (hk : ReducedExponent k)
     (i4 : 4 ≤ i) (ij : i ≤ j) (jk : j ≤ k) : Exclude i j k := by
   by_cases k4 : k = 4

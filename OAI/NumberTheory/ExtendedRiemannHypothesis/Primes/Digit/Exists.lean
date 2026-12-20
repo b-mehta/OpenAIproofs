@@ -113,7 +113,6 @@ public theorem exists_digit_prime_uniform (K : Type) [Field K] [NumberField K] :
     prime_q := hp
     p := v
     β := β
-    β_zero := h0 0 rfl
     span_β := hspan
     red := red
     ker_red := hred

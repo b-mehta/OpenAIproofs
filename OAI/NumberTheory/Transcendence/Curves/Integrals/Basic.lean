@@ -444,24 +444,6 @@ theorem along {δ : πpath y z} (h : HasPathDerivAt F (γ.trans δ) ω) :
     beta_reduce
     rw [← Path.Homotopic.Quotient.trans_assoc, c p hp]⟩, d⟩
 
-theorem map [Plots D] {f : C(C, D)} {F : PathFn (f x) ℂ} {ω : (ℂ → D) → ℂ → ℂ}
-    (h : HasPathDerivAt F (γ.map f) ω) (hf : HolAt f y) :
-    HasPathDerivAt (fun _ p => F (p.map f)) γ (fun p => ω (f ∘ p)) := by
-  obtain ⟨g, ⟨U, hU, c⟩, d⟩ := h
-  refine ⟨g ∘ f, ⟨_, hf.continuousAt hU, fun _ p hp => ?_⟩, ?_⟩
-  · beta_reduce
-    have eq : (γ.trans (.mk p)).map f =
-        (γ.map f).trans (.mk (p.map f.continuous)) := by
-      clear c
-      induction γ using Path.Homotopic.Quotient.ind with
-      | _ _ =>
-        rw [← Path.Homotopic.Quotient.mk_trans, ← Path.Homotopic.Quotient.mk_map,
-          Path.map_trans, Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_map]
-    rw [eq]
-    exact c _ hp
-  · rintro p t rfl hp
-    exact d (p := f ∘ p) rfl (hf.comp hp)
-
 end HasPathDerivAt
 end OAI.NumberTheory.Transcendence.Curves
 end
@@ -771,30 +753,6 @@ def iteratedSlot (γ : πpath x y) (u v : List (OneForm C)) : OneForm C →ₗ[�
   map_add' _ _ := iteratedIntegral_add ..
   map_smul' _ _ := iteratedIntegral_smul ..
 
-section Map
-
-variable {D : Type*} [TopologicalSpace D] [Plots D] [IsAnalyticCurve D]
-
-/-- Holomorphic functoriality. -/
-theorem iteratedIntegral_map (γ : πpath x y) (f : C(C, D)) (hf : ∀ x, HolAt f x)
-    (l : List (OneForm D)) :
-    iteratedIntegral (γ.map f) l = iteratedIntegral γ (l.map (OneForm.pull f hf)) := by
-  induction l generalizing y with
-  | nil => simp
-  | cons ω l ih =>
-    simp only [List.map_cons]
-    revert y
-    apply PathFn.unique_all
-    · have : (Path.Homotopic.Quotient.refl x).map f = .refl (f x) := rfl
-      simp [this]
-    · intro y γ
-      refine ⟨_, (iteratedIntegral_deriv_cons ..).map (hf _),
-        (iteratedIntegral_deriv_cons ..).congr ?_⟩
-      intro p z _ hp
-      rw [OneForm.pull_eval _ _ _ hp, ih]
-
-end Map
-
 /-! ## Single integrals -/
 
 theorem single_deriv (γ : πpath x y) (ω : OneForm C) :
@@ -826,31 +784,5 @@ theorem single_d (γ : πpath x y) (f : C → ℂ) (hf : ∀ x, HolAt f x) :
   · intro y γ
     exact ⟨_, single_deriv ..,
       ((pathDeriv_of_hol f hf γ).sub (.const ..)).congr (fun _ _ _ _ => by simp)⟩
-
-/-- Vanishing on loops gives a global holomorphic primitive.
-We assume connectedness to test loops at one point only. -/
-theorem exists_primitive [ConnectedSpace C] (x : C) (ω : OneForm C)
-    (h : ∀ γ : πpath x x, iteratedIntegral γ [ω] = 0) :
-    ∃ f, ∃ hf, OneForm.d f hf = ω := by
-  have : LocallyPathConnectedSpace C := IsAnalyticCurve.locally
-  have hpc : PathConnectedSpace C := .of_locallyPathConnectedSpace
-  let γ (y : C) : πpath x y := .mk (PathConnectedSpace.somePath x y)
-  let f y := iteratedIntegral (γ y) [ω]
-  have u {y} (δ : πpath x y) : iteratedIntegral δ [ω] = f y := by
-    apply add_right_cancel (b := iteratedIntegral (γ y).symm [ω])
-    simp only [f, ← single_trans, h]
-  have der (p : ℂ → C) z (hp : HolAt p z) :
-      HasDerivAt (fun t => f (p t)) (ω.eval p z) z :=
-    (single_deriv (γ (p z)) ω).deriv ⟨_, univ_mem, fun _ _ _ => u _⟩ hp rfl
-  have hf y : HolAt f y := by
-    obtain ⟨e, hy⟩ := IsAnalyticCurve.charts y
-    rw [← e.left_inv hy, ← e.symm.regAt_comp_iff le_rfl (e.map_source hy), holAt_iff]
-    have hd : DifferentiableOn ℂ (f ∘ e.symm) e.target :=
-      fun z hz => (der _ _ (e.symm_regAt hz)).differentiableAt.differentiableWithinAt
-    exact hd.analyticOnNhd e.open_target _ (e.map_source hy)
-  refine ⟨f, hf, ?_⟩
-  ext p z hp
-  rw [OneForm.d_eval _ _ hp]
-  exact (der p z hp).deriv
 
 end OAI.NumberTheory.Transcendence.Curves
