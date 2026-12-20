@@ -147,7 +147,8 @@ lemma Scheme.Hom.resTrdeg_comp_of_isPreimmersion (i : X ⟶ Y) [IsPreimmersion i
 
 namespace Sp
 
-set_option backward.isDefEq.respectTransparency false in
+attribute [local implicit_reducible] AlgebraicGeometry.Spec AlgebraicGeometry.Spec.locallyRingedSpaceObj
+  AlgebraicGeometry.Spec.sheafedSpaceObj AlgebraicGeometry.Spec.topObj in
 lemma height_eq_ringKrullDim (x : Sp A) :
     (Order.height x : WithBot ℕ∞) = ringKrullDim (A ⧸ x.asIdeal) := by
   let i := map (Ideal.Quotient.mk x.asIdeal)
@@ -165,7 +166,8 @@ private lemma presentation (f : Sp A ⟶ Sp k) [LocallyOfFiniteType f] :
   exact ⟨_, HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)
       (φ := CommRingCat.ofHom a.toRingHom) |>.mp (show LocallyOfFiniteType (map _) from e.symm ▸ inferInstance), e⟩
 
-set_option backward.isDefEq.respectTransparency false in
+attribute [local implicit_reducible] AlgebraicGeometry.Spec AlgebraicGeometry.Spec.locallyRingedSpaceObj
+  AlgebraicGeometry.Spec.sheafedSpaceObj AlgebraicGeometry.Spec.topObj in
 private lemma height_affine (f : Sp A ⟶ Sp k) [LocallyOfFiniteType f] (x : Sp A) :
     Order.height x = f.resTrdeg x := by
   obtain ⟨g,hg,rfl⟩ := presentation f
