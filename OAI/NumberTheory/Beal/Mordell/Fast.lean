@@ -32,7 +32,6 @@ def staged (r : Recursor) : ℕ → ℕ → Test :=
   letI : Folds := ⟨@r⟩
   search (cut (form (cut (sieve (cut (solve (cut angle)))))))
 
-set_option maxRecDepth 2000 in
 def quick : Recursor → ℕ → ℕ → Test := inline_nat [hold] staged
 
 theorem quick_eq (r : Recursor) : quick (@r) = @checker ⟨@r⟩ := by inline_nat_rfl

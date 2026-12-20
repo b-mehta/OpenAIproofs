@@ -45,6 +45,9 @@ private meta def boundaries : Array Name := #[
 
 private meta abbrev M := StateT (Std.HashMap Expr Expr) CoreM
 
+/-- Bound on the nesting depth of the inlined term. -/
+private meta def fuel : Nat := 100000
+
 private meta def visit (stop : Array Name) : Nat → Expr → M Expr
   | 0, _ => throwError "inline_nat recursion limit"
   | fuel+1, e => do
@@ -93,7 +96,7 @@ elab "inline_nat " "[" cs:ident,* "] " e:term : term <= ty => do
     stop := stop.push (← realizeGlobalConstNoOverloadWithInfo c)
   let v ← elabTermAndSynthesize e (some ty)
   let v ← instantiateMVars v
-  let (r, _) ← (visit stop (← MonadRecDepth.getMaxRecDepth) v).run {}
+  let (r, _) ← (visit stop fuel v).run {}
   return r
 
 open Elab Tactic in
