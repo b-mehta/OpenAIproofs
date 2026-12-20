@@ -164,11 +164,11 @@ lemma N_low {P : Point} (h : 1 ≤ size P) : 0.36 ≤ N P := by
   exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left
     (pow_le_pow_left₀ (N_nonneg P) h'.le 30) (by positivity)) (by norm_num)
 
-set_option exponentiation.threshold 300 in
 lemma N_high {P : Point} (h : size P ≤ 2^270) : N P ≤ 204 := by
   by_contra! h'
   apply ((size_low P).trans h).not_gt
-  exact lt_of_lt_of_le (by norm_num) (mul_le_mul_of_nonneg_left
+  exact lt_of_lt_of_le (by rw [show 270 = 27 * 10 from rfl, pow_mul]; norm_num)
+    (mul_le_mul_of_nonneg_left
     (pow_le_pow_left₀ (by norm_num) h'.le 30) (by positivity))
 
 /- Now the estimates in a (nearly) reduced frame. The small tolerance will
