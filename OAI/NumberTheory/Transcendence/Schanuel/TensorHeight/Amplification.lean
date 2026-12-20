@@ -31,8 +31,6 @@ namespace OAI.NumberTheory.Transcendence.Schanuel.TensorHeight
 open TensorPrice
 open Filter Topology
 
-set_option maxHeartbeats 50000
-
 variable {K S : Type} [Field K]
 
 private lemma separate_of_lt {p q : Price K S} (base : Menu K S)
@@ -364,8 +362,6 @@ open Tensor TensorPrice
 open scoped Classical
 open Filter Multiplicative
 
-set_option maxHeartbeats 50000
-
 abbrev GradedTensor (K S : Type) [Field K] :=
   (Multiplicative ℕ × Obj K S) × Multiplicative ℤ
 
@@ -558,8 +554,6 @@ namespace OAI.NumberTheory.Transcendence.Schanuel.TensorHeight
 open Tensor TensorPrice
 open scoped Classical
 
-set_option maxHeartbeats 50000
-
 variable {K S T : Type} [Field K] [NumberField K] {I : Type*}
 
 open Filter
@@ -675,8 +669,6 @@ namespace OAI.NumberTheory.Transcendence.Schanuel.TensorHeight
 
 open Tensor TensorPrice
 open scoped Pointwise Classical
-
-set_option maxHeartbeats 50000
 
 variable {K S : Type} [Field K] [NumberField K]
 
@@ -796,8 +788,6 @@ namespace OAI.NumberTheory.Transcendence.Schanuel.TensorHeight
 
 open Tensor TensorPrice Cube
 open scoped Classical
-
-set_option maxHeartbeats 50000
 
 variable {K S B : Type} [Field K]
 

@@ -18,8 +18,6 @@ namespace OAI.NumberTheory.Transcendence.Schanuel.TensorHeight
 open Tensor TensorPrice
 open scoped Classical
 
-set_option maxHeartbeats 50000
-
 variable {K S X Y : Type} [Field K] [NumberField K] [Fintype X] [Fintype Y]
 
 /-- Payout eligibility (on a tensor and an integer weight). -/
@@ -341,8 +339,6 @@ namespace OAI.NumberTheory.Transcendence.Schanuel.TensorHeight
 
 open Tensor TensorPrice
 open scoped Classical
-
-set_option maxHeartbeats 50000
 
 variable {K S X Y : Type} [Field K] [NumberField K] [Fintype X] [Fintype Y]
 

@@ -23,8 +23,6 @@ namespace OAI.NumberTheory.Transcendence.Schanuel.TensorHeight
 open Tensor TensorPrice
 open scoped Classical
 
-set_option maxHeartbeats 50000
-
 variable {K S X Y : Type} [Field K] [Fintype X] [Fintype Y]
 
 variable {t : LocalIndex K}
@@ -195,8 +193,6 @@ namespace OAI.NumberTheory.Transcendence.Schanuel.TensorHeight
 
 open Tensor TensorPrice
 open scoped Classical
-
-set_option maxHeartbeats 50000
 
 variable {K S X Y : Type} [Field K] [NumberField K] [Fintype X] [Fintype Y]
 

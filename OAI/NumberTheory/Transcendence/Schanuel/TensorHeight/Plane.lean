@@ -16,8 +16,6 @@ namespace OAI.NumberTheory.Transcendence.Schanuel.TensorHeight
 open Tensor TensorPrice
 open Filter
 
-set_option maxHeartbeats 50000
-
 theorem fence_plane {K} [Field K] [NumberField K] (H : Price K Plane)
     (h : ∀ {S} [Finite S] [Nonempty S] (f : S → Plane), FiniteObstruction K S (H.pull f)) :
     FiniteObstruction K Plane H := by
