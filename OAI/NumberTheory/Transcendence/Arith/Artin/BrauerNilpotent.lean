@@ -78,7 +78,6 @@ lemma exists_projection (p : ℕ) :
     apply ih
     rw [← pow_mul, ← pow_add, show k+n = n.succ + (k-1) by omega, pow_add, pow_mul, hn, one_pow]
 
-set_option maxHeartbeats 1000000 in
 lemma sylow_fixed_count {p : ℕ} [Fact p.Prime] (P : Sylow p G)
     {g : G} {n : ℕ} (h : g ^ (p^n) = 1) :
     ¬p ∣ Nat.card {t : G ⧸ (P : Subgroup G) // g • t = t} := by

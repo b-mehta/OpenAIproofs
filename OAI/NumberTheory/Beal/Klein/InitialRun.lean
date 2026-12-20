@@ -15,7 +15,6 @@ noncomputable def fast : Config → Bool :=
 
 theorem same : fast = Config.check := by inline_nat_rfl
 
-set_option maxHeartbeats 100000000 in
 public theorem checked : Checked := by
   unfold Checked
   rw [← same]

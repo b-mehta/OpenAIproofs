@@ -94,7 +94,6 @@ private theorem apply_checked (h : Conditions x y b 0 1)
 
 private theorem ck2 : Checked 2 := by unfold Checked; decide +kernel
 private theorem ck9 : Checked 9 := by unfold Checked; decide +kernel
-set_option maxHeartbeats 2000000 in
 private theorem ck19 : Checked 19 := by unfold Checked; decide +kernel
 
 public theorem other01 (h : Conditions x y b 0 1) :

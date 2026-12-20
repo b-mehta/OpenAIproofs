@@ -91,7 +91,6 @@ def checks : Bool :=
   (List.range 64).all fun n =>
     !(decide (5 ≤ n ∧ n.Prime)) || check n (params n).1 (params n).2
 
-set_option maxHeartbeats 0 in
 theorem verified : checks = true := by decide +kernel
 
 end OAI.NumberTheory.Beal.TwoCubes.Sieve

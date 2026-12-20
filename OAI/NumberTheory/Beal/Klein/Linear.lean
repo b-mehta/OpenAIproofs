@@ -280,7 +280,6 @@ lemma mul_adj_self (A : Mat R) : A * A.adj = scale A.det 1 := by
   simpa only [adj_transpose, transpose_mul, transpose_transpose, det_transpose,
     transpose_scale, transpose_one] using congrArg transpose (adj_mul_self A.transpose)
 
-set_option maxHeartbeats 600000 in
 lemma mulVec_cross (A : Mat R) (u v : Vec R) :
     (A.mulVec u).cross (A.mulVec v) = A.adj.transpose.mulVec (u.cross v) := by
   ext <;> simp [adj, mulVec, Vec.cross] <;> ring

@@ -8,8 +8,6 @@ public import OAI.NumberTheory.Beal.Klein.Params
 
 namespace OAI.NumberTheory.Beal.Klein.Sieve.Boxes
 
-set_option maxHeartbeats 0
-
 public theorem verified : Run := by
   repeat' apply And.intro
   all_goals

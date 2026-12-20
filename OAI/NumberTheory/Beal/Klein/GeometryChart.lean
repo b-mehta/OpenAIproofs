@@ -75,13 +75,11 @@ lemma h_chart (b z : R) :
   dsimp
   ring
 
-set_option maxHeartbeats 1000000 in
 lemma T_chart (b z : R) :
     b^6 * T ⟨1,b*z^3,z⟩ = S b (1+b+b^3*z^7) := by
   simp [T, C, G, Vec.dot, Mat.adj, Mat.ofSymm, Vec.cross, Mat.transpose, Mat.mulVec, S]
   ring
 
-set_option maxHeartbeats 1000000 in
 lemma J_sq (b : R) :
     J b ^ 2 = 12^3 * b * (b+1) * H b 0 ^ 7 - S b 0 ^ 3 := by
   unfold J H S
@@ -92,7 +90,6 @@ lemma H_rescale (P r E : R) (hp : P^3 = 7) :
   unfold H Hbar cubic
   grind only
 
-set_option maxHeartbeats 1000000 in
 lemma S_rescale (P r E : R) (hp : P^3 = 7) :
     S (2+P^2*r) (P^4*E) = P^14 * Sbar P r E := by
   unfold S Sbar
@@ -104,7 +101,6 @@ private def bezH (P r : R) :=
 private def bezS (P r : R) :=
   124*P^2 + 683*P*r + 444*r^2
 
-set_option maxHeartbeats 1000000 in
 lemma bezout (P r : R) (hp : P^3 = 7) :
     ∃ a b, a * Hbar P r 0 + b * Sbar P r 0 = 1 := by
   refine ⟨bezH P r, bezS P r, ?_⟩

@@ -116,7 +116,6 @@ local elab "candidate_table" s:str : term => do
   let xs := ((s.getString.replace "\n" " ").trimAscii.toString.splitOn " ").toArray
   readTree xs 16 0 xs.size
 
-set_option maxHeartbeats 1000000 in
 noncomputable def candidates : Tree (InvData ℤ) := candidate_table "
 -6,-108,22599,42810525 -6,-79,5731,19101574 -6,-63,13284,8598555 -6,-54,-29889,15687351
 -6,-46,-69601,30933543 -6,-35,82315,0 -6,-27,-15309,3542940 -6,-27,-3645,0

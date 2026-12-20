@@ -121,7 +121,6 @@ private def wheel : List (ℕ × ℕ) :=
   [(31,2), (61,9), (181,42), (211,55), (241,87), (421,252),
     (571,106), (691,89), (751,80), (1201,105)]
 
-set_option maxHeartbeats 4000000 in
 private theorem wheel_pass : bundle 0 0 wheel = true := by decide +kernel
 
 variable {x y b : ℤ}
@@ -133,7 +132,6 @@ public theorem split00 (h : Conditions x y b 0 0) :
 public theorem split01 (h : Conditions x y b 0 1) : 61 ∣ b :=
   check_ok (q := 61) (root := 9) h (by decide +kernel)
 
-set_option maxHeartbeats 800000 in
 public theorem split10 (h : Conditions x y b 1 0) : 8401 ∣ b :=
   bundle_ok h [(31,2), (271,10)] (by decide +kernel)
 

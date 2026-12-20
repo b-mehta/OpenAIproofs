@@ -44,7 +44,6 @@ private def ok (b : Box) : Bool :=
   let z := weight b .e3
   decide (b.g = b.d ∧ 0 < b.d) && pair y z && pair z x && pair x y
 
-set_option maxHeartbeats 5000000 in
 private theorem all_ok : boxes.all ok = true := by decide +kernel
 
 variable {b : Box} {Y : Mat ℝ}

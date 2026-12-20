@@ -93,7 +93,6 @@ local elab "cert_table" s:str : term => do
   let some t := parse xs 16 0 xs.size | throwError "invalid certificates"
   return t
 
-set_option maxHeartbeats 1000000 in
 private noncomputable def certificates : Tree Cert := cert_table "
 5 19 5 b,0,7452,-1539,14,33,8991,-14,-33,1377,2,-15 6361 571 5 11 5
 b,1,205644,43347,168,459,162297,-168,-459,21026,276,-470 5 5
@@ -322,7 +321,6 @@ b,12,6267,18247,347,488,17652,369,537,23919,369,537 b,0,2268,-1053,-2,-3,1215,-2
 
 end
 
-set_option maxHeartbeats 0 in
 private lemma checked : Checked candidates certificates := by
   iterate 7
     all_goals apply node
