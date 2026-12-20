@@ -322,7 +322,6 @@ b,12,6267,18247,347,488,17652,369,537,23919,369,537 b,0,2268,-1053,-2,-3,1215,-2
 
 end
 
-set_option Elab.async false
 set_option maxHeartbeats 0 in
 private lemma checked : Checked candidates certificates := by
   iterate 7

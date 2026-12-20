@@ -6,7 +6,6 @@ public import OAI.NumberTheory.Beal.Klein.SieveSyzygy
 
 namespace OAI.NumberTheory.Beal.Klein.Sieve.Syzygy
 
-set_option Elab.async false
 set_option maxHeartbeats 0
 
 public theorem verified : Run := by

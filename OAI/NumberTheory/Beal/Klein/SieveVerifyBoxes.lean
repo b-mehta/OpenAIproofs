@@ -8,7 +8,6 @@ public import OAI.NumberTheory.Beal.Klein.Params
 
 namespace OAI.NumberTheory.Beal.Klein.Sieve.Boxes
 
-set_option Elab.async false
 set_option maxHeartbeats 0
 
 public theorem verified : Run := by

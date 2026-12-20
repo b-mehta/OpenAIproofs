@@ -180,7 +180,6 @@ public section
 
 namespace OAI.NumberTheory.Beal.Edwards.Search
 
-set_option Elab.async false
 set_option maxHeartbeats 3000000
 
 theorem zero_verified : loop 300 (fun i => zeroCase (i+1)) = true := by decide +kernel
