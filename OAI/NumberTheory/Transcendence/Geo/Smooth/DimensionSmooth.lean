@@ -634,7 +634,6 @@ lemma SmoothAt.formal_affine (h : f.SmoothAt x) :
     (f.pt (X.ptOs x)).toRingHom.FormallySmooth :=
   (smoothAt_affine_iff.mp h).2
 
-set_option backward.isDefEq.respectTransparency false in
 lemma FPAt.essFiniteType_affine (h : f.FPAt x) :
     (f.pt (X.ptOs x)).toRingHom.EssFiniteType := by
   rw [Sp.toRingHom_pt_ptOs]

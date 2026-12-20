@@ -291,7 +291,6 @@ lemma augmented_injective :
 
 end SUnits
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma rank_rationalize (A : Type*) [AddCommGroup A] :
     finrank ℚ (ℚ ⊗[ℤ] A) = finrank ℤ A := by
   rw [finrank, IsLocalization.rank_eq _ (nonZeroDivisors ℤ) le_rfl]

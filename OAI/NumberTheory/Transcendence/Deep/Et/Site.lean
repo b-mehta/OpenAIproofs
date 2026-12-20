@@ -108,7 +108,6 @@ lemma nonempty_lift_iff : Nonempty (x.Lift f) ↔ x.center ∈ Set.range f := by
 
 end
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Relative analogue of `isPullback_equalizer_prod`. -/
 theorem isPullback_equalizer_diagonal {C : Type*} [Category* C] {X Y Z : C}
     {f g : X ⟶ Y} {p : Y ⟶ Z} [HasEqualizer f g] [HasPullback p p]

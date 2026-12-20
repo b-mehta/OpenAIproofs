@@ -43,7 +43,6 @@ local instance fintResInst : Finite (𝓞 L ⧸ w.asIdeal) := by
     rwa [← Ideal.absNorm_eq_natCard w.asIdeal]
   exact (Nat.card_pos_iff.mp h').2
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma exists_isArithFrobAt : ∃ g : Gal(L/K), IsArithFrobAt (𝓞 K) g w.asIdeal := by
   let invariant := Algebra.isInvariant_of_isGalois (𝓞 K) K L (𝓞 L)
   let : Algebra.IsInvariant (𝓞 K) (𝓞 L) Gal(L/K) := ⟨fun b hb =>
@@ -55,7 +54,6 @@ lemma exists_isArithFrobAt : ∃ g : Gal(L/K), IsArithFrobAt (𝓞 K) g w.asIdea
 
 variable {K w} {g : Gal(L/K)}
 
-set_option backward.isDefEq.respectTransparency.types false in
 omit [NumberField K] [IsGalois K L] in
 lemma mem_stabilizer_of_isArithFrobAt (hg : IsArithFrobAt (𝓞 K) g w.asIdeal) :
     g ∈ stabilizer Gal(L/K) (fin w) := by
@@ -65,7 +63,6 @@ lemma mem_stabilizer_of_isArithFrobAt (hg : IsArithFrobAt (𝓞 K) g w.asIdeal) 
   rw [asIdeal_smul]
   exact hg.mem_stabilizer
 
-set_option backward.isDefEq.respectTransparency.types false in
 omit [IsGalois K L] in
 lemma relF_le_of_isArithFrobAt (hg : IsArithFrobAt (𝓞 K) g w.asIdeal) :
     w.relF (algebraMap K L) ≤ orderOf g := by
@@ -92,7 +89,6 @@ lemma relF_le_of_isArithFrobAt (hg : IsArithFrobAt (𝓞 K) g w.asIdeal) :
   change f y ^ _ = f y
   rw [← key, pow_orderOf_eq_one, one_smul]
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma stabilizer_of_isArithFrobAt (he : w.relE (algebraMap K L) = 1)
     (hg : IsArithFrobAt (𝓞 K) g w.asIdeal) :
     stabilizer Gal(L/K) (fin w) = Subgroup.zpowers g := by

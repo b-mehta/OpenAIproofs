@@ -74,7 +74,6 @@ structure SmallAtlas (X : Scheme.{0}) where
 
 attribute [instance] SmallAtlas.cr SmallAtlas.et
 
-set_option backward.isDefEq.respectTransparency false in
 instance : Nonempty (SmallAtlas X) := by
   let e := equivSmallModel.{0} X.AffineEtale
   let R (i) := (e.inverse.obj i).left.unop
