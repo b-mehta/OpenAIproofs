@@ -348,8 +348,6 @@ def routes (m : ℕ) (v : Via) : Routes :=
 def compile (m : ℕ) (v : Via) : Recipe :=
   Routes.compile m (routes m v)
 
--- Avoid expensive unification; Primcodable on large products
-set_option synthInstance.maxSize 512
 variable {a : Patch π} {α : K} {e : Fin n ≃ ι} {v : Via}
 
 theorem Valid.routes

@@ -237,9 +237,6 @@ variable {α : K} {a : Patch π} {e : ProjectiveEmbedding π}
 
 open Primrec
 
--- Primcodable on nested products
-set_option synthInstance.maxSize 512
-
 namespace ContactCode
 
 /-- Assemble the statement input. -/
@@ -443,9 +440,6 @@ abbrev Source :=
   (Coeff × List (EqPatch × ViaHeight × ViaHeight × (ModelInput ⊕ HomInput))) × (ℕ × RatCode)
 
 namespace Source
-
--- Large product
-set_option synthInstance.maxSize 1000
 
 section Contact
 

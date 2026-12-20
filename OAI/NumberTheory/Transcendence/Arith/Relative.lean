@@ -166,7 +166,6 @@ lemma restrictRel_surjective : Function.Surjective (restrictRel h) := by
   apply (inclAlg L).injective
   rwa [inclAlg_restrictRel, inclAlg_restrictRel]
 
-set_option synthInstance.maxHeartbeats 200000 in
 /-- Identification of the quotient with the Galois group. -/
 def galRelEquiv :
     letI := incAlg h

@@ -19,7 +19,6 @@ import OAI.NumberTheory.Transcendence.Shared.MvPolynomial.CoeffsSubring
 
 @[expose] public section
 noncomputable section
-set_option maxSynthPendingDepth 4
 
 namespace OAI.NumberTheory.Transcendence.Arith.Elim
 
