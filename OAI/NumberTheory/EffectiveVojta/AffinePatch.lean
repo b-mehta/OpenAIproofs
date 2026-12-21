@@ -7,9 +7,7 @@ public import OAI.NumberTheory.Transcendence.Geo.Point.AChart
 
 The geometric `Patch` is an affine open with a coordinate tuple generating
 its coordinate ring. This is just `AChart` with coordinates numbered. We use
-the same stalk family (`Raw`) notation for sections; see
-`Transcendence.Geo.Point.Identification` for the dictionary with Mathlib
-sections (`Corr`, `corr_gen`). Regular stalk families on the patch are
+the same stalk family (`Raw`) notation for sections. Regular stalk families on the patch are
 exactly ordinary sections there (we don't care about values elsewhere).
 
 * Input: arity and a list of polynomial equations for the patch. We need

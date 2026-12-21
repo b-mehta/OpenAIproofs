@@ -12,8 +12,8 @@ Suppose our tensor is `E + Z` where `E` is small and `Z` cheap.
 Split its `n`th power according to the number of factors Z:
 the low part remains small, the high part remains cheap.
 
-Binary expansion with price and local size estimates: compare
-`OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Expansion`.
+Binary expansion with price and local size estimates: compare the expansion in
+`OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Defect`.
 We use natural logarithms, consider all finite places and split by a threshold.
 -/
 

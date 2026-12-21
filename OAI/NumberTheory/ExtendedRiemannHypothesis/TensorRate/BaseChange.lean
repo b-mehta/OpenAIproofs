@@ -9,7 +9,8 @@ section
 /-!
 # Singleton convention
 
-Adapted from TensorPrice/Labels, colocation and empty sites.
+Adapted from `OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Labels`, colocation and
+empty sites.
 -/
 
 @[expose] public noncomputable section

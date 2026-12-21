@@ -35,7 +35,7 @@ finite étale algebras (`Sheets.Lisse.represent`); conversely every finite
 the notation for affine charts (`EtSite.affine`) and frames thereon.
 
 For the related full faithfulness / Yoneda statements see also the APIs
-on the étale site (`OAI.NumberTheory.Transcendence.Deep.Et`).
+on the étale site (`OAI.NumberTheory.Transcendence.Deep.Et.Site`).
 
 -/
 

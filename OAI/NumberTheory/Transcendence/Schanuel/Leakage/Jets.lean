@@ -7,9 +7,8 @@ public import OAI.NumberTheory.Transcendence.Shared.TaylorSeries
 # Stack matrix sections
 
 Elementary calculus for the stacked evaluations and jets used in
-Cauchy calibration. The analytic lemma `analyticAt_l2` plays for
-`Matrix.Norms.L2Operator` the role that
-`OAI.NumberTheory.Transcendence.Exponential.Siegel.MatrixAnalytic` plays for the entrywise norm.
+Cauchy calibration. The analytic lemma `analyticAt_l2` is stated for
+`Matrix.Norms.L2Operator`.
 -/
 
 @[expose] public section

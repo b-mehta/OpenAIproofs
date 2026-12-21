@@ -6,8 +6,8 @@ public import OAI.NumberTheory.Transcendence.Eff.Attr
 # eff tactics: guide
 
 Tactic suite for proving computability, formally: (lazy) partial recursive
-realizability; see `OAI.NumberTheory.Transcendence.Eff.Core` for semantics, `Data` for some
-common representations, `Program` for some I/O bridges.
+realizability; see `OAI.NumberTheory.Transcendence.Eff.Program` for semantics and some I/O
+bridges, `Basic` for some common representations.
 
 * `public import OAI.NumberTheory.Transcendence.Eff.Tactic` for the tactic itself. No algorithm
   library yet (e.g., you won't find Nat addition). The library of effective

@@ -98,7 +98,6 @@ namespace EventuallyZeroLeakage
 variable [ShearLaws] {P M f} (hf : P.EventuallyZeroLeakage M f U o)
 include hf
 
--- As in Tail/Transfer.
 lemma rep (x y : UL U o) :
     Tendsto (fun n => P.modeLeak M f (x.rep n) (y.rep n)) U
       (𝓝 (P.limitModeLeak M f x y)) := by
@@ -194,7 +193,6 @@ private theorem pass₂ [Free U]
   change Tendsto (fun n => ∫ z, p n z ∂circleMeasure) _ (𝓝 (∫ z, g z ∂circleMeasure))
   exact passage hp hg fun hz => lim (hu hz) (hv hz)
 
--- Same integral argument as Tail/Transfer.
 lemma wCenter [Free U] (x y : C(Circle, UL U o)) :
     P.limitModeLeak M f (wCenter x) (wCenter y)
       ≤ ∫ z, P.limitModeLeak M f (x z) (y z) ∂circleMeasure :=

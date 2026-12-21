@@ -88,7 +88,6 @@ private lemma lift_birat (hx : x.support = genericPoint X)
 
 variable [NumberField k] {π : X ⟶ Sp k} [IsProper π] {D : Set X}
 
--- Adapted from OAI.NumberTheory.Vojta.Geometry.ArithmeticJacobian.Bridge.bound_snc.
 private lemma atlas [CharZero X.Fn] (snc : SNC π D) :
     Nonempty (Atlas (logCanonical π D) D) := by
   have := snc.smooth
@@ -102,7 +101,6 @@ private lemma atlas [CharZero X.Fn] (snc : SNC π D) :
   exact ⟨X.toFn c ∘ z, u, hz.toFn_ne_zero, hu, he,
     fun hc i => exists_raw_unit (hz.isUnit_off snc.isClosed hc i)⟩
 
--- Adapted from OAI.NumberTheory.Vojta.Geometry.ArithmeticJacobian.Bridge.bound_nc.
 /-- Lift the generic point to a proper scheme with a logarithmic atlas.
 The lift introduces no new rational function values and lies outside the
 zero locus of the discrepancy section. -/

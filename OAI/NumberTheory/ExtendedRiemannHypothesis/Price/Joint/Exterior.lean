@@ -136,7 +136,7 @@ open Real in
 given supporting slope. This is the exact one-sided form of the asymptotic
 `r:exteriorlevel` (both upper bounds needed, neither lower bound needed).
 Compare `relocation_level_bounds` in
-`OAI/LinearAlgebra/SpectralBooks/Levels.lean`, also with exact upper bounds;
+openai/math's `OAI/LinearAlgebra/SpectralBooks/Levels.lean`, also with exact upper bounds;
 since here we only need these one-sided bounds with an interior shift, we
 give a shorter proof via finite maximization rather than explicit floors. -/
 lemma exists_level (Q : ℕ) (hq : 0 < Q) {d c : ℝ}

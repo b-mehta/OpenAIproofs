@@ -12,14 +12,14 @@ import OAI.NumberTheory.Beal.Klein.Lattice
 Part of the finite exclusion of (3,4,7).
 
 * `RealGeometry` finds short vectors using only oriented basis changes.
-* `Geometry/Chart`, `Geometry/Lift` implement the IVT construction.
-* `Geometry/{Fibre,Val,LocalBound}` control physical coordinates at valuations of ℝ.
+* `GeometryChart`, `GeometryLift` implement the IVT construction.
+* `GeometrySaturation` controls physical coordinates at valuations of ℝ.
   We use an explicit Bézout identity in the chart, uniformly at all primes including 7
   by rescaling by a cube root of 7.
-* `Geometry/ValInteger`, `Geometry/Canonical` give the canonical lattice lemma.
+* `GeometrySaturation` also gives the canonical lattice lemma.
   Gamma is the 1/108-scaled lattice intersected with local physical lattices at 2 and 3
   (`Geo.gamma_iff`).
-* `Geometry/Saturation` gives consequences of the mod-p saturation test.
+* `GeometrySaturation` gives consequences of the mod-p saturation test.
 -/
 
 namespace OAI.NumberTheory.Beal.Klein

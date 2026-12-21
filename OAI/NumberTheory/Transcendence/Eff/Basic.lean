@@ -347,7 +347,7 @@ syntax effDestruct := &"eff_destruct " <|> &"eff_destruct! "
 
 syntax effEquation := atomic(binderIdent " : ")
 
-/-- Split cases using a splitOnE lemma; see Basic.lean. -/
+/-- Split cases using a splitOnE lemma. -/
 elab kw:effDestruct eq:(effEquation)? t:term " with" pats:(ppSpace colGt effCasePat)* : tactic =>
   holeTactic fun hole => do
     let x ← instantiateMVars (← elabTerm t none)
@@ -526,7 +526,7 @@ def recurse (hole : Hole) (ih : Binder) (args : List IntroArg) (meas : Syntax)
   let g ← intros g (anon :: { binder := ih } :: (args ++ [anon]))
   substLast g
 
-/-- Introduce binders with recursion on a measure; see Basic.lean. -/
+/-- Introduce binders with recursion on a measure. -/
 elab &"eff_rec " ih:binderIdent ppSpace &"on" args:(ppSpace colGt introName)+
     " => " m:term u:(" using " term)? : tactic =>
   holeTactic fun hole => do

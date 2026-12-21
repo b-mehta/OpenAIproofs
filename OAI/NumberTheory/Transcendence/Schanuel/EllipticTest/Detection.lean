@@ -113,7 +113,6 @@ lemma run_pair {Γ X Y : Type} {A : StateSpace} (p : RotationTree ι Γ) (i : ι
     (e : Γ → Equiv.Perm X) (f : Γ → Equiv.Perm Y) (x : A X) (y : A Y) :
     p.run i (fun g => run (Equiv.prodCongr (e g) (f g))) (x ⊠ y) =
       p.run i (fun g => run (e g)) x ⊠ p.run i (fun g => run (f g)) y := by
-  -- As in Return/Apply.
   refine p.run_rel₃ (R := fun u v w => u = v ⊠ w) ?_ ?_ ?_ i rfl
   · rintro g _ v w rfl
     exact run_par (e g) (f g) v w
@@ -146,7 +145,6 @@ lemma repaint_send (e : Zip S T) (p : RotationTree ι GaussianGL) (x : S.At) :
     repaint p (e.send x) = e.send (repaint p x) := by
   funext i
   symm
-  -- As in Return/Apply.
   refine p.run_rel (actX := S.act i) (actY := T.act i)
     (R := fun u v => run (e.perm i) u = v) ?_ ?_ ?_ i rfl
   · rintro g u _ rfl

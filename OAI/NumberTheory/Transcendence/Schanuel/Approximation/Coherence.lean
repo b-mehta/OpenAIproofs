@@ -9,7 +9,6 @@ Say a complex sequence is coherent if it has low height and if all
 places in certain packets of positive mass see very nearly the original
 sequence. A product-formula argument promotes this condition to a
 field of controlled growth with an exact separation property.
-See also `Shared.HeightScale` for related ideas with ordinary heights.
 -/
 
 noncomputable section

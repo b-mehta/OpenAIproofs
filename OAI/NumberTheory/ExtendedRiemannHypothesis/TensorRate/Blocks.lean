@@ -235,8 +235,8 @@ end
 # Separation into blocks
 
 Continuing the multiplexing and padding techniques of
-Tensor/Flat/Profile (`Block.extract` etc.), Tensor/Flat/Laws.
-Also compare the tensor semiring in OAI/LinearAlgebra/SpectralBooks
+Tensor/Flat/Profile (`Block.extract` etc.).
+Also compare the tensor semiring in openai/math's OAI/LinearAlgebra/SpectralBooks
 (a different formalism).
 -/
 
@@ -255,7 +255,7 @@ lemma tensorClass_onto : Function.Surjective (tensorClass : Obj K S → _) := Qu
 lemma tensorClass_eq {x y : Obj K S} : tensorClass x = tensorClass y ↔ x.Res y ∧ y.Res x :=
   ⟨Quotient.exact, @Quotient.sound _ (mutualSetoid K S) _ _⟩
 
-/-- Zero padding. Adapted from `pad_price` in Tensor/Flat/Laws. -/
+/-- Zero padding. -/
 lemma tensorClass_embed [Finite X] [Finite Y] {e : X → Y} (he : L.Local M e)
     (hi : Function.Injective e)
     {t : X → K} {u : Y → K} (hp : ∀ x, u (e x) = t x)

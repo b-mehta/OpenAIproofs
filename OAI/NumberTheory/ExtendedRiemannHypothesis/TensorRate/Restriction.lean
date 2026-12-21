@@ -65,7 +65,7 @@ end
 # Restrictions by wiring
 
 Compare WireGeometry.Crossing, TensorPrice.relay,
-OAI/LinearAlgebra/SpectralBooks/RawPriceTransport. Here we prove
+OAI/LinearAlgebra/SpectralBooks/RawPriceTransport in openai/math. Here we prove
 also the explicit statements about the local maps equating labels,
 and producing diagonals this way from a tree (even allowing non-trees).
 -/

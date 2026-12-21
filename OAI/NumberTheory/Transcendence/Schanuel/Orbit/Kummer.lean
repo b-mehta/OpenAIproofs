@@ -268,7 +268,7 @@ lemma shift_iter (b : ℕ) (σ : Gal(ℂ/F)) {n : ℕ} {z : ℂ} (hz : z ^ n ∈
 
 open OAI.NumberTheory.Transcendence.PadicLogarithms.Kummer
 
-/-- Descent in the abelian extension, as in `OAI.NumberTheory.Transcendence.PadicLogarithms.Kummer.descend_power`. -/
+/-- Descent in the abelian extension. -/
 lemma descend {n B : ℕ} {σ : Gal(ℂ/F)} (hσ : ExpChar n (B + 1) σ)
     {y : ℂ} (hy : y ≠ 0) (hyn : y ^ (2 ^ n : ℕ) ∈ F)
     (h : ∀ τ : rootFix F ℂ, τ.val y = y) :
@@ -287,7 +287,7 @@ lemma descend {n B : ℕ} {σ : Gal(ℂ/F)} (hσ : ExpChar n (B + 1) σ)
 
 variable {ι : Type} [Fintype ι] {a : ι → ℂ} {R : ℕ}
 
-/-- Pure Kummer shifts. Duality proof adapted from `OAI.NumberTheory.Transcendence.PadicLogarithms.Kummer.kummer`. -/
+/-- Pure Kummer shifts. -/
 theorem pure_shift (sep : Separated F a R) (hi : Free a) {N B s : ℕ}
     {σ₀ : Gal(ℂ/F)} (hc : ExpChar N (B + 1) σ₀)
     (hs : B * R ^ (Fintype.card ι + 1) ≤ 2 ^ s)

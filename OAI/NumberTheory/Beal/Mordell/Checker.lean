@@ -386,7 +386,7 @@ def form (test : Form → ℕ → Test) (f : Form) : Test :=
 
 /-! ## Enumerating coefficients
 
-Digit functions etc mirror `Key.lean`.
+Digit functions etc mirror those in `OAI.NumberTheory.Beal.Mordell.Sound`.
 -/
 
 def endpoint (k : Z → Test) : Test :=

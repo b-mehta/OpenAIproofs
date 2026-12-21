@@ -11,14 +11,11 @@ import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 
 
 /-!
-# A finite-level Kummer bound
+# The Kummer character
 
-We need uniform openness of Kummer+cyclotomic image attached to a multiplicatively
-independent tuple `a` in a number field. We give the two parts separately:
-`cyclotomic` and `kummer`. The latter says that, among automorphisms fixing roots
-of unity, all `D`-th power translations of chosen N-th roots are realized, for
-a fixed positive `D` independent of the level N. This will suffice in particular
-for Zariski density on the Betti side. `joint` combines the two.
+For `n`-th roots `b i` of elements `a i` of a number field, `kummer_hom` sends an
+automorphism fixing the roots of unity to the tuple of roots of unity `σ (b i) / b i`,
+as a group homomorphism.
 -/
 
 public section

@@ -15,7 +15,7 @@ Thus no loss in the degree or number of variables. Both results are stated for
 univariate and multivariate polynomials over an arbitrary commutative `ℂ`-algebra.
 
 This is the Fourier filter principle (compare e.g. `normalized_sum_zpow_primitive_root`
-in `OAI/LinearAlgebra/MatrixMultiplication/AuxiliarySeparation/Separation/Fourier.lean`).
+in openai/math's `OAI/LinearAlgebra/MatrixMultiplication/AuxiliarySeparation/Separation/Fourier.lean`).
 Here we use orthogonality of characters to treat the whole grid uniformly.
 -/
 

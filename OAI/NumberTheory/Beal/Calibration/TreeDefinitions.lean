@@ -323,7 +323,7 @@ section
 # One-letter frames
 
 How to turn an action with its volume certificate (`Act.Vol`) into
-a frame, with optional markers. See `TreeFrame.lean` for context.
+a frame, with optional markers.
 -/
 
 @[expose] public section

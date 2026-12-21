@@ -440,7 +440,7 @@ section
 /-!
 # The Jacobian bound in the limit
 
-Compare `OAI.NumberTheory.Vojta.Geometry.ArithmeticLimit.Jacobian`. Read rational penalties exactly at spots,
+Read rational penalties exactly at spots,
 to deduce the globally valued field Jacobian bound over a suitable small field from
 `RationalLogJacobianBound`. Then apply descent to get the bound over ℚ.
 -/

@@ -9,8 +9,7 @@ section
 
 A bond criterion by splitting per column with two weights.
 Products give an expansion indexed by words for each power; we
-compress by their histograms, as in `Tensor/Price/Sums` (compare
-also `splitPower` usage in `Tensor/Flat/Laws`).
+compress by their histograms, as in `Tensor/Price/Sums`.
 Price width and one bit of column bound per factor pay for the
 summation along each fiber; weights are consistent by histogram.
 -/

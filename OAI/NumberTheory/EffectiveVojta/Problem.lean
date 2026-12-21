@@ -59,7 +59,7 @@ end
 /-!
 # The finite input, its geometric semantics, and behavior required of the output
 
-See `OAI.NumberTheory.EffectiveVojta.Statements` for the two uniform solver specifications.
+See `OAI.NumberTheory.EffectiveVojta.ProofSearchAlgorithms` for the two uniform solver specifications.
 -/
 
 @[expose] public section

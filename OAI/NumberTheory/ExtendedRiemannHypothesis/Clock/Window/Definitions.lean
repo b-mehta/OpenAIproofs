@@ -16,9 +16,6 @@ of labelled slots and their square-free variables. A coefficient corresponds to
 the contribution for ONE choice of slots (not a sum over choices), and is indexed
 by the multiset of slot colors. Thus multiplication carries binomial factors.
 The ring works integrally, including over noncommutative rings.
-
-For comparison the univariate polynomial variant is used elsewhere
-(`OAI/NumberTheory/Transcendence/Deep/Hurwitz`).
 -/
 
 @[expose] public section

@@ -6,7 +6,7 @@ public import Mathlib.Data.Matrix.Block
 /-!
 # Block diagonals with uniform index type
 
-GL operation: cf. dependent-index version `OAI.NumberTheory.Transcendence.Groups.glBlock`.
+`glBlockDiagonal` is the induced map on `GL`.
 -/
 
 @[expose] public section

@@ -26,7 +26,7 @@ section
 variable {I : Type} [Fintype I] [DecidableEq I]
 variable {X : I → Type} [∀ i, Fintype (X i)] [∀ i, Nonempty (X i)]
 
--- Variant/extension of the split calculation in Beal/Packet/API `expect_pi_eval`.
+-- Variant/extension of the split calculation in `expect_pi_eval` (Beal/Packet/Laws).
 omit [∀ i, Nonempty (X i)] in
 private theorem split (i : I) (f : X i → ℝ) (g : (∀ j : {j // j ≠ i}, X j) → ℝ) :
     (𝔼 x : ∀ j, X j, f (x i) * g (fun j => x j)) =

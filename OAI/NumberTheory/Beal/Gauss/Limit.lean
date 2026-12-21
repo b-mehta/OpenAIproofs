@@ -11,7 +11,7 @@ public import OAI.NumberTheory.Transcendence.Tensor.Layout.Basic
 /-!
 ## Compactness of price sets
 
-Code in this file **adapted** from `OAI.NumberTheory.ExtendedRiemannHypothesis/Price/Limit.lean` in this repository.
+Code in this file **adapted** from `OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Limit`.
 Modification: relax the "tracks" hypothesis to convergence (or just boundedness
 for existence of limits), with a kernel inequality to handle the transition.
 -/

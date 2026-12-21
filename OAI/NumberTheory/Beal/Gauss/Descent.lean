@@ -18,7 +18,7 @@ public import OAI.NumberTheory.Transcendence.Tensor.Price
 
 Test at a prescribed finite set of places of the base field, although
 coefficients needn't belong to it. Weight-descent code adapted from
-`OAI.NumberTheory.ExtendedRiemannHypothesis/Price/Descent.lean`.
+`OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Descent`.
 -/
 
 

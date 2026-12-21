@@ -208,9 +208,6 @@ end
   work, by `encodes_of_span`. Only the point-set interpretation of these
   equations is required by `EqPatch.Encodes` and `GraphEqs`.
 * `exists_graphEqs`: existence.
-
-Compare the graph/presentation work with a different coding in
-`OAI.NumberTheory.Transcendence.MumfordTate.EffAG`.
 -/
 
 public section

@@ -83,8 +83,8 @@ section
 /-!
 # Definition of the p-adic logarithm
 
-The separate theory files prove existence and uniqueness for the defining property
-(`OAI.NumberTheory.Transcendence.PadicLogarithms.LogCorrect`) and develop the API of the logarithm.
+Later files prove existence and uniqueness for the defining property and develop the API of
+the logarithm.
 -/
 
 @[expose] public section

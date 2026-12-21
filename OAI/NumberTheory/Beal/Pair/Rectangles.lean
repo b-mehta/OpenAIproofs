@@ -190,7 +190,7 @@ section
 /-!
 # Sieve computation
 
-Discharge each finite-verification goal from `Ranges.lean` by
+Discharge each finite-verification goal from the `Ranges` namespace above by
 `decide +kernel`. Each use automatically makes an auxiliary lemma;
 this way each batch is checked in a separate declaration.
 -/

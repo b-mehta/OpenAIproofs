@@ -14,7 +14,7 @@ This file forms part of the statement only.
 closed target in that model with the given generic support. We only need
 the underlying closed set of the input closed subscheme (conversely
 one can use the reduced closed subscheme). Its `hit` predicate uses the
-actual reduction of the point, as in `Vojta.Geometry.ReductionModel.contact`.
+actual reduction of the point, as in `OAI.NumberTheory.Vojta.Geometry.ReductionModel`.
 No flatness hypothesis, no requirement to take schematic closure.
 
 `ContactCode`: the finite data used for contact (tags for model and

@@ -188,7 +188,7 @@ a horizontal/vertical word system, still with unique trace. Each row carries
 one bit (like the horizontal lines of a crossover grid), and each column,
 a word. Consistency tests can happen at every intersection.
 
-Compare `OAI/LinearAlgebra/SpectralBooks/GridPin`, e.g. GridPinTables,
+Compare `OAI/LinearAlgebra/SpectralBooks/GridPin` in openai/math, e.g. GridPinTables,
 for crossings carrying bits and implementing bipartite constraints/relations
 for independent sets. We use the same layout with wider alphabets, and split
 off this description layer from geometry.

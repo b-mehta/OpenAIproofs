@@ -212,7 +212,7 @@ to L. `Covers` gives purely local conditions for a price p to pay for
 a given chart. The conclusion `pay` states that any system of costs
 covering all copies must have nonnegative average for at least one copy.
 
-Adapted from `OAI.NumberTheory.Vojta.Geometry.ArithmeticJacobian`.
+Adapted from the `OAI.NumberTheory.Vojta.Geometry.ArithmeticJacobian.*` modules.
 -/
 
 namespace OAI.NumberTheory.EffectiveVojta.Transfer.Packet
