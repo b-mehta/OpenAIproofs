@@ -65,18 +65,29 @@ the import closure of the target's solution and challenge modules.
 | FermatLastTheorem | 370 / 260 | 4341 / 2018 (2.15x) | 15.8 / 9.3 | 176243 / 151612 |
 | all six together | not buildable (Schanuel) / 507 | not buildable / 9323 | not buildable / 17.9 | 1717118 / 590590 |
 
-The "here" columns are measured on this commit (the wall, CPU and peak columns before the deletion of options that the lakefile already sets); the all-six row does not include
-HeckeArtin.
+The "here" wall, CPU and peak columns were measured before the later commits that delete
+unimported modules and redundant options. The "here" line counts are for this commit. The
+all-six row leaves out HeckeArtin because its proof is part of ExtendedRiemannHypothesis's:
+the ExtendedRiemannHypothesis solution imports the HeckeArtin solution, so building the
+first builds the second.
 
 The whole upstream library (at `d8a83e95f`) is 211584 modules and about 37.8 million lines; this repository is
 2817 modules and 589207 lines.
 
-Measured on m7i.8xlarge machines (32 logical CPUs, 123 GB of RAM); separate machines of this type differ by a few percent in CPU time, so the ratios carry that uncertainty. Original: openai/math on
-Lean 4.34.1, commit `0a7d702ba` for EffectiveABC, ExtendedRiemannHypothesis, HeckeArtin,
-Schanuel and EffectiveVojta, and `d8a83e95f` for Beal and FermatLastTheorem (HeckeArtin's
-original was measured at `0a7d702ba` on a dedicated m7i.8xlarge, 2 runs). Here: Lean 4.36.0, on a dedicated machine of the same instance type (m7i.8xlarge) running
-nothing else, the builds one after another. Means of 2 to 5 runs for the original, 2 runs
-here (the two runs of each target differ by at most 1.3% in CPU).
+Measured on m7i.8xlarge machines (32 logical CPUs, 123 GB of RAM). Separate machines of
+this type differ by a few percent in CPU time, so the ratios carry that uncertainty.
+
+Original: openai/math on Lean 4.34.1, commit `0a7d702ba` for EffectiveABC,
+ExtendedRiemannHypothesis, HeckeArtin, Schanuel and EffectiveVojta, and `d8a83e95f` for Beal
+and FermatLastTheorem, with upstream's lakefile options. These builds ran on a machine of this
+type that was also running other jobs; each build started only once the machine's load was
+below a set threshold. HeckeArtin's original is the exception: it was measured on a dedicated
+machine, 2 runs.
+
+Here: Lean 4.36.0, on a dedicated machine of the same type running nothing else, the builds
+one after another, with this repository's lakefile options (asynchronous elaboration and
+linters off). Means of 2 to 5 runs for the original, 2 runs here (the two runs of each target
+differ by at most 1.3% in CPU).
 
 ## Building
 
