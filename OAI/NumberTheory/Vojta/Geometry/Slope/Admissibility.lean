@@ -224,8 +224,7 @@ open OAI.NumberTheory.Transcendence.Arith
 
 namespace UltrametricSeminorm
 
-/-- Dummy place system for a single ultrametric field; cf.
-`Transcendence.Deep.Vertical.Det` (we do not need its other imports here). -/
+/-- Dummy place system for a single ultrametric field. -/
 structure Spot (K : Type) [Field K] where
   v : AbsoluteValue K ℝ
   hv : IsNonarchimedean v

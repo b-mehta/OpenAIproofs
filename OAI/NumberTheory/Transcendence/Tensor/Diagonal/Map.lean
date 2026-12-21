@@ -12,9 +12,8 @@ order 0–3 at each vertex. The datum of vertex plus port is a dart (`Dart V`).
 The darts are paired by an involution `G.flip`, with the convention that a fixed
 point denotes an unpaired port (stub).
 
-All definitions here are combinatorial. Cf. the `PortGraph` API in
-`OAI.LinearAlgebra.SpectralBooks`; we use fixed slots and no independent edge
-type. Connectivity does not take into account the cyclic order.
+All definitions here are combinatorial. Ports are fixed slots and there is no
+separate edge type. Connectivity does not take into account the cyclic order.
 -/
 
 @[expose] public section

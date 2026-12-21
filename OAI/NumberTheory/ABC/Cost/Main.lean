@@ -434,7 +434,7 @@ end
 # Price obstruction (ABC §§9–12)
 
 Statement: `ABC.Cost.Data`.
-Assembly by component interfaces: `ABC.Cost.FinalAssembly`.
+Assembly by component interfaces: `price_jump_of` above.
 Here we discharge those interfaces.
 -/
 

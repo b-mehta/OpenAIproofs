@@ -18,7 +18,7 @@ As in the paper we use only the characteristic-zero data in this
 argument. We do not need the stack prices to be monotone (they are).
 We use different constants for the price penalty.
 
-Proof: `ABC.Cost.MarkedResult`.
+Proof: `markedBound` in `ABC.Cost.Main`.
 -/
 
 @[expose] public section
