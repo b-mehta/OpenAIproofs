@@ -189,7 +189,6 @@ def Reliable (M : ManySortedModel C) : Prop :=
 
 variable [∀ c, CharZero (F c)] [ValidCode C L] [ValidCode C G]
 
-set_option synthInstance.maxSize 2048 in -- ValidCode instance tree
 def reliable : Event D.Reliable := by
   let T : Fam C := ⟨tag% "CutSolver.algcl", fun _ => AlgebraicClosure ℚ, fun _ => inferInstance⟩
   at_generic M =>

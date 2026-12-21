@@ -3,6 +3,7 @@ module
 public import OAI.NumberTheory.EffectiveVojta.Quotation
 public import OAI.NumberTheory.EffectiveVojta.ManySortedModel.TupleTransfer
 public import OAI.NumberTheory.EffectiveVojta.ManySortedModel.ArithmeticTransfer
+public import OAI.NumberTheory.EffectiveVojta.PolynomialCodes
 
 /-!
 # Quotation commutes with data constructors
@@ -174,6 +175,14 @@ def quoteMatch_list : Event fun M : ManySortedModel C =>
 
 instance : ValidCode C (List α) where
   code_quote := (quoteMatch_list α).mono fun _ h l => (h l).code
+
+instance Poly.validCode : ValidCode C Poly := inferInstance
+instance Poly.validCodeList : ValidCode C (List Poly) := inferInstance
+instance Clause.validCode : ValidCode C Clause :=
+  letI : ValidCode C (List Poly × List Poly) := inferInstance
+  letI : ValidCode C (List Poly × List Poly × List Poly) := inferInstance
+  inferInstance
+instance Recipe.validCode : ValidCode C Recipe := inferInstance
 
 def quote_list : Event fun M : ManySortedModel C =>
     ∀ l : List α, M.quote l = M.list (l.map M.quote) :=

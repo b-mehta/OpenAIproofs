@@ -182,7 +182,6 @@ def exists_iff :
   · rintro ⟨ys, rfl, h⟩
     exact ⟨M.list ys, here% (length_list F) ys, h⟩
 
-set_option synthInstance.maxSize 2048 in -- ValidCode instance tree
 def shadow :
     Event fun M : ManySortedModel C =>
       ∀ [M.Basic] [M.FieldLaws F] (d : Clause) (β : M.ty F)
@@ -221,7 +220,6 @@ def shadow :
 
 end Clause
 
-set_option synthInstance.maxSize 2048 in -- ValidCode instance tree
 def Recipe.shadow :
     Event fun M : ManySortedModel C =>
       ∀ [M.Basic] [M.FieldLaws F] (r : Recipe) (β : M.ty F)

@@ -367,9 +367,6 @@ theorem coverage (P : Problem) : ∃ α u, P.Encoded α u := by
   obtain ⟨α, u, h⟩ := EffectiveVojta.Problem.coverage P.original
   exact ⟨α, u, (P.encoded_iff α u).mpr h⟩
 
--- The standard Primcodable instance on Input is large (nested products/lists).
-set_option synthInstance.maxSize 1000
-
 /-- Compute a proper exceptional set and a positive integer constant. -/
 theorem solve_correct :
   ∃ f : Input →. Cut × ℤ, Partrec f ∧

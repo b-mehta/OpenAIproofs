@@ -560,6 +560,10 @@ abbrev Recipe := List Clause
 def Recipe.eval (r : Recipe) (β : F) (xs : List F) : Set (List F) :=
   {zs | ∃ c ∈ r, zs ∈ c.eval β xs}
 
+instance Poly.primcodable : Primcodable Poly := inferInstance
+instance Clause.primcodable : Primcodable Clause := inferInstance
+instance Recipe.primcodable : Primcodable Recipe := inferInstance
+
 end OAI.NumberTheory.EffectiveVojta
 
 namespace OAI.NumberTheory.EffectiveVojta
@@ -1039,9 +1043,6 @@ namespace OAI.NumberTheory.EffectiveVojta.Solvers
 /-- Every geometric problem admits a finite encoding. -/
 theorem coverage (P : Problem) : ∃ α u, P.Encoded α u := by
   sorry
-
--- The standard Primcodable instance on Input is large (nested products/lists).
-set_option synthInstance.maxSize 1000
 
 /-- Compute a proper exceptional set and a positive integer constant. -/
 theorem solve_correct :

@@ -22,9 +22,6 @@ open AlgebraicGeometry CategoryTheory OAI.NumberTheory.Vojta
 
 namespace OAI.NumberTheory.EffectiveVojta
 
--- The standard Primcodable instance on Input is large (nested products/lists).
-set_option synthInstance.maxSize 1000
-
 /-- The algorithm computing the exceptional set **and** constant. -/
 def UniformSolver : Prop :=
   ∃ f : Input →. Cut × ℤ, Partrec f ∧
@@ -56,8 +53,6 @@ conventions and share a criterion for correctness and termination.
 @[expose] public section
 
 namespace OAI.NumberTheory.EffectiveVojta
-
-set_option synthInstance.maxSize 1000
 
 /-- The specifications in `UniformSolver` and `PrescribedConstantSolver`, for a pair of algorithms. -/
 structure SolverSpecification (solve : Input →. Cut × ℤ) (prescribe : Input × ℤ →. Cut) : Prop where

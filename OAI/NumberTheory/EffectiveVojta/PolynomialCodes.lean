@@ -1,6 +1,7 @@
 module
 
 public import OAI.NumberTheory.Transcendence.Eff.ExternalDefs
+public import Mathlib.Computability.Primrec.List
 
 
 @[expose] public section
@@ -60,5 +61,9 @@ abbrev Recipe := List Clause
 
 def Recipe.eval (r : Recipe) (β : F) (xs : List F) : Set (List F) :=
   {zs | ∃ c ∈ r, zs ∈ c.eval β xs}
+
+instance Poly.primcodable : Primcodable Poly := inferInstance
+instance Clause.primcodable : Primcodable Clause := inferInstance
+instance Recipe.primcodable : Primcodable Recipe := inferInstance
 
 end OAI.NumberTheory.EffectiveVojta
