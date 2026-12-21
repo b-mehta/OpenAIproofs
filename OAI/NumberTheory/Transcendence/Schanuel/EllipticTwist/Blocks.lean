@@ -13,7 +13,6 @@ import OAI.NumberTheory.Transcendence.Schanuel.StateSpace.Reading
 public import OAI.NumberTheory.Transcendence.Schanuel.CAT.Glue
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.EllipticTwist.Fourier
 
 /-! # Fourier comparison of phases and translations
 

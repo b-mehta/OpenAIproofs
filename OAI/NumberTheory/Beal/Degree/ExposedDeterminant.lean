@@ -32,7 +32,6 @@ public import OAI.NumberTheory.Beal.Degree.DegreeBound
 attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
 
 section
--- merged from OAI.NumberTheory.Beal.Degree.Span
 
 @[expose] public section
 noncomputable section
@@ -222,7 +221,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Degree.OrdinaryDeterminant
 
 @[expose] public section
 noncomputable section
@@ -350,7 +348,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Degree.Rear
 
 @[expose] public section
 noncomputable section

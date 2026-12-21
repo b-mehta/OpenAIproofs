@@ -17,7 +17,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Price
 public import OAI.NumberTheory.Beal.Cone.Geometry
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.ReadRealization
 
 @[expose] public section
 noncomputable section

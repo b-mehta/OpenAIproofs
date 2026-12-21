@@ -11,7 +11,6 @@ public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.AlgebraicGeometry.Noetherian
 
 section
--- merged from OAI.NumberTheory.Transcendence.Geo.QC.AffineModel
 
 /-!
 # Explicit affine sheaf criterion

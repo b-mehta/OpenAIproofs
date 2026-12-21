@@ -8,7 +8,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Move
 public import OAI.NumberTheory.Transcendence.Schanuel.GHZ.TensorCost
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.GHZ.SingleMask
 
 /-!
 # Supplying a single mask
@@ -346,7 +345,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.GHZ.FourPoles
 
 /-!
 # Four poles price a mask

@@ -35,7 +35,6 @@ public import OAI.NumberTheory.Transcendence.TopSite.FunctorComparison
 public import OAI.NumberTheory.Transcendence.ToposInterop.ChartMaps
 
 section
--- merged from OAI.NumberTheory.Transcendence.RingSh.DirectImage
 
 /-!
 # Comparing ringed geometric morphisms and direct/inverse images

@@ -13,7 +13,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Circuit.Tactic
 public import OAI.NumberTheory.Transcendence.Schanuel.StateSpace.Grading
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.StateSpace.Shear
 
 /-!
 # The shear test (§D4)
@@ -283,7 +282,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.StateSpace.Flag
 
 /-!
 # Grading and triangular gates (§D)

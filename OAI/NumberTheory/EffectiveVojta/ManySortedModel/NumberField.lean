@@ -4,7 +4,6 @@ public import OAI.NumberTheory.EffectiveVojta.ManySortedModel.FieldOperations
 public import OAI.NumberTheory.EffectiveVojta.ManySortedModel.Arithmetic
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.ManySortedModel.NumberFieldLaws
 
 /-!
 # Number field laws

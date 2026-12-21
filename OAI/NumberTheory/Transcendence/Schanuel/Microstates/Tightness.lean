@@ -7,7 +7,6 @@ public import Mathlib.Topology.ContinuousMap.Compact
 public import OAI.NumberTheory.Transcendence.Schanuel.StateSpace.Laws
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Microstates.Ultralimit
 
 @[expose] public noncomputable section
 

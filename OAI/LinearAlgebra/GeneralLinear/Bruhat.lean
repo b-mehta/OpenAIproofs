@@ -5,7 +5,6 @@ public import Mathlib.LinearAlgebra.Matrix.Permutation
 public import Mathlib.LinearAlgebra.Matrix.Block
 
 section
--- merged from OAI.LinearAlgebra.GeneralLinear.Basic
 
 /-! # Diagonal, permutation and inverse-transpose matrices -/
 
@@ -69,7 +68,6 @@ end
 end
 
 section
--- merged from OAI.LinearAlgebra.GeneralLinear.Unitriangular
 
 /-! # Unipotent subgroups from root patterns (strict partial orders) -/
 

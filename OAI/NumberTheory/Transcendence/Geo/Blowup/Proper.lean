@@ -12,7 +12,6 @@ public import OAI.NumberTheory.Transcendence.Deep.ProjectiveLine.Global
 public import OAI.NumberTheory.Transcendence.Geo.Ideal.Colon
 
 section
--- merged from OAI.NumberTheory.Transcendence.Geo.Blowup.Projection
 
 /-! # Projection to projective space from a blowup
 

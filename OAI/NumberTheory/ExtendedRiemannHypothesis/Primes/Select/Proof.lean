@@ -5,7 +5,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Round.Statement
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Select.Dominance
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Select.Statement
 
 /-!
 # Weighted excess: selection statement

@@ -34,7 +34,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Return.Cost
 public import OAI.NumberTheory.Transcendence.Schanuel.Signs.Vertical
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.BackwardExtension.Completeness
 
 /-!
 # Completeness of normal states
@@ -166,7 +165,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.BackwardExtension.Restriction
 
 /-!
 # Restriction to high bits
@@ -303,7 +301,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.BackwardExtension.Projection
 
 /-!
 # Comparing return projections

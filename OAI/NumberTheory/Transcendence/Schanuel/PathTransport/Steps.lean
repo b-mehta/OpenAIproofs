@@ -8,7 +8,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Meromorphic.Transport
 public import OAI.NumberTheory.Transcendence.Schanuel.Leakage.Modes
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.PathTransport.Modes
 
 /-!
 # Choice of mode count

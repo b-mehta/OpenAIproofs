@@ -6,7 +6,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Growth.Disc
 import OAI.Analysis.Harmonic.Composition
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Signs.Potential
 
 open OAI.Analysis.Harmonic
 

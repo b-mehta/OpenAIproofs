@@ -7,7 +7,6 @@ import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Projection
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.ManySortedModel.FixedPlaces
 
 /-!
 # Fixed versus moving places

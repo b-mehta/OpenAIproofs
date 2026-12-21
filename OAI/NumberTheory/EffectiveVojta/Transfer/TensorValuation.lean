@@ -21,7 +21,6 @@ import OAI.NumberTheory.Vojta.Geometry.LogDifferential.Isometry
 import OAI.NumberTheory.Vojta.Geometry.InvariantTheory.TensorCertificate
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Transfer.LimitFields
 
 /-!
 # Choosing a field for the arithmetic limit

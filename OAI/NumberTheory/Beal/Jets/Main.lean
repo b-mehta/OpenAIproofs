@@ -30,7 +30,6 @@ public import OAI.NumberTheory.Beal.ScaledModel.Series
 public import OAI.NumberTheory.Transcendence.Tensor.Price
 
 section
--- merged from OAI.NumberTheory.Beal.Jets.Place
 
 noncomputable section
 

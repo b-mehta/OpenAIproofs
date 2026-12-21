@@ -6,7 +6,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Geometry.Axis
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.MaskPrice.Defs
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Sensor.Mask
 
 /-! # Sensor as mask -/
 

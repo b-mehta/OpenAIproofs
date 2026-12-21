@@ -23,7 +23,6 @@ import OAI.NumberTheory.Transcendence.Shared.MvPolynomial.Norm
 public import OAI.NumberTheory.Transcendence.Schanuel.Orbit.Kummer
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Orbit.IntegerBounds
 
 /-!
 # Detecting small integers by a large-box test

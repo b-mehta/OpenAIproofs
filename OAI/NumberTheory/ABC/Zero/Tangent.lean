@@ -9,7 +9,6 @@ import OAI.NumberTheory.ABC.Witt.Basic
 import OAI.NumberTheory.ABC.Zero.Difference
 
 section
--- merged from OAI.NumberTheory.ABC.Zero.Root
 
 /-!
 # p-th powers from a frame of derivations

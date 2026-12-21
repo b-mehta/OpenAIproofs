@@ -8,7 +8,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Register.RoundingLaws
 public import OAI.NumberTheory.Transcendence.Schanuel.FullRegister.Pairing
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Interpolation.Penalty
 
 /-!
 # A matching penalty
@@ -223,7 +222,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Interpolation.Constraints
 
 /-!
 # Order and length constraints

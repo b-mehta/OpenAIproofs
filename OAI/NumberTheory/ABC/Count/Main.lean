@@ -6,7 +6,6 @@ import OAI.NumberTheory.ABC.Count.PullBounds
 import OAI.NumberTheory.ABC.Count.Pull
 
 section
--- merged from OAI.NumberTheory.ABC.Count.Recipe
 
 /-!
 # Number of vanishing conditions (lemma wit:count)

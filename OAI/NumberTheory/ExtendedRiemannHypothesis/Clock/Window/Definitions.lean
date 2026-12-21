@@ -6,7 +6,6 @@ import Mathlib.Algebra.BigOperators.Group.List.Lemmas
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Window.API
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Window.Series
 
 /-!
 # Polarized series

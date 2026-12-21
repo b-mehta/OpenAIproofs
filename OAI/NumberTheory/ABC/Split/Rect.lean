@@ -5,7 +5,6 @@ public import OAI.NumberTheory.Transcendence.Shared.MvPolynomial.Hasse
 public import OAI.NumberTheory.ABC.Witt.JetBasic
 
 section
--- merged from OAI.NumberTheory.ABC.Split.Core
 
 /-!
 # Two sets of variables

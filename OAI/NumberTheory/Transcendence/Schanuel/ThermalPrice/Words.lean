@@ -12,7 +12,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Scale
 attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Dyadic
 
 /-!
 ## Coarse dyadic norm in exp units
@@ -129,7 +128,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Profile
 
 /-!
 # Profiles restricted to tensors over a subfield of ℂ
@@ -258,7 +256,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Observation
 
 /-!
 ## Observations and complete operator bounds
@@ -428,7 +425,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Transform
 
 /-!
 ## Transforming tensors for a fee
@@ -543,7 +539,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.LocalPrice
 
 /-!
 ## Admissible prices, without sum condition
@@ -713,7 +708,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Triangle
 
 /-!
 ## Sum conditions

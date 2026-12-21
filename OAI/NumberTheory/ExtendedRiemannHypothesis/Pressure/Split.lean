@@ -4,7 +4,6 @@ public import Mathlib.RingTheory.MvPowerSeries.Rename
 public import Mathlib.RingTheory.PowerSeries.PiTopology
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.SeriesBlocks
 
 @[expose] public section
 

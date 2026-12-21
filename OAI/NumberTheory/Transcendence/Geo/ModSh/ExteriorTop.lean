@@ -10,7 +10,6 @@ public import OAI.NumberTheory.Transcendence.Geo.ModSh.VB
 public import OAI.NumberTheory.Transcendence.Geo.Wedge.Basis
 
 section
--- merged from OAI.NumberTheory.Transcendence.Geo.ModSh.TopAlgebra
 
 /-!
 # Regularity and algebraic operations

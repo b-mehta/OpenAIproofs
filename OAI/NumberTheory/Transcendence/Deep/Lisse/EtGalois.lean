@@ -25,7 +25,6 @@ public import OAI.NumberTheory.Transcendence.Deep.Lisse.Paths
 public import OAI.NumberTheory.Transcendence.Geo.Topos.GermMap
 
 section
--- merged from OAI.NumberTheory.Transcendence.Deep.Lisse.Affine
 
 /-!
 # Lisse sheaves on the small étale site

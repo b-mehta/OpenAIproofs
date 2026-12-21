@@ -11,7 +11,6 @@ public import OAI.NumberTheory.ABC.Cost.FocusSpec
 import OAI.NumberTheory.ABC.Cost.RestoreTest
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Obstruction.StackRemainderBound
 
 /-!
 # Price bound for the stacked transport errors

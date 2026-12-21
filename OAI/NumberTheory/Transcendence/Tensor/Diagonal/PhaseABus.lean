@@ -12,7 +12,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Host
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarKnit
 
 section
--- merged from OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskCable
 
 /-!
 # Cable assemblies
@@ -223,7 +222,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseALoom
 
 /-!
 # From map sums to a multiset format

@@ -30,7 +30,6 @@ public import OAI.NumberTheory.Beal.Sensor.Port
 public import OAI.NumberTheory.Beal.WindowPrice.Read
 
 section
--- merged from OAI.NumberTheory.Beal.Sensor.Readings
 
 /-!
 # Readings for the sensor argument

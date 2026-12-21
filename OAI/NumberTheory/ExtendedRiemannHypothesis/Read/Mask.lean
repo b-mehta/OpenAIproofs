@@ -5,7 +5,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Geometry.Cell
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Angular.Defs
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Read.Profile
 
 /-!
 # Finite-read profiles

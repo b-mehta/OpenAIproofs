@@ -9,7 +9,6 @@ import OAI.NumberTheory.ABC.Transport.Good
 import OAI.NumberTheory.Transcendence.MatrixApprox.Basic
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Obstruction.ShiftCongruences
 
 /-!
 # Hermite shift matrices modulo a prime power

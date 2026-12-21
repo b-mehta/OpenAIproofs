@@ -7,7 +7,6 @@ public import Mathlib.MeasureTheory.Group.FundamentalDomain
 import OAI.NumberTheory.Transcendence.Arith.Adele.Ray
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Thesis.Global
 
 /-! # Global tests and twists
 

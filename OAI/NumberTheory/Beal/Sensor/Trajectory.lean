@@ -10,7 +10,6 @@ public import OAI.NumberTheory.Beal.Sensor.Curve
 public import OAI.NumberTheory.Beal.Sensor.NoiseProfile
 
 section
--- merged from OAI.NumberTheory.Beal.Sensor.Regions
 
 /-!
 # Limiting regions for noise

@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.Transcendence.Tensor.Flat.Profile
 
 section
--- merged from OAI.NumberTheory.Transcendence.PeriodRelations.Score.Basic
 
 /-!
 # Cold score extension of a plane price

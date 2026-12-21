@@ -16,7 +16,6 @@ import Mathlib.FieldTheory.Finite.Basic
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Tangent.Grades
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Tangent.Split
 
 /-!
 # Local representatives
@@ -209,7 +208,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Tangent.Action
 
 /-!
 # Controller operations
@@ -317,7 +315,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Tangent.Zones
 
 /-!
 # More estimates on tangent zones
@@ -430,7 +427,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Tangent.Multiply
 
 /-!
 # The filtered multiplication identity
@@ -593,7 +589,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Tangent.Power
 
 /-!
 # Recovering the power

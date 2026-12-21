@@ -12,7 +12,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Winding.Center
 public import OAI.NumberTheory.Transcendence.Schanuel.Winding.Image
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Winding.Basis
 
 /-!
 # Fourier batches
@@ -317,7 +316,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Winding.Triangle
 
 /-!
 # Analytic triangular decomposition

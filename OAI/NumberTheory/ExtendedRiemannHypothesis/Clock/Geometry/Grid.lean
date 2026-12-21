@@ -8,7 +8,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Fan.Basic
 import Mathlib.Topology.UnitInterval
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Geometry.Frame
 
 /-!
 # Angular clock coordinates

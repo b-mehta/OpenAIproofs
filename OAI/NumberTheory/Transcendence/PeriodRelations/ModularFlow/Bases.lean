@@ -13,7 +13,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Price.Basic
 attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
 
 section
--- merged from OAI.NumberTheory.Transcendence.PeriodRelations.ModularFlow.Basic
 
 /-!
 # Modular inequality

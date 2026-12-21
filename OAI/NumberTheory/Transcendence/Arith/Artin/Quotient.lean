@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.Transcendence.Arith.Artin.Defs
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.Basic
 
 /-!
 # Elementary Artin representation lemmas

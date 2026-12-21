@@ -26,7 +26,6 @@ public import OAI.NumberTheory.Transcendence.Groups.Affine.Defs
 public import OAI.NumberTheory.Transcendence.Shared.SL2
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arcs.Blocks
 
 /-! # Blocks of a coordinate space
 
@@ -93,7 +92,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arcs.Pairing
 
 /-!
 # Real structures and alternating pairings for relative periods
@@ -158,7 +156,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arcs.BlockPairing
 
 /-!
 # Block diagonal pairings
@@ -215,7 +212,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arcs.Conjugate
 
 @[expose] public section
 noncomputable section
@@ -239,7 +235,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arcs.Radius
 
 /-! # Positive radius
 The scale factor used for the radial coordinate in the expanding-arcs theorem. -/
@@ -257,7 +252,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arcs.Row
 
 /-! # Acting on the horizontal and vertical period rows
 -/

@@ -12,7 +12,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Register.BasisChange
 public import OAI.NumberTheory.Transcendence.Schanuel.Growth.MatrixAction
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Signs.Binary
 
 /-!
 # Losing bits with a dyadic matrix
@@ -139,7 +138,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Signs.Crossing
 
 /-!
 # Crossing bound by testing coincident dyadic slopes
@@ -278,7 +276,6 @@ end OAI.NumberTheory.Transcendence.Schanuel.Signs
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Signs.Opening
 
 /-!
 # Graph opening

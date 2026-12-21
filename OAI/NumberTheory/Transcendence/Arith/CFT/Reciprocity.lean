@@ -11,7 +11,6 @@ public import OAI.NumberTheory.Transcendence.Arith.CFT.FieldLocal
 public import OAI.NumberTheory.Transcendence.Arith.Local.PointedFrob
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.CFT.NormCharacter
 
 /-!
 # Characters trivial on norms from a cyclic field
@@ -142,7 +141,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.CFT.Descent
 
 /-!
 # Descent to obtain global matching

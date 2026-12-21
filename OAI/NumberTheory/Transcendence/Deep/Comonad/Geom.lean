@@ -6,7 +6,6 @@ public import OAI.NumberTheory.Transcendence.Geo.Topos.Geom
 public import OAI.NumberTheory.Transcendence.Deep.Comonad.Basic
 
 section
--- merged from OAI.NumberTheory.Transcendence.Deep.Comonad.Algebra
 
 /-!
 # Algebra structures on Godement germs

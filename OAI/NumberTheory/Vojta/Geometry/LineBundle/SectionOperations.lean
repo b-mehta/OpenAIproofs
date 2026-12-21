@@ -5,7 +5,6 @@ public import OAI.NumberTheory.Vojta.Geometry.Scheme.FunctionField
 public import OAI.NumberTheory.Vojta.Geometry.LineBundle.Positivity
 
 section
--- merged from OAI.NumberTheory.Vojta.Geometry.LineBundle.RationalSections
 
 /-!
 # Rational sections of line bundles

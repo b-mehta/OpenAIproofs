@@ -6,7 +6,6 @@ public import OAI.NumberTheory.Beal.IntegerDifference
 meta import OAI.NumberTheory.Beal.Tactic.InlineNat
 
 section
--- merged from OAI.NumberTheory.Beal.Edwards.Search
 
 /-!
 # Checker for nonexistence of obstructions

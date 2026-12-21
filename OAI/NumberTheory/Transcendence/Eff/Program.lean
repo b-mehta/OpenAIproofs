@@ -3,7 +3,6 @@ module
 public import Mathlib.Computability.PartrecCode
 
 section
--- merged from OAI.NumberTheory.Transcendence.Eff.Core
 
 /-!
 # Effectiveness via lazy realizability

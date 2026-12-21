@@ -8,7 +8,6 @@ public import OAI.NumberTheory.EffectiveVojta.ExceptionalEquationTransfer
 public import OAI.NumberTheory.EffectiveVojta.ManySortedModel.AlgebraicClosure
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.CutSolver.Specification
 
 /-!
 # Search for an exceptional equation and bound
@@ -117,7 +116,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.CutSolver.Feasibility
 
 /-!
 # Rejection of feasible exceptional equations

@@ -11,7 +11,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Defs
 public import OAI.NumberTheory.Transcendence.Tensor.Flat.Defs
 
 section
--- merged from OAI.NumberTheory.Beal.Cone.Separation
 
 @[expose] public section
 noncomputable section

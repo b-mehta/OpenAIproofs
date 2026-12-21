@@ -46,7 +46,6 @@ public import OAI.NumberTheory.Transcendence.Curves.Continuation.Accuracy
 public import OAI.NumberTheory.Transcendence.MumfordTate.L.MatSeries
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Leakage.Lift
 
 /-!
 # Geometry of lifted disks
@@ -359,7 +358,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Leakage.Meromorphic
 
 /-!
 # Meromorphic estimates for disk calibration

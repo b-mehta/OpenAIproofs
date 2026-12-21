@@ -6,7 +6,6 @@ import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Transfer.Defs
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Geometry.RigidBase
 
 /-!
 ## Rigid approximation of linear observations

@@ -17,7 +17,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.Twist
 attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.TwistTagPrice
 
 /-!
 # Pricing a tagged family
@@ -141,7 +140,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.TwistControlled
 
 /-!
 # Controlled vector tensors and word types
@@ -244,7 +242,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.TwistCost
 
 /-!
 # Twist cost at finite lanes
@@ -402,7 +399,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.TwistLimit
 
 /-!
 # Twist limit
@@ -517,7 +513,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.TwistMatching
 
 /-!
 # Pairing word choices through a permutation

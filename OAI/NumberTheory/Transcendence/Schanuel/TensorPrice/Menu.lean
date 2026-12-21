@@ -4,7 +4,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Duality
 public import OAI.NumberTheory.Transcendence.Tensor.Tropical.Separation
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Composition
 
 /-!
 # TensorPrice: amortized splicing and transactions

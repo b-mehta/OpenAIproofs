@@ -11,7 +11,6 @@ import OAI.NumberTheory.Transcendence.Geo.Topos.Quotient
 public import Mathlib.Topology.Algebra.Group.Defs
 
 section
--- merged from OAI.NumberTheory.Transcendence.Deep.Lisse.Operations
 
 /-!
 # Local systems: operations and functoriality

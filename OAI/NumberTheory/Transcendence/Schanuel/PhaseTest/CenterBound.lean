@@ -13,10 +13,8 @@ public import OAI.NumberTheory.Transcendence.Schanuel.MatrixAction.PhaseCost
 public import OAI.NumberTheory.Transcendence.Schanuel.StateSpace.Laws
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.PhaseTest.LatticeCode
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.PhaseTest.Disk
 
 /-!
 # Analytic disk perturbations
@@ -267,7 +265,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.PhaseTest.Decoding
 
 /-!
 # Decoding by analytic disks

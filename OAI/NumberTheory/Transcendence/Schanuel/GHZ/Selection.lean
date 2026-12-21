@@ -10,7 +10,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.GHZ.GaugeExistence
 import OAI.NumberTheory.Transcendence.Schanuel.GHZ.Series
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.GHZ.EndpointControl
 
 /-!
 # Unitary control at GHZ endpoints
@@ -165,7 +164,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.GHZ.Ridges
 
 /-!
 # Reading the GHZ system off a ridge

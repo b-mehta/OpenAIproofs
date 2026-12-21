@@ -9,7 +9,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.ActionLaws
 public import OAI.NumberTheory.Transcendence.Schanuel.Leakage.Averages
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Leakage.RowScores
 
 /-!
 # Row scores painted diagonally

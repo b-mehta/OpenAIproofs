@@ -8,7 +8,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.EllipticReturn.Calibration
 import OAI.NumberTheory.Transcendence.Schanuel.CAT.Disk
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.EllipticTest.Pair
 
 /-!
 # Label spaces and vertical actions
@@ -267,7 +266,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.EllipticTest.Criterion
 
 /-!
 # Pass by tests

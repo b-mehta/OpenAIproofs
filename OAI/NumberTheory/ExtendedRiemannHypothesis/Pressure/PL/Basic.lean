@@ -4,7 +4,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Price
 public import Mathlib.Analysis.Normed.Module.TransferInstance
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.PL.Pair
 
 /-!
 # Sites with intercepts

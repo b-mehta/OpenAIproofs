@@ -8,7 +8,6 @@ public import OAI.NumberTheory.Transcendence.Arith.Artin.Decompose
 public import OAI.NumberTheory.Transcendence.Arith.Artin.Additive
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.BrauerGroup
 
 /-!
 # Group lemmas for Brauer induction
@@ -100,7 +99,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.BrauerInterpolate
 
 /-!
 # Interpolation with integral coefficients
@@ -191,7 +189,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.BrauerPush
 
 /-!
 # Push and pull of representations of finite groups
@@ -311,7 +308,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.BrauerRelation
 
 /-!
 # A local-prime relation for Brauer induction
@@ -475,7 +471,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.Span
 
 /-!
 # Integral character span

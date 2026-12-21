@@ -7,7 +7,6 @@ public import OAI.NumberTheory.EffectiveVojta.ManySortedModel.HeightSubfields
 public import OAI.NumberTheory.Vojta.Geometry.ArithmeticLimit.Basic
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Transfer.ScaledValuations
 
 /-!
 # Reading at a scale

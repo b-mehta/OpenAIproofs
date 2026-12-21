@@ -40,7 +40,6 @@ public import OAI.NumberTheory.Beal.Profile.Shape
 public import OAI.NumberTheory.Beal.Sensor.Formula
 
 section
--- merged from OAI.NumberTheory.Beal.Sensor.BaseReading
 
 /-! Realizing the base reading by the taps in the rig. -/
 
@@ -163,7 +162,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Sensor.Lift
 
 /-! Lifting the sensor mix. -/
 

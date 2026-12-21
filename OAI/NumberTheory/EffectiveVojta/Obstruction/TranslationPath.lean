@@ -13,7 +13,6 @@ import OAI.NumberTheory.ABC.Transport.EvenFibers
 import OAI.NumberTheory.ABC.Transport.BoxMain
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Obstruction.PaddedPath
 
 /-!
 # From encoded lists to padded lists

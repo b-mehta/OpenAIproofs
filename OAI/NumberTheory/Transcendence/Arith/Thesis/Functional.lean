@@ -10,7 +10,6 @@ public import OAI.NumberTheory.Transcendence.Arith.Thesis.Measure
 public import OAI.NumberTheory.Transcendence.Arith.Thesis.Mero
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Thesis.Mellin
 
 /-! # Zeta factors at finite places
 

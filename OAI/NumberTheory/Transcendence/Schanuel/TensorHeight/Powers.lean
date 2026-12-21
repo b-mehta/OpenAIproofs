@@ -5,7 +5,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Basic
 public import OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Signs
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Span
 
 /-!
 # Local expansions and bounds on the span of tensors

@@ -32,7 +32,6 @@ import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.Push
 public import OAI.NumberTheory.Beal.Cone.Leg
 
 section
--- merged from OAI.NumberTheory.Beal.Cone.Family
 
 @[expose] public section
 noncomputable section
@@ -200,7 +199,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Cone.Body
 
 @[expose] public section
 noncomputable section
@@ -420,7 +418,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Cone.Tap
 
 @[expose] public section
 noncomputable section

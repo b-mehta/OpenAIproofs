@@ -8,7 +8,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.Frame
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Read.Cost
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.DigitSum.Estimates
 
 /-!
 # Scalar estimates for accumulating digits

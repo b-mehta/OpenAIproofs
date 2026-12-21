@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.Transcendence.Schanuel.Growth.ChangeOfLabels
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Growth.GraphComparison
 
 /-!
 # Grading along a graph

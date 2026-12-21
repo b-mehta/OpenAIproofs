@@ -15,7 +15,6 @@ import Mathlib.RingTheory.Smooth.Field
 import OAI.NumberTheory.Transcendence.Geo.Spectral.Basic
 
 section
--- merged from OAI.NumberTheory.Transcendence.Geo.Smooth.Regular
 
 /-!
 # Regular local rings: parameters, domains and quotients
@@ -329,7 +328,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Geo.Smooth.RegularSmooth
 
 /-!
 # Smoothness, dimension and regularity over fields

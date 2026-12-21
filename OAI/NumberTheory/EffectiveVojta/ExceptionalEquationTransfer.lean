@@ -6,7 +6,6 @@ public import OAI.NumberTheory.EffectiveVojta.ManySortedModel.QuotationTransfer
 public import OAI.NumberTheory.EffectiveVojta.CutSolver.Properness
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.FinitePresentations
 
 /-!
 # Interpreting finite presentations

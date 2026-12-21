@@ -7,7 +7,6 @@ import OAI.NumberTheory.Transcendence.Geo.Scheme.Normalize
 import OAI.NumberTheory.Transcendence.Shared.AffineDimension
 
 section
--- merged from OAI.NumberTheory.Vojta.ValuativeCriterion
 
 /-!
 # The valuative criterion for integrality

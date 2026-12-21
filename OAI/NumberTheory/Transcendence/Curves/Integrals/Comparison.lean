@@ -15,10 +15,8 @@ public import Mathlib.FieldTheory.AlgebraicClosure
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 section
--- merged from OAI.NumberTheory.Transcendence.Curves.Integrals.Holonomy
 
 section
--- merged from OAI.NumberTheory.Transcendence.Curves.Integrals.Shuffle
 
 /-!
 # Word shuffles

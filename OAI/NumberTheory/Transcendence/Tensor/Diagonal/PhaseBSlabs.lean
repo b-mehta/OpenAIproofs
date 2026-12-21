@@ -15,7 +15,6 @@ import OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLGrid
 import Mathlib.Tactic.NormNum
 
 section
--- merged from OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseBProfile
 
 /-!
 # Second cut of the tensor diagonal: factoring a soup

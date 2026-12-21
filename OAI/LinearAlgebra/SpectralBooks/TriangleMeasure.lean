@@ -12,7 +12,6 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 
 section
--- merged from OAI.LinearAlgebra.SpectralBooks.IntervalMoments
 
 /-! # Moment determinacy for measures concentrated on a bounded interval -/
 
@@ -59,7 +58,6 @@ end
 end
 
 section
--- merged from OAI.LinearAlgebra.SpectralBooks.SphereProjections
 
 /-! # Determining a sphere measure from half-line projections -/
 
@@ -116,7 +114,6 @@ end
 end
 
 section
--- merged from OAI.LinearAlgebra.SpectralBooks.HemisphereMoments
 
 /-! # Recovery of a sphere measure from even moments on hemispheres
 
@@ -194,7 +191,6 @@ end
 end
 
 section
--- merged from OAI.LinearAlgebra.SpectralBooks.TriangleDensity
 
 /-! # Gaussian smoothing of the absolute projections in the triangle-density argument -/
 

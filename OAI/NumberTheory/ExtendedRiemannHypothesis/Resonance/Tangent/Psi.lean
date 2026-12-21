@@ -12,7 +12,6 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.LinearCombination
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Tangent.Defs
 
 /-!
 # Tangent line interface

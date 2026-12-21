@@ -9,7 +9,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.CellAction
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.CellRelations
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Winding.Bounded
 
 /-!
 # Boundedness of winding and batches
@@ -183,7 +182,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Winding.Local
 
 /-!
 # Localizing the seam discrepancy

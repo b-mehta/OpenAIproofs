@@ -4,10 +4,8 @@ public import OAI.NumberTheory.Transcendence.Arith.Artin.Quotient
 public import OAI.NumberTheory.Transcendence.Arith.Artin.Additive
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.CoindCharacter
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.Coind
 
 /-!
 # Induction of Artin representations; Frobenius reciprocity

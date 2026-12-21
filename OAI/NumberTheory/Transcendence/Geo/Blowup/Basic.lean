@@ -4,7 +4,6 @@ public import Mathlib.AlgebraicGeometry.Gluing
 public import OAI.NumberTheory.Transcendence.Geo.Ideal.FG
 
 section
--- merged from OAI.NumberTheory.Transcendence.Geo.Blowup.Atlas
 
 /-! # Building a terminal object from charts
 

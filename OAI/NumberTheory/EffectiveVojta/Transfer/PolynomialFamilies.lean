@@ -22,7 +22,6 @@ public import OAI.NumberTheory.EffectiveVojta.ManySortedModel.HeightSubfields
 public import OAI.NumberTheory.EffectiveVojta.Transfer.FinitePlaceCost
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Transfer.AuxiliaryIntegers
 
 /-!
 # Integer auxiliaries over the rationals
@@ -126,7 +125,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Transfer.LogDerivatives
 
 /-!
 # Algebraic lemmas on logarithmic derivatives
@@ -366,7 +364,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Transfer.TransferOfAuxiliaries
 
 /-!
 # Transferring the auxiliaries
@@ -426,7 +423,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Transfer.JetInterpretation
 
 /-!
 # Jets and avoidance interpreted externally

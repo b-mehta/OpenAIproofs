@@ -17,7 +17,6 @@ public import OAI.NumberTheory.Beal.Cone.Geometry
 attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.Frames
 
 @[expose] public section
 noncomputable section
@@ -235,7 +234,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.Constructors
 
 @[expose] public section
 noncomputable section
@@ -374,7 +372,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.Context
 
 @[expose] public section
 noncomputable section
@@ -540,7 +537,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.FreeProbes
 
 @[expose] public section
 noncomputable section

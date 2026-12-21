@@ -9,7 +9,6 @@ import OAI.NumberTheory.ExtendedRiemannHypothesis.SpectralPrice.Specialization
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Label.CenteredPrice
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Marginal.LinearView
 
 /-!
 # Marginal bound (statement)

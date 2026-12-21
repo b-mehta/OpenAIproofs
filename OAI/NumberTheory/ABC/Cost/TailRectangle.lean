@@ -14,7 +14,6 @@ import OAI.NumberTheory.Transcendence.Tensor.Flat.Geometry
 attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
 
 section
--- merged from OAI.NumberTheory.ABC.Cost.TailStackRank
 
 /-!
 # Rank control for a stacked tail
@@ -207,7 +206,6 @@ end OAI.NumberTheory.ABC.Cost
 end
 
 section
--- merged from OAI.NumberTheory.ABC.Cost.TailCuts
 
 /-!
 # Two matrix ranks of the same tail tensor

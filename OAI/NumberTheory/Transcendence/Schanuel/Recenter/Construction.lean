@@ -6,7 +6,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.StateSpace.Laws
 public import OAI.NumberTheory.Transcendence.Schanuel.Recenter.Basic
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Recenter.Flow
 
 /-!
 # Flow and split for recentering

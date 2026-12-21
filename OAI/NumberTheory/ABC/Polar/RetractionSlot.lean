@@ -8,7 +8,6 @@ public import Mathlib.Algebra.MvPolynomial.Supported
 import Mathlib.RingTheory.TensorProduct.Basic
 
 section
--- merged from OAI.NumberTheory.ABC.Polar.RetractionDilate
 
 /-!
 # Dilating a linear-form retraction
@@ -162,7 +161,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ABC.Polar.RetractionExtend
 
 /-!
 # Extending a linear map to a larger variable set

@@ -13,7 +13,6 @@ import OAI.NumberTheory.Transcendence.Schanuel.DigitPhase.Rounding
 public import OAI.NumberTheory.Transcendence.Schanuel.Register.Operations
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ScalarTest.Estimates
 
 /-!
 # Macroscopic phase tests
@@ -114,7 +113,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ScalarTest.Length
 
 /-!
 # Length lower bounds on a broad band
@@ -213,7 +211,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ScalarTest.LowBits
 
 /-!
 # Low-band decoder

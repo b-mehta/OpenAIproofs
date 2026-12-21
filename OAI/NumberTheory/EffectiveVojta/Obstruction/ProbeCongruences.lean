@@ -9,7 +9,6 @@ import OAI.NumberTheory.EffectiveVojta.Obstruction.SimulationPrimes
 import OAI.NumberTheory.EffectiveVojta.Obstruction.TaylorTranslation
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Obstruction.ProbeBounds
 
 /-!
 # Size and divisibility bounds for the probes
@@ -142,7 +141,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Obstruction.CongruentLabels
 
 /-!
 # Choosing helpers

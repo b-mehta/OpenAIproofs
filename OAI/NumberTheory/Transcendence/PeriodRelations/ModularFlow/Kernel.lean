@@ -8,7 +8,6 @@ public import OAI.NumberTheory.Transcendence.PeriodRelations.TensorCost.Profiles
 public import OAI.NumberTheory.Transcendence.MixedTate.Obstruction.RelaySpec
 
 section
--- merged from OAI.NumberTheory.Transcendence.PeriodRelations.ModularFlow.Width
 
 /-!
 # Widths and directional integrals

@@ -9,7 +9,6 @@ import OAI.NumberTheory.Transcendence.Curves.Cover.BaseChange
 public import OAI.NumberTheory.Transcendence.Curves.Paths.ArithmeticBridge
 
 section
--- merged from OAI.NumberTheory.Transcendence.Curves.Paths.FiniteLabels
 
 /-!
 # Arithmetic covers attached to finite path labels

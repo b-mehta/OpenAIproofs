@@ -28,7 +28,6 @@ public import OAI.NumberTheory.Transcendence.Arith.Artin.BrauerRelative
 public import OAI.NumberTheory.Transcendence.Arith.CFT.GalMatch
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.EulerMackey
 
 /-!
 # Mackey for invariants
@@ -121,7 +120,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.EulerTwist
 
 /-!
 # Twists locally unramified with prescribed value
@@ -196,7 +194,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.EulerMultiplicity
 
 /-!
 # Euler multiplicity by local rank of twist
@@ -412,7 +409,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.EulerInduction
 
 /-!
 # Local induction
@@ -560,7 +556,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.EulerDen
 
 /-!
 # Denominators of Euler factors
@@ -613,7 +608,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.AnalyticEuler
 
 /-!
 # Euler product propagation
@@ -706,7 +700,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.BrauerParity
 
 /-!
 # Brauer induction of prescribed parity
@@ -756,7 +749,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.BrauerGalois
 
 /-!
 # Brauer induction for Galois representations

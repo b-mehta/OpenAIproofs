@@ -16,7 +16,6 @@ public import OAI.NumberTheory.Beal.Cone.PriceModel
 public import OAI.NumberTheory.Beal.Cut
 
 section
--- merged from OAI.NumberTheory.Beal.Profile.RasterInverse
 
 @[expose] public section
 noncomputable section
@@ -320,7 +319,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Profile.RasterDensity
 
 @[expose] public section
 noncomputable section
@@ -557,7 +555,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Profile.RasterComplete
 
 @[expose] public section
 noncomputable section

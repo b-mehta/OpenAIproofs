@@ -9,7 +9,6 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Tactic.Linarith
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Transfer.DominatingDensity
 
 /-!
 # Abstract cost system; a density controlling countably many costs
@@ -110,7 +109,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Transfer.LoebMeasure
 
 /-!
 # Loeb measure

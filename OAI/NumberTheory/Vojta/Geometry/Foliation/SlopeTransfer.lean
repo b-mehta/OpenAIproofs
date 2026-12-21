@@ -15,7 +15,6 @@ public import OAI.NumberTheory.Vojta.Geometry.Foliation.Algebraicity
 import OAI.NumberTheory.Vojta.Geometry.Slope.PositivePart
 
 section
--- merged from OAI.NumberTheory.Vojta.Geometry.Foliation.Wronskian
 
 /-!
 # Multidirectional Wronskians
@@ -430,7 +429,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Vojta.Geometry.Foliation.AlgebraicityCriterion
 
 /-!
 # A slope criterion for algebraicity
@@ -649,7 +647,6 @@ end OAI.NumberTheory.Vojta.Geometry.Foliation
 end
 
 section
--- merged from OAI.NumberTheory.Vojta.Geometry.Foliation.MultilinearTarget
 
 /-!
 # The multilinear slope inequality with arbitrary target
@@ -744,7 +741,6 @@ end OAI.NumberTheory.Vojta.Geometry
 end
 
 section
--- merged from OAI.NumberTheory.Vojta.Geometry.Foliation.UnitBall
 
 /-!
 # Multilinear estimates from unit-ball estimates

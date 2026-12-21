@@ -13,7 +13,6 @@ import OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.MaskPrice.Join
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Basic
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Extraction.Statement
 
 /-!
 # Extraction interface

@@ -28,7 +28,6 @@ public import OAI.NumberTheory.Transcendence.Arith.Place.FixedEmbedding
 public import OAI.NumberTheory.Beal.NeutralSubstitution.Denominators
 
 section
--- merged from OAI.NumberTheory.Beal.JetBounds.Gate
 
 @[expose] public section
 noncomputable section

@@ -16,7 +16,6 @@ public import OAI.NumberTheory.Beal.Cone.PriceModel
 public import OAI.NumberTheory.Beal.ProbeCalculus.SaturationAssignments
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.Occurrence
 
 @[expose] public section
 noncomputable section
@@ -158,7 +157,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.Decoupling
 
 @[expose] public section
 noncomputable section
@@ -402,7 +400,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.RawProducts
 
 @[expose] public section
 noncomputable section

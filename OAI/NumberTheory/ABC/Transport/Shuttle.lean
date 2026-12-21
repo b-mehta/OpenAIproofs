@@ -5,7 +5,6 @@ public import OAI.NumberTheory.ABC.Transport.Match
 public import OAI.NumberTheory.ABC.Transport.EvenFibers
 
 section
--- merged from OAI.NumberTheory.ABC.Transport.Ride
 
 /-!
 # Transport between concrete lists (Section 7.1)

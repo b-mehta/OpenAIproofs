@@ -13,7 +13,6 @@ import Lean.Elab.Tactic.Basic
 import OAI.NumberTheory.Transcendence.Schanuel.Circuit.Tactic
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.MatrixAction.FourthMoment
 
 /-!
 # Fourth moments of sums over sites

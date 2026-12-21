@@ -23,7 +23,6 @@ public import OAI.NumberTheory.EffectiveVojta.Transfer.RationalJacobianBound
 public import OAI.NumberTheory.EffectiveVojta.ManySortedModel.NumberFieldTransfer
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Transfer.LimitingGloballyValuedField
 
 /-!
 # Constructing a limiting globally valued field
@@ -130,7 +129,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Transfer.ArithmeticLimit
 
 /-!
 # Constructing an arithmetic limit
@@ -256,7 +254,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Transfer.GaloisAction
 
 /-!
 # Finite Galois action
@@ -439,7 +436,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Transfer.JacobianLimit
 
 /-!
 # The Jacobian bound in the limit
@@ -583,7 +579,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Transfer.Northcott
 
 /-!
 # Bounded heights
@@ -675,7 +670,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Transfer.PrimeMarkers
 
 /-!
 # Marking primes
@@ -773,7 +767,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Transfer.NumberFieldJacobianBound
 
 /-!
 # From globally valued fields to the number-field Jacobian inequality

@@ -48,7 +48,6 @@ public import OAI.NumberTheory.Beal.Calibration.StateBounds
 public import OAI.NumberTheory.Beal.WindowPrice.TestPrice
 
 section
--- merged from OAI.NumberTheory.Beal.Calibration.TaperAuxPlace
 
 public section
 noncomputable section
@@ -136,7 +135,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Calibration.TaperRamp
 
 @[expose] public section
 noncomputable section
@@ -285,7 +283,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Calibration.TaperCrop
 
 @[expose] public section
 noncomputable section
@@ -370,7 +367,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Calibration.TaperReadings
 
 @[expose] public section
 noncomputable section
@@ -469,7 +465,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Calibration.TaperHarvest
 
 @[expose] public section
 noncomputable section
@@ -580,7 +575,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Calibration.TaperReserve
 
 public section
 noncomputable section

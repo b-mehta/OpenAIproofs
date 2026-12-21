@@ -18,7 +18,6 @@ public import OAI.NumberTheory.Beal.Cyclic.Shape
 public import OAI.NumberTheory.Transcendence.Arith.Place.Value
 
 section
--- merged from OAI.NumberTheory.Beal.Cyclic.BridgeStability
 
 @[expose] public section
 noncomputable section

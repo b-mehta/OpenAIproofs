@@ -9,7 +9,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Robust.Grid
 public import OAI.NumberTheory.Transcendence.Tensor.Robust.Table
 
 section
--- merged from OAI.NumberTheory.Transcendence.Tensor.Robust.TablePush
 
 /-!
 # Pushing tables through routing kernels
@@ -280,7 +279,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Tensor.Robust.AmplifyPrice
 
 /-!
 # Amplifying the price saving

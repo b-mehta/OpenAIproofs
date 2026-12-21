@@ -23,7 +23,6 @@ import OAI.NumberTheory.Transcendence.Schanuel.MatrixHeight.Coefficients
 import OAI.NumberTheory.Transcendence.Curves.Taylor.Disk
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Meromorphic.Galois
 
 /-! # Galois covariance -/
 
@@ -135,7 +134,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Meromorphic.HeightClosure
 
 /-!
 # Clearing height budgets by closure properties
@@ -331,7 +329,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Meromorphic.LocalBounds
 
 /-! # Local bounds, truncated series at a place -/
 
@@ -454,7 +451,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Meromorphic.Radii
 
 /-! # Managed radii for ordinary disks; section bounds -/
 
@@ -586,7 +582,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Meromorphic.Spectrum
 
 /-! # Local spectral estimates and height cost -/
 
@@ -672,7 +667,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Meromorphic.Truncation
 
 /-! # Local cost of the Taylor-truncated gate -/
 

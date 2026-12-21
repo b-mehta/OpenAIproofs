@@ -17,7 +17,6 @@ public import OAI.NumberTheory.Beal.Profile.LogHaar
 public import OAI.NumberTheory.Beal.Profile.Radial
 
 section
--- merged from OAI.NumberTheory.Beal.JetBounds.Descent
 
 @[expose] public section
 noncomputable section
@@ -75,7 +74,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.JetBounds.BoundedProbes
 
 @[expose] public section
 noncomputable section

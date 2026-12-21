@@ -14,7 +14,6 @@ public import OAI.NumberTheory.Transcendence.Geo.QC.Defs
 import OAI.NumberTheory.Transcendence.Geo.QC.Finite
 
 section
--- merged from OAI.NumberTheory.Transcendence.Geo.Log.StrictBasis
 
 /-! # Bases of relative differentials from coordinates -/
 
@@ -52,7 +51,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Geo.Log.StrictSmooth
 
 /-! # Relative differentials of a strict smooth morphism
 

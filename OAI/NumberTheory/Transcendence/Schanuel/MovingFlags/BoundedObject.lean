@@ -8,7 +8,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Register.Operations
 public import OAI.NumberTheory.Transcendence.Schanuel.Register.Products
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.MovingFlags.Fitting
 
 /-!
 # Fitting decomposition in a modular lattice

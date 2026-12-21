@@ -15,10 +15,8 @@ public import OAI.NumberTheory.EffectiveVojta.IntermediatePatches
 public import OAI.NumberTheory.EffectiveVojta.PresentingProjectiveMaps
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.PatchGraphEquations
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Patch.CoordinateRing
 
 /-!
 # Coordinate ring of an affine patch
@@ -98,7 +96,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Patch.Overlap
 
 /-! # Pairs of patches
 

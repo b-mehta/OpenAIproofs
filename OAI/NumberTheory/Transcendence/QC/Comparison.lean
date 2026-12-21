@@ -37,7 +37,6 @@ public import OAI.NumberTheory.Transcendence.Geo.Scheme.Sheaf
 public import OAI.NumberTheory.Transcendence.RingSh.Restriction
 
 section
--- merged from OAI.NumberTheory.Transcendence.QC.Presentations
 
 /-!
 # Generators and presentations are categorical

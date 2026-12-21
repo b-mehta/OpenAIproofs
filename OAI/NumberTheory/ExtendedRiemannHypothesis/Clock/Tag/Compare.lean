@@ -9,7 +9,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Formula.API
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Integer.Run
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Tag.Cuts
 
 /-!
 # Linear matrices attached to angular cuts
@@ -77,7 +76,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Tag.Grades
 
 /-!
 # Path semantics for the clock potential
@@ -313,7 +311,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Tag.Correction
 
 /-!
 # Applying the correction formula in a tag test

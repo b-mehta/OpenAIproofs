@@ -22,7 +22,6 @@ public import OAI.NumberTheory.Beal.PrimeEstimate.ErrorTerm
 public import OAI.NumberTheory.Transcendence.Arith.Place.Product
 
 section
--- merged from OAI.NumberTheory.Beal.NeutralSubstitution.Minkowski
 
 @[expose] public section
 noncomputable section

@@ -6,7 +6,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Robust.AmplifierSpec
 attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
 
 section
--- merged from OAI.NumberTheory.Transcendence.Tensor.Robust.Routes
 
 /-!
 # Building routes

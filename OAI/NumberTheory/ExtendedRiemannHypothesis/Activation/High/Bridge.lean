@@ -15,7 +15,6 @@ import OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Low.Frob
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Gain.VTagLift
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.High.Statement
 
 /-!
 # High sensor theorem: statement

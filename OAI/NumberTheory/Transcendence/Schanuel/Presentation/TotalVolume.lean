@@ -7,7 +7,6 @@ import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Sector
 public import OAI.NumberTheory.Transcendence.Schanuel.PolynomialGap.Gap
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Presentation.Shear
 
 @[expose] public section
 noncomputable section

@@ -13,7 +13,6 @@ import OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Sensor.Read
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Holds
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Low.Allowance
 
 /-!
 # Paying for low sensors on widened bands
@@ -86,7 +85,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Low.Accounts
 
 /-!
 # Low sensor accounts

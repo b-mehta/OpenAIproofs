@@ -11,7 +11,6 @@ import OAI.NumberTheory.Transcendence.Geo.Ideal.Decompose
 import OAI.NumberTheory.Transcendence.Geo.Smooth.Reduced
 
 section
--- merged from OAI.NumberTheory.Vojta.Geometry.Logarithmic.SimpleCrossings
 
 /-! # Basic operations with SNC boundaries -/
 

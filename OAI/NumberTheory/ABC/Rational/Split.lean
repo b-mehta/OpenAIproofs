@@ -8,7 +8,6 @@ import OAI.NumberTheory.ABC.Witt.JetInverse
 import OAI.NumberTheory.ABC.Residual.HassePower
 
 section
--- merged from OAI.NumberTheory.ABC.Rational.Splitting
 
 /-!
 # From residuals to polynomial certificates

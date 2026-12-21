@@ -8,7 +8,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.EllipticTest.Uniformity
 public import OAI.NumberTheory.Transcendence.Schanuel.EllipticTest.Detection
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.EllipticTest.Family
 
 /-!
 # Transport along elliptic paths

@@ -6,7 +6,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.Pages
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Basic
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.TwistTag
 
 /-!
 # Tagging a family of tensors
@@ -237,7 +236,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.TwistShuffle
 
 /-!
 # Powers with lanes shuffled

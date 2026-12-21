@@ -9,7 +9,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.RowBlocks
 import OAI.NumberTheory.Transcendence.Schanuel.Presentation.ColumnCost
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Presentation.RowAlignment
 
 /-!
 # Aligning selected rows
@@ -101,7 +100,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Presentation.TaggedSum
 
 /-!
 # Tagging tight resources

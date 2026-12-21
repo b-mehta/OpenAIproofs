@@ -15,7 +15,6 @@ import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
 import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Norm
 
 section
--- merged from OAI.NumberTheory.Beal.Jets.PrismTensor
 
 @[expose] public section
 noncomputable section

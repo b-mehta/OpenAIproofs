@@ -15,7 +15,6 @@ public import OAI.NumberTheory.Transcendence.Geo.ModSh.Map
 public import OAI.NumberTheory.Transcendence.Deep.Et.Strict
 
 section
--- merged from OAI.NumberTheory.Transcendence.Deep.Et.Basis
 
 /-!
 # Affine étale neighborhood towers
@@ -222,7 +221,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Deep.Et.Loc
 
 /-!
 # Strict localization at a geometric point
@@ -555,7 +553,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Deep.Et.LocFlat
 
 /-!
 # Flatness of strict localization

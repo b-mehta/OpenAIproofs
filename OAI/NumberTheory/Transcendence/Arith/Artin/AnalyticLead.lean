@@ -7,7 +7,6 @@ public import OAI.NumberTheory.Transcendence.Arith.Artin.AnalyticContinuation
 public import Mathlib.Analysis.Meromorphic.TrailingCoefficient
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.ComplexSpec
 
 @[expose] public section
 noncomputable section

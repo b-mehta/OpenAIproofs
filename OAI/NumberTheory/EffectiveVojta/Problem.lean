@@ -5,7 +5,6 @@ public import OAI.NumberTheory.EffectiveVojta.HeightRecipes
 public import Mathlib.Data.List.Forall2
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.TruncatedCount
 
 /-!
 # Contact data

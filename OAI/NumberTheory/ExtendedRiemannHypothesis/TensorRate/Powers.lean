@@ -7,10 +7,8 @@ public import OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Mask
 attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Spectrum
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.DirectSum
 
 /-!
 # Direct sum law and the tensor semiring
@@ -294,7 +292,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Rank
 
 /-!
 # Bounding by rank

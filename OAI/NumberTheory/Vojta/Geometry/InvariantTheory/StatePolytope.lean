@@ -10,7 +10,6 @@ import Mathlib.Analysis.Convex.Topology
 attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
 
 section
--- merged from OAI.NumberTheory.Vojta.Geometry.InvariantTheory.Matrices
 
 @[expose] public section
 noncomputable section
@@ -303,7 +302,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Vojta.Geometry.InvariantTheory.TensorCoordinates
 
 /-!
 # Elementary tensor coordinate calculations

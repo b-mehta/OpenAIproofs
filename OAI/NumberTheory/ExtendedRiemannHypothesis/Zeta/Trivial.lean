@@ -6,7 +6,6 @@ public import OAI.NumberTheory.Transcendence.Arith.Thesis.L
 import OAI.NumberTheory.Transcendence.Arith.Artin.AnalyticDedekind
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Zeta.Uniqueness
 
 /-!
 # Meaning and uniqueness of the continuation

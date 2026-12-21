@@ -5,7 +5,6 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.Topology.Compactness.Compact
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Transfer.Raw
 
 /-!
 # Passing from a spectral ring to a virtual spectral algebra
@@ -300,7 +299,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Transfer.Ulim
 
 /-!
 # Ultralimits of sets via ultralimits of witnesses

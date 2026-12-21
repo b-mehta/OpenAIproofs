@@ -9,7 +9,6 @@ import OAI.NumberTheory.Transcendence.Arith.CFT.Dual
 import OAI.NumberTheory.Transcendence.Arith.Thesis.LTheory
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Zeta.PrincipalDefs
 
 @[expose] public section
 

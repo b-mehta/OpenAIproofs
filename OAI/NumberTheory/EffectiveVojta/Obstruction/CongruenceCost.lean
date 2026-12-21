@@ -8,7 +8,6 @@ public import OAI.NumberTheory.ABC.Cost.MarkedTensor
 import OAI.NumberTheory.ABC.Cost.MarkedTools
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Obstruction.CostTransfer
 
 /-!
 # Transferring price bounds along congruences

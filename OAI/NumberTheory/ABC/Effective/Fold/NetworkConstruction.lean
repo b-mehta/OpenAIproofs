@@ -13,7 +13,6 @@ import OAI.NumberTheory.ABC.Transport.BoxMain
 import OAI.NumberTheory.ABC.Decoder.Group
 
 section
--- merged from OAI.NumberTheory.ABC.Effective.Fold.BoxScales
 
 @[expose] public section
 

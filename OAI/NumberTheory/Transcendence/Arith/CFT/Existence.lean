@@ -14,7 +14,6 @@ import OAI.NumberTheory.Transcendence.Arith.Adele.Ideal
 import OAI.NumberTheory.Transcendence.Arith.Place.Log
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.CFT.Kummer
 
 /-!
 # Kummer tests

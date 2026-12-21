@@ -16,7 +16,6 @@ import OAI.NumberTheory.Transcendence.Schanuel.Places.Extension
 import Mathlib.RingTheory.Norm.Transitivity
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Places.Evaluation
 
 /-!
 # Evaluation on a transcendence basis
@@ -184,7 +183,6 @@ end OAI.NumberTheory.Transcendence.Schanuel.Places
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Places.HeightBound
 
 /-!
 # Height bounds from bounds on generators

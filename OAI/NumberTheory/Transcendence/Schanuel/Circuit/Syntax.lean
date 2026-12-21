@@ -4,7 +4,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Circuit.Basic
 public meta import Lean.Elab.Tactic.Basic
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Circuit.Trace
 
 /-!
 Lemmas used by the Circuit tactic.

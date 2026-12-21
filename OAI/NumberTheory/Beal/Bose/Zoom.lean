@@ -23,7 +23,6 @@ import OAI.NumberTheory.Beal.Bose.Weak
 public import OAI.NumberTheory.Beal.Cone.Geometry
 
 section
--- merged from OAI.NumberTheory.Beal.Bose.Branch
 
 public section
 noncomputable section
@@ -191,7 +190,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Bose.Measure
 
 public section
 noncomputable section

@@ -9,7 +9,6 @@ public import OAI.NumberTheory.Vojta.Geometry.Logarithmic.Cotangent
 public import OAI.NumberTheory.Transcendence.Geo.Log.SNCDivisors
 
 section
--- merged from OAI.NumberTheory.Vojta.Geometry.Logarithmic.Monomial
 
 /-!
 # Monomials in a log chart

@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Parameters
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Presentation.Representative
 
 @[expose] public section
 noncomputable section

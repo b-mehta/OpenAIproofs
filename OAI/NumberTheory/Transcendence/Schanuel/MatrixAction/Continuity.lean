@@ -19,7 +19,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.ComplexGL.Transvection
 public import OAI.NumberTheory.Transcendence.Schanuel.MatrixAction.Ultralimit
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.MatrixAction.Translation
 
 /-!
 # Realization of cyclic translations

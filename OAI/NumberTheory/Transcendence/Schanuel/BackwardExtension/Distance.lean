@@ -9,7 +9,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Growth.MetricSlope
 public import OAI.NumberTheory.Transcendence.Schanuel.Signs.Basic
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.BackwardExtension.Admissibility
 
 /-!
 # Admissible states and pairs

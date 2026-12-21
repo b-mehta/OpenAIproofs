@@ -9,7 +9,6 @@ public import OAI.NumberTheory.ABC.Witt.WeightsSubst
 public import OAI.NumberTheory.ABC.Decoder.Spec
 
 section
--- merged from OAI.NumberTheory.ABC.Decoder.JetDecode
 
 /-!
 # Reading probe identities from jets on a product of orbits
@@ -134,7 +133,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ABC.Decoder.Transfer
 
 /-!
 # Transfer polarized certificates to a product of orbits

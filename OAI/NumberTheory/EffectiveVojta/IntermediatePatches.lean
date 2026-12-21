@@ -6,7 +6,6 @@ public import OAI.NumberTheory.EffectiveVojta.AffinePatchCover
 public import OAI.NumberTheory.EffectiveVojta.Poly.PrimitiveRecursion
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Recipe.Composition
 
 /-!
 # Primitive recursive operations on coordinate recipes

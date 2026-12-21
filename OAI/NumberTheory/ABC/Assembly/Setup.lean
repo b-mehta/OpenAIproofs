@@ -5,7 +5,6 @@ public import OAI.NumberTheory.ABC.Polar.Moments
 public import OAI.NumberTheory.ABC.ScalePower
 
 section
--- merged from OAI.NumberTheory.ABC.Assembly.Plan
 
 /-!
 # Route planning for assembly

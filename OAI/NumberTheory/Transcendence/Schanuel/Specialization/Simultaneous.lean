@@ -7,7 +7,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.MovingFlags.Filtration
 import Mathlib.Analysis.Real.Cardinality
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Specialization.Bounds
 
 /-!
 # Growth of the digit depth

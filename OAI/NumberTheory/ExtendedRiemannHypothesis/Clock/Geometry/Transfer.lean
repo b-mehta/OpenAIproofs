@@ -7,7 +7,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Geometry.Rigid
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Tag.Speed
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Geometry.Motion
 
 /-!
 # Speed geometry: forward and backward invariants

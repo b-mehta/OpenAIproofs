@@ -24,7 +24,6 @@ public import OAI.NumberTheory.Beal.Profile.Shape
 public import OAI.NumberTheory.Beal.Bose
 
 section
--- merged from OAI.NumberTheory.Beal.Bose.ResidueLabels
 
 noncomputable section
 
@@ -335,7 +334,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Bose.Conservation
 
 public section
 noncomputable section
@@ -474,7 +472,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Bose.Recovery
 
 public section
 noncomputable section
@@ -644,7 +641,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Bose.Slot
 
 public section
 noncomputable section

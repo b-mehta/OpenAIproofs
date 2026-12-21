@@ -23,7 +23,6 @@ import OAI.NumberTheory.EffectiveVojta.ProjectiveSetup
 import OAI.NumberTheory.Transcendence.Eff.External
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.ChartTransitions
 
 /-!
 # Transitions between coordinate patches
@@ -75,7 +74,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.ProjectiveHeights
 
 /-!
 # Projective interpretation of heights
@@ -136,7 +134,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.HeightEncoding
 
 /-!
 # Encoding heights from graph equations and local sections
@@ -213,7 +210,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.HomogeneousContactEncoding
 
 /-!
 # Encoding homogeneous contact
@@ -291,7 +287,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.ModelContactEncoding
 
 /-!
 # Encoding contact data from a model

@@ -5,7 +5,6 @@ public import OAI.NumberTheory.Transcendence.Arith.Artin.BrauerNilpotent
 public import OAI.NumberTheory.Transcendence.Arith.Artin.Line
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.Inflation
 
 /-!
 # Inflation of inductions
@@ -87,7 +86,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.BrauerSupport
 
 /-!
 # Support through a quotient
@@ -204,7 +202,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.BrauerGlue
 
 /-!
 # Gluing support from proper subgroups
@@ -416,7 +413,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.BrauerSylow
 
 /-!
 # Subgroup connectivity via Sylow normalizers
@@ -598,7 +594,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.BrauerClifford
 
 /-!
 # Clifford theory of weights

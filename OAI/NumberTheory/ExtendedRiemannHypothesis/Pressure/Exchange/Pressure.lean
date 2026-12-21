@@ -16,7 +16,6 @@ import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Exchange.TapLower
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Tag.Charge
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Exchange.Transpose
 
 /-!
 # Transposing blocks of degree legs
@@ -83,7 +82,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Exchange.Sides
 
 /-!
 # Exchanging rows with taps

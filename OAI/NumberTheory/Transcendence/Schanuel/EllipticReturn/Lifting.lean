@@ -11,7 +11,6 @@ import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.EllipticReturn.Discriminant
 
 /-!
 # Discriminant estimates for elliptic returns

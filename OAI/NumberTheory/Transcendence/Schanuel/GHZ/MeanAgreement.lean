@@ -8,7 +8,6 @@ import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Holomorphic
 public import OAI.NumberTheory.Transcendence.Schanuel.GHZ.Probes
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.GHZ.Panels
 
 @[expose] public section
 noncomputable section

@@ -6,7 +6,6 @@ import OAI.NumberTheory.ExtendedRiemannHypothesis.Zeta.Reflection
 import OAI.NumberTheory.Transcendence.Arith.Thesis.LTheory
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Zeta.Symmetry
 
 @[expose] public section
 

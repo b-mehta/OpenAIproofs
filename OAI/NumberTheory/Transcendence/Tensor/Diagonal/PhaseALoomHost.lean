@@ -7,7 +7,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseABus
 import OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostCodec
 
 section
--- merged from OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseASpeed
 
 /-!
 # Local descriptions through mesoscopic certification

@@ -13,7 +13,6 @@ import OAI.NumberTheory.Transcendence.Schanuel.GHZ.Frequency
 public import OAI.NumberTheory.Transcendence.Schanuel.GHZ.SwitchBound
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.GHZ.ColdLimit
 
 /-!
 # The cold model
@@ -334,7 +333,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.GHZ.AffineSegments
 
 /-!
 # Mask segments are chords

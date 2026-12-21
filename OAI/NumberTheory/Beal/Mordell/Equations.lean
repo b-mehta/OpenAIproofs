@@ -5,7 +5,6 @@ public import Mathlib.Algebra.Order.Ring.Int
 public import Mathlib.RingTheory.Coprime.Basic
 
 section
--- merged from OAI.NumberTheory.Beal.Mordell.Cubic
 
 /-!
 # Binary cubic forms

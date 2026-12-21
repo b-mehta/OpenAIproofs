@@ -8,7 +8,6 @@ public import OAI.NumberTheory.Transcendence.Shared.Matrix.Shift
 public import OAI.NumberTheory.Transcendence.Shared.TatePeriod
 
 section
--- merged from OAI.NumberTheory.Transcendence.Curves.Integrals.PathMatrix
 
 /-!
 # Comparison matrices for paths on a punctured line
@@ -70,7 +69,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Curves.Integrals.Pole
 
 /-!
 # Punctured line matrices

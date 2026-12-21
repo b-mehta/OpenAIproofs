@@ -10,7 +10,6 @@ import OAI.NumberTheory.Transcendence.Fields.Automorphism
 public import OAI.NumberTheory.Transcendence.Geo.QC.BaseChangeExact
 
 section
--- merged from OAI.NumberTheory.Transcendence.Curves.Cover.Existence
 
 /-!
 # Full faithfulness and complex existence

@@ -8,7 +8,6 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Register
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Calibration.Scales
 
 @[expose] public section
 noncomputable section

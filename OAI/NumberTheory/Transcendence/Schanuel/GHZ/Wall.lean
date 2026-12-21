@@ -5,7 +5,6 @@ public import Mathlib.Algebra.Module.Prod
 import Mathlib.Tactic.Module
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.GHZ.Comparison
 
 @[expose] public section
 noncomputable section

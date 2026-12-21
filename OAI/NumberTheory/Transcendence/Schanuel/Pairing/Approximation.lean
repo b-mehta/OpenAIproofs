@@ -14,7 +14,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Pairing.Index
 public import OAI.NumberTheory.Transcendence.Schanuel.Pairing.Extension
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Pairing.Width
 
 /-!
 # Window widths for pairing

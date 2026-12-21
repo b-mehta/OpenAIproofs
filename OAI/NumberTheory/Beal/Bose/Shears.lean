@@ -22,7 +22,6 @@ public import OAI.NumberTheory.Beal.ProbeCalculus.TensorAction
 public import OAI.NumberTheory.Beal.ProbeCalculus.Validity
 
 section
--- merged from OAI.NumberTheory.Beal.Bose.WeightedPowers
 
 public section
 noncomputable section

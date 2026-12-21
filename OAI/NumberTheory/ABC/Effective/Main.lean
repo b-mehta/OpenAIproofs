@@ -23,7 +23,6 @@ import OAI.NumberTheory.ABC.Effective.Rational.Deduction
 import OAI.NumberTheory.ABC.Effective.Line.Nonvanishing
 
 section
--- merged from OAI.NumberTheory.ABC.Effective.Assembly
 
 noncomputable section
 
@@ -164,7 +163,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ABC.Effective.OptimalMultiplier
 
 public section
 
@@ -329,7 +327,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ABC.Effective.Search
 
 /-!
 # Finding the optimal multiplier and all maximizing triples
@@ -463,7 +460,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ABC.Effective.PrimitiveRecursion
 
 /-!
 # Primitive recursiveness of the finite search
@@ -636,7 +632,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ABC.Effective.EffectiveBound
 
 /-!
 # Effective abc from the logarithmic radical bound
@@ -662,7 +657,6 @@ end OAI.NumberTheory.ABC.Effective
 end
 
 section
--- merged from OAI.NumberTheory.ABC.Effective.OneTarget
 
 namespace OAI.NumberTheory.ABC.Effective
 

@@ -8,7 +8,6 @@ import Mathlib.Order.Filter.AtTopBot.Archimedean
 public import OAI.NumberTheory.Transcendence.Tensor.Tropical.Laws
 
 section
--- merged from OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchUncross
 
 /-!
 # Uncrossing polygons

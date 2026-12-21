@@ -5,7 +5,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Leakage.Basic
 import OAI.NumberTheory.Transcendence.Schanuel.Leakage.AnalyticData
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Leakage.Shear
 
 /-!
 # Shears as Doors and elementary laws

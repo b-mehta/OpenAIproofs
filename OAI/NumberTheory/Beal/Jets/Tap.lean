@@ -50,7 +50,6 @@ public import OAI.NumberTheory.Beal.Profile.Band
 public import OAI.NumberTheory.Beal.Profile.Covers
 
 section
--- merged from OAI.NumberTheory.Beal.Jets.Over
 
 public section
 noncomputable section
@@ -155,7 +154,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Jets.StageRings
 
 public section
 noncomputable section
@@ -224,7 +222,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Jets.BuildProfile
 
 public section
 noncomputable section
@@ -323,7 +320,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Jets.Project
 
 public section
 noncomputable section
@@ -484,7 +480,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Jets.WittView
 
 public section
 
@@ -560,7 +555,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Jets.Base
 
 public section
 noncomputable section

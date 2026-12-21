@@ -8,7 +8,6 @@ public import OAI.NumberTheory.Transcendence.Geo.Topos.Basic
 public import Mathlib.Algebra.Module.Submodule.Equiv
 
 section
--- merged from OAI.NumberTheory.Transcendence.Geo.ModSh.Defs
 
 /-!
 # Sheaves of rings and modules

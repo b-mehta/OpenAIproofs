@@ -4,7 +4,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.GridAction.Displacements
 import OAI.NumberTheory.Transcendence.Schanuel.StateSpace.Reading
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.GridAction.Cost
 
 /-!
 # Cost of changes in observables

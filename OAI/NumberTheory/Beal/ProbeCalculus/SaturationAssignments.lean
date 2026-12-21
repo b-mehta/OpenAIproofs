@@ -12,7 +12,6 @@ public import OAI.NumberTheory.Beal.ProbeCalculus.Attachment
 public import OAI.NumberTheory.Beal.Cone.Costs
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.SaturationSamples
 
 @[expose] public section
 noncomputable section
@@ -103,7 +102,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.SaturationChart
 
 @[expose] public section
 noncomputable section
@@ -214,7 +212,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.SaturationWorld
 
 @[expose] public section
 noncomputable section
@@ -316,7 +313,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.SaturationDiamond
 
 @[expose] public section
 noncomputable section
@@ -414,7 +410,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.SaturationTyping
 
 @[expose] public section
 noncomputable section
@@ -576,7 +571,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.SaturationTransport
 
 @[expose] public section
 noncomputable section

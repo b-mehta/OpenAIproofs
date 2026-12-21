@@ -6,7 +6,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Label.Holds
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.Cost
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Label.Shares
 
 /-!
 # Labels for finite reads

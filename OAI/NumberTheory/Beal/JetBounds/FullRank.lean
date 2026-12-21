@@ -16,7 +16,6 @@ public import OAI.NumberTheory.Beal.Residue
 public import OAI.NumberTheory.Beal.NeutralSubstitution.Denominators
 
 section
--- merged from OAI.NumberTheory.Beal.JetBounds.Coefficients
 
 @[expose] public section
 noncomputable section
@@ -327,7 +326,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.JetBounds.Curved
 
 @[expose] public section
 noncomputable section

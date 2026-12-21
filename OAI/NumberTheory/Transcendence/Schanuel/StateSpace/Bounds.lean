@@ -7,7 +7,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Circuit.Tactic
 public import OAI.NumberTheory.Transcendence.Schanuel.DigitPhase.LoopCost
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.StateSpace.Defect
 
 /-!
 # Shear defects and entropy (§D3)

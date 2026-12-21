@@ -20,7 +20,6 @@ public import OAI.NumberTheory.Beal.Cone.Environment
 public import OAI.NumberTheory.Beal.SectorTap.Exact
 
 section
--- merged from OAI.NumberTheory.Beal.SectorTap
 
 public section
 noncomputable section

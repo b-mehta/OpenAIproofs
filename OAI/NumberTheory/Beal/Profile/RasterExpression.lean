@@ -18,7 +18,6 @@ public import OAI.NumberTheory.Beal.Profile.Shape
 public import OAI.NumberTheory.Transcendence.Tensor.Price
 
 section
--- merged from OAI.NumberTheory.Beal.Profile.RasterBasic
 
 @[expose] public section
 noncomputable section

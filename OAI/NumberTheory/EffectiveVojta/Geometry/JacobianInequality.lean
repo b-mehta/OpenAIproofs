@@ -11,7 +11,6 @@ import OAI.NumberTheory.EffectiveVojta.Geometry.GenericPoint
 import OAI.NumberTheory.Vojta.FixedRank.Comparison
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Geometry.GenericPointInequality
 
 /-!
 # Height inequality at a generic point
@@ -80,7 +79,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Geometry.HeightCosts
 
 /-!
 # Frame prices

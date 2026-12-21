@@ -6,7 +6,6 @@ import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Powers
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Compactness
 
 @[expose] public noncomputable section
 
@@ -70,7 +69,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.FullWidth
 
 @[expose] public noncomputable section
 
@@ -282,7 +280,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.LogApprox
 
 /-!
 # Log approximation

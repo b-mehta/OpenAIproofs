@@ -29,7 +29,6 @@ public import OAI.NumberTheory.Beal.WindowPrice.Test
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 
 section
--- merged from OAI.NumberTheory.Beal.Width.Cross
 
 @[expose] public section
 noncomputable section
@@ -137,7 +136,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Width.Prefixes
 
 @[expose] public section
 noncomputable section

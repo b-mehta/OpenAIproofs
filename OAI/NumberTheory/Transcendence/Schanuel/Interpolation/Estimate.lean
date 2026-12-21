@@ -6,7 +6,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Interpolation.Dilation
 public import OAI.NumberTheory.Transcendence.Schanuel.Interpolation.Barrier
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Interpolation.Phases
 
 /-!
 # Phase invariance of the orbit average

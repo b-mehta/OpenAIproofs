@@ -25,7 +25,6 @@ public import OAI.NumberTheory.Transcendence.Arith.Place.FixedEmbedding
 public import OAI.NumberTheory.Transcendence.Tensor.Price
 
 section
--- merged from OAI.NumberTheory.Beal.JetBounds.Optimization
 
 @[expose] public section
 noncomputable section

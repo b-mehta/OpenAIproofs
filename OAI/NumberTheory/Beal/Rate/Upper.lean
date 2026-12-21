@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.Beal.Rate
 
 section
--- merged from OAI.NumberTheory.Beal.Rate.Ladder
 
 namespace OAI.NumberTheory.Beal.Rate.Ladder
 

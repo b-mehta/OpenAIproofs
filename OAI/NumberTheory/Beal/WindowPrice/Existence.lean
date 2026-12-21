@@ -56,7 +56,6 @@ import OAI.NumberTheory.Transcendence.Arith.Place.Padic
 public import OAI.NumberTheory.Beal.WindowProtocol.Main
 
 section
--- merged from OAI.NumberTheory.Beal.WindowPrice.Reduce
 
 /-!
 # Reducing the tests needed to construct a system
@@ -269,7 +268,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.WindowPrice.Solo
 
 
 @[expose] public section
@@ -440,7 +438,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.WindowPrice.Grid
 
 
 @[expose] public section
@@ -599,7 +596,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.WindowPrice.ProtocolBounds
 
 
 noncomputable section

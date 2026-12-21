@@ -12,7 +12,6 @@ public import OAI.NumberTheory.Transcendence.Arith.CFT.HeckeNorm
 public import OAI.NumberTheory.Transcendence.Arith.GalLift
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.ArchCyc
 
 /-!
 # Cyclotomic character on complex conjugations

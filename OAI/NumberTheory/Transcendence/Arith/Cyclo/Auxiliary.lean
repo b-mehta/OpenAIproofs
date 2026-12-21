@@ -9,7 +9,6 @@ public import OAI.NumberTheory.Transcendence.Arith.CFT.Spec
 public import OAI.NumberTheory.Transcendence.Torsion.ZHat
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Cyclo.Character
 
 /-!
 # Cyclotomic idèle character

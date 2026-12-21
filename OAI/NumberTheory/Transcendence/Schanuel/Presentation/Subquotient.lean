@@ -6,7 +6,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.TensorBound
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Lattice
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Presentation.Reindexing
 
 /-!
 # Presentation equivalence by layout and output permutations
@@ -106,7 +105,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Presentation.VolumeApprox
 
 /-!
 # Volume-accurate pairs

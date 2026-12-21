@@ -8,7 +8,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.ShiftedLattice.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Presentation.SingularValues
 
 /-!
 # Unitary gates and scaled singular value criterion
@@ -57,7 +56,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Presentation.Span
 
 /-!
 # Tropical span and origin inequalities

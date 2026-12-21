@@ -26,7 +26,6 @@ public import OAI.NumberTheory.Beal.ProbeCalculus.SaturationAssignments
 public import OAI.NumberTheory.Beal.ProbeCalculus.Validity
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.ProbePack
 
 @[expose] public section
 noncomputable section
@@ -144,10 +143,8 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.ReadPack
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.ReadSplit
 
 @[expose] public section
 noncomputable section

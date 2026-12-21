@@ -19,10 +19,8 @@ public import OAI.NumberTheory.Beal.Cut
 public import OAI.NumberTheory.Beal.WindowPrice.Test
 
 section
--- merged from OAI.NumberTheory.Beal.NeutralSubstitution.Auxiliary
 
 section
--- merged from OAI.NumberTheory.Beal.NeutralSubstitution.Coercive
 
 @[expose] public section
 noncomputable section

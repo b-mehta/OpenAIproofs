@@ -15,7 +15,6 @@ public import OAI.NumberTheory.Transcendence.Arith.Local.Basic
 public import OAI.NumberTheory.Transcendence.PadicLogarithms.Log.Series
 
 section
--- merged from OAI.NumberTheory.Transcendence.PadicLogarithms.Log.Approximation
 
 /-!
 # Approaching one by balanced powers
@@ -80,7 +79,6 @@ end PadicComplex
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.PadicLogarithms.Log.Def
 
 /-!
 # Definition of the p-adic logarithm
@@ -111,7 +109,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.PadicLogarithms.Log.Basic
 
 /-!
 # Existence and uniqueness of the logarithm
@@ -251,7 +248,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.PadicLogarithms.Log.Disc
 
 /-! The radius of convergence of the p-adic exponential. -/
 
@@ -265,7 +261,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.PadicLogarithms.Log.Exp
 
 /-!
 # Exponential and logarithm

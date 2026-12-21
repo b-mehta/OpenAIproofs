@@ -7,7 +7,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Circuit.Basic
 public import OAI.Analysis.PermutationMatrix
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Presentation.Admissibility
 
 /-!
 # Allowed register changes

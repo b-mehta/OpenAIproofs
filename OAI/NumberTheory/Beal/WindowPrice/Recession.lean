@@ -24,7 +24,6 @@ public import OAI.NumberTheory.Beal.LocalModel
 public import OAI.NumberTheory.Beal.ScaledModel.Val
 
 section
--- merged from OAI.NumberTheory.Beal.WindowPrice.Mix
 
 @[expose] public section
 noncomputable section

@@ -6,7 +6,6 @@ public import Mathlib.Algebra.MvPolynomial.Funext
 public import Mathlib.Algebra.CharZero.Infinite
 
 section
--- merged from OAI.NumberTheory.Transcendence.Groups.Affine.Coordinates
 
 /-!
 # Coordinates and presentations

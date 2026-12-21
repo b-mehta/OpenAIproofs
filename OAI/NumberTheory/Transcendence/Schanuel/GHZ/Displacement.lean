@@ -6,7 +6,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.VolumeComparison.Deviation
 public import OAI.NumberTheory.Transcendence.Schanuel.ModeTests.HeightBounds
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.GHZ.Deficit
 
 /-!
 # Mean deficit of a switch
@@ -269,7 +268,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.GHZ.EndpointTests
 
 /-!
 # Height bounds for balanced endpoints

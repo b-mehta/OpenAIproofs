@@ -30,7 +30,6 @@ public import OAI.NumberTheory.Transcendence.Geo.Log.VB
 public import OAI.NumberTheory.Transcendence.Geo.ModSh.ExteriorTop
 
 section
--- merged from OAI.NumberTheory.Vojta.Geometry.Logarithmic.JacobianScalar
 
 /-!
 # The determinant line and Jacobian scalar

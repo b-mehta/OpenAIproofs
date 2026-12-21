@@ -8,7 +8,6 @@ public import OAI.NumberTheory.ABC.Effective.Line.ValuationBounds
 import OAI.NumberTheory.ABC.Witt.WeightsBasic
 
 section
--- merged from OAI.NumberTheory.ABC.Effective.Line.TangentSupport
 
 public section
 noncomputable section
@@ -129,7 +128,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ABC.Effective.Line.Saturation
 
 /-!
 # Saturation and a determinant step

@@ -34,7 +34,6 @@ public import OAI.NumberTheory.Beal.Residue
 public import OAI.NumberTheory.Beal.ScaledModel.ProfileClosure
 
 section
--- merged from OAI.NumberTheory.Beal.JetBounds.Frobenius
 
 @[expose] public section
 noncomputable section

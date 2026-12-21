@@ -15,7 +15,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.MovingFlags.Germ
 attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.JetBound.Rank
 
 /-!
 # Rank of the logarithmic jet space
@@ -486,7 +485,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.JetBound.Codimension
 
 /-!
 # Codimension of a moment jet section

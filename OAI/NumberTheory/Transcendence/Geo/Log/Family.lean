@@ -11,7 +11,6 @@ public import OAI.NumberTheory.Transcendence.Geo.Topos.Linear
 public import OAI.NumberTheory.Transcendence.Deep.TraySh.PLDiagramGeom
 
 section
--- merged from OAI.NumberTheory.Transcendence.Geo.Log.Diagram
 
 /-!
 # Forms for diagrams

@@ -7,7 +7,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Move
 attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.GHZ.PhaseMatrix
 
 /-!
 # Local drawings

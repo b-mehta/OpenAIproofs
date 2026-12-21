@@ -11,7 +11,6 @@ import OAI.NumberTheory.Transcendence.Arith.Place.Approx
 public import OAI.Analysis.RealBounds
 
 section
--- merged from OAI.NumberTheory.ABC.HeightPrice.Patched
 
 namespace OAI.NumberTheory.ABC.HeightPrice
 

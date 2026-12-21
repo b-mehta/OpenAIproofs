@@ -19,7 +19,6 @@ public import OAI.NumberTheory.Beal.Cone.Environment
 public import OAI.NumberTheory.Beal.Cut
 
 section
--- merged from OAI.NumberTheory.Beal.Profile.ProductLocalize
 
 @[expose] public section
 noncomputable section
@@ -177,7 +176,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Profile.ProductSeparation
 
 @[expose] public section
 noncomputable section

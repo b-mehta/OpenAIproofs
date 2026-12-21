@@ -38,7 +38,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Price
 public import OAI.NumberTheory.Beal.Mean.Basic
 
 section
--- merged from OAI.NumberTheory.Beal.WindowProtocol.RMS
 
 
 noncomputable section
@@ -166,7 +165,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.WindowProtocol.Balance
 
 
 noncomputable section
@@ -290,7 +288,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.WindowProtocol.Near
 
 /-!
 # ε-close to a real constant
@@ -364,7 +361,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.WindowProtocol.Quote
 
 
 @[expose] public section

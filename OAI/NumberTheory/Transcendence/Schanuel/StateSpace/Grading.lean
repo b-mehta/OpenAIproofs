@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.Transcendence.Schanuel.StateSpace.Bounds
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.StateSpace.Projection
 
 /-!
 # Tensoring metric projection (§D6)

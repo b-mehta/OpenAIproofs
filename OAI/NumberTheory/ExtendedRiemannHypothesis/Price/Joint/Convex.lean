@@ -8,7 +8,6 @@ import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Joint.Cut
 import OAI.NumberTheory.Transcendence.Tensor.Flat.Geometry
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Joint.Split
 
 /-!
 # Splitting priced landscapes, and joint placement convexity

@@ -17,7 +17,6 @@ public import Mathlib.Data.Int.Interval
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarReset
 
 section
--- merged from OAI.NumberTheory.Transcendence.Tensor.Diagonal.Clip
 
 /-!
 # Clipping a product of numerical expansions

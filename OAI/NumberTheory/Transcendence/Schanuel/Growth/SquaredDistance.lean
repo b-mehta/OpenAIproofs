@@ -5,7 +5,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Growth.Geodesics
 import OAI.NumberTheory.Transcendence.Schanuel.Growth.Lattice
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.StateSpace.PairingBound
 
 /-!
 # Pairing bound for a state with upper and lower bounds

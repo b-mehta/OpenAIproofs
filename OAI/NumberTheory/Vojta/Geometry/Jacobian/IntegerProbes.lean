@@ -9,7 +9,6 @@ import OAI.NumberTheory.ABC.Residual.HassePower
 public import OAI.NumberTheory.Transcendence.Shared.PolyAction.Defs
 
 section
--- merged from OAI.NumberTheory.Vojta.Geometry.Jacobian.DigitScales
 
 /-!
 # The digit-scale interface

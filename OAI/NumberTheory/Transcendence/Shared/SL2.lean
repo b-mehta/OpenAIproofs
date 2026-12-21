@@ -11,7 +11,6 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 section
--- merged from OAI.NumberTheory.Transcendence.Shared.SL2Defs
 
 /-! # Coordinates on SL₂(ℝ)
 

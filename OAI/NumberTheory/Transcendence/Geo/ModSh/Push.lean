@@ -4,7 +4,6 @@ public import OAI.NumberTheory.Transcendence.Geo.Topos.Push
 public import OAI.NumberTheory.Transcendence.Geo.ModSh.Restrict
 
 section
--- merged from OAI.NumberTheory.Transcendence.Geo.ModSh.IsPush
 
 /-!
 # Detecting pushforwards

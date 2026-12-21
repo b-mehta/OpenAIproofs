@@ -4,7 +4,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Growth.Morphisms
 public import Mathlib.Order.ModularLattice
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Growth.Grading
 
 /-!
 # Kernel and quotient gradings of limit states

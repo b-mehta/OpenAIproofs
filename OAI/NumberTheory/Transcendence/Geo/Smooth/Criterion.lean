@@ -7,7 +7,6 @@ public import OAI.NumberTheory.Transcendence.Geo.Smooth.Tangent
 public import OAI.NumberTheory.Transcendence.Geo.Smooth.Affine
 
 section
--- merged from OAI.NumberTheory.Transcendence.Geo.Smooth.RingCriterion
 
 /-! # Differential criteria for formal coordinates
 
@@ -321,7 +320,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Geo.Smooth.Rdim
 
 /-! # Relative dimension at smooth points
 

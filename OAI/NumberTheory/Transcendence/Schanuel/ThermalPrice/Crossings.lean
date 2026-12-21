@@ -12,7 +12,6 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Real
 public import OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.LogPrice
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Crossing
 
 /-!
 ## Primitives for one bit crossing

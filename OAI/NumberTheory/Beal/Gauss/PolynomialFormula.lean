@@ -15,7 +15,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Flat.Defs
 public import OAI.NumberTheory.Transcendence.Tensor.Price
 
 section
--- merged from OAI.NumberTheory.Beal.Gauss.Arch
 
 
 @[expose] public section

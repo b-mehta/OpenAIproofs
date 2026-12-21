@@ -8,7 +8,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Cube.Basic
 public import OAI.NumberTheory.Transcendence.Schanuel.Cube.Displacement
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Cube.Plane
 
 @[expose] public section
 noncomputable section

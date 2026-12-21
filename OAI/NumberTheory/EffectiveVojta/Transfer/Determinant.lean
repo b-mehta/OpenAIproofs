@@ -13,7 +13,6 @@ public import OAI.NumberTheory.EffectiveVojta.ManySortedModel.Operations
 public import OAI.NumberTheory.EffectiveVojta.ManySortedModel.Translation
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Transfer.PolynomialJet
 
 /-!
 # Naming polynomial 1-jets
@@ -123,7 +122,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Transfer.PolynomialRelations
 
 /-!
 # Recognizing polynomial relations
@@ -240,7 +238,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Transfer.IntegerJetBound
 
 /-!
 # A jet version of the effective integer Jacobian bound

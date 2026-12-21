@@ -12,7 +12,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Defect
 public import OAI.NumberTheory.Transcendence.Schanuel.Cube.Basic
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Boundary
 
 /-!
 # Boundary coupons
@@ -201,7 +200,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.FiniteGeneration
 
 /-!
 # Finite generation and grouping words into blocks
@@ -348,7 +346,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Weights
 
 /-!
 # Grouping words and restricting to nonnegative weights
@@ -541,7 +538,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.UniformBounds
 
 /-!
 # Uniform bounds for powers of a family of tensors
@@ -657,7 +653,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Comparison
 
 /-!
 # Asymptotic order from price comparisons after arbitrary site maps

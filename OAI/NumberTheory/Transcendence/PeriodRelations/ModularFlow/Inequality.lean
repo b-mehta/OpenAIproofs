@@ -7,7 +7,6 @@ public import OAI.NumberTheory.Transcendence.PeriodRelations.TensorCost.Rotation
 attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
 
 section
--- merged from OAI.NumberTheory.Transcendence.PeriodRelations.ModularFlow.Boundary
 
 /-!
 # Flux protocol from copied boundary tensor

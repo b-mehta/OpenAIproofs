@@ -18,7 +18,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Final
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseBSlabs
 
 section
--- merged from OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseBRows
 
 /-!
 # Encoding a compressed job execution by a multiset of rows

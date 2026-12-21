@@ -9,7 +9,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.CAT.Interpolation
 import OAI.Analysis.Harmonic.Poisson
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.DiskExit.Approximation
 
 /-!
 # Holomorphic exit disks

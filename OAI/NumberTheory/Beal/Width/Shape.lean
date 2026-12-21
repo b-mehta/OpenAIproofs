@@ -16,7 +16,6 @@ public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
 
 section
--- merged from OAI.NumberTheory.Beal.Width.Sphere
 
 noncomputable section
 

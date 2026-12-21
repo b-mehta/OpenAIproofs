@@ -12,7 +12,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Return.Bounds
 public import OAI.NumberTheory.Transcendence.Schanuel.FullRegister.Lifts
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Return.Coordinates
 
 /-!
 # Steering in wire coordinates
@@ -228,7 +227,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Return.Construction
 
 /-!
 # The return projector: proofs

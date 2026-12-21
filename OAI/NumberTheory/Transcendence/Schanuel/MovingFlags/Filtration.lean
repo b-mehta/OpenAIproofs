@@ -7,7 +7,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Register.Products
 public import OAI.NumberTheory.Transcendence.Schanuel.Signs.Defs
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.MovingFlags.Decay
 
 /-!
 # Generic exponents for exponential decay

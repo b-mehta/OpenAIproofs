@@ -10,7 +10,6 @@ public import OAI.NumberTheory.Transcendence.Arith.Adele.Ideal
 public import OAI.NumberTheory.Transcendence.Arith.Thesis.LocalHaar
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Thesis.Integration
 
 /-! # Integration on restricted products
 

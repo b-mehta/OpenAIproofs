@@ -7,7 +7,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Microstates.LinearAction
 public import OAI.NumberTheory.Transcendence.Schanuel.GridAction.Auxiliary
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.GridAction.Kernel
 
 /-!
 # Vanishing cost for identity differentials
@@ -289,7 +288,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.GridAction.Realization
 
 /-!
 # Realization of a differential
@@ -498,7 +496,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.GridAction.Stabilization
 
 /-!
 # Stable differential action

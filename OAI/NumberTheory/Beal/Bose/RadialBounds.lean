@@ -27,7 +27,6 @@ public import OAI.NumberTheory.Beal.Degree.PowerBody
 public import OAI.NumberTheory.Beal.Bose.Cost
 
 section
--- merged from OAI.NumberTheory.Beal.Bose.Angular
 
 public section
 noncomputable section
@@ -117,7 +116,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Bose.Floor
 
 public section
 noncomputable section
@@ -278,7 +276,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Bose.Coordinate
 
 public section
 noncomputable section
@@ -427,7 +424,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Bose.Laws
 
 public section
 noncomputable section

@@ -4,7 +4,6 @@ import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 public import OAI.NumberTheory.ABC.Split.Rect
 
 section
--- merged from OAI.NumberTheory.ABC.Split.Taylor
 
 /-!
 # Separating ordinary variables: Taylor identities

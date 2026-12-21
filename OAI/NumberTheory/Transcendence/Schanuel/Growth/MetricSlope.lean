@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.Transcendence.Schanuel.Growth.Contractions
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Growth.Quasilinearization
 
 /-!
 # Quasilinearization of limit states

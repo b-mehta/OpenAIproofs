@@ -39,7 +39,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.Defs
 attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
 
 section
--- merged from OAI.NumberTheory.Beal.Degree.Action
 
 @[expose] public section
 noncomputable section
@@ -193,7 +192,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Degree.Tensor
 
 
 @[expose] public section
@@ -520,7 +518,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Degree.Block
 
 @[expose] public section
 noncomputable section

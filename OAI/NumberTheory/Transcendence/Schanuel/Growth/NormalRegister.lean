@@ -7,7 +7,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Register.Grading
 public import OAI.NumberTheory.Transcendence.Schanuel.Growth.SquareLimits
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Growth.InvariantSets
 
 /-! Normality commutes with the PP-operation vocabulary. -/
 

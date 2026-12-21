@@ -4,7 +4,6 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 section
--- merged from OAI.NumberTheory.Beal.Numerics.Raw
 
 /-!
 Raw fractions for the `beal_num` tactic.
@@ -132,7 +131,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Numerics.Interval
 
 /-!
 Interval rules for `beal_num`.

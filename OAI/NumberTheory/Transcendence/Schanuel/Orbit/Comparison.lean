@@ -11,7 +11,6 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Orbit.LogPlane
 
 /-!
 # The affine plane

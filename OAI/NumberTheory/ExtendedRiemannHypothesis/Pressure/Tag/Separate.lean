@@ -12,7 +12,6 @@ import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Tag.Exp
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Bose.Basic
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Tag.Rescale
 
 /-!
 # Rescaling rows
@@ -131,7 +130,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Tag.Paired
 
 /-!
 # Pressure invariances on paired rows

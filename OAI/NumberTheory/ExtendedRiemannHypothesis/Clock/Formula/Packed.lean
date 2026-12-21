@@ -8,7 +8,6 @@ import OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Window.Counting
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Window.Newton
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Formula.Rep
 
 /-!
 # Representability calculus for the correction formula

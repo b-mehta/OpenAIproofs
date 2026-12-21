@@ -6,7 +6,6 @@ import Mathlib.Algebra.Ring.GrindInstances
 public import OAI.NumberTheory.Beal.Mordell.Congruence
 
 section
--- merged from OAI.NumberTheory.Beal.Mordell.Tape
 
 /-!
 Basic utilities for the kernel checker:

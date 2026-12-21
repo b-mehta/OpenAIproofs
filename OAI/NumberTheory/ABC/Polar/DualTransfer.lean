@@ -14,7 +14,6 @@ public import OAI.NumberTheory.ABC.Polar.Retraction
 public import OAI.NumberTheory.ABC.Polar.DualPairing
 
 section
--- merged from OAI.NumberTheory.ABC.Polar.DualAction
 
 /-!
 # Lowering operators
@@ -231,7 +230,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ABC.Polar.DualPull
 
 /-!
 # Linear maps on Witt variables
@@ -322,7 +320,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ABC.Polar.DualWittAction
 
 /-!
 # A polynomial presentation of Witt distributions in low weights
@@ -519,7 +516,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ABC.Polar.DualPush
 
 /-!
 # Pushing distributions along the encoding
@@ -684,7 +680,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ABC.Polar.RetractionAPI
 
 /-!
 # Using a triangular retraction

@@ -26,7 +26,6 @@ public meta import Lean.Elab.Tactic.ElabTerm
 public meta import Mathlib.Algebra.Ring.Int.Defs
 
 section
--- merged from OAI.NumberTheory.Beal.Tactic.PackedRingCore
 
 /-!
 # Packed polynomial identity check: soundness

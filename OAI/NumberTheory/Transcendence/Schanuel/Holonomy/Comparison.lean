@@ -6,7 +6,6 @@ public import OAI.NumberTheory.Transcendence.Curves.Paths.TopRealize
 import OAI.NumberTheory.Transcendence.Curves.Paths.Cuts
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Holonomy.PathSpace
 
 /-!
 # Endpoint branch space

@@ -9,7 +9,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.CellGenerator
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.VolumeLimit
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.GHZ.Pairs
 
 /-!
 # Series pair arithmetic
@@ -371,7 +370,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.GHZ.Switches
 
 /-!
 # ShiftedLattice prices via switches

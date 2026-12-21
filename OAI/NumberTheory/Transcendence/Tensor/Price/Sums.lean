@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.Transcendence.Tensor.Price.Basic
 
 section
--- merged from OAI.NumberTheory.Transcendence.Tensor.Price.Power
 
 /-!
 # Taking roots of price upper bounds

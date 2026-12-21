@@ -12,7 +12,6 @@ public import Mathlib.AlgebraicTopology.SimplexCategory.SemiSimplexCategory
 public import OAI.NumberTheory.Transcendence.Deep.Comonad.Geom
 
 section
--- merged from OAI.NumberTheory.Transcendence.Geo.Topos.AbArrow
 
 /-!
 # Arrows on abelian sheaves; low-degree Godement cochains

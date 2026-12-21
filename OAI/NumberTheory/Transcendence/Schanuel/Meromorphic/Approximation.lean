@@ -8,7 +8,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Meromorphic.MatrixBounds
 public import OAI.Analysis.RealBounds
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Meromorphic.Analyticity
 
 /-! # Analytic laws of sheetTransport, and analytic variation of exactTransport -/
 
@@ -59,7 +58,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Meromorphic.Cauchy
 
 /-! # Exponential Cauchy estimates, also for matrices -/
 
@@ -148,7 +146,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Meromorphic.Growth
 
 /-! # Global growth of sheetTransport -/
 
@@ -287,7 +284,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Meromorphic.DiskBounds
 
 /-! # Local estimates via disks -/
 

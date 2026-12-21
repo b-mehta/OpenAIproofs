@@ -9,7 +9,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Register.Step
 public import OAI.NumberTheory.Transcendence.Schanuel.Growth.Contractions
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Swap.Band
 
 /-!
 # Reference states for a split band
@@ -81,7 +80,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Swap.Binary
 
 /-!
 # Splitting binary digits at a threshold

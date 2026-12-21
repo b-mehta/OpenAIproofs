@@ -6,7 +6,6 @@ import OAI.NumberTheory.Transcendence.Arith.Scl
 import OAI.NumberTheory.Vojta.Geometry.Boundary.ChartBounds
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Jacobian.TargetLabel
 
 /-!
 # The target label

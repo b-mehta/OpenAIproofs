@@ -12,7 +12,6 @@ import OAI.NumberTheory.Beal.Numerics.Exp
 import OAI.NumberTheory.Beal.Numerics
 
 section
--- merged from OAI.NumberTheory.Beal.Cyclic.FiberLocal
 
 @[expose] public section
 noncomputable section
@@ -273,7 +272,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Cyclic.FiberGlobal
 
 @[expose] public section
 noncomputable section

@@ -8,7 +8,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Site
 public import OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Defs
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Presentation.SumAsymptotics
 
 /-!
 First-order asymptotics for the direct sum rule (§B1).

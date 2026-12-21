@@ -4,7 +4,6 @@ public import OAI.NumberTheory.Transcendence.Arith.Artin.Quotient
 public import OAI.NumberTheory.Transcendence.Arith.Artin.Character
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.Sum
 
 /-!
 # Finite direct sums of Artin representations

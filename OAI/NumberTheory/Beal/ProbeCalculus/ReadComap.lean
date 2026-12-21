@@ -14,7 +14,6 @@ public import OAI.NumberTheory.Beal.Cone.AtSite
 public import OAI.NumberTheory.Beal.Cone.Price
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.ReadLogic
 
 @[expose] public section
 noncomputable section
@@ -171,7 +170,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.ReadEvaluation
 
 @[expose] public section
 noncomputable section
@@ -301,7 +299,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.ReadBounds
 
 @[expose] public section
 noncomputable section

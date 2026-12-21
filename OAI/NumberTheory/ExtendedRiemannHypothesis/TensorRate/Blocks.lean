@@ -6,7 +6,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Basic
 public import OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Tensor
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Layout
 
 @[expose] public noncomputable section
 
@@ -46,7 +45,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Coordinates
 
 /-!
 # Layout dictionary checked
@@ -99,7 +97,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Semiring
 
 /-!
 # The tensor semiring
@@ -174,7 +171,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Support
 
 /-!
 # Support calculus for TensorPrice objects

@@ -21,7 +21,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Direct
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.FlexTopology
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Envelope.Cost
 
 /-!
 # The cost
@@ -140,7 +139,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Envelope.Admissible
 
 /-!
 # Admissible flexible prices
@@ -293,7 +291,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Envelope.Score
 
 /-!
 # Product formula inequality for admissible flexible prices
@@ -463,7 +460,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Envelope.Wire
 
 /-!
 # Wire calibration by concatenation

@@ -33,10 +33,8 @@ public import OAI.NumberTheory.Beal.Angle
 public import OAI.NumberTheory.Beal.ScaledModel.ProfileRealization
 
 section
--- merged from OAI.NumberTheory.Beal.JetBounds.Sweep
 
 section
--- merged from OAI.NumberTheory.Beal.JetBounds.Tile
 
 @[expose] public section
 noncomputable section

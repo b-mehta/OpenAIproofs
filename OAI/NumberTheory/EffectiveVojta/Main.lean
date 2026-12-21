@@ -125,7 +125,6 @@ public import OAI.NumberTheory.EffectiveVojta.Quotation
 public import OAI.NumberTheory.EffectiveVojta.Transfer.JacobianTransfer
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.ContactCosts
 
 /-!
 # Contact costs
@@ -156,7 +155,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Algorithm.ViolationTest
 
 /-!
 # Violations of the height inequality
@@ -208,7 +206,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Algorithm.CutSpecification
 
 /-! # Interface to proof search -/
 
@@ -234,7 +231,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Contact.CountingFunction
 
 /-!
 # The truncated counting function
@@ -314,7 +310,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Algorithm.Correctness
 
 /-! # Soundness at standard points -/
 
@@ -360,7 +355,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.ManySortedModel.ContactTest
 
 /-!
 # Contact reading symbol
@@ -384,7 +378,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.ManySortedModel.HeightTest
 
 /-!
 # Height predicate in the many-sorted language
@@ -409,7 +402,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Algorithm.Violation
 
 /-!
 # Transfer of a violation
@@ -492,7 +484,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.ContactReading.Transfer
 
 /-!
 # Transferring contact costs
@@ -679,7 +670,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.HeightReading.Transfer
 
 /-!
 # Transferring height bounds
@@ -769,7 +759,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Algorithm.GenericContradiction
 
 /-!
 # Excluding violations at the generic point
@@ -840,7 +829,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Algorithm.ProofSearch
 
 /-!
 # Geometric criterion for proof search
@@ -868,7 +856,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Jacobian.IntegerBound
 
 /-!
 # Effective integer Jacobian bound

@@ -18,7 +18,6 @@ import Lean.Elab.Tactic.ElabTerm
 import OAI.NumberTheory.Beal.Rate.Tactic
 
 section
--- merged from OAI.NumberTheory.Beal.Calibration.MarkerBounds
 
 public section
 noncomputable section

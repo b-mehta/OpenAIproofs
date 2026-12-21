@@ -11,7 +11,6 @@ public import Mathlib.RingTheory.Etale.Basic
 public import Mathlib.RingTheory.RingHom.Smooth
 
 section
--- merged from OAI.NumberTheory.Vojta.Geometry.Logarithmic.DeterminantLine
 
 /-! # Determinant line -/
 

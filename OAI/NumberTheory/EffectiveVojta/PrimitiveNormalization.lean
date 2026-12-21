@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.EffectiveVojta.ProjectiveEmbedding
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.HomogeneousCoordinates
 
 /-!
 # Homogeneous coordinates in a projective embedding

@@ -4,7 +4,6 @@ public import OAI.NumberTheory.EffectiveVojta.Problem
 public import Mathlib.Computability.Partrec
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Statements
 
 /-!
 # Uniform computation of exceptional equations and height bounds

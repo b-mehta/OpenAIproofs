@@ -13,7 +13,6 @@ import OAI.NumberTheory.ABC.Transport.EvenFibers
 import OAI.NumberTheory.ABC.Transport.ExpansionScheduleProof
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Obstruction.ElementaryTransport
 
 /-!
 # Elementary transport on padded encodings

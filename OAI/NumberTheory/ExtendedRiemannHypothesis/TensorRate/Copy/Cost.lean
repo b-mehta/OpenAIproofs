@@ -7,7 +7,6 @@ public import Mathlib.LinearAlgebra.Vandermonde
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.PriceLaws
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Copy.Basic
 
 /-!
 # Logarithmic price bounds
@@ -52,7 +51,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Copy.Estimates
 
 /-!
 # Price bounds for sums and products
@@ -148,7 +146,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Copy.Packing
 
 /-!
 # Restriction and transport of coordinate legs
@@ -198,7 +195,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Copy.Mask
 
 @[expose] public noncomputable section
 

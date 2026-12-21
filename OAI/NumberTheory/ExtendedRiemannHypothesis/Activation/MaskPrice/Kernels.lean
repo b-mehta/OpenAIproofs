@@ -9,7 +9,6 @@ import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Bose.Coeff
 import OAI.NumberTheory.Transcendence.Tensor.Flat.Geometry
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.MaskPrice.Product
 
 /-!
 # Additivity of mask price

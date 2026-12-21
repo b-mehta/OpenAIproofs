@@ -26,7 +26,6 @@ public import OAI.NumberTheory.Transcendence.MatrixApprox.Basic
 public import OAI.NumberTheory.Transcendence.Shared.TaylorShift
 
 section
--- merged from OAI.NumberTheory.Transcendence.MumfordTate.L.Payload
 
 /-!
 # Jets in a payload (§§L.2–9 of paper 1, analytic part)
@@ -78,7 +77,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.MumfordTate.L.TapeBounds
 
 /-!
 # Cost of jet programs

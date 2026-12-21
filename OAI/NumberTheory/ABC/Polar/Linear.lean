@@ -10,7 +10,6 @@ import OAI.NumberTheory.ABC.Polar.LinearFold
 import Mathlib.Tactic.LinearCombination
 
 section
--- merged from OAI.NumberTheory.ABC.Polar.LinearStatement
 
 /-!
 # Polarization: linear retraction interface (§5)

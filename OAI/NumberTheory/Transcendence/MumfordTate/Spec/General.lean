@@ -63,7 +63,6 @@ import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 
 section
--- merged from OAI.NumberTheory.Transcendence.MumfordTate.Spec.Statement
 
 @[expose] public noncomputable section
 

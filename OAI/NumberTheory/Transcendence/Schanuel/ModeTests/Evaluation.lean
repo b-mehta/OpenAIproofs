@@ -15,7 +15,6 @@ import OAI.NumberTheory.Transcendence.Schanuel.Presentation.CellProduct
 public import OAI.NumberTheory.Transcendence.Schanuel.ModeTests.Traces
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ModeTests.TraceMaps
 
 /-! # Arithmetic operations on traces (§K5)
 
@@ -152,7 +151,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ModeTests.Volume
 
 /-! # Readable waves and volume agreement (§K5)
 
@@ -287,7 +285,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ModeTests.Distances
 
 /-! # From volume to distance (§K5)
 
@@ -457,7 +454,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ModeTests.Pullback
 
 /-! # Conditioning readable waves by arithmetic pullbacks (§K5)
 
@@ -548,7 +544,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ModeTests.PolynomialBound
 
 /-! # Bounds for a polynomial matrix (§K5)
 
@@ -767,7 +762,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ModeTests.Coordinates
 
 /-! # Evaluating a single coordinate (§K5)
 

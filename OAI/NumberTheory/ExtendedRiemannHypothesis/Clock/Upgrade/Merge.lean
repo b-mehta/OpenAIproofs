@@ -16,7 +16,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.DigitCircuit
 attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Upgrade.Sizing
 
 /-!
 # Sizing calculations for upgrading high digits
@@ -156,7 +155,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Upgrade.Packet
 
 /-!
 # Applying job results to seed packets

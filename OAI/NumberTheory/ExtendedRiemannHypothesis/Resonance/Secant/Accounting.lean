@@ -11,7 +11,6 @@ import OAI.NumberTheory.ExtendedRiemannHypothesis.Angular.Transform
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.Strip
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Secant.Budget
 
 /-!
 # The two costs: integrands and pointwise comparison

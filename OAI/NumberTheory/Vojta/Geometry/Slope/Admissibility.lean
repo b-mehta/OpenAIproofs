@@ -6,7 +6,6 @@ import OAI.NumberTheory.Transcendence.Arith.Gauge.Det
 public import OAI.NumberTheory.Transcendence.Arith.Gauge.Exact
 
 section
--- merged from OAI.NumberTheory.Vojta.Geometry.Slope.Determinant
 
 /-!
 # Determinant inequalities
@@ -208,7 +207,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Vojta.Geometry.Slope.QuotientSeminorm
 
 @[expose] public section
 

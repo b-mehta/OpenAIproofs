@@ -17,7 +17,6 @@ public import OAI.NumberTheory.Beal.WindowPrice.Test
 attribute [-simp] Nat.card_of_isEmpty Finset.univ_eq_empty Fintype.card_eq_zero
 
 section
--- merged from OAI.NumberTheory.Beal.Sensor.Parts
 
 /-!
 # Partition associated to a cut
@@ -111,7 +110,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Sensor.TapList
 
 /-! Bare vertical taps as views. -/
 

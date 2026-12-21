@@ -22,7 +22,6 @@ import OAI.NumberTheory.Transcendence.Schanuel.Broadcast.RecordBounds
 public import OAI.NumberTheory.Transcendence.Schanuel.Swap.Comparison
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.PathProfiles.CompactSets
 
 /-!
 # Compact cores and local markings
@@ -60,7 +59,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.PathProfiles.ReturnDisks
 
 /-!
 # Holomorphic disks with prescribed returns
@@ -281,7 +279,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.PathProfiles.ReturnTests
 
 /-!
 # Return tests for holomorphic disks
@@ -443,7 +440,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.PathProfiles.Travel
 
 /-!
 # Transport estimates from interpolation

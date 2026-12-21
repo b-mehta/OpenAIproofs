@@ -11,7 +11,6 @@ import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.PL.Perturb
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Mask.ProofExtrusion
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Mask.ProofBox
 
 /-!
 # Iterating extrusion
@@ -178,7 +177,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Mask.ProofScalar
 
 /-!
 # Scalar formula
@@ -358,7 +356,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Mask.ProofInsertion
 
 /-!
 # Abstract insertion bound
@@ -459,7 +456,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Mask.ProofPath
 
 /-!
 # Modeling a read

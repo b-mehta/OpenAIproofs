@@ -4,7 +4,6 @@ public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Rectangle
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Gaussian.Kernel
 
 /-!
 # Gaussian kernels
@@ -204,7 +203,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Gaussian.Bounds
 
 /-!
 # Exponential rates for the Gaussian argument
@@ -308,7 +306,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Gaussian.Mellin
 
 /-!
 # Gaussian inversion on a line of absolute convergence
@@ -437,7 +434,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Gaussian.Contour
 
 /-!
 # Shift over a fixed finite rectangle

@@ -7,7 +7,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Growth.Contractions
 public import OAI.NumberTheory.Transcendence.Schanuel.Growth.Recurrence
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Growth.TailGrading
 
 /-!
 # Grading by ray flows
@@ -51,7 +50,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Growth.ScaledTails
 
 /-!
 # Displacement estimates in the rescaled space

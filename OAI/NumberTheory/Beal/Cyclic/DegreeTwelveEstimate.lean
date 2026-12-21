@@ -19,7 +19,6 @@ public import Mathlib.Analysis.Real.Sqrt
 public import OAI.NumberTheory.Beal.Cyclic.DegreeTwelve
 
 section
--- merged from OAI.NumberTheory.Beal.Cyclic.DegreeSixBound
 
 noncomputable section
 
@@ -363,7 +362,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Cyclic.DegreeTwelveLocal
 
 @[expose] public section
 noncomputable section
@@ -669,7 +667,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Cyclic.DegreeTwelveBound
 
 @[expose] public section
 noncomputable section

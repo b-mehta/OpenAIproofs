@@ -35,7 +35,6 @@ public import OAI.NumberTheory.Beal.Cone.Environment
 public import OAI.NumberTheory.Beal.Profile.Energy
 
 section
--- merged from OAI.NumberTheory.Beal.Profile.ProductUnary
 
 @[expose] public section
 noncomputable section
@@ -298,7 +297,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Profile.ProductFrobenius
 
 public section
 noncomputable section
@@ -440,7 +438,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Profile.ZoomBasic
 
 @[expose] public section
 noncomputable section
@@ -596,7 +593,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Profile.ZoomScale
 
 @[expose] public section
 noncomputable section

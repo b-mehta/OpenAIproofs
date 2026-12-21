@@ -5,7 +5,6 @@ import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 
 section
--- merged from OAI.NumberTheory.Vojta.Geometry.JetCounting.ExponentialMoment
 
 /-!
 # Exponential moment by product geometric masses

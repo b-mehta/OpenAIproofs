@@ -20,10 +20,8 @@ import Mathlib.MeasureTheory.Integral.CircleAverage
 import Mathlib.Analysis.Complex.BorelCaratheodory
 
 section
--- merged from OAI.NumberTheory.Transcendence.Curves.Localization.Trace
 
 section
--- merged from OAI.NumberTheory.Transcendence.Curves.Localization.ModerateSpec
 
 /-!
 # Moderate growth version of localization (specification)

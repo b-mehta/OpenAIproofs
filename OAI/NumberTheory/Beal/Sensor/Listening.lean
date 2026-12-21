@@ -26,7 +26,6 @@ public import OAI.NumberTheory.Beal.ScaledModel.Val
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 
 section
--- merged from OAI.NumberTheory.Beal.Sensor.Raise
 
 /-! Further rules for raising readings. -/
 

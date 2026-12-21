@@ -11,7 +11,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Growth.DiscOperations
 public import OAI.NumberTheory.Transcendence.Schanuel.MovingFlags.BoundedObject
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.MovingFlags.Splitting
 
 /-!
 # Splitting a filtration at a generic exponent
@@ -306,7 +305,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.MovingFlags.FrameImage
 
 /-!
 # Images of frames in a split filtration

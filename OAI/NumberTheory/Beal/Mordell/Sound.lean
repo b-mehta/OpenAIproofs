@@ -8,7 +8,6 @@ import Mathlib.RingTheory.Coprime.Lemmas
 public import OAI.NumberTheory.Beal.Mordell.Congruence
 
 section
--- merged from OAI.NumberTheory.Beal.Mordell.Key
 
 /-!
 # Cubic enumeration key

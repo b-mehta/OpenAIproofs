@@ -7,7 +7,6 @@ public import OAI.NumberTheory.Transcendence.Deep.ProjectiveLine.Global
 public import OAI.NumberTheory.Transcendence.Geo.Ideal.AffineSpace
 
 section
--- merged from OAI.NumberTheory.Transcendence.Geo.Blowup.Ring
 
 /-! # The ring of a blowup chart
 
@@ -163,7 +162,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Geo.Blowup.Construction
 
 /-! # Construction of blowups
 
@@ -323,7 +321,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Geo.Blowup.AffineSpace
 
 /-! # Blowing up coordinate subspaces
 

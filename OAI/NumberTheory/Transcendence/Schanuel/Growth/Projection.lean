@@ -8,7 +8,6 @@ import OAI.NumberTheory.Transcendence.Schanuel.Recurrence.Projection
 import OAI.NumberTheory.Transcendence.Schanuel.Growth.Root
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Growth.Envelope
 
 /-!
 # Proof tools: dry-out between narrow stops
@@ -105,7 +104,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Growth.Clipping
 
 /-!
 # Normalization by clipping and diagonal extraction

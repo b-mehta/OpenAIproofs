@@ -18,7 +18,6 @@ public import OAI.Algebra.ZModCast
 public import OAI.Analysis.RealBounds
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Jacobian.ShortRows
 
 /-!
 # Augmenting the seed label with short rows

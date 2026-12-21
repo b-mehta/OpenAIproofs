@@ -10,7 +10,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Layout
 public import OAI.NumberTheory.Transcendence.Tensor.Price
 
 section
--- merged from OAI.NumberTheory.Beal.Gauss.Monomial
 
 /-!
 ## Monomials

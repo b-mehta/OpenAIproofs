@@ -8,7 +8,6 @@ public import OAI.NumberTheory.EffectiveVojta.Transfer.RationalJacobian
 public import OAI.NumberTheory.EffectiveVojta.ManySortedModel.StandardElements
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Transfer.IndependentPerturbations
 
 /-!
 # Small perturbations independent over the small field
@@ -83,7 +82,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Transfer.AuxiliaryExpansion
 
 /-!
 # Expanding menus with auxiliary coordinates
@@ -221,7 +219,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Transfer.ExpansionBounds
 
 /-!
 # Comparing gain bounds under expansion
@@ -375,7 +372,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Transfer.DenominatorClearing
 
 /-!
 # Full bound over rationals via denominator expansions
@@ -508,7 +504,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Transfer.ParameterChoice
 
 /-!
 # Selecting parameters
@@ -614,7 +609,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Transfer.IntegralGainBound
 
 /-!
 # Integral menus satisfy the full gain bound
@@ -749,7 +743,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Transfer.TruncatedPenalty
 
 /-!
 # From full to truncated penalties via an expansion

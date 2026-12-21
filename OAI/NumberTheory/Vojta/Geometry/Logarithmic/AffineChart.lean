@@ -11,7 +11,6 @@ public import OAI.NumberTheory.Transcendence.Geo.Ideal.AffineSpace
 import OAI.NumberTheory.Transcendence.Geo.Smooth.A1
 
 section
--- merged from OAI.NumberTheory.Vojta.Geometry.Logarithmic.LocalGenerator
 
 /-!
 # Local generators of the log canonical bundle
@@ -55,7 +54,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Vojta.Geometry.Logarithmic.Chart
 
 /-!
 # Local boundary coordinate systems

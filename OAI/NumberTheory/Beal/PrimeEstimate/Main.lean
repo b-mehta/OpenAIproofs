@@ -8,7 +8,6 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 section
--- merged from OAI.NumberTheory.Beal.PrimeEstimate.Desmooth
 
 /-! # Desmoothing and removing prime powers -/
 

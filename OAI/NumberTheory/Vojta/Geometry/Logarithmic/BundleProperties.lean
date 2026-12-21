@@ -18,7 +18,6 @@ public import OAI.NumberTheory.Vojta.Geometry.Comparison.LineBundles
 public import OAI.NumberTheory.Vojta.Statements
 
 section
--- merged from OAI.NumberTheory.Vojta.Geometry.Logarithmic.BundleCriterion
 
 /-! # Semantic certificate: boundaries and canonical bundles
 

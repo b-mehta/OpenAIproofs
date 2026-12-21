@@ -7,7 +7,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Mask.Law
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Mask.Proof
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Bose.Proof
 
 /-!
 # Proof of the Bose laws

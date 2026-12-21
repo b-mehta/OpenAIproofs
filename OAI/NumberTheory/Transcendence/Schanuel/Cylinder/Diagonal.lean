@@ -15,7 +15,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Cylinder.Polydisk
 public import OAI.NumberTheory.Transcendence.Schanuel.Cylinder.Veronese
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Cylinder.Shifts
 
 /-!
 # Web cylindrical shifts

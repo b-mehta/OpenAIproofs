@@ -25,7 +25,6 @@ public import OAI.NumberTheory.Beal.Mean.Basic
 public import OAI.NumberTheory.Beal.Mean.Regular
 
 section
--- merged from OAI.NumberTheory.Beal.Gauss.Box
 
 /-!
 ## Compact box of prices

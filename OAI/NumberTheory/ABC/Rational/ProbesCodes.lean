@@ -9,7 +9,6 @@ public import OAI.NumberTheory.ABC.Rational.ProbesDigits
 import Mathlib.Tactic.LinearCombination
 
 section
--- merged from OAI.NumberTheory.ABC.Rational.BaseBounds
 
 /-!
 # Bounds for base parameters -/
@@ -77,7 +76,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ABC.Rational.Probe
 
 /-!
 # Statement for the arithmetic of the probes (§§4.2–3)

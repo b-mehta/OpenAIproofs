@@ -15,7 +15,6 @@ import Mathlib.Analysis.Complex.HasPrimitives
 public import OAI.NumberTheory.Transcendence.Curves.Integrals.OneForm
 
 section
--- merged from OAI.NumberTheory.Transcendence.Curves.Integrals.LocalSolve
 
 /-!
 # Monodromy from local solution systems
@@ -216,7 +215,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Curves.Integrals.PathDeriv
 
 /-!
 # Differentiating functions on path classes

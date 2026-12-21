@@ -19,7 +19,6 @@ public import OAI.NumberTheory.Vojta.Geometry.InvariantTheory.StatePolytope
 attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
 
 section
--- merged from OAI.NumberTheory.Vojta.Geometry.InvariantTheory.OptimalWeight
 
 /-!
 # Optimal weight
@@ -255,7 +254,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Vojta.Geometry.InvariantTheory.Separation
 
 /-!
 # Tensor invariant separates from zero

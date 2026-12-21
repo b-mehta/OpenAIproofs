@@ -8,7 +8,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Register.Step
 public import OAI.NumberTheory.Transcendence.Schanuel.Register.Blocks
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Register.ProductMaps
 
 /-!
 Register products and label operations commute whenever the label maps split componentwise.

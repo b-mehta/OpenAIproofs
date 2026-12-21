@@ -8,7 +8,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.VolumeLimit
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Presentation.Teleportation
 
 /-!
 # The complementary teleportation operation
@@ -116,7 +115,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Presentation.Pinching
 
 /-!
 # Pinching at the shuttle output
@@ -290,7 +288,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Presentation.SectorCost
 
 /-!
 # The thermal prices of the sectors
@@ -421,7 +418,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Presentation.Entropy
 
 /-!
 # Extracting entropy along the exchange
@@ -524,7 +520,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Presentation.DualBound
 
 /-!
 # Complementary bank inequality

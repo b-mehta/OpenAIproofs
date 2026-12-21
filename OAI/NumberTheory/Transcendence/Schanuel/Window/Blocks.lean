@@ -7,7 +7,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.TensorMaps
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.BlockMaps
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Window.Jets
 
 /-!
 # Choosing localized windows for a Presentation

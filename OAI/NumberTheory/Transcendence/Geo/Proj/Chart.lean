@@ -5,7 +5,6 @@ public import OAI.NumberTheory.Transcendence.Geo.Proj.Defs
 public import Mathlib.AlgebraicGeometry.AffineSpace
 
 section
--- merged from OAI.NumberTheory.Transcendence.Geo.Proj.AppLE
 
 /-!
 # Universal property of affine opens

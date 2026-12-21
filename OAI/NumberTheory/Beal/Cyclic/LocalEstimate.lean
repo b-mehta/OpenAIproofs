@@ -16,7 +16,6 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.Tactic.LinearCombination
 
 section
--- merged from OAI.NumberTheory.Beal.Cyclic.LocalNearest
 
 @[expose] public section
 noncomputable section
@@ -75,7 +74,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Cyclic.Gain
 
 @[expose] public section
 noncomputable section
@@ -225,7 +223,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Cyclic.LocalWitness
 
 @[expose] public section
 noncomputable section
@@ -346,7 +343,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Cyclic.Directions
 
 @[expose] public section
 noncomputable section
@@ -498,7 +494,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Cyclic.LocalInactive
 
 @[expose] public section
 noncomputable section

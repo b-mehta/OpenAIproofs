@@ -23,7 +23,6 @@ import Mathlib.Tactic.LinearCombination
 public import OAI.NumberTheory.Beal.Calibration.TreeDefinitions
 
 section
--- merged from OAI.NumberTheory.Beal.Calibration.TreeClose
 
 public section
 noncomputable section
@@ -238,7 +237,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Calibration.TreePrice
 
 public section
 noncomputable section
@@ -498,7 +496,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Calibration.TreeValidity
 
 public section
 noncomputable section

@@ -5,7 +5,6 @@ import OAI.NumberTheory.Transcendence.Curves.RCost.TaylorSplit
 public import OAI.NumberTheory.Transcendence.Curves.Taylor.Analytic
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Meromorphic.Relabel
 
 /-! # Gate when basepoints coincide; marking operations -/
 
@@ -113,7 +112,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Meromorphic.Sheets
 
 /-!
 # Sheet formula in varying scalar ring

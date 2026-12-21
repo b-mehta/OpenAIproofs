@@ -12,10 +12,8 @@ import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Sector.Presentation
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Sector.Basic
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Sector.Comparison
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Sector.Transform
 
 /-!
 # Blocking a local transformation: algebra
@@ -404,7 +402,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Sector.Kernel
 
 /-!
 # Specializing the comparison lemma

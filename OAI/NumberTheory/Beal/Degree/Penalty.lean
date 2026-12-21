@@ -30,7 +30,6 @@ public import OAI.NumberTheory.Beal.Bose.Cost
 import OAI.NumberTheory.Beal.Degree.Gain
 
 section
--- merged from OAI.NumberTheory.Beal.Degree.Exposed
 
 public section
 noncomputable section

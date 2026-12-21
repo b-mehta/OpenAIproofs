@@ -11,7 +11,6 @@ import OAI.NumberTheory.Transcendence.Schanuel.LengthTransfer.Displacement
 import OAI.NumberTheory.Transcendence.Schanuel.PathCalibration.Displacement
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.EllipticReturn.Paths
 
 /-!
 # Paths for uniform elliptic calibration

@@ -19,7 +19,6 @@ public import OAI.NumberTheory.Beal.WindowPrice.Test
 public import OAI.NumberTheory.Beal.WindowPrice.TestPrice
 
 section
--- merged from OAI.NumberTheory.Beal.Calibration.TreeFrame
 
 @[expose] public section
 noncomputable section
@@ -319,7 +318,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Calibration.TreeMove
 
 /-!
 # One-letter frames

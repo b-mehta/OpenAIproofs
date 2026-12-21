@@ -7,7 +7,6 @@ public import OAI.NumberTheory.Transcendence.Curves.Cover.Defs
 import Mathlib.RingTheory.Etale.Field
 
 section
--- merged from OAI.NumberTheory.Transcendence.Curves.Cover.IsChange
 
 /-!
 # Scalar extension along an explicit ring hom

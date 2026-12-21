@@ -16,7 +16,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Broadcast.Model
 public import OAI.NumberTheory.Transcendence.Schanuel.Circuit.Subfamily
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Broadcast.LimitActions
 
 /-!
 # Raw old registers
@@ -315,7 +314,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Broadcast.Replicas
 
 /-!
 # Replica actions

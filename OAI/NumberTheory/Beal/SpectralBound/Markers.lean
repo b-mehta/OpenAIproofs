@@ -44,7 +44,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Price
 public import OAI.NumberTheory.Beal.NeutralSubstitution.Denominators
 
 section
--- merged from OAI.NumberTheory.Beal.SpectralBound.ShallowMarkers
 
 @[expose] public section
 noncomputable section

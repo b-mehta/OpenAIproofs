@@ -19,7 +19,6 @@ public import OAI.NumberTheory.Beal.Cone.Geometry
 public import OAI.NumberTheory.Beal.Cone.Price
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.ProbeLinear
 
 @[expose] public section
 noncomputable section
@@ -181,7 +180,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.ProbeLattice
 
 @[expose] public section
 noncomputable section
@@ -274,7 +272,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.ProbeValuation
 
 @[expose] public section
 noncomputable section

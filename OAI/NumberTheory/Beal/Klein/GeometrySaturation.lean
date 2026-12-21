@@ -14,7 +14,6 @@ import Mathlib.Tactic.NormNum.Prime
 public import OAI.NumberTheory.Beal.Klein.Params
 
 section
--- merged from OAI.NumberTheory.Beal.Klein.GeometryFibre
 
 /-!
 ## Reduction identities
@@ -127,7 +126,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Klein.GeometryVal
 
 /-!
 ## Reduction at a valuation
@@ -277,7 +275,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Klein.GeometryValInteger
 
 /-!
 ## Integrality tests
@@ -378,10 +375,8 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Klein.GeometryCanonical
 
 section
--- merged from OAI.NumberTheory.Beal.Klein.GeometryLocalBound
 
 /-!
 ## Local bound for physical coordinates

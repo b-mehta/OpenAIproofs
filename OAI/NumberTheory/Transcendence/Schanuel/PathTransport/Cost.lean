@@ -11,7 +11,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.PathTransport.Approximatio
 import OAI.NumberTheory.Transcendence.Arcs.Scene
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.PathTransport.Composition
 
 /-!
 # Composition of polynomial matrices
@@ -211,7 +210,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.PathTransport.Itinerary
 
 /-!
 # Construction of an itinerary
@@ -556,7 +554,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.PathTransport.Waypoints
 
 /-!
 # Waypoints and step matrices

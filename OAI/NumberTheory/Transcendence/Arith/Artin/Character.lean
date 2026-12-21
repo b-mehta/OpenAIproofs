@@ -6,7 +6,6 @@ public import OAI.NumberTheory.Transcendence.Shared.FilterAverage
 public import Mathlib.RepresentationTheory.Maschke
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.BaseChange
 
 /-! Scalar extension and permutation actions as Artin representations. -/
 
@@ -64,7 +63,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.Hom
 
 /-!
 # Artin equivariant Hom API
@@ -212,7 +210,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.Pairing
 
 /-!
 # Character pairing of Artin representations
@@ -345,7 +342,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.Semisimple
 
 /-!
 # Semisimplicity of Artin representations

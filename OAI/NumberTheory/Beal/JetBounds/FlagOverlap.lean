@@ -44,7 +44,6 @@ public import OAI.NumberTheory.Beal.JetBounds.Envelope
 public import OAI.NumberTheory.Beal.JetBounds.Mark
 
 section
--- merged from OAI.NumberTheory.Beal.JetBounds.Savings
 
 @[expose] public section
 noncomputable section
@@ -292,7 +291,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.JetBounds.OverlapMeet
 
 @[expose] public section
 noncomputable section
@@ -476,7 +474,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.JetBounds.OverlapDescent
 
 @[expose] public section
 noncomputable section
@@ -579,7 +576,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.JetBounds.Extraction
 
 @[expose] public section
 noncomputable section
@@ -755,7 +751,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.JetBounds.Leaf
 
 @[expose] public section
 noncomputable section

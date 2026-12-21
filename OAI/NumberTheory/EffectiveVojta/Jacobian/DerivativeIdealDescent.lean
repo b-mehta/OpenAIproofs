@@ -11,7 +11,6 @@ import OAI.NumberTheory.ABC.Zero.Main
 import OAI.NumberTheory.ABC.Zero.Wronskian
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Jacobian.DerivativeIdealFiltration
 
 /-!
 # Filtration by certified membership in a derivative ideal

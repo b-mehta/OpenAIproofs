@@ -32,7 +32,6 @@ public import OAI.NumberTheory.Beal.Calibration.SweepDefinitions
 public import OAI.NumberTheory.Beal.ProbeCalculus.Series
 
 section
--- merged from OAI.NumberTheory.Beal.Calibration.SweepPrime
 
 public section
 noncomputable section

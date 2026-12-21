@@ -9,7 +9,6 @@ public import OAI.NumberTheory.Transcendence.Deep.Gauss.Core
 public import OAI.NumberTheory.Transcendence.Curves.RCost.TracePoly
 
 section
--- merged from OAI.NumberTheory.Transcendence.Curves.Taylor.Spectral
 
 /-! # Sup norm of sections over a disk
 

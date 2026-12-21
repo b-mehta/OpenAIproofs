@@ -6,7 +6,6 @@ import Mathlib.Basic.Finite.Sum
 import Mathlib.Algebra.BigOperators.Fin
 
 section
--- merged from OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchNetwork
 
 /-!
 # Grafting open networks

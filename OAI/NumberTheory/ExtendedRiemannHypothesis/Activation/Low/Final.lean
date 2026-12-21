@@ -10,7 +10,6 @@ import OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Low.Expense
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Low.Test
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Low.Statement
 
 /-! # Low sensors: interface -/
 

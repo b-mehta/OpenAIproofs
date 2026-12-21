@@ -6,7 +6,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Bose.Universal
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Measure.Hinge
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Mask.ProofModel
 
 /-!
 # Model cost: setup
@@ -190,7 +189,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Mask.ProofRegular
 
 /-!
 # Regular models and finiteness

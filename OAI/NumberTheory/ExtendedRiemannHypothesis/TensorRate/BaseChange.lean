@@ -5,7 +5,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.PriceImage
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.PriceLaws
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Singleton
 
 /-!
 # Singleton convention

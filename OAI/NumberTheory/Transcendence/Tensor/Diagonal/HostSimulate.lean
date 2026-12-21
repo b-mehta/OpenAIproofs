@@ -7,7 +7,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Jobs
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseABus
 
 section
--- merged from OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostVerify
 
 /-!
 # A host for the score

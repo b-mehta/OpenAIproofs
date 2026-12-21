@@ -5,7 +5,6 @@ public import Mathlib.Data.Finsupp.Weight
 public import OAI.NumberTheory.Transcendence.MatrixApprox.PiKronecker
 
 section
--- merged from OAI.NumberTheory.ABC.Decoder.Block
 
 @[expose] public section
 

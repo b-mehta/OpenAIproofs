@@ -8,7 +8,6 @@ import OAI.NumberTheory.Transcendence.Geo.Proj.TwistQC
 import OAI.NumberTheory.Transcendence.Geo.QC.Scheme
 
 section
--- merged from OAI.NumberTheory.Transcendence.Geo.Proj.TwistExtension
 
 /-!
 # Extension after twisting

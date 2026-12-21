@@ -11,7 +11,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Leakage.ExceptionalRows
 public import OAI.NumberTheory.Transcendence.Schanuel.Leakage.PermutationBound
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Leakage.Estimates
 
 /-!
 # Basic estimates for leakage
@@ -272,7 +271,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Leakage.BoundaryMean
 
 /-!
 # Leakage: masked disk submean
@@ -457,7 +455,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Leakage.Contraction
 
 /-!
 # Leakage: shrinking and extracting

@@ -8,7 +8,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Places.OrbitSpan
 import OAI.NumberTheory.Transcendence.Tensor.Dual.Symmetric
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Places.GaloisClasses
 
 /-!
 # Separating embeddings

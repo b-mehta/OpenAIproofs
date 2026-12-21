@@ -9,7 +9,6 @@ public import Mathlib.RingTheory.Coprime.Basic
 import OAI.NumberTheory.Beal.Mordell.Congruence
 
 section
--- merged from OAI.NumberTheory.Beal.Mordell.Bounds
 
 /-!
 # Archimedean certificate tests

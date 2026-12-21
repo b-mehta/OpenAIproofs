@@ -9,7 +9,6 @@ import Mathlib.Analysis.PSeries
 import Mathlib.NumberTheory.Harmonic.Bounds
 
 section
--- merged from OAI.NumberTheory.ABC.Count.Tilt
 
 /-!
 # Exponentially tilted lattice points in a box
@@ -232,7 +231,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ABC.Count.Concentration
 
 /-!
 # Concentration of positive-slot degrees

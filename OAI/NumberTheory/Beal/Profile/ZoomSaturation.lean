@@ -26,7 +26,6 @@ public import OAI.NumberTheory.Beal.ScaledModel.Series
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 
 section
--- merged from OAI.NumberTheory.Beal.Profile.Saturation
 
 public section
 noncomputable section

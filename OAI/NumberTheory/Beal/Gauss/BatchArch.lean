@@ -20,7 +20,6 @@ public import OAI.NumberTheory.Beal.Gauss.Valid
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.Expansion
 
 section
--- merged from OAI.NumberTheory.Beal.Gauss.Sign
 
 
 @[expose] public section

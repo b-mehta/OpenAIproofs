@@ -5,7 +5,6 @@ public meta import Lean.Elab.Tactic.Basic
 public import OAI.NumberTheory.Transcendence.Schanuel.Circuit.Syntax
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Circuit.Path
 
 /-!
 Circuit tactic implementation: comparing paths of gates.

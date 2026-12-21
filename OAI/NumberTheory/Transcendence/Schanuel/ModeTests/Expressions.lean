@@ -11,7 +11,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Pairing.Layout
 public import OAI.NumberTheory.Transcendence.Schanuel.Winding.Basic
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ModeTests.Arrays
 
 /-! # Array indices for mode tests (§K5)
 -/

@@ -15,7 +15,6 @@ public import OAI.NumberTheory.Beal.Cut
 public import OAI.NumberTheory.Beal.SectorTap.Definitions
 
 section
--- merged from OAI.NumberTheory.Beal.SectorTap.Box
 
 public section
 noncomputable section
@@ -207,7 +206,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.SectorTap.Extension
 
 public section
 noncomputable section
@@ -322,7 +320,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.SectorTap.Site
 
 public section
 noncomputable section

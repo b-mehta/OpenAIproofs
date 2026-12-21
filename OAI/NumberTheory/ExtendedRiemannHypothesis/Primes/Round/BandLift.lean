@@ -8,7 +8,6 @@ import OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Round.Choice
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Scale
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Round.Mesh
 
 /-!
 A fine mesh on a logarithmic circle, used to realize approximate periodic partitions. In
@@ -210,7 +209,6 @@ end OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Round
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Round.Sampling
 
 /-!
 Rounding smoothed excess for a finite separated sample. See manuscript lines 920–1011.

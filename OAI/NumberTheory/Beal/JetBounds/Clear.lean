@@ -17,7 +17,6 @@ public import OAI.NumberTheory.Transcendence.Arith.Place.FixedEmbedding
 public import OAI.NumberTheory.Transcendence.Arith.Place.Value
 
 section
--- merged from OAI.NumberTheory.Beal.JetBounds.Folding
 
 @[expose] public section
 noncomputable section

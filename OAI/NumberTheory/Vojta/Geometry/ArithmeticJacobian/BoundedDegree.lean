@@ -15,7 +15,6 @@ import OAI.NumberTheory.Vojta.Geometry.ArithmeticLimit.Density
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 
 section
--- merged from OAI.NumberTheory.Vojta.Geometry.ArithmeticJacobian.ConjugateTensor
 
 /-!
 # Tensor norm over conjugates

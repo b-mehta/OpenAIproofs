@@ -9,7 +9,6 @@ import OAI.NumberTheory.ABC.Vanishing.Stability
 import OAI.NumberTheory.ABC.Witt.Bounds
 
 section
--- merged from OAI.NumberTheory.ABC.Vanishing.Extract
 
 /-!
 # A coefficient-extraction transform

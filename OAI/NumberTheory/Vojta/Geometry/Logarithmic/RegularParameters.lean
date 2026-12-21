@@ -13,7 +13,6 @@ public import OAI.NumberTheory.Vojta.Statements
 public import OAI.NumberTheory.Transcendence.Geo.SmoothCharts
 
 section
--- merged from OAI.NumberTheory.Vojta.Geometry.Logarithmic.PerfectField
 
 /-!
 # SNC over a perfect field, in customary local terms

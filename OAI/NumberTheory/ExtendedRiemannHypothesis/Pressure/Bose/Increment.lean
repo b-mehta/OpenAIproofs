@@ -14,7 +14,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Bose.Gates
 attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Bose.Mono
 
 /-!
 # Pressure monotonicity
@@ -249,7 +248,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Bose.Products
 
 /-!
 # Basic pressure laws and products
@@ -423,7 +421,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Bose.Affine
 
 /-!
 # Face applications to models
@@ -531,7 +528,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Bose.Slices
 
 /-!
 # Translating a block of variables
@@ -675,7 +671,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Bose.ShiftCost
 
 /-!
 # Pressure bound under row shifts: the cost calculation
@@ -783,7 +778,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Bose.Substitute
 
 /-!
 # The two row-shift bounds

@@ -11,7 +11,6 @@ public import Mathlib.Analysis.Convex.Contractible
 public import OAI.NumberTheory.Transcendence.Curves.Paths.Graph
 
 section
--- merged from OAI.NumberTheory.Transcendence.Curves.Paths.Pieces
 
 /-!
 # Transport of bipartite patches

@@ -6,7 +6,6 @@ import Mathlib.FieldTheory.KummerExtension
 public import OAI.NumberTheory.Transcendence.Arith.Thesis.Continuation
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Thesis.Positive
 
 /-! # Landau positivity via a closed exponential cone on the ray
 
@@ -158,7 +157,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Thesis.Nonvanishing
 
 @[expose] public section
 noncomputable section

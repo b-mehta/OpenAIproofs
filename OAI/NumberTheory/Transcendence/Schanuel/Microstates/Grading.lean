@@ -13,7 +13,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Circuit.LabelLimit
 public import OAI.NumberTheory.Transcendence.Schanuel.StateSpace.ShearSplit
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Microstates.Tensor
 
 /-!
 # Reindexing and tensor products of tight states
@@ -300,7 +299,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Microstates.FiniteTensor
 
 /-!
 # Finite tensor products of tight states

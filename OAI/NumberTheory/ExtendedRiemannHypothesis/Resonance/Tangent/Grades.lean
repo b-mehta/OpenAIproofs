@@ -6,7 +6,6 @@ import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Geometry.Tactic
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Probes.Depth
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Tangent.Locate
 
 /-!
 # Numerical localization

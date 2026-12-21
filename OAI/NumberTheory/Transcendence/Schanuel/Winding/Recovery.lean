@@ -21,7 +21,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Disk.Maximum
 public import OAI.NumberTheory.Transcendence.Schanuel.Winding.Support
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Winding.Radii
 
 /-!
 # Two radii
@@ -206,7 +205,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Winding.Error
 
 /-!
 # Cost of modifying a seam

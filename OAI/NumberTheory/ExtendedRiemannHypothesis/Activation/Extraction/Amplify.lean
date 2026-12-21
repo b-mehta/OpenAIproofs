@@ -24,7 +24,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.MaskPrice.Ke
 attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Extraction.Box
 
 /-!
 # Arithmetic data for the catalyst
@@ -222,7 +221,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Extraction.Cap
 
 /-!
 # Capping a mask with another clause
@@ -283,7 +281,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Extraction.Tent
 
 /-!
 # Reading a capped tent on an independent label

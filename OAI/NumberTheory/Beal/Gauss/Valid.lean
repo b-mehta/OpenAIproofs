@@ -13,7 +13,6 @@ public import OAI.NumberTheory.Beal.Mean.Basic
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 
 section
--- merged from OAI.NumberTheory.Beal.Gauss.Trial
 
 
 @[expose] public section

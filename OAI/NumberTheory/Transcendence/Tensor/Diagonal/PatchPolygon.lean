@@ -10,7 +10,6 @@ import Mathlib.Tactic.Linarith
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchDecoder
 
 section
--- merged from OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchCut
 
 /-!
 # Signed generation on a cut

@@ -14,7 +14,6 @@ public meta import Lean.Elab.Tactic.ElabTerm
 public import OAI.NumberTheory.Beal.Klein.Definitions
 
 section
--- merged from OAI.NumberTheory.Beal.Klein.PhysicalPackPositive
 
 noncomputable section
 
@@ -442,7 +441,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Klein.PhysicalPackSurd
 
 /-!
 # Coefficients involving √108

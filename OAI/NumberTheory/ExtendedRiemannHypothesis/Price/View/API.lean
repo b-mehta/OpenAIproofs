@@ -8,7 +8,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.Cost
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Basic
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Price.IResAPI
 
 /-!
 # Integral restrictions
@@ -70,7 +69,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.Restrictions
 
 /-!
 # Restriction calculus on views

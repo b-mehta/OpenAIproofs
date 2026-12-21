@@ -24,7 +24,6 @@ import OAI.NumberTheory.Transcendence.Schanuel.ScalarTest.Permutation
 public import OAI.NumberTheory.Transcendence.Schanuel.MatrixAction.Amplification
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ScalarTest.Scalar
 
 /-!
 # Scalar arrow decoder
@@ -89,7 +88,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ScalarTest.Active
 
 /-!
 # Active and Maxwell
@@ -162,7 +160,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ScalarTest.Amplification
 
 /-!
 # Amplification on a deep bus
@@ -226,7 +223,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ScalarTest.Holomorphic
 
 /-!
 # A varying arrow from the seed propagates holomorphically
@@ -300,7 +296,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ScalarTest.Positivity
 
 /-!
 # Rim criterion for positivity

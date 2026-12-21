@@ -9,7 +9,6 @@ import OAI.NumberTheory.ABC.Witt.AxisPowers
 import OAI.NumberTheory.ABC.Witt.Bounds
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Jacobian.TargetDigits
 
 /-!
 # Signed digits for the target

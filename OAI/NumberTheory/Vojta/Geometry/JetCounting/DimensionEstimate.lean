@@ -8,7 +8,6 @@ import OAI.NumberTheory.Vojta.Geometry.JetCounting.CoefficientSpaces
 import Mathlib.Tactic.FieldSimp
 
 section
--- merged from OAI.NumberTheory.Vojta.Geometry.JetCounting.UniformConcentration
 
 /-!
 A slightly stronger version of `LongJets`, allowing the final common image

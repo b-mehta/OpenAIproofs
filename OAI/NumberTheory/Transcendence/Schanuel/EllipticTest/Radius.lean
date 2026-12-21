@@ -11,7 +11,6 @@ import OAI.NumberTheory.Transcendence.Schanuel.LengthTransfer.Radial
 import OAI.NumberTheory.Transcendence.Schanuel.Circuit.Truncation
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.EllipticTest.Twin
 
 /-!
 # Calibration on twins

@@ -4,7 +4,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Subquotient
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Cell
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Presentation.TensorEstimate
 
 /-!
 # Shifted lattice bound for tensors

@@ -9,7 +9,6 @@ import OAI.NumberTheory.ABC.Effective.Fold.SmallMasks
 import OAI.NumberTheory.ABC.Effective.Bounds
 
 section
--- merged from OAI.NumberTheory.ABC.Effective.Fold.CongruentTransport
 
 @[expose] public section
 
@@ -110,7 +109,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ABC.Effective.Fold.FoldableTransport
 
 @[expose] public section
 

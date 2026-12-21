@@ -11,7 +11,6 @@ public import OAI.NumberTheory.Transcendence.Arith.Artin.Euler
 public import OAI.NumberTheory.Transcendence.Arith.Local.PointedFrob
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.GaloisAPI
 
 /-!
 # Galois induction and parity
@@ -113,7 +112,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.HomBaseChange
 
 /-!
 # Equivariant Hom and extension of scalars
@@ -246,7 +244,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Artin.Scalars
 
 /-!
 # Artin representations and extension of scalars

@@ -15,7 +15,6 @@ public import OAI.NumberTheory.Beal.ProbeCalculus.Series
 public import OAI.NumberTheory.Transcendence.Tensor.Price
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.ReadProduct
 
 @[expose] public section
 noncomputable section

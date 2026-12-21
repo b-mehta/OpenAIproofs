@@ -7,7 +7,6 @@ public import OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Weierstrass
 import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
 
 section
--- merged from OAI.NumberTheory.Transcendence.MixedTate.Elliptic.J
 
 /-!
 # The modular j function

@@ -11,7 +11,6 @@ import OAI.NumberTheory.Transcendence.Schanuel.Specialization.Gluing
 public import OAI.NumberTheory.Transcendence.Schanuel.Specialization.GaloisAction
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Specialization.IntegerMaps
 
 /-!
 # Integral maps and arithmetic transport
@@ -111,7 +110,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Specialization.Transport
 
 /-!
 # Transport of relations along framed arcs
@@ -217,7 +215,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Specialization.DirectSum
 
 /-!
 # Direct sums of measured arcs

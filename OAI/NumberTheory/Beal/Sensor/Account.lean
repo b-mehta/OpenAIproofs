@@ -45,7 +45,6 @@ public import OAI.NumberTheory.Beal.Asymptotic.Iteration
 public import OAI.NumberTheory.Beal.ProbeCalculus.Raise
 
 section
--- merged from OAI.NumberTheory.Beal.Sensor.Bounded
 
 /-! Boundedness of the protocol reading's price. -/
 
@@ -133,7 +132,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Sensor.Signals
 
 /-! Relating page readings to hearing the combined signal through the cap. -/
 
@@ -292,7 +290,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Sensor.Noises
 
 /-! Noise readings and recovery. -/
 
@@ -430,7 +427,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Sensor.Combine
 
 /-! The combined transmission and its recovery bounds. -/
 
@@ -512,7 +508,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Sensor.Toll
 
 /-! Capacities used in the cost proof. -/
 
@@ -590,7 +585,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Sensor.NoiseCost
 
 /-! Accounting for noise and residual costs. -/
 
@@ -675,7 +669,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Sensor.PageCost
 
 /-! Accounting for pages in the sensor transmission. -/
 

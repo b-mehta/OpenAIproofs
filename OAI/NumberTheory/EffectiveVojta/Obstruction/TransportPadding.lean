@@ -6,7 +6,6 @@ import OAI.NumberTheory.ABC.Transport.Matrix
 public import OAI.NumberTheory.ABC.Effective.Fold.Padding
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Obstruction.IdentityCongruences
 
 /-!
 # Transports reducing to the identity

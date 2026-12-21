@@ -12,7 +12,6 @@ import OAI.NumberTheory.Transcendence.Schanuel.Presentation.VolumeLimit
 public import OAI.NumberTheory.Transcendence.Schanuel.GHZ.CoreStates
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Shear.Cell
 
 /-!
 # Bounding a tagged cell

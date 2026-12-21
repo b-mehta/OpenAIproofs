@@ -20,7 +20,6 @@ import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound
 public import OAI.NumberTheory.Transcendence.Shared.Batcher
 
 section
--- merged from OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostNetwork
 
 /-!
 # Distributed verification of traces

@@ -6,7 +6,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.GHZ.Rates
 public import OAI.NumberTheory.Transcendence.Schanuel.GHZ.Probes
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.GHZ.Concentration
 
 @[expose] public section
 noncomputable section
@@ -108,7 +107,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.GHZ.Density
 
 /-!
 # Extending the axial metric from dense tests in temperature and rate

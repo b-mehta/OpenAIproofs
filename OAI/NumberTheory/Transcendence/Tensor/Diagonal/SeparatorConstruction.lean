@@ -9,7 +9,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorProgress
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorTree
 
 section
--- merged from OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorBlock
 
 /-!
 # Compiling block rules with aggregates to local tests
@@ -217,7 +216,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorDecision
 
 /-!
 # A bounded-arity decision rule
@@ -447,7 +445,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorRound
 
 /-!
 # Local certificate for a separator round

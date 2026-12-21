@@ -10,7 +10,6 @@ public import OAI.NumberTheory.Transcendence.PeriodRelations.TensorCost.Gaussian
 attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Archimedean
 
 /-!
 # Local prices at archimedean embeddings
@@ -117,7 +116,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Sparse
 
 /-!
 ## Sparse support relabeling
@@ -192,7 +190,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Label
 
 /-!
 ## Exact labeling
@@ -314,7 +311,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.DirectSum
 
 /-!
 ## Direct sums in a sharp token
@@ -459,7 +455,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.ContinuousExtension
 
 /-!
 ## Extending along the embedding by continuity

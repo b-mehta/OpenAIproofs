@@ -10,7 +10,6 @@ import OAI.NumberTheory.EffectiveVojta.HerbrandSearch.Computability
 import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.ManySortedModel.SolutionSearch
 
 /-!
 # Uniform search through outputs and certification stages
@@ -52,7 +51,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.ManySortedModel.SearchConfiguration
 
 /-!
 # First-order theory and query for a search request

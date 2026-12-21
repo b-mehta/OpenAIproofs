@@ -23,7 +23,6 @@ import OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Transfer.Momentum
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Seed.Extract
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Integration.Foundation
 
 /-!
 # Initial labels and scales of a pulse
@@ -337,7 +336,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Integration.Realization
 
 /-!
 # Realizing a pulse on the initial tensor

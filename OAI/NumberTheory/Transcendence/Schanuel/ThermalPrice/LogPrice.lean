@@ -8,7 +8,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Flat.Upgrade
 public import Mathlib.Algebra.Order.BigOperators.Expect
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Cone
 
 /-!
 ## The cone for multiplicative extraction
@@ -122,7 +121,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Envelope
 
 /-!
 ## Cost envelope as a starting point for extraction
@@ -314,7 +312,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Powers
 
 /-!
 # Local prices from the growth of tensor powers
@@ -388,7 +385,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.GeometricMean
 
 /-!
 ## Cheap splitting at the geometric mean
@@ -486,7 +482,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.SharpBounds
 
 /-!
 ## Sharpening ordinary sums, including the heat-free dyadic rule
@@ -582,7 +577,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Surplus
 
 /-!
 ## Surplus and its nonnegativity

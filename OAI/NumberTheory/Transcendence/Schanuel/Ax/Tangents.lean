@@ -9,7 +9,6 @@ import OAI.NumberTheory.Transcendence.Groups.RSys.RectField
 import Mathlib.RingTheory.Derivation.Lie
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Ax.Residue
 
 /-! # A residue calculation for exponential discrepancies
 

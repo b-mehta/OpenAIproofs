@@ -19,7 +19,6 @@ public import OAI.NumberTheory.Beal.Cone.Geometry
 public import OAI.NumberTheory.Beal.ProbeCalculus.Sector
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.ProbeRestriction
 
 @[expose] public section
 noncomputable section
@@ -103,7 +102,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.ProbeAngular
 
 @[expose] public section
 noncomputable section
@@ -294,7 +292,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.ProbePull
 
 @[expose] public section
 noncomputable section
@@ -474,7 +471,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.ProbeSplice
 
 @[expose] public section
 noncomputable section

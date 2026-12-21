@@ -28,7 +28,6 @@ public import OAI.NumberTheory.Beal.Sensor.Slots
 public import OAI.NumberTheory.Beal.WindowPrice.Read
 
 section
--- merged from OAI.NumberTheory.Beal.WindowProtocol.Page
 
 
 @[expose] public section

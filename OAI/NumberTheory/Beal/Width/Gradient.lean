@@ -11,7 +11,6 @@ public import OAI.NumberTheory.Beal.Segre.Coefficients
 public import OAI.NumberTheory.Beal.WindowPrice.Test
 
 section
--- merged from OAI.NumberTheory.Beal.Width.Low
 
 @[expose] public section
 noncomputable section
@@ -205,7 +204,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Width.Setup
 
 noncomputable section
 
@@ -481,7 +479,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Width.Algebra
 
 @[expose] public section
 noncomputable section

@@ -11,7 +11,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Price
 public import OAI.NumberTheory.Beal.Degree.LegSum
 
 section
--- merged from OAI.NumberTheory.Beal.Bose.Slice
 
 @[expose] public section
 noncomputable section

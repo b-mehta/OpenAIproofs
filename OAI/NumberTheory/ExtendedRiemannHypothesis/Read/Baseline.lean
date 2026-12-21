@@ -11,7 +11,6 @@ import OAI.NumberTheory.ExtendedRiemannHypothesis.Label.Cell
 attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Read.FreshCost
 
 /-!
 # Exact identities for fresh reads

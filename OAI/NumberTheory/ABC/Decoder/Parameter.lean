@@ -5,7 +5,6 @@ public import Mathlib.Algebra.Polynomial.Taylor
 public import OAI.NumberTheory.ABC.Witt.WeightsSubst
 
 section
--- merged from OAI.NumberTheory.ABC.Decoder.PacketOption
 
 @[expose] public section
 

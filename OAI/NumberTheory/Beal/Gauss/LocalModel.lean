@@ -9,7 +9,6 @@ public import OAI.NumberTheory.Beal.Gauss.System
 public import OAI.NumberTheory.Beal.Gauss.PriceAt
 
 section
--- merged from OAI.NumberTheory.Beal.LocalModel.Construction
 
 @[expose] public section
 noncomputable section
@@ -221,7 +220,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.ScaledModel.Construction
 
 /-! Constructor for zoom laboratories. -/
 

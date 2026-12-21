@@ -6,7 +6,6 @@ import OAI.NumberTheory.ABC.Decoder.PacketCartier
 import OAI.NumberTheory.ABC.Decoder.Parameter
 
 section
--- merged from OAI.NumberTheory.ABC.Decoder.PacketConstruct
 
 /-!
 # Constructing frames

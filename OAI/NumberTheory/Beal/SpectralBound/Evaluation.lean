@@ -38,7 +38,6 @@ public import OAI.NumberTheory.Beal.ScaledModel.ProfileRealization
 public import OAI.NumberTheory.Beal.WindowPrice.Test
 
 section
--- merged from OAI.NumberTheory.Beal.SpectralBound.Local
 
 @[expose] public section
 noncomputable section

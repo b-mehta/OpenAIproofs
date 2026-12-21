@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.Beal.Jets
 
 section
--- merged from OAI.NumberTheory.Beal.Jets.Valuation
 
 @[expose] public section
 noncomputable section
@@ -189,7 +188,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Jets.Algebra
 
 @[expose] public section
 noncomputable section
@@ -447,7 +445,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Jets.Cast
 
 @[expose] public section
 noncomputable section

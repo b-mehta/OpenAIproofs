@@ -11,7 +11,6 @@ public import OAI.NumberTheory.Transcendence.Geo.Log.LogSch
 public import OAI.NumberTheory.Transcendence.Geo.Point.Local
 
 section
--- merged from OAI.NumberTheory.Transcendence.DiffSh.Universal
 
 /-!
 # Universal property of differential sheaf

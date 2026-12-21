@@ -9,7 +9,6 @@ import OAI.NumberTheory.ABC.Rational.ResidualBounds
 import OAI.NumberTheory.ABC.Witt.Expand
 
 section
--- merged from OAI.NumberTheory.ABC.Rational.ResidualLemma
 
 /-!
 # Three polynomial representatives of one jet

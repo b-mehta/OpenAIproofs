@@ -14,7 +14,6 @@ import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 section
--- merged from OAI.NumberTheory.Beal.PrimeEstimate.Laplace
 
 /-! # Laplace transforms used for PNT
 
@@ -152,7 +151,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.PrimeEstimate.Right
 
 /-! # Right half-plane ingredients for the zero-free strip -/
 
@@ -381,7 +379,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.PrimeEstimate.Inversion
 
 /-! # smoothed Perron on log scale, via Fourier inversion -/
 
@@ -533,7 +530,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.PrimeEstimate.Strip
 
 /-! # Zero-free strip
 

@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Powers
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Expansion
 
 /-!
 # Tile expansion

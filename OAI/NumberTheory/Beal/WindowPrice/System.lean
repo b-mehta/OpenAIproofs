@@ -8,7 +8,6 @@ public import OAI.NumberTheory.Beal.WindowPrice.Test
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 
 section
--- merged from OAI.NumberTheory.Beal.WindowPrice.Transfer
 
 /-!
 # A tactic for transferring price inequalities

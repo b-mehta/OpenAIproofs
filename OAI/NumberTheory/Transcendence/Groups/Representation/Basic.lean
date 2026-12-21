@@ -10,7 +10,6 @@ import Mathlib.RepresentationTheory.Maschke
 public import Mathlib.RepresentationTheory.Semisimple
 
 section
--- merged from OAI.NumberTheory.Transcendence.Groups.Tangent.Vector
 
 /-!
 # Vector-valued regular functions

@@ -11,7 +11,6 @@ import OAI.NumberTheory.Vojta.Geometry.Jacobian.WittRetraction
 import Mathlib.Tactic.ProxyType
 
 section
--- merged from OAI.NumberTheory.EffectiveVojta.Jacobian.AmbientJets
 
 /-!
 # Ambient jet representatives on each chart

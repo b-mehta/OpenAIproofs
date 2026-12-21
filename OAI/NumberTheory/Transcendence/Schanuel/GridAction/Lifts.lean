@@ -7,7 +7,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Register.Digits
 public import OAI.NumberTheory.Transcendence.Schanuel.Register.Coordinates
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.GridAction.Entropy
 
 /-!
 # Entropy germs
@@ -204,7 +203,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.GridAction.Boundary
 
 /-!
 # Boundary estimates for uniform digits

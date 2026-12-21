@@ -12,7 +12,6 @@ import OAI.NumberTheory.Transcendence.Deep.CDGASh.Coalgebra
 public import OAI.NumberTheory.Transcendence.Deep.CDGA.Exterior
 
 section
--- merged from OAI.NumberTheory.Transcendence.Geo.Log.DiffSh
 
 /-!
 # Presentations for sheaves of differential forms
@@ -110,7 +109,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Geo.Log.Forms
 
 /-!
 # De Rham complex

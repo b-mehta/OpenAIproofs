@@ -19,10 +19,8 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.Expansion
 public import OAI.NumberTheory.Transcendence.Tensor.Layout
 
 section
--- merged from OAI.NumberTheory.Beal.Cone.Concentration
 
 section
--- merged from OAI.NumberTheory.Beal.Cone.Deficit
 
 public section
 noncomputable section

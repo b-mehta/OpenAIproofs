@@ -19,7 +19,6 @@ public import OAI.NumberTheory.Beal.Cone.Price
 public import OAI.NumberTheory.Beal.Cone.PriceModel
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.ProbeDefect
 
 @[expose] public section
 noncomputable section
@@ -112,7 +111,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.ProbeShift
 
 @[expose] public section
 noncomputable section

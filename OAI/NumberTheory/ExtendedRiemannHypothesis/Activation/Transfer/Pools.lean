@@ -15,7 +15,6 @@ public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Gain.Path
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Transfer.Gap
 
 /-!
 # Spectra at a fixed gap
@@ -195,7 +194,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Transfer.Cell
 
 /-!
 # Localizing in cut arrangements
@@ -397,7 +395,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Transfer.Wall
 
 /-!
 # Thin walls

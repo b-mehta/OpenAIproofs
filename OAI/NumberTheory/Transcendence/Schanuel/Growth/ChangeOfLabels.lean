@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.Transcendence.Schanuel.Growth.Lattice
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Growth.Entropy
 
 /-!
 # Entropy and transport under a quasi-additive relabelling

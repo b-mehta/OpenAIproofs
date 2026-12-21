@@ -33,7 +33,6 @@ import Mathlib.NumberTheory.ModularForms.Petersson
 import Mathlib.NumberTheory.ModularForms.ProperlyDiscontinuous
 
 section
--- merged from OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Model
 
 /-!
 # Modular curve models: interface
@@ -78,7 +77,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.MixedTate.Elliptic.HPlot
 
 /-!
 # Local charts and upper half plane plots

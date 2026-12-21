@@ -5,7 +5,6 @@ public import Mathlib.Algebra.Order.BigOperators.Expect
 public import OAI.NumberTheory.Transcendence.Schanuel.CAT.Basic
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Cube.Grid
 
 @[expose] public section
 noncomputable section

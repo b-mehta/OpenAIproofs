@@ -314,7 +314,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.PhaseTest.Bounds
 public import Mathlib
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.FullRegister.Shear
 
 /-!
 # Pairing under a linear action
@@ -386,7 +385,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Microstates.Equivariance
 
 /-!
 # GL pairing via stretch and signed swap
@@ -425,7 +423,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ModeTests.Comparison
 
 /-! # Proof of packet comparison (§K5)
 -/
@@ -461,7 +458,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Presentation.UniformEstimate
 
 /-!
 # Uniformity on fresh small resources
@@ -515,7 +511,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Presentation.UniformLimit
 
 /-!
 # Hub uniformity also on wet generators
@@ -557,7 +552,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Proof
 
 /-! # Schanuel -/
 

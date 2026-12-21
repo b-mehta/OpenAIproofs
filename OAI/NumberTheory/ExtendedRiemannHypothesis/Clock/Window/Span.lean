@@ -6,7 +6,6 @@ import Mathlib.Algebra.Group.Submonoid.BigOperators
 public import Mathlib.Algebra.Group.Subgroup.Lattice
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Window.Slope
 
 /-!
 # Slope support
@@ -254,7 +253,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Window.Cancellation
 
 /-!
 # Window cancellation
@@ -429,7 +427,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Window.Credit
 
 /-!
 # Path credits for window coefficients

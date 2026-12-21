@@ -5,7 +5,6 @@ public import OAI.NumberTheory.Transcendence.Eff.Tactic
 public meta import Lean.Meta.Tactic.Subst
 
 section
--- merged from OAI.NumberTheory.Transcendence.Eff.Data
 
 /-!
 # Standard representations and tasks

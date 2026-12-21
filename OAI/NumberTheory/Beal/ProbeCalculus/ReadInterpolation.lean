@@ -17,7 +17,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Price
 public import OAI.NumberTheory.Beal.ProbeCalculus.SaturationSupplies
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.ReadModel
 
 @[expose] public section
 noncomputable section
@@ -176,7 +175,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.ProbeCalculus.ReadRaise
 
 @[expose] public section
 noncomputable section

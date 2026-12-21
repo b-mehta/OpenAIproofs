@@ -9,7 +9,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Register.Operations
 public import OAI.NumberTheory.Transcendence.Schanuel.Register.Grading
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Return.Action
 
 /-!
 # Applying scripts on arenas
@@ -266,7 +265,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Return.Registers
 
 /-!
 # Rotors on label registers

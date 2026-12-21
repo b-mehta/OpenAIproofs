@@ -8,7 +8,6 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import OAI.NumberTheory.Transcendence.Schanuel.MovingFlags.Disc
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Specialization.Blocks
 
 /-!
 # Block inclusions and projections for framed filtrations

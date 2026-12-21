@@ -6,7 +6,6 @@ import OAI.NumberTheory.Transcendence.Tensor.Flat.Upgrade
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Shear.MatrixUnit
 
 /-!
 # Inserting the shear, one site

@@ -4,7 +4,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.StateSpace.Entropy
 import Mathlib.Logic.Equiv.Fintype
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Compression.Packing
 
 /-!
 # Balanced coding: packing

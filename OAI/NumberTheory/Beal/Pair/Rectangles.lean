@@ -5,7 +5,6 @@ public import OAI.NumberTheory.Beal.Pair.SieveProof
 public import Mathlib.Tactic.Ring
 
 section
--- merged from OAI.NumberTheory.Beal.Pair.Wheel
 
 @[expose] public section
 noncomputable section
@@ -81,7 +80,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Pair.Ranges
 
 /-!
 # Sieve ranges
@@ -188,7 +186,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Pair.Verify
 
 /-!
 # Sieve computation
@@ -216,7 +213,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Pair.WheelProof
 
 @[expose] public section
 

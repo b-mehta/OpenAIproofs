@@ -5,7 +5,6 @@ public import Mathlib.Analysis.Normed.Group.Ultra
 public import Mathlib.RingTheory.Trace.Basic
 
 section
--- merged from OAI.NumberTheory.Transcendence.Deep.N.Orthogonal
 
 /-!
 # Orthogonal bases

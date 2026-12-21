@@ -9,7 +9,6 @@ import OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Scale
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Radius
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Presentation.RowSpace
 
 /-!
 # Orthonormal rows and row-space inclusion

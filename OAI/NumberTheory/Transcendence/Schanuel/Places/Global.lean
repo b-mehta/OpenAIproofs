@@ -8,7 +8,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Basic
 attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Places.Generic
 
 /-!
 # Galois invariance of the limiting profile

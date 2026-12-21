@@ -5,7 +5,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.CellAction
 import OAI.NumberTheory.Transcendence.Schanuel.Presentation.LatticeMaps
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Presentation.Balance
 
 /-!
 # Balancing criterion

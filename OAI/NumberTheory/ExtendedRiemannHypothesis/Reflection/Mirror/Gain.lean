@@ -10,7 +10,6 @@ import OAI.NumberTheory.Transcendence.Tensor.Flat.Geometry
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Angular.Basic
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Mirror.Cross
 
 /-!
 # Width increment across reflected pages

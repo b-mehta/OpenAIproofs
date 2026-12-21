@@ -10,7 +10,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Label.Holds
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Holds
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Probes.Reach
 
 /-!
 # Approximate reach in Bose worlds
@@ -178,7 +177,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Probes.Future
 
 /-!
 # Free extensions of Bose worlds

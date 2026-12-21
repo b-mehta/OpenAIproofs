@@ -4,7 +4,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Placement
 public import OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Labels
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Wiring
 
 /-!
 # Explicit wiring

@@ -22,7 +22,6 @@ public import OAI.NumberTheory.Beal.LocalModel
 public import OAI.NumberTheory.Beal.Sensor.Slots
 
 section
--- merged from OAI.NumberTheory.Beal.Sensor.Baseline
 
 /-! The baseline for sensor prices (). -/
 
@@ -65,7 +64,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Sensor.TapRead
 
 /-! Interpretation of bare taps. -/
 
@@ -99,7 +97,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Sensor.Read
 
 /-! Protocol price. -/
 

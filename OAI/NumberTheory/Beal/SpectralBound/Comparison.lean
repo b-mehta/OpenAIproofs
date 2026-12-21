@@ -26,7 +26,6 @@ public import OAI.NumberTheory.Beal.WindowPrice.TestPrice
 attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
 
 section
--- merged from OAI.NumberTheory.Beal.SpectralBound.MarkerError
 
 @[expose] public section
 noncomputable section
@@ -178,7 +177,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.SpectralBound.PrimeErrors
 
 @[expose] public section
 noncomputable section
@@ -304,7 +302,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.SpectralBound.Test
 
 @[expose] public section
 noncomputable section

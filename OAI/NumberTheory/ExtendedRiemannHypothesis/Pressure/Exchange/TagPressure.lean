@@ -14,7 +14,6 @@ import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Tag.Good
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Tag.Phase
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Exchange.SimpleMask
 
 /-!
 # Simple masks and coverage
@@ -130,7 +129,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Exchange.Cover
 
 /-!
 # From tag coverage to eligible simple masks

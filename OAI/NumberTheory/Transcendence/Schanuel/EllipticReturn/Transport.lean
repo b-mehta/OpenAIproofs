@@ -8,7 +8,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.PhaseTest.CenterBound
 public import OAI.NumberTheory.Transcendence.Schanuel.EllipticReturn.Entropy
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.EllipticReturn.EntropyBounds
 
 /-!
 # Entropy bounds under a change of basis
@@ -325,7 +324,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.EllipticReturn.Packing
 
 /-!
 # Packing in a modular chart

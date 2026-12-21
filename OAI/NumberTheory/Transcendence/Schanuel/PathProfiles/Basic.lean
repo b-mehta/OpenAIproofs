@@ -10,7 +10,6 @@ import OAI.NumberTheory.Transcendence.Schanuel.Holonomy.Analytic
 public import OAI.NumberTheory.Transcendence.Schanuel.PathProfiles.Basis
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.PathProfiles.Density
 
 /-!
 # Density on the boundary of analytic disks

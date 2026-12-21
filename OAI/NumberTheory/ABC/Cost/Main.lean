@@ -19,7 +19,6 @@ import OAI.NumberTheory.ABC.Cost.RestoreResult
 import OAI.NumberTheory.ABC.Cost.FocusResult
 
 section
--- merged from OAI.NumberTheory.ABC.Cost.MarkedResult
 
 /-!
 # Paying for the distinguished position
@@ -356,7 +355,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ABC.Cost.FinalAssembly
 
 /-!
 # Assembly of the price argument

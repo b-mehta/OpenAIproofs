@@ -10,7 +10,6 @@ public import Mathlib.Analysis.LocallyConvex.Separation
 public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 
 section
--- merged from OAI.LinearAlgebra.SpectralBooks.MinkowskiSupport
 
 /-! # Support functions of Minkowski sums and continuity of Gaussian mean width -/
 

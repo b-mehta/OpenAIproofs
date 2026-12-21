@@ -6,7 +6,6 @@ public import OAI.NumberTheory.ABC.Witt.Basic
 public import OAI.NumberTheory.ABC.Witt.Ops
 
 section
--- merged from OAI.NumberTheory.ABC.Decoder.OrbitNormal
 
 /-!
 # Cosets and normal forms

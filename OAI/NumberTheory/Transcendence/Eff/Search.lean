@@ -7,7 +7,6 @@ public meta import Lean.Meta.Tactic.Delta
 public import OAI.NumberTheory.Transcendence.Eff.Basic
 
 section
--- merged from OAI.NumberTheory.Transcendence.Eff.DataOps
 
 /-!
 # Computation with options, sums, natural numbers and Fin
@@ -204,7 +203,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Eff.ListOps
 
 /-!
 # Computation on lists

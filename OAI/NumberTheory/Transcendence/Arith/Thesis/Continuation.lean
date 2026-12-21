@@ -36,7 +36,6 @@ public import OAI.NumberTheory.Transcendence.Arith.Thesis.Functional
 public import OAI.NumberTheory.Transcendence.Arith.Thesis.Measure
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Thesis.Spec
 
 /-! # Tate thesis — interface for Eisenstein series
 
@@ -81,7 +80,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Thesis.Growth
 
 /-! # Adelic growth and summability
 -/
@@ -277,7 +275,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Thesis.Poisson
 
 /-! # Adelic Poisson summation
 -/
@@ -400,7 +397,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Thesis.Standard
 
 /-! # Standard test tensors and gamma factors
 
@@ -574,7 +570,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Arith.Thesis.Zeta
 
 /-! # Tate zeta for pure tensors
 -/

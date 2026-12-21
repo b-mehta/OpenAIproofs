@@ -12,7 +12,6 @@ import OAI.NumberTheory.ABC.Decoder.Group
 public import OAI.Combinatorics.Rare
 
 section
--- merged from OAI.NumberTheory.ABC.Transport.BoxArithmetic
 
 /-!
 # Box expansion: estimates for one step size
@@ -153,7 +152,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ABC.Transport.BoxDilation
 
 /-!
 # Carnot dilation and growth

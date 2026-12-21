@@ -59,7 +59,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Robust.Twirl
 attribute [-simp] Finset.univ_eq_empty Fintype.card_eq_zero
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Gain
 
 /-!
 # Lower bounds on price gains from random matrix estimates
@@ -158,7 +157,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Averaging
 
 /-!
 ## Price gains from averaging a separated kernel
@@ -265,7 +263,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Selection
 
 /-!
 # Selection of a family of prices with sharp label bounds
@@ -388,7 +385,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Agreement
 
 /-!
 # Label approximation from the modular flow inequality
@@ -585,7 +581,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Grid
 
 /-!
 ## Weaving moves on a cube
@@ -708,7 +703,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Recovery
 
 /-!
 ## Hint-assisted recovery from a crossing

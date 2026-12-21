@@ -23,7 +23,6 @@ public import OAI.NumberTheory.Beal.Cone.Sector
 public import OAI.NumberTheory.Beal.Cone.Environment
 
 section
--- merged from OAI.NumberTheory.Beal.Cone.Frame
 
 public section
 noncomputable section
@@ -93,7 +92,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Cone.Hold
 
 public section
 noncomputable section
@@ -193,7 +191,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Cone.Wire
 
 public section
 noncomputable section
@@ -290,7 +287,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Cone.Mix
 
 public section
 noncomputable section
@@ -436,7 +432,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.Cone.Rear
 
 public section
 noncomputable section

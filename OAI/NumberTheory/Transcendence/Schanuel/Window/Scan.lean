@@ -5,7 +5,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Window.Tail
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.PushPull
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Window.Flag
 
 /-!
 # Flag metric estimates

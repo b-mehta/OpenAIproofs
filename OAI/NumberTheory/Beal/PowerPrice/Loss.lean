@@ -29,7 +29,6 @@ public import OAI.NumberTheory.Beal.ScaledModel
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.Basic
 
 section
--- merged from OAI.NumberTheory.Beal.PowerPrice.Trial
 
 
 @[expose] public section
@@ -139,7 +138,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.PowerPrice.Penalty
 
 @[expose] public section
 noncomputable section
@@ -234,7 +232,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.PowerPrice.Torus
 
 
 noncomputable section
@@ -393,7 +390,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.PowerPrice.Empirical
 
 
 @[expose] public section
@@ -542,7 +538,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Beal.PowerPrice.Zoom
 
 
 @[expose] public section

@@ -13,7 +13,6 @@ public import OAI.NumberTheory.Beal.IntegerDifference
 public import OAI.NumberTheory.Beal.Klein.Frame
 
 section
--- merged from OAI.NumberTheory.Beal.Klein.Box
 
 /-!
 # Size of boxes for the final searches

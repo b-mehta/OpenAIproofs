@@ -8,7 +8,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Layout.Restrictions
 public import OAI.NumberTheory.ABC.Cost.FocusAct
 
 section
--- merged from OAI.NumberTheory.ABC.Cost.RestoreDecoder
 
 /-!
 # Decode a packet input up to the stacked tail error
@@ -121,7 +120,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.ABC.Cost.RestoreRoute
 
 /-!
 # Restoring masks and probes on a four-site array

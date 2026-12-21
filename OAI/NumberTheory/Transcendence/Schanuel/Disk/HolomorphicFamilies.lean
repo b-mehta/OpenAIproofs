@@ -10,7 +10,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.CellSum
 public import OAI.NumberTheory.Transcendence.Shared.AnalyticMatrix
 
 section
--- merged from OAI.NumberTheory.Transcendence.Schanuel.Disk.Submean
 
 /-!
 # Submean cone on ultralimits of circles

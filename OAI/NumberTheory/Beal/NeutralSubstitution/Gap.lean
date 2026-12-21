@@ -40,10 +40,8 @@ public import OAI.NumberTheory.Transcendence.Arith.Place.Product
 public import OAI.NumberTheory.Transcendence.Arith.Place.Value
 
 section
--- merged from OAI.NumberTheory.Beal.NeutralSubstitution.Transmission
 
 section
--- merged from OAI.NumberTheory.Beal.NeutralSubstitution.DenominatorCost
 
 public section
 noncomputable section

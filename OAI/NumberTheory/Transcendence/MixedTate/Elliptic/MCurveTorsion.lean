@@ -29,7 +29,6 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 public import OAI.NumberTheory.Transcendence.MixedTate.Modular.Slash
 
 section
--- merged from OAI.NumberTheory.Transcendence.MixedTate.Elliptic.MCurveTaylor
 
 /-!
 # Integral Taylor series in families
@@ -61,7 +60,6 @@ end
 end
 
 section
--- merged from OAI.NumberTheory.Transcendence.MixedTate.Elliptic.MCurveWeak
 
 /-!
 # Weakly holomorphic modular forms

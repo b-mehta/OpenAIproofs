@@ -4,7 +4,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.PL.Basic
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.PL.Cvx
 
 section
--- merged from OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.PL.Match
 
 /-!
 # Matching affine pairs

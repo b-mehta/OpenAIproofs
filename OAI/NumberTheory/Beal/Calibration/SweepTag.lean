@@ -35,7 +35,6 @@ public import OAI.NumberTheory.Beal.ScaledModel.ProfileRealization
 public import OAI.NumberTheory.Transcendence.Arith.Place.FixedEmbedding
 
 section
--- merged from OAI.NumberTheory.Beal.Calibration.SweepReduction
 
 public section
 noncomputable section

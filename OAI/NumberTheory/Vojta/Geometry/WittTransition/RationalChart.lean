@@ -7,7 +7,6 @@ import OAI.NumberTheory.ABC.Witt.WeightsSubst
 public import OAI.NumberTheory.Vojta.Geometry.WittTransition.JacobianPolynomial
 
 section
--- merged from OAI.NumberTheory.Vojta.Geometry.WittTransition.UniversalIdentity
 
 /-!
 # Generic equality to universal equality

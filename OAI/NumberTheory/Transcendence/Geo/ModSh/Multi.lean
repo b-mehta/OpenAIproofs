@@ -9,7 +9,6 @@ public import OAI.NumberTheory.Transcendence.Deep.Comonad.Finite
 public import Mathlib.LinearAlgebra.Alternating.Basic
 
 section
--- merged from OAI.NumberTheory.Transcendence.Geo.ModSh.Pi
 
 /-!
 # Finite products of sheaf modules
