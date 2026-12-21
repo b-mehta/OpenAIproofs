@@ -15,21 +15,27 @@ use, on Lean 4.36. The results are:
 
 Each has a comparator configuration that checks the proof against the challenge statement. The challenge
 statements are OpenAI's; OpenAI took four of them (Beal, FermatLastTheorem, Schanuel and
-ExtendedRiemannHypothesis) from Formal Conjectures. They are unchanged here except for one added `noncomputable`
-in ExtendedRiemannHypothesis and three `Primcodable` shortcut instances in EffectiveVojta, which replace a raised
-instance search limit.
+ExtendedRiemannHypothesis) from Formal Conjectures. Compared with openai/math at `d8a83e95f`, they are unchanged
+here except for one added `noncomputable` in ExtendedRiemannHypothesis and three `Primcodable` shortcut instances
+in EffectiveVojta, which replace a raised instance search limit.
 
 The files under `OAI/` are modified versions of files from openai/math, released under the Apache License 2.0,
-apart from a few new files such as the strata blow-up proof for Vojta described below. This file describes the
-modifications, as section 4(b) of that license asks.
+apart from the new files listed below. This file describes the modifications, as section 4(b) of that license asks.
+
+New files, written for this repository: `OAI/NumberTheory/Vojta/Geometry/Birational/Strata.lean`,
+`StrataBlowup.lean` and `StrataInduction.lean` in the same directory (simple normal crossings by blowing up
+strata), `OAI/NumberTheory/Transcendence/Curves/SolEtale.lean` (étale maps as local biholomorphisms) and
+`OAI/NumberTheory/Transcendence/Schanuel/PolynomialGap/Fixed.lean` (algebraic coordinates on the sheets).
 
 ## Schanuel builds
-OpenAI's Schanuel proof imports six files whose kernel checks each used more than 80 GB of memory in our attempts to
-build them. OpenAI's own published build ran on a machine with 369 GB. One of the six asks
-the kernel to compare two descriptions of the same object whose index category is spelled in two different ways.
-The Schanuel theorem uses nothing from any of the six. Keeping only what the proof uses removes them. On a 32-core
-machine with 123 GB of memory, OpenAI's Schanuel build was killed when it reached a 90 GiB memory cap after 23
-minutes, with those six files still unbuilt. Ours builds in about 150 s with a peak of about 10.5 GiB.
+OpenAI's Schanuel proof imports six files whose kernel checks each used more than 80 GiB of memory when built on a
+32-core machine with 123 GB of memory under a 90 GiB memory cap. Drew Sutherland's published build of OpenAI's
+solution modules ([math.mit.edu/~drew/schanuel](https://math.mit.edu/~drew/schanuel/)) ran on a 192-core machine
+with 384 GB of memory and took 4,891 s of wall time. One of the six asks the kernel to compare two descriptions of
+the same object whose index category is spelled in two different ways. The Schanuel theorem uses nothing from any
+of the six. Keeping only what the proof uses removes them. On the 123 GB machine, OpenAI's Schanuel build reached
+the 90 GiB cap and was killed after 23 minutes, with those six files still unbuilt. Ours builds in about 150 s
+with a peak of about 10.5 GiB.
 
 ## Mathematical simplifications
 - **Schanuel without the independence of logarithms.** OpenAI's proof first establishes, as a separate step, that
@@ -45,7 +51,7 @@ minutes, with those six files still unbuilt. Ours builds in about 150 s with a p
 - **Vojta: simple normal crossings by blowing up strata.** The effective Vojta proof needs, for a normal-crossings
   divisor on a smooth proper variety, a proper birational model on which the divisor has simple normal crossings.
   OpenAI's proof gets this from Chow's lemma and general resolution of singularities. Here it comes from repeatedly
-  blowing up the deepest stratum of the divisor, a classical lemma of Szabó: about 1,000 new lines in place of
+  blowing up the deepest stratum of the divisor, a classical lemma of Szabó (cited in `StrataInduction.lean`): about 1,000 new lines in place of
   about 10,200. The number of branches through a point is read off from prime local equations in an étale chart,
   which unique factorisation makes independent of the chart.
 - **Vojta: the discrepancy of that model.** The proof then needs the log canonical bundle of the model to differ
@@ -65,16 +71,18 @@ minutes, with those six files still unbuilt. Ours builds in about 150 s with a p
   implicit function theorem, in place of a scheme-level argument through Henselian rings.
 - Mathlib's Wiener-Ikehara theorem in place of the repository's own Tauberian argument.
 - Hermite functions are needed only in degrees 0 and 1, once an unused property is deleted.
-- Fermat's Last Theorem from Mathlib's exponent 3 and the prime-exponent case of the Beal argument, instead of
-  through all of Beal.
+- Fermat's Last Theorem from Mathlib's exponents 3 and 4 and the prime-exponent case of the Beal argument, instead
+  of through all of Beal.
 - Direct proofs in place of single-use general theory, for example a short conjugate-embedding argument replacing
   a dimension theory of Zariski closures, and a 17-line clopen-subgroup argument replacing an identity-component API.
 - Structure fields that no proof reads were deleted, with every proof that only filled them.
 
 ## Engineering
 - Ported from Lean 4.34.1 to Lean 4.36.
-- Build CPU 1.7 to 2.6 times lower than OpenAI's for each result, on the same machine type: modules merged where
-  they belong together, asynchronous elaboration and linters off for the build, exact duplicate declarations
-  merged, slow elaboration steps fixed.
+- Build CPU 1.7 to 2.6 times lower than OpenAI's, on the same machine type, for each of the six comparator targets
+  whose original build finishes (Schanuel's original runs out of memory). The README compares OpenAI's build on Lean
+  4.34.1 with upstream's options against this repository's build on Lean 4.36 with its own options (asynchronous
+  elaboration and linters off). So the factor combines the port, the build options and the changes here: modules
+  merged where they belong together, exact duplicate declarations merged, slow elaboration steps fixed.
 - 341 proofs shortened by more than a quarter.
 - A proof macro in Beal whose kernel replay stalled on Lean 4.36 was fixed.

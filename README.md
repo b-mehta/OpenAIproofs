@@ -16,12 +16,16 @@ are removed, as described in [CHANGES.md](CHANGES.md). The manuscripts and
 reasoning summaries live in openai/math.
 
 Four challenge statements (Beal, FermatLastTheorem, Schanuel and
-ExtendedRiemannHypothesis) and the files `OAI/NumberTheory/Beal/GCD.lean`,
-`OAI/NumberTheory/Beal/FermatLastTheorem.lean` and
-`OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean` come from
+ExtendedRiemannHypothesis) come from
 [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) (Google
-DeepMind), under the Apache License 2.0, with their headers kept. Some code is adapted
-from Mathlib and from Lean core's `grind`, also with their headers kept.
+DeepMind), under the Apache License 2.0, with their headers kept. So do the statements in
+`OAI/NumberTheory/Beal/GCD.lean`, `OAI/NumberTheory/Beal/FermatLastTheorem.lean` and
+`OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean`. The proofs in the first
+and third are OpenAI's, and the proof in `FermatLastTheorem.lean` was written for this
+repository. Some code is adapted from Mathlib and from Lean core, also with their headers
+kept. From Lean core, `OAI/NumberTheory/Beal/Rate/Tactic.lean` adapts a helper from
+`Lean.Expr`, and `OAI/NumberTheory/Beal/Tactic/PackedRing.lean` adapts parts of the `grind`
+tactic.
 
 This repository is not affiliated with or endorsed by OpenAI.
 
@@ -57,14 +61,14 @@ the import closure of the target's solution and challenge modules.
 
 | target | wall: original / here | CPU: original / here | peak: original / here | lines: original / here |
 |---|--:|--:|--:|--:|
-| EffectiveABC | 98 / 64 | 2164 / 1248 (1.73x) | 9.6 / 7.2 | 117428 / 105676 |
-| ExtendedRiemannHypothesis | 320 / 123 | 4764 / 2561 (1.86x) | 13.6 / 8.8 | 199900 / 168325 |
-| HeckeArtin | 287 / 119 | 4756 / 2562 (1.86x) | 13.2 / 9.2 | 199629 / 168016 |
-| Schanuel | out of memory at 90 GiB / 150 | not finished / 3844 | over 90 / 10.5 | 1409441 / 291344 |
-| EffectiveVojta | 407 / 116 | 6193 / 2358 (2.63x) | 18.8 / 8.3 | 298996 / 178118 |
-| Beal | 391 / 289 | 4409 / 2508 (1.76x) | 15.6 / 13.6 | 176207 / 170362 |
-| FermatLastTheorem | 370 / 260 | 4341 / 2018 (2.15x) | 15.8 / 9.3 | 176243 / 151322 |
-| all six together | not buildable (Schanuel) / 507 | not buildable / 9323 | not buildable / 17.9 | 1717118 / 589641 |
+| EffectiveABC | 98 / 64 | 2164 / 1248 (1.73x) | 9.6 / 7.2 | 117428 / 105675 |
+| ExtendedRiemannHypothesis | 320 / 123 | 4764 / 2561 (1.86x) | 13.6 / 8.8 | 199900 / 168327 |
+| HeckeArtin | 287 / 119 | 4756 / 2562 (1.86x) | 13.2 / 9.2 | 199629 / 168015 |
+| Schanuel | out of memory at 90 GiB / 150 | not finished / 3844 | over 90 / 10.5 | 1409441 / 291345 |
+| EffectiveVojta | 407 / 116 | 6193 / 2358 (2.63x) | 18.8 / 8.3 | 298996 / 178122 |
+| Beal | 391 / 289 | 4409 / 2508 (1.76x) | 15.6 / 13.6 | 176207 / 170361 |
+| FermatLastTheorem | 370 / 260 | 4341 / 2018 (2.15x) | 15.8 / 9.3 | 176243 / 151323 |
+| all six together | not buildable (Schanuel) / 507 | not buildable / 9323 | not buildable / 17.9 | 1717118 / 589652 |
 
 The "here" wall, CPU and peak columns were measured before the later commits that delete
 unimported modules and redundant options. The "here" line counts are for this commit. The
@@ -73,14 +77,18 @@ the ExtendedRiemannHypothesis solution imports the HeckeArtin solution, so build
 first builds the second.
 
 The whole upstream library (at `d8a83e95f`) is 211584 modules and about 37.8 million lines; this repository is
-2817 modules and 588257 lines.
+2817 modules and 588268 lines under `OAI/`. The per-target and all-six line counts also include the challenge
+files in `ComparatorChallenges/`, so the all-six row is larger than this total.
 
 Measured on m7i.8xlarge machines (32 logical CPUs, 123 GB of RAM). Separate machines of
 this type differ by a few percent in CPU time, so the ratios carry that uncertainty.
 
 Original: openai/math on Lean 4.34.1, commit `0a7d702ba` for EffectiveABC,
 ExtendedRiemannHypothesis, HeckeArtin, Schanuel and EffectiveVojta, and `d8a83e95f` for Beal
-and FermatLastTheorem, with upstream's lakefile options. These builds ran on a machine of this
+and FermatLastTheorem, with upstream's lakefile options. The challenge files here are compared
+with those at `d8a83e95f`. That commit adds five lines of local instance attributes to
+EffectiveVojta's challenge file. The other four challenge files that exist at `0a7d702ba` are
+the same at both commits. These builds ran on a machine of this
 type that was also running other jobs; each build started only once the machine's load was
 below a set threshold. HeckeArtin's original is the exception: it was measured on a dedicated
 machine, 2 runs.
