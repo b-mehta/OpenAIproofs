@@ -39,10 +39,11 @@ Seven comparator targets covering five families:
 
 The import closure of those targets, trimmed to the declarations they use, is
 2817 Lean modules, carved out of the 211584 in the upstream library, and every
-one of them is checked into this repository. Mathlib is the only dependency:
-upstream's 27 third-party packages and their compatibility patches sit outside
-this closure, so neither appears here, and building this repository fetches
-nothing from openai/math.
+one of them is checked into this repository. Mathlib is the only dependency.
+Upstream's lakefile requires 34 packages besides Mathlib and patches some of them
+for compatibility. None of these packages is in this closure, so neither they nor
+the patches appear here, and building this repository fetches nothing from
+openai/math.
 
 `ComparatorChallenges/*.json` holds each target's declaration list and permitted
 axioms, in the format the
@@ -56,14 +57,14 @@ the import closure of the target's solution and challenge modules.
 
 | target | wall: original / here | CPU: original / here | peak: original / here | lines: original / here |
 |---|--:|--:|--:|--:|
-| EffectiveABC | 98 / 64 | 2164 / 1248 (1.73x) | 9.6 / 7.2 | 117428 / 105813 |
-| ExtendedRiemannHypothesis | 320 / 123 | 4764 / 2561 (1.86x) | 13.6 / 8.8 | 199900 / 168587 |
-| HeckeArtin | 287 / 119 | 4756 / 2562 (1.86x) | 13.2 / 9.2 | 199629 / 168278 |
-| Schanuel | out of memory at 90 GiB / 150 | not finished / 3844 | over 90 / 10.5 | 1409441 / 291698 |
-| EffectiveVojta | 407 / 116 | 6193 / 2358 (2.63x) | 18.8 / 8.3 | 298996 / 178381 |
-| Beal | 391 / 289 | 4409 / 2508 (1.76x) | 15.6 / 13.6 | 176207 / 170691 |
-| FermatLastTheorem | 370 / 260 | 4341 / 2018 (2.15x) | 15.8 / 9.3 | 176243 / 151612 |
-| all six together | not buildable (Schanuel) / 507 | not buildable / 9323 | not buildable / 17.9 | 1717118 / 590590 |
+| EffectiveABC | 98 / 64 | 2164 / 1248 (1.73x) | 9.6 / 7.2 | 117428 / 105676 |
+| ExtendedRiemannHypothesis | 320 / 123 | 4764 / 2561 (1.86x) | 13.6 / 8.8 | 199900 / 168325 |
+| HeckeArtin | 287 / 119 | 4756 / 2562 (1.86x) | 13.2 / 9.2 | 199629 / 168016 |
+| Schanuel | out of memory at 90 GiB / 150 | not finished / 3844 | over 90 / 10.5 | 1409441 / 291344 |
+| EffectiveVojta | 407 / 116 | 6193 / 2358 (2.63x) | 18.8 / 8.3 | 298996 / 178118 |
+| Beal | 391 / 289 | 4409 / 2508 (1.76x) | 15.6 / 13.6 | 176207 / 170362 |
+| FermatLastTheorem | 370 / 260 | 4341 / 2018 (2.15x) | 15.8 / 9.3 | 176243 / 151322 |
+| all six together | not buildable (Schanuel) / 507 | not buildable / 9323 | not buildable / 17.9 | 1717118 / 589641 |
 
 The "here" wall, CPU and peak columns were measured before the later commits that delete
 unimported modules and redundant options. The "here" line counts are for this commit. The
@@ -72,7 +73,7 @@ the ExtendedRiemannHypothesis solution imports the HeckeArtin solution, so build
 first builds the second.
 
 The whole upstream library (at `d8a83e95f`) is 211584 modules and about 37.8 million lines; this repository is
-2817 modules and 589207 lines.
+2817 modules and 588257 lines.
 
 Measured on m7i.8xlarge machines (32 logical CPUs, 123 GB of RAM). Separate machines of
 this type differ by a few percent in CPU time, so the ratios carry that uncertainty.

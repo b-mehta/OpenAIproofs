@@ -24,7 +24,8 @@ apart from a few new files such as the strata blow-up proof for Vojta described 
 modifications, as section 4(b) of that license asks.
 
 ## Schanuel builds
-OpenAI's Schanuel proof imports six files whose kernel checks each need more than 80 GB of memory. One of them asks
+OpenAI's Schanuel proof imports six files whose kernel checks each used more than 80 GB of memory in our attempts to
+build them. OpenAI's own published build ran on a machine with 369 GB. One of the six asks
 the kernel to compare two descriptions of the same object whose index category is spelled in two different ways.
 The Schanuel theorem uses nothing from any of the six. Keeping only what the proof uses removes them. On a 32-core
 machine with 123 GB of memory, OpenAI's Schanuel build was killed when it reached a 90 GiB memory cap after 23
@@ -38,8 +39,9 @@ minutes, with those six files still unbuilt. Ours builds in about 150 s with a p
   e^{z_i} is algebraic, the algebraic coordinates stay fixed on the approximating sheets (the coordinate's minimal
   polynomial is too small there to be nonzero, by the sheets' gap bound, and its other roots are too far away),
   and the transversality condition holds automatically because every index is a pivot. So the main argument
-  already covers the algebraic case, and the whole first step goes: 205 new lines, about 49,000 lines deleted, and
-  Schanuel's build uses 20% less CPU. The independence of logarithms is a short corollary of Schanuel.
+  already covers the algebraic case, and the whole first step goes: 205 new lines and about 49,000 lines deleted
+  (the 36,000 lines of that proof and about 13,000 lines that only it used), and Schanuel's build uses 20% less
+  CPU. The independence of logarithms is a short corollary of Schanuel.
 - **Vojta: simple normal crossings by blowing up strata.** The effective Vojta proof needs, for a normal-crossings
   divisor on a smooth proper variety, a proper birational model on which the divisor has simple normal crossings.
   OpenAI's proof gets this from Chow's lemma and general resolution of singularities. Here it comes from repeatedly
