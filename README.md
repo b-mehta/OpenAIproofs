@@ -15,6 +15,16 @@ proofs are replaced by shorter or lower-tech arguments and large unused parts
 are removed, as described in [CHANGES.md](CHANGES.md). The manuscripts and
 reasoning summaries live in openai/math.
 
+Four challenge statements (Beal, FermatLastTheorem, Schanuel and
+ExtendedRiemannHypothesis) and the files `OAI/NumberTheory/Beal/GCD.lean`,
+`OAI/NumberTheory/Beal/FermatLastTheorem.lean` and
+`OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean` come from
+[Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) (Google
+DeepMind), under the Apache License 2.0, with their headers kept. Some code is adapted
+from Mathlib and from Lean core's `grind`, also with their headers kept.
+
+This repository is not affiliated with or endorsed by OpenAI.
+
 ## What is here
 
 Seven comparator targets covering five families:

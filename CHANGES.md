@@ -13,7 +13,15 @@ use, on Lean 4.36. The results are:
 - an effective truncated Vojta height inequality for algebraic points of bounded degree;
 - the Beal conjecture and Fermat's Last Theorem.
 
-Each has a comparator configuration that checks the proof against the challenge statement.
+Each has a comparator configuration that checks the proof against the challenge statement. The challenge
+statements are OpenAI's; OpenAI took four of them (Beal, FermatLastTheorem, Schanuel and
+ExtendedRiemannHypothesis) from Formal Conjectures. They are unchanged here except for one added `noncomputable`
+in ExtendedRiemannHypothesis and three `Primcodable` shortcut instances in EffectiveVojta, which replace a raised
+instance search limit.
+
+The files under `OAI/` are modified versions of files from openai/math, released under the Apache License 2.0,
+apart from a few new files such as the strata blow-up proof for Vojta described below. This file describes the
+modifications, as section 4(b) of that license asks.
 
 ## Schanuel builds
 OpenAI's Schanuel proof imports six files whose kernel checks each need more than 80 GB of memory. One of them asks
