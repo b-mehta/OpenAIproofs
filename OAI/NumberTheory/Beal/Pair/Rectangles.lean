@@ -198,6 +198,7 @@ this way each batch is checked in a separate declaration.
 public section
 namespace OAI.NumberTheory.Beal.Pair.Ranges
 
+-- `decide +kernel` checks the sieve in the kernel, which needs more than the default heartbeats.
 set_option maxHeartbeats 0
 
 theorem verified : Run := by
