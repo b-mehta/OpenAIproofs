@@ -16,7 +16,9 @@ limitations under the License.
 This file was modified.
 -/
 /-
-The proof uses Mathlib's reductions to odd prime exponents and to coprime bases.
+The statement is from Formal Conjectures. The proof in this file was written for this repository.
+It uses Mathlib's proofs for exponents 3 and 4, and Mathlib's reductions to odd prime exponents
+and to coprime bases.
 https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/NumberTheory/FLT/Basic.lean#L216-L234
 -/
 import Mathlib.NumberTheory.FLT.Three

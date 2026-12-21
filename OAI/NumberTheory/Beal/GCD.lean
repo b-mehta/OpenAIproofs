@@ -16,7 +16,7 @@ limitations under the License.
 This file was modified.
 -/
 /-
-The gcd statement is adapted from Formal Conjectures.
+The gcd statement is adapted from Formal Conjectures. The proof is OpenAI's.
 https://github.com/google-deepmind/formal-conjectures/blob/9ffa7bd5a460631db90ce965bf3121f3d66d31fb/FormalConjectures/Wikipedia/BealConjecture.lean#L28-L40
 -/
 import Mathlib.Algebra.GCDMonoid.Finset

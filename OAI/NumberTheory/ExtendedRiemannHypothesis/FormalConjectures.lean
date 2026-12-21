@@ -15,6 +15,9 @@ limitations under the License.
 
 This file was modified.
 -/
+/-
+The GRH and ERH statements are adapted from Formal Conjectures. The proofs are OpenAI's.
+-/
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Main
 import OAI.NumberTheory.Transcendence.Arith.Place.QBot
 import OAI.NumberTheory.Transcendence.Arith.Thesis.Mero
