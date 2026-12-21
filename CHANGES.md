@@ -1,10 +1,19 @@
 # What is different from OpenAI's release
 
 This repository takes a fixed set of results from OpenAI's openai/math release and keeps only what their proofs
-use, on Lean 4.36. The results are: the effective abc theorem, the Riemann hypothesis and its extensions to
-Dirichlet and Dedekind L-functions, GRH for Hecke and Artin L-functions, Schanuel's conjecture, the effective Vojta
-height inequality, the Beal conjecture and Fermat's Last Theorem. Each is checked by the comparator against
-OpenAI's statement.
+use, on Lean 4.36. The results are:
+- the effective abc theorem;
+- the Riemann hypothesis, the generalized Riemann hypothesis for Dirichlet L-functions of primitive characters,
+  and the extended Riemann hypothesis for Dedekind zeta functions;
+- for a finite-order Hecke character, with any finite set of Euler factors removed, an L-function that is
+  holomorphic in the open critical strip and has all its zeros there on the critical line;
+- for an Artin L-function, with any finite set of Euler factors removed, no zeros or poles in the open critical
+  strip off the critical line;
+- Schanuel's conjecture;
+- an effective truncated Vojta height inequality for algebraic points of bounded degree;
+- the Beal conjecture and Fermat's Last Theorem.
+
+Each has a comparator configuration that checks the proof against the challenge statement.
 
 ## Schanuel builds
 OpenAI's Schanuel proof imports six files whose kernel checks each need more than 80 GB of memory. One of them asks

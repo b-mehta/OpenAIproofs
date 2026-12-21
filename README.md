@@ -1,7 +1,9 @@
 # OpenAIproofs
 
-Lean formalizations of the Diophantine and transcendence results from
-[openai/math](https://github.com/openai/math), ported to Lean 4.36.0.
+Lean formalizations of a selection of the results from
+[openai/math](https://github.com/openai/math), ported to Lean 4.36.0: the effective abc theorem,
+the Riemann hypothesis and some of its extensions, Schanuel's conjecture, an effective form of Vojta's
+height inequality in bounded degree, the Beal conjecture and Fermat's Last Theorem.
 
 ## Credit
 
