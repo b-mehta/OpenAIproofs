@@ -61,18 +61,16 @@ the import closure of the target's solution and challenge modules.
 
 | target | wall: original / here | CPU: original / here | peak: original / here | lines: original / here |
 |---|--:|--:|--:|--:|
-| EffectiveABC | 98 / 64 | 2164 / 1248 (1.73x) | 9.6 / 7.2 | 117428 / 105675 |
-| ExtendedRiemannHypothesis | 320 / 123 | 4764 / 2561 (1.86x) | 13.6 / 8.8 | 199900 / 168327 |
-| HeckeArtin | 287 / 119 | 4756 / 2562 (1.86x) | 13.2 / 9.2 | 199629 / 168015 |
-| Schanuel | out of memory at 90 GiB / 150 | not finished / 3844 | over 90 / 10.5 | 1409441 / 291345 |
-| EffectiveVojta | 407 / 116 | 6193 / 2358 (2.63x) | 18.8 / 8.3 | 298996 / 178122 |
-| Beal | 391 / 289 | 4409 / 2508 (1.76x) | 15.6 / 13.6 | 176207 / 170361 |
-| FermatLastTheorem | 370 / 260 | 4341 / 2018 (2.15x) | 15.8 / 9.3 | 176243 / 151323 |
-| all six together | not buildable (Schanuel) / 507 | not buildable / 9323 | not buildable / 17.9 | 1717118 / 589652 |
+| EffectiveABC | 94 / 60 | 2116 / 1154 (1.83x) | 9.2 / 7.3 | 117428 / 105675 |
+| ExtendedRiemannHypothesis | 288 / 116 | 4641 / 2434 (1.91x) | 12.9 / 8.8 | 199900 / 168327 |
+| HeckeArtin | 291 / 115 | 4851 / 2466 (1.97x) | 12.6 / 8.9 | 199629 / 168015 |
+| Schanuel | failed, out of memory at 90 GiB, after 1937 / 145 | failed after 46309 / 3691 | 90 (the cap) / 10.8 | 1409441 / 291345 |
+| EffectiveVojta | 411 / 111 | 6277 / 2259 (2.78x) | 18.7 / 8.3 | 298996 / 178122 |
+| Beal | 337 / 275 | 4219 / 2399 (1.76x) | 15.0 / 13.5 | 176207 / 170361 |
+| FermatLastTheorem | 382 / 283 | 4543 / 2090 (2.17x) | 14.9 / 9.2 | 176243 / 151323 |
+| all six together | not buildable (Schanuel) / 471 | not buildable / 8844 | not buildable / 17.8 | 1717118 / 589652 |
 
-The "here" wall, CPU and peak columns were measured before the later commits that delete
-unimported modules and redundant options. The "here" line counts are for this commit. The
-all-six row leaves out HeckeArtin because its proof is part of ExtendedRiemannHypothesis's:
+The all-six row leaves out HeckeArtin because its proof is part of ExtendedRiemannHypothesis's:
 the ExtendedRiemannHypothesis solution imports the HeckeArtin solution, so building the
 first builds the second.
 
@@ -80,23 +78,25 @@ The whole upstream library (at `d8a83e95f`) is 211584 modules and about 37.8 mil
 2817 modules and 588268 lines under `OAI/`. The per-target and all-six line counts also include the challenge
 files in `ComparatorChallenges/`, so the all-six row is larger than this total.
 
-Measured on m7i.8xlarge machines (32 logical CPUs, 123 GB of RAM). Separate machines of
-this type differ by a few percent in CPU time, so the ratios carry that uncertainty.
+All builds ran on one dedicated m7i.8xlarge (32 logical CPUs, 123 GB of RAM) running nothing
+else, one after another in one sitting, each in a fresh build directory, under a 100 GiB memory
+cap (90 GiB for the original Schanuel build). CPU is user plus system time of the build's control
+group, and peak is its peak memory.
 
 Original: openai/math on Lean 4.34.1, commit `0a7d702ba` for EffectiveABC,
 ExtendedRiemannHypothesis, HeckeArtin, Schanuel and EffectiveVojta, and `d8a83e95f` for Beal
 and FermatLastTheorem, with upstream's lakefile options. The challenge files here are compared
 with those at `d8a83e95f`. That commit adds five lines of local instance attributes to
 EffectiveVojta's challenge file. The other four challenge files that exist at `0a7d702ba` are
-the same at both commits. These builds ran on a machine of this
-type that was also running other jobs; each build started only once the machine's load was
-below a set threshold. HeckeArtin's original is the exception: it was measured on a dedicated
-machine, 2 runs.
+the same at both commits.
 
-Here: Lean 4.36.0, on a dedicated machine of the same type running nothing else, the builds
-one after another, with this repository's lakefile options (asynchronous elaboration and
-linters off). Means of 2 to 5 runs for the original, 2 runs here (the two runs of each target
-differ by at most 1.3% in CPU).
+Here: this repository at `f27aa527` (the Lean files of this commit), Lean 4.36.0, with this
+repository's lakefile options (asynchronous elaboration and linters off).
+
+Each cell is the mean of 2 runs (1 for the original Schanuel), and of 4 runs for EffectiveABC, HeckeArtin and EffectiveVojta,
+with original and here builds alternating. Runs of one target differ by at most 3% in CPU,
+except that the first two runs of HeckeArtin and EffectiveVojta (both sides) were up to 14%
+above the last two.
 
 ## Building
 

@@ -34,8 +34,9 @@ solution modules ([math.mit.edu/~drew/schanuel](https://math.mit.edu/~drew/schan
 with 384 GB of memory and took 4,891 s of wall time. One of the six asks the kernel to compare two descriptions of
 the same object whose index category is spelled in two different ways. The Schanuel theorem uses nothing from any
 of the six. Keeping only what the proof uses removes them. On the 123 GB machine, OpenAI's Schanuel build reached
-the 90 GiB cap and was killed after 23 minutes, with those six files still unbuilt. Ours builds in about 150 s
-with a peak of about 10.5 GiB.
+the 90 GiB cap: three files, two of them among the six, were stopped for lack of memory, and the build failed
+after 32 minutes. Ours builds in about 145 s
+with a peak of about 10.8 GiB.
 
 ## Mathematical simplifications
 - **Schanuel without the independence of logarithms.** OpenAI's proof first establishes, as a separate step, that
@@ -79,7 +80,7 @@ with a peak of about 10.5 GiB.
 
 ## Engineering
 - Ported from Lean 4.34.1 to Lean 4.36.
-- Build CPU 1.7 to 2.6 times lower than OpenAI's, on the same machine type, for each of the six comparator targets
+- Build CPU 1.8 to 2.8 times lower than OpenAI's, on the same machine, for each of the six comparator targets
   whose original build finishes (Schanuel's original runs out of memory). The README compares OpenAI's build on Lean
   4.34.1 with upstream's options against this repository's build on Lean 4.36 with its own options (asynchronous
   elaboration and linters off). So the factor combines the port, the build options and the changes here: modules
