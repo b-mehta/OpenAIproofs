@@ -1,3 +1,4 @@
+/- This file was written for this repository. -/
 module
 
 public import OAI.NumberTheory.Vojta.Geometry.Birational.Strata

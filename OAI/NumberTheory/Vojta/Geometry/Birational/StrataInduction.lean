@@ -1,3 +1,4 @@
+/- This file was written for this repository. -/
 module
 
 public import OAI.NumberTheory.Vojta.Geometry.Birational.StrataBlowup
@@ -12,6 +13,9 @@ import OAI.NumberTheory.Vojta.Geometry.Birational.IsomorphismLocus
 Repeatedly blowing up the points with the most chart-local labels ends with at most one
 chart-local label through each point; then those labels glue to one global smooth label and the
 boundary is SNC.
+
+This is a lemma of Szabó (E. Szabó, Divisorial log terminal singularities, J. Math. Sci. Univ.
+Tokyo 1 (1994), 631-639).
 -/
 
 @[expose] public section

@@ -1,3 +1,4 @@
+/- This file was written for this repository. -/
 module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.PolynomialGap.Sheets
