@@ -45,7 +45,9 @@ private theorem copies_succ {q n w : ℕ} (hq : 0 < q) :
   have hp : 2 ≤ 2^q := Nat.one_lt_two_pow (by omega)
   have hf (b : ℕ) : copies q b w =
       (∑ i ∈ Finset.range b, (2^q)^i) * w := by
-    rw [Nat.geomSum_eq hp, copies, low_eq, low_eq, pow_mul]
+    rw [Nat.geomSum_eq hp, copies, low_eq, low_eq]
+    simp only [Nat.mul_eq]
+    rw [pow_mul]
     rfl
   rw [hf, hf, geom_sum_succ, add_mul, mul_assoc, one_mul]
 
@@ -168,7 +170,8 @@ theorem basic_bit' (pt : HasPower i j Z y) {q step bias count t : ℕ}
     have := Nat.mod_add_div count q
     have := Nat.mod_lt count hq
     omega
-  rw [basic, copies_bit hq (row_bound ..) h]
+  change (copies q (count/q + 1) (row i j q step bias (Z%q))).testBit t = true
+  rw [copies_bit hq (row_bound ..) h]
   apply row_bit' pt hq (Nat.mod_lt _ hq)
   rw [hy, ZMod.natCast_mod]
 
@@ -265,7 +268,8 @@ private theorem initial_bit {k z t bias count : ℕ} (hk : k ≠ 0)
     obtain ⟨x,hx,hpow⟩ := pt.pow
     have hne : x^i ≠ 0 := (Nat.pow_pos hx).ne'
     exact hne (by rw [← hpow, hz, hone]; simp)
-  simp only [initial, Nat.testBit_and, testBit_low ht, Nat.testBit_xor,
+  change (low count &&& (low count ^^^ ((1 <<< bias) ||| (1 <<< (bias+z))))).testBit t = true
+  simp only [Nat.testBit_and, testBit_low ht, Nat.testBit_xor,
     Nat.testBit_or, Nat.one_shiftLeft, Nat.testBit_two_pow, h1, h2]
   rfl
 

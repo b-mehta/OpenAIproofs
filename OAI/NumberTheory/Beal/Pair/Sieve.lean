@@ -19,7 +19,7 @@ def low (n : Nat) : Nat :=
 /-- `n` copies of a `q`-bit word, via multiplication by
 `1 + 2^q + 2^(2q) + ...`. -/
 def copies (q n word : Nat) : Nat :=
-  ((low (q*n)).div (low q)).mul word
+  ((low (q.mul n)).div (low q)).mul word
 
 /-! ### Initial masks -/
 
@@ -30,7 +30,7 @@ def dots (i q : Nat) : Nat :=
     let r := (a.pow i).mod q
     let s := (q.sub r).mod q
     Nat.lor (Nat.shiftLeft 1 (r.mul q)) (Nat.shiftLeft 1 (s.mul q))
-  d ||| (d <<< (q*q))
+  d.lor (d.shiftLeft (q.mul q))
 
 /-- Table: bit `z*q+t` (`z,t<q`) if `z - (step*t-bias)^j` is a signed
 `i`th power mod `q`. OR shifted copies of the dots column. -/
@@ -48,7 +48,7 @@ def row (i j q step bias z : Nat) : Nat :=
 /-- Basic mask, covering indices `t < count` on the progression
 `step*t-bias`. -/
 def basic (i j q step bias count Z : Nat) : Nat :=
-  copies q (count/q + 1) (row i j q step bias (Z.mod q))
+  copies q ((count.div q).add 1) (row i j q step bias (Z.mod q))
 
 /-- Intersect an initial set of bits with masks supplied by `f`. -/
 def sift {α : Type} (f : α → Nat) : List α → Nat → Nat :=
@@ -78,12 +78,13 @@ def reject (i j Z : Nat) (y : Int) : Bool :=
 by binary recursion; also checks that fuel suffices. -/
 def allBits (p : Nat → Bool) : Nat → Nat → Nat → Bool :=
   Nat.rec
-    (fun start m => m.beq 0 || (m.beq 1 && p start))
+    (fun start m => Bool.rec (Bool.rec false (p start) (m.beq 1)) true (m.beq 0))
     (fun b next start m =>
       let width := Nat.shiftLeft 1 b
-      m.beq 0 ||
-        (next start (m.land (low width)) &&
-          next (start.add width) (m.shiftRight width)))
+      Bool.rec
+        (Bool.rec false (next (start.add width) (m.shiftRight width))
+          (next start (m.land (low width))))
+        true (m.beq 0))
 
 def finish (i j Z : Nat) (read : Nat → Int) : Nat → Bool :=
   allBits (fun t => reject i j Z (read t)) 20 0
@@ -94,12 +95,12 @@ def finish (i j Z : Nat) (read : Nat → Int) : Nat → Bool :=
 -- coprime |y| and z, except z=1; we then know Z=y^j=1).
 def initial (bias count z : Nat) : Nat :=
   let m := low count
-  let rm := (1 <<< bias) ||| (1 <<< (bias+z))
-  m &&& (m ^^^ rm)
+  let rm := Nat.lor (Nat.shiftLeft 1 bias) (Nat.shiftLeft 1 (bias.add z))
+  m.land (m.xor rm)
 
 /-- Search one row on the interval `y = t - bias`, `0 ≤ t < count`. -/
 def direct (i j k : Nat) (mods : List Nat) (bias count z : Nat) : Bool :=
-  let Z := z^k
+  let Z := z.pow k
   let m := sift (fun q => basic i j (max 1 q) 1 bias count Z) mods (initial bias count z)
   finish i j Z (fun t => (t : Int) - bias) m
 

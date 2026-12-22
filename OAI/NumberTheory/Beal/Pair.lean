@@ -64,13 +64,11 @@ private theorem liftFour {B : ℕ} (r : Rect i j k B B)
 
 private theorem mem_exps {lo hi : ℕ} (h : ReducedExponent j) (j4 : 4 ≤ j)
     (hl : lo ≤ j) (hu : j ≤ hi) : j ∈ exps lo hi := by
-  simp only [exps, List.mem_filter, List.mem_range, Bool.and_eq_true, Bool.or_eq_true,
-    decide_eq_true_eq, beq_iff_eq, bne_iff_ne]
-  refine ⟨by omega, hl, ?_⟩
+  refine exps_mem hl hu ?_
   rcases h.2 with p|e
   · simp only [Ne, ← Nat.dvd_iff_mod_eq_zero, Nat.dvd_prime p]
     omega
-  · exact .inl (.inl (.inl e))
+  · exact .inl e
 
 /-- Cap an exponent at `m`. With a height bound below `2^(m+1)`,
 larger exponents can only occur with base one. -/
