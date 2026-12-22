@@ -1,14 +1,8 @@
 module
 
-public import OAI.NumberTheory.Transcendence.Groups.Affine.Rational
-public import Mathlib.RingTheory.Derivation.Basic
-import Mathlib.Algebra.TrivSqZeroExt.Ideal
-import Mathlib.RingTheory.Smooth.Field
-public import Mathlib.Algebra.DualNumber
-public import OAI.NumberTheory.Transcendence.Groups.Affine.Topology
 public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 public import OAI.NumberTheory.Transcendence.Fields.Automorphism
-public import OAI.NumberTheory.Transcendence.Groups.Affine.Null
+public import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-!
 # Conjugate embeddings
