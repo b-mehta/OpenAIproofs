@@ -176,15 +176,16 @@ def mods : Nat → List Nat
 
 def depth (i j : Nat) : Nat :=
   if j == 4 then 5
-  else if j == 5 || (i == 3 && j == 7) then 4
+  else if j == 5 then 4
   else 0
 
-/-- Direct-sieve task with a fixed pair of exponents. -/
-def Job (i j : Nat) (ks : List Nat) (yLimit zLimit : Nat) : Prop :=
+/-- Direct-sieve task with a fixed pair of exponents, for `zLow ≤ z^k`. -/
+def Job (i j : Nat) (ks : List Nat) (yLimit zLimit : Nat) (zLow : Nat := 0) : Prop :=
   let radius := bisect j yLimit 20 0
   let bias := if j == 4 then 0 else radius
   yLimit.ble ((radius+1)^j) = true ∧
-  Batches (fun k => direct i j k (mods i) bias (bias+radius+1))
+  Batches (fun k z => Bool.rec (direct i j k (mods i) bias (bias+radius+1) z) true
+      ((z.pow k).blt zLow))
     ks zLimit (depth i j)
 
 /-! ### Verification goals -/
@@ -209,11 +210,11 @@ def Run : Prop :=
   (Each (exps 4 73) fun i =>
     Each (exps i 73) fun j =>
       Job i j (exps (max j 5) 73) (2^74) (2^74)) ∧
-  -- i=3, j,k ≥ 7; bound 102 bits.
+  -- i=3, j,k ≥ 7 in either order; bits (102,66).
   (Each (exps 7 103) fun j =>
-    Job 3 j (exps j 103) (2^102) (2^102)) ∧
-  -- i=3, j=5, k ≥ 7; two rectangles, bits (75,102) or (129,99).
-  Job 3 5 (exps 7 103) (2^75) (2^102) ∧
+    Job 3 j (exps 7 103) (2^102) (2^66)) ∧
+  -- i=3, j=5, k ≥ 7; two rectangles, bits (75,102) above 2^99, or (129,99).
+  Job 3 5 (exps 7 103) (2^75) (2^102) (2^99) ∧
   Batches (fun k z => Wheel.check (z^k)) (exps 7 103) (2^99) 8
 
 end OAI.NumberTheory.Beal.Pair.Ranges
@@ -632,17 +633,22 @@ private theorem each_get {l : List ℕ} {f : ℕ → Prop} (h : Each l f)
     · exact h.1
     · exact ih h.2 hx
 
-/-- Exclusion in a rectangle. Signed `y`, except nonnegative for j=4. -/
-def Rect (i j k yLimit zLimit : ℕ) : Prop :=
+/-- Exclusion where `P (|y|^j) (z^k)` holds. Signed `y`, except nonnegative for j=4. -/
+def Excl (i j k : ℕ) (P : ℕ → ℕ → Prop) : Prop :=
   ∀ ⦃y : ℤ⦄ ⦃z : ℕ⦄, 0 < z → k ≠ 0 → (j = 4 → 0 ≤ y) →
-    y.natAbs^j < yLimit → z^k < zLimit → ¬ Point i j (z^k) y
+    P (y.natAbs^j) (z^k) → ¬ Point i j (z^k) y
+
+/-- Exclusion in a rectangle. -/
+def Rect (i j k yLimit zLimit : ℕ) : Prop :=
+  Excl i j k fun Y Z => Y < yLimit ∧ Z < zLimit
 
 variable {i j k : ℕ}
 
-private theorem job_rect {ks : List ℕ} {yLimit zLimit : ℕ}
-    (h : Job i j ks yLimit zLimit) (hk : k ∈ ks) :
-    Rect i j k yLimit zLimit := by
-  intro y z hz hk' hsg hylt hzlt pt
+private theorem job_excl {ks : List ℕ} {yLimit zLimit zLow : ℕ}
+    (h : Job i j ks yLimit zLimit zLow) (hk : k ∈ ks) :
+    Excl i j k fun Y Z => Y < yLimit ∧ zLow ≤ Z ∧ Z < zLimit := by
+  intro y z hz hk' hsg hb pt
+  obtain ⟨hylt, hlo, hzlt⟩ := hb
   let r := bisect j yLimit 20 0
   let b := if j == 4 then 0 else r
   have hbound : yLimit ≤ (r+1)^j := Nat.le_of_ble_eq_true h.1
@@ -656,7 +662,17 @@ private theorem job_rect {ks : List ℕ} {yLimit zLimit : ℕ}
   have te : ((y+b).toNat : ℤ) - b = y := by omega
   have tc : (y+b).toNat < b+r+1 := by omega
   have hc := batches_get h.2 hk hz hzlt
+  have hlow : (z.pow k).blt zLow = false := by
+    refine Bool.eq_false_iff.mpr fun e => ?_
+    rw [Nat.blt_eq, Nat.pow_eq] at e
+    omega
+  rw [hlow] at hc
   exact direct_ok hc hk' pt te tc
+
+private theorem job_rect {ks : List ℕ} {yLimit zLimit : ℕ}
+    (h : Job i j ks yLimit zLimit) (hk : k ∈ ks) :
+    Rect i j k yLimit zLimit :=
+  fun _ _ hz hk' hsg hb => job_excl h hk hz hk' hsg ⟨hb.1, Nat.zero_le _, hb.2⟩
 
 theorem rectFour
     (hi : i ∈ exps 4 73) (hj : j ∈ exps i 73) (hk : k ∈ exps (max j 5) 73) :
@@ -664,17 +680,18 @@ theorem rectFour
   job_rect (each_get (each_get verified.1 hi) hj) hk
 
 theorem rectSeven
-    (hj : j ∈ exps 7 103) (hk : k ∈ exps j 103) :
-    Rect 3 j k (2^102) (2^102) :=
+    (hj : j ∈ exps 7 103) (hk : k ∈ exps 7 103) :
+    Rect 3 j k (2^102) (2^66) :=
   job_rect (each_get verified.2.1 hj) hk
 
 theorem rectFiveSmall (hk : k ∈ exps 7 103) :
-    Rect 3 5 k (2^75) (2^102) :=
-  job_rect verified.2.2.1 hk
+    Excl 3 5 k fun Y Z => Y < 2^75 ∧ 2^99 ≤ Z ∧ Z < 2^102 :=
+  job_excl verified.2.2.1 hk
 
 theorem rectFiveLarge (hk : k ∈ exps 7 103) :
     Rect 3 5 k (2^129) (2^99) := by
-  intro y z hz _ _ hylt hzlt pt
+  intro y z hz _ _ hb pt
+  obtain ⟨hylt, hzlt⟩ := hb
   have h : Wheel.check (z^k) := batches_get verified.2.2.2 hk hz hzlt
   have hy : y.natAbs < Wheel.M*3755 :=
     lt_of_pow_lt_pow_left' 5 (lt_of_lt_of_le hylt (by decide))

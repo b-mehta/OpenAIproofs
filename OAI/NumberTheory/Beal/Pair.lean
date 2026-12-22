@@ -26,11 +26,11 @@ private theorem pos (h : 0 < x^i) (hi : 0 < i) : 0 < x := by
   rw [Nat.eq_zero_of_le_zero small, zero_pow hi.ne'] at h
   exact lt_irrefl _ h
 
-private theorem liftPoint {Y Z : ℕ} (r : Rect i j k Y Z)
+private theorem liftExcl {P : ℕ → ℕ → Prop} (r : Excl i j k P)
     (hi : 0 < i) (hj : ReducedExponent j) (hk : 0 < k)
     (h : PrimitiveSum (x^i) (y^j) (z^k))
     (orient : x^i = y^j + z^k → j ≠ 4)
-    (hy : y^j < Y) (hz : z^k < Z) : False := by
+    (hP : P (y^j) (z^k)) : False := by
   have j3 := hj.1
   have py := pos h.b_pos (by omega)
   have cop := (Nat.coprime_pow_left_iff (by omega : 0 < j) _ _).mp h.bc
@@ -49,8 +49,15 @@ private theorem liftPoint {Y Z : ℕ} (r : Rect i j k Y Z)
     · refine ⟨y, rfl, by omega, ?_⟩
       rw [← Int.natCast_pow]
       omega
-  exact r (pos h.c_pos hk) hk.ne' hs (by rw [ha]; exact hy) hz
+  exact r (pos h.c_pos hk) hk.ne' hs (by rw [ha]; exact hP)
     ⟨by omega, by rw [ha]; exact cop.symm, x, pos h.a_pos hi, he⟩
+
+private theorem liftPoint {Y Z : ℕ} (r : Rect i j k Y Z)
+    (hi : 0 < i) (hj : ReducedExponent j) (hk : 0 < k)
+    (h : PrimitiveSum (x^i) (y^j) (z^k))
+    (orient : x^i = y^j + z^k → j ≠ 4)
+    (hy : y^j < Y) (hz : z^k < Z) : False :=
+  liftExcl r hi hj hk h orient ⟨hy, hz⟩
 
 private theorem liftFour {B : ℕ} (r : Rect i j k B B)
     (hi : 4 ≤ i) (ij : i ≤ j) (hj : ReducedExponent j) (hk : 0 < k)
@@ -172,19 +179,21 @@ private theorem oneFifth (rb : RationalBounds) (d6 : DegreeSix)
   have fy := Full.pow (pos h.b_pos (by decide)) 5
   have pz := pos h.c_pos (by omega)
   have fz := (Full.pow pz _).mono k7
-  have bounds : y^5 < 2^129 ∧ z^k < 2^99 ∨ y^5 < 2^75 ∧ z^k < 2^102 := by
+  have bounds : y^5 < 2^129 ∧ z^k < 2^99 ∨ y^5 < 2^75 ∧ 2^99 ≤ z^k ∧ z^k < 2^102 := by
     rcases le_total (z^k) (y^5) with ord | ord
     · exact .inl (bound357 rb d6 h fx fy fz ord)
     · rcases bound375 rb d6 h.acb fx fz fy ord with sm | pair
       · exact .inl ⟨by omega, sm⟩
-      · exact .inr ⟨pair.2, pair.1⟩
+      · rcases lt_or_ge (z^k) (2^99) with sm | lo
+        · exact .inl ⟨by omega, sm⟩
+        · exact .inr ⟨pair.2, lo, pair.1⟩
   rw [cap (m := 103) pz (by omega : z^k < _)] at h bounds
   have kmem : min k 103 ∈ exps 7 103 :=
     mem_exps (capReduced hk red103) (by omega) (by omega) (by omega)
   have f : ReducedExponent 5 := ⟨by decide, .inl (by decide)⟩
   rcases bounds with b|b
   · exact liftPoint (rectFiveLarge kmem) (by decide) f (by omega) h (by omega) b.1 b.2
-  · exact liftPoint (rectFiveSmall kmem) (by decide) f (by omega) h (by omega) b.1 b.2
+  · exact liftExcl (rectFiveSmall kmem) (by decide) f (by omega) h (by omega) b
 
 private theorem twoSeven (rb : RationalBounds) (d6 : DegreeSix)
     (hj : ReducedExponent j) (hk : ReducedExponent k) (j7 : 7 ≤ j) (jk : j ≤ k) :
@@ -201,12 +210,21 @@ private theorem twoSeven (rb : RationalBounds) (d6 : DegreeSix)
       omega
     · have := bound375 rb d6 h.acb fx fz (fy.mono (by decide)) ord
       omega
+  have small : (y^j < 2^102 ∧ z^k < 2^66) ∨ (y^j < 2^66 ∧ z^k < 2^102) := by
+    rcases le_total (z^k) (y^j) with ord | ord
+    · exact .inl ⟨bounds.1, bound377 d6 h fx fy fz ord bounds.1⟩
+    · exact .inr ⟨bound377 d6 h.acb fx fz fy ord bounds.2, bounds.2⟩
   rw [cap (m := 103) py (by omega : y^j < _),
-      cap (m := 103) pz (by omega : z^k < _)] at h bounds
-  refine liftPoint (rectSeven ?_ ?_) (by decide) (capReduced hj red103)
-    (by omega) h (by omega) bounds.1 bounds.2
-  · exact mem_exps (capReduced hj red103) (by omega) (by omega) (by omega)
-  · exact mem_exps (capReduced hk red103) (by omega) (by omega) (by omega)
+      cap (m := 103) pz (by omega : z^k < _)] at h small
+  have jmem : min j 103 ∈ exps 7 103 :=
+    mem_exps (capReduced hj red103) (by omega) (by omega) (by omega)
+  have kmem : min k 103 ∈ exps 7 103 :=
+    mem_exps (capReduced hk red103) (by omega) (by omega) (by omega)
+  rcases small with b | b
+  · exact liftPoint (rectSeven jmem kmem) (by decide) (capReduced hj red103)
+      (by omega) h (by omega) b.1 b.2
+  · exact liftPoint (rectSeven kmem jmem) (by decide) (capReduced hk red103)
+      (by omega) h.acb (by omega) b.2 b.1
 
 private theorem five_or_more (hj : ReducedExponent j) (j5 : 5 ≤ j) :
     j = 5 ∨ 7 ≤ j := by

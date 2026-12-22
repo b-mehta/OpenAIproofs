@@ -109,6 +109,19 @@ public theorem bound375 (rb : RationalBounds) (d6 : DegreeSix)
     linarith only [rb.c6 h.acb fx fz (fy.mono (by decide)), ln, arch, cx, cy, d]
   exact ⟨h.logb_le.trans_lt lim, by linarith only [lim, cy, d, ln]⟩
 
+public theorem bound377 (d6 : DegreeSix)
+    (h : PrimitiveSum X Y Z) (fx : Full 3 X) (fy : Full 7 Y) (fz : Full 7 Z)
+    (ord : Z ≤ Y) (hy : Y < 2^102) : Z < 2^66 := by
+  rw [bits h.b_pos] at hy
+  rw [bits h.c_pos]
+  push_cast at hy ⊢
+  have ln := log_two_gt_d9
+  have ln' := log_two_lt_d9
+  rcases lt_or_ge (logHt X Y Z) 30 with sm | big
+  · linarith only [sm, ln, h.logc_le]
+  have d := combo d6 h fx fy fz .seven .seven big
+  linarith only [d, half h ord, hy, ln, ln']
+
 public theorem bound355 (d6 : DegreeSix) (d12 : DegreeTwelve)
     (h : PrimitiveSum X Y Z) (fx : Full 3 X) (fy : Full 5 Y) (fz : Full 5 Z)
     (ord : Z ≤ Y) :
