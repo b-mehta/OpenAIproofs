@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.SetTheory.Cardinal.Finite
 public import OAI.NumberTheory.Transcendence.Eff.Search
 
 /-!

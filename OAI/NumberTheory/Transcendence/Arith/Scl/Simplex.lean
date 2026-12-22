@@ -1,6 +1,5 @@
 module
 
-public meta import Lean
 
 /-!
 # Incremental sparse linear feasibility

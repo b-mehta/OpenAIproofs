@@ -4,18 +4,13 @@ public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.Order.MinMax
 public import Mathlib.Data.List.OfFn
 public import Mathlib.Data.Nat.Basic
-public import Batteries.Data.Nat.Bitwise.Lemmas
 public import Mathlib.Order.BooleanAlgebra.Basic
-public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Data.Nat.Bitwise
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Host
 public import Mathlib.Logic.Equiv.Fin.Basic
 import OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLogic
 import Mathlib.Algebra.BigOperators.Fin
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLArithmetic
-public import Mathlib.Data.Prod.Lex
-public import Mathlib.Data.Finset.Max
-import Lean.Elab.Tactic.ElabTerm
 import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound
 public import OAI.NumberTheory.Transcendence.Shared.Batcher
 

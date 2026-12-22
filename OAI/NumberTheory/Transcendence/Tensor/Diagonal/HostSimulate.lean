@@ -1,7 +1,6 @@
 module
 
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostPacket
-import Lean.Elab.Tactic.ElabTerm
 import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Jobs
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseABus

@@ -2,7 +2,6 @@ module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.Leakage.CauchyBound
 public import OAI.NumberTheory.Transcendence.Schanuel.Broadcast.Pattern
-import Mathlib.Data.Matrix.Composition
 
 @[expose] public section
 noncomputable section

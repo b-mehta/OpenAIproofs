@@ -2,7 +2,6 @@ module
 
 public import OAI.NumberTheory.EffectiveVojta.Jacobian.AugmentedDiscrepancy
 public import OAI.NumberTheory.EffectiveVojta.Obstruction.JetAgreement
-import OAI.NumberTheory.EffectiveVojta.Jacobian.BasePowers
 import OAI.NumberTheory.EffectiveVojta.Jacobian.TargetSplitting
 import OAI.NumberTheory.ABC.Witt.Expand
 import OAI.NumberTheory.ABC.Witt.JetBasic

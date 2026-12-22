@@ -5,7 +5,6 @@ public import OAI.NumberTheory.Transcendence.Curves.Paths.Matrices
 public import OAI.NumberTheory.Transcendence.Curves.Paths.TWordsTopology
 public import OAI.NumberTheory.Transcendence.Curves.Paths.ProPath
 public import Mathlib.Topology.Instances.Matrix
-import Mathlib.RingTheory.FiniteType
 
 /-!
 # Truncated Betti coordinates of profinite paths

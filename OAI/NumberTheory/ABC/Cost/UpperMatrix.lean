@@ -2,7 +2,6 @@ module
 
 import OAI.NumberTheory.Transcendence.MatrixApprox.Factor
 public import OAI.NumberTheory.ABC.Cost.UpperBasic
-public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Soft
 
 namespace OAI.NumberTheory.ABC.Cost
 

@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.Transcendence.Curves.Taylor.FiberMap
 public import OAI.NumberTheory.Transcendence.Curves.RCost.Split
 public import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.FieldTheory.Normal.Closure
 
 /-!
 # Field of the fiber

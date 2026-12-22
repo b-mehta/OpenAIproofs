@@ -45,10 +45,7 @@ public import Mathlib.Topology.IsLocalHomeomorph
 public import Mathlib.Topology.UnitInterval
 public import OAI.NumberTheory.Transcendence.Arith.Galois
 public import OAI.NumberTheory.Transcendence.Deep.Et.Map
-public import OAI.NumberTheory.Transcendence.Deep.TraySh.PLDiagram
-public import OAI.NumberTheory.Transcendence.Geo.Log.LogSch
 public import OAI.NumberTheory.Transcendence.Geo.Point.Local
-public import OAI.NumberTheory.Transcendence.Geo.Log.FormsSh
 public import OAI.NumberTheory.Transcendence.Geo.Point.SFT
 public import OAI.NumberTheory.Transcendence.Geo.QC.BaseChange
 public import OAI.NumberTheory.Transcendence.Geo.Topos.AbStep

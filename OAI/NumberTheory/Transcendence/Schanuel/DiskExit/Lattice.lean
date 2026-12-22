@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Analysis.Complex.MeanValue
 import Mathlib.Analysis.Complex.AbsMax
 import Mathlib.Analysis.Complex.Harmonic.MeanValue
 import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions

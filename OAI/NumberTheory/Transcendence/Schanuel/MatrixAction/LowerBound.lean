@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.Transcendence.Schanuel.Register.Digits
 public import OAI.NumberTheory.Transcendence.Schanuel.DigitPhase.Extremal
 public import OAI.NumberTheory.Transcendence.Schanuel.MatrixAction.DyadicShift
-public import OAI.Analysis.RealBounds
 public import OAI.NumberTheory.Transcendence.Schanuel.DigitPhase.Width
 
 /-!

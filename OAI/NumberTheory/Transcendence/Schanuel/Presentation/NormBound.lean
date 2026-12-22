@@ -1,7 +1,6 @@
 module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.MatrixIso
-public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Growth
 
 /-!
 # Asymptotic bound on matrix norm

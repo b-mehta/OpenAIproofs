@@ -2,7 +2,6 @@ module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.ActionLaws
 public import OAI.NumberTheory.Transcendence.Schanuel.Circuit.Stable
-import OAI.NumberTheory.Transcendence.Schanuel.Circuit.Retraction
 public import OAI.NumberTheory.Transcendence.Schanuel.GHZ.System
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.CellGenerator
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Perturbation

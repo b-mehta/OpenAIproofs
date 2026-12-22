@@ -1,13 +1,8 @@
 module
 
-public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
 public import Mathlib.LinearAlgebra.Matrix.Permutation
 public import Mathlib.LinearAlgebra.Matrix.Block
-public import OAI.NumberTheory.Vojta.Geometry.InvariantTheory.TensorInvariants
 public import OAI.NumberTheory.Transcendence.Shared.TensorPower
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
-import Mathlib.Analysis.Convex.Topology
 import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.RingTheory.Trace.Basic
 import Mathlib.RingTheory.Jacobson.Ring

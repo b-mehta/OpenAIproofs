@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Analysis.Convex.Cone.Extension
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.ContinuousMap.Ordered
 public import Mathlib.Algebra.Order.Module.PositiveLinearMap

@@ -12,7 +12,6 @@ import OAI.NumberTheory.Vojta.Geometry.Logarithmic.Discrepancy
 import OAI.NumberTheory.Vojta.Geometry.Logarithmic.LocalFormula
 import OAI.NumberTheory.Vojta.Noetherian
 import OAI.NumberTheory.Vojta.KrullDimension
-public import OAI.NumberTheory.Transcendence.Geo.Proj.Defs
 public import OAI.NumberTheory.Vojta.Geometry.Logarithmic.NormalCrossings
 
 /-!

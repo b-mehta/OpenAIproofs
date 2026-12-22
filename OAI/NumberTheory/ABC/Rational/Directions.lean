@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic.FinCases
 
 /-!
 # The three coordinate systems (§4.5)

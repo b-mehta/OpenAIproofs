@@ -1,17 +1,12 @@
 module
 
-public import Mathlib.RingTheory.MvPolynomial.Homogeneous
-public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 import Mathlib.Algebra.MvPolynomial.Funext
 import Mathlib.Algebra.Polynomial.BigOperators
 public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
-public import Mathlib.RingTheory.Polynomial.UniqueFactorization
 import OAI.NumberTheory.Transcendence.Shared.MvPolynomial.RootGrid
 import Mathlib.Analysis.Polynomial.MahlerMeasure
 import Mathlib.Topology.Algebra.MvPolynomial
 public import OAI.NumberTheory.Transcendence.Shared.MvPolynomial.Coefficient
-public import Mathlib.Algebra.MvPolynomial.Monad
-public import Mathlib.Data.Finsupp.Weight
 public import OAI.NumberTheory.Transcendence.Arith.Scl
 public import OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Local
 public import OAI.NumberTheory.Transcendence.Shared.LinearNormalization

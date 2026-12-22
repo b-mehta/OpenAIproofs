@@ -1,7 +1,6 @@
 module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.GridAction.Displacements
-import OAI.NumberTheory.Transcendence.Schanuel.StateSpace.Reading
 public import OAI.NumberTheory.Transcendence.Schanuel.Microstates.Interpolation
 public import OAI.NumberTheory.Transcendence.Schanuel.Microstates.LinearAction
 public import OAI.NumberTheory.Transcendence.Schanuel.GridAction.Auxiliary

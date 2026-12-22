@@ -8,8 +8,6 @@ import OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseALoomHost
 import OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostCodec
 import OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLGrid
 import OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLogic
-import Mathlib.Tactic.NormNum
-import Lean.Elab.Tactic.ElabTerm
 import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound
 
 /-!

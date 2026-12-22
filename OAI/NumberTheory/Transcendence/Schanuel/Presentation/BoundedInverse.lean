@@ -2,7 +2,6 @@ module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.DimensionRatio
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.NormBound
-public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Basic
 
 /-!
 # One-sided inverses at bounded cost

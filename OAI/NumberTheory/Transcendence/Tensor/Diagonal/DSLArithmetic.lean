@@ -2,7 +2,6 @@ module
 
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLogic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
 
 /-!
 # Bit bookkeeping: arithmetic

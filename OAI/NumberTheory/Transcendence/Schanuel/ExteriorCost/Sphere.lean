@@ -8,23 +8,13 @@ Module port; using the simpler triangle family at the end.
 -/
 module
 
-public import Mathlib.Analysis.Normed.Module.FiniteDimension
-public import Mathlib.Analysis.InnerProductSpace.Basic
-public import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Algebra.Order.Module.PositiveLinearMap
-import Mathlib.Analysis.Analytic.Uniqueness
-import Mathlib.Analysis.Calculus.Deriv.Abs
-import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.Convex.Cone.Extension
 import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
-import Mathlib.Probability.Distributions.Gaussian.Fernique
-import Mathlib.Probability.Distributions.Gaussian.Multivariate
 import Mathlib.Probability.Moments.ComplexMGF
-import Mathlib.RingTheory.Polynomial.Hermite.Gaussian
 import Mathlib.Topology.ContinuousMap.Ordered
 public import OAI.LinearAlgebra.SpectralBooks.RieszSplit
 public import OAI.LinearAlgebra.SpectralBooks.TriangleMeasure

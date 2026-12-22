@@ -3,8 +3,6 @@ module
 public import OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Defs
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.LinearAlgebra.Pi
-public import Mathlib.RingTheory.Nullstellensatz
-public import Mathlib.Topology.Algebra.MvPolynomial
 
 /-! Movement of sites.
 -/

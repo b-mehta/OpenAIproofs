@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostCargo
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLift
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostCodec
-import Lean.Elab.Tactic.ElabTerm
 import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound
 
 /-!

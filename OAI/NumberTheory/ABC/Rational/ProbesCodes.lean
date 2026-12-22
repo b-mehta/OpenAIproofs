@@ -6,7 +6,6 @@ public import Mathlib.Data.Fintype.Option
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Data.Matrix.Basic
 public import OAI.NumberTheory.ABC.Rational.ProbesDigits
-import Mathlib.Tactic.LinearCombination
 
 section
 

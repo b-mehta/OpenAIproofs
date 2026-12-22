@@ -1,9 +1,6 @@
 module
 
-import Mathlib.FieldTheory.KummerExtension
-import Mathlib.RingTheory.RootsOfUnity.Complex
 public import OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Theta
-import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
 public import Mathlib.Data.ZMod.Units
 
 

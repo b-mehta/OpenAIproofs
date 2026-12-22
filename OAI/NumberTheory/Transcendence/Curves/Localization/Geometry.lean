@@ -1,8 +1,6 @@
 module
 
 public import OAI.NumberTheory.Transcendence.Curves.Localization.Defs
-import Mathlib.Topology.Subpath
-import Mathlib.Analysis.Normed.Module.Convex
 
 /-!
 # Short paths — basic lemmas

@@ -2,7 +2,6 @@ module
 
 public import OAI.NumberTheory.Transcendence.Tensor.Layout.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import Mathlib.Algebra.BigOperators.Ring.Finset
 
 /-!
 # Tensor with one distinguished position

@@ -7,9 +7,7 @@ public import Mathlib.Algebra.Polynomial.Taylor
 public import Mathlib.Analysis.Analytic.Basic
 public import Mathlib.Analysis.Analytic.OfScalars
 public import Mathlib.Analysis.Analytic.Order
-public import Mathlib.Analysis.Analytic.Polynomial
 public import Mathlib.Analysis.Complex.Exponential
-public import Mathlib.Analysis.Complex.TaylorSeries
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Data.EReal.Operations
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
@@ -21,13 +19,7 @@ public import Mathlib.RingTheory.PowerSeries.Substitution
 public import Mathlib.Topology.Algebra.InfiniteSum.Order
 public import Mathlib.Topology.MetricSpace.Bounded
 public import OAI.NumberTheory.Transcendence.Curves.Punctured
-public import OAI.NumberTheory.Transcendence.MatrixApprox.Defs
-public import OAI.NumberTheory.Transcendence.Curves.Localization.Defs
-public import OAI.NumberTheory.Transcendence.Shared.JetMat
 public import OAI.NumberTheory.Transcendence.Shared.TaylorSeries
-public import OAI.NumberTheory.Transcendence.Curves.Localization.Geometry
-public import OAI.NumberTheory.Transcendence.Shared.MatOp
-public import OAI.NumberTheory.Transcendence.Curves.Localization.Poly
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -39,10 +31,6 @@ public import Mathlib.FieldTheory.AlgebraicClosure
 public import Mathlib.FieldTheory.Separable
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import OAI.NumberTheory.Transcendence.Curves.Cover.Defs
-public import Mathlib.Analysis.Normed.Ring.Ultra
-public import OAI.NumberTheory.Transcendence.MatrixApprox.Basic
-public import OAI.NumberTheory.Transcendence.Shared.TaylorShift
-public import OAI.NumberTheory.Transcendence.Curves.Continuation.Accuracy
 public import OAI.NumberTheory.Transcendence.MumfordTate.L.MatSeries
 
 section

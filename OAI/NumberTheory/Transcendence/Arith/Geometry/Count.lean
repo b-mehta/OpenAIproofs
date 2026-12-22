@@ -1,9 +1,7 @@
 module
 
-public import OAI.NumberTheory.Transcendence.Arith.Geometry.MinimaBasic
 public import Mathlib.Algebra.Module.ZLattice.Covolume
 import Mathlib.Analysis.Matrix.Normed
-import OAI.NumberTheory.Transcendence.Arith.Gauge.Det
 import Mathlib.LinearAlgebra.FreeModule.ModN
 public import Mathlib.Analysis.Normed.Group.Constructions
 public import Mathlib.Analysis.Normed.Group.Real

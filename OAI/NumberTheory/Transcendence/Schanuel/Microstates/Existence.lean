@@ -4,9 +4,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Microstates.Lifting
 public import OAI.NumberTheory.Transcendence.Schanuel.Register.RoundingLaws
 import OAI.NumberTheory.Transcendence.Schanuel.Microstates.ShearBound
 import OAI.NumberTheory.Transcendence.Schanuel.Microstates.Unitary
-import OAI.NumberTheory.Transcendence.Schanuel.Register.ProductSteps
-import OAI.NumberTheory.Transcendence.Schanuel.Growth.Contractions
-public import OAI.NumberTheory.Transcendence.Schanuel.FullRegister.Operations
 
 /-!
 # Sources of liftability

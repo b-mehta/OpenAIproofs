@@ -2,7 +2,6 @@ module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Register
 public import OAI.Analysis.RealGerm
-public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
 @[expose] public section

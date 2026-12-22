@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.Transcendence.Geo.Analytic.SCV
 public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 import Mathlib.Analysis.Complex.LocallyUniformLimit
-import Mathlib.Analysis.Complex.Schwarz
 
 
 /-!

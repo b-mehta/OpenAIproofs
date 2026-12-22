@@ -1,10 +1,7 @@
 module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
-public import Mathlib.FieldTheory.IsAlgClosed.Basic
-public import Mathlib.RingTheory.Valuation.ValuationSubring
 public import Mathlib.CategoryTheory.Limits.Comma
-public import OAI.NumberTheory.Transcendence.Geo.Topos.OverSite
 
 
 /-!

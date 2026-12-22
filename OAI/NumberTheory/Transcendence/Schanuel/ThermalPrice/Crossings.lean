@@ -4,7 +4,6 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 public import OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Words
 public import OAI.NumberTheory.Transcendence.Tensor.Flat.Upgrade
 public import Mathlib.Algebra.Order.BigOperators.Expect
-public import Mathlib.Analysis.Convex.SpecificFunctions.Pow
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity

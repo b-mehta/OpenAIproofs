@@ -1,12 +1,9 @@
 module
 
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Defs
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.BlockRestrictions
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Soft
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.View.API
 import OAI.NumberTheory.Transcendence.Tensor.Flat.Profile
 public import OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Tensor
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Limit
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Basic
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Envelope.Minorant
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Sum

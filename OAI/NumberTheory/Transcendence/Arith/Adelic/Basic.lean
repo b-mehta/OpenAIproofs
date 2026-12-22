@@ -1,6 +1,5 @@
 module
 
-import Mathlib.Algebra.Algebra.Hom.Rat
 public import OAI.NumberTheory.Transcendence.Arith.Adelic.Defs
 
 

@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.Transcendence.Schanuel.Circuit.Metric
 public import OAI.NumberTheory.Transcendence.Schanuel.Circuit.Interpolation
 public import OAI.NumberTheory.Transcendence.Schanuel.StateSpace.Alphabet
-import OAI.NumberTheory.Transcendence.Schanuel.CAT.Disk
 public import OAI.NumberTheory.Transcendence.Schanuel.Broadcast.Ultralimit
 import OAI.NumberTheory.Transcendence.Schanuel.CAT.Busemann
 import OAI.NumberTheory.Transcendence.Schanuel.Circuit.Particle

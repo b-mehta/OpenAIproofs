@@ -10,13 +10,10 @@ import OAI.NumberTheory.Transcendence.Curves.SolMaps
 public import OAI.NumberTheory.Transcendence.Curves.Taylor.SpectralKit
 public import Mathlib.Analysis.Analytic.OfScalars
 public import Mathlib.Analysis.Analytic.Order
-public import Mathlib.Analysis.Analytic.Polynomial
-public import Mathlib.Analysis.Complex.TaylorSeries
 public import Mathlib.RingTheory.PowerSeries.Inverse
 public import Mathlib.RingTheory.PowerSeries.Order
 public import Mathlib.RingTheory.PowerSeries.Substitution
 public import OAI.Analysis.PermutationMatrix
-public import OAI.Analysis.TensorNorm
 public import OAI.NumberTheory.Transcendence.Schanuel.Meromorphic.MarkedPoint
 import OAI.NumberTheory.Transcendence.Schanuel.Meromorphic.MatrixBounds
 import OAI.NumberTheory.Transcendence.Schanuel.MatrixHeight.Coefficients

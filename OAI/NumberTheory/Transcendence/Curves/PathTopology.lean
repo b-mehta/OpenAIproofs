@@ -7,9 +7,7 @@ public import Mathlib.Topology.Connected.LocallyPathConnected
 import Mathlib.Topology.Subpath
 import Mathlib.Topology.LocallyConstant.Basic
 import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
-import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Analysis.Convex.Contractible
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # Paths on complex manifolds

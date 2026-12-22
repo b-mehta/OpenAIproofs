@@ -4,7 +4,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Specialization.Triangular
 public import OAI.NumberTheory.Transcendence.Schanuel.MovingFlags.Profile
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import OAI.NumberTheory.Transcendence.Shared.Matrix.ShiftMore
-import OAI.NumberTheory.Transcendence.Shared.MatOp
 
 /-!
 # Profiles of fixed frames and arcs

@@ -6,7 +6,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Leakage.AnalyticData
 public import OAI.NumberTheory.Transcendence.Schanuel.Leakage.Growth
 public import OAI.NumberTheory.Transcendence.Schanuel.Leakage.CauchyBound
 public import OAI.NumberTheory.Transcendence.Schanuel.Leakage.Radial
-public import OAI.NumberTheory.Transcendence.Schanuel.Leakage.Diagonal
 public import OAI.NumberTheory.Transcendence.Schanuel.Leakage.ExceptionalRows
 public import OAI.NumberTheory.Transcendence.Schanuel.Leakage.PermutationBound
 

@@ -6,7 +6,6 @@ public import Mathlib.Algebra.Module.LocalizedModule.Basic
 public import OAI.NumberTheory.Transcendence.Geo.Scheme.Sheaf
 public import OAI.NumberTheory.Transcendence.Geo.Proj.Extension
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
-public import OAI.NumberTheory.Transcendence.Deep.Comonad.Finite
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.AlgebraicGeometry.Noetherian
 

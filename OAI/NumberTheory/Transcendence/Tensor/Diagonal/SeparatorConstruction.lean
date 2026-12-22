@@ -2,9 +2,6 @@ module
 
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorSpec
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
-public import Mathlib.Algebra.BigOperators.Ring.Finset
-public import Mathlib.Data.Finset.Max
-import Mathlib.Algebra.BigOperators.Fin
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorProgress
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorTree
 

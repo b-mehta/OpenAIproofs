@@ -2,12 +2,8 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.LinearAlgebra.TensorProduct.Matrix
-import Mathlib.RingTheory.Flat.Basic
 public import OAI.NumberTheory.Transcendence.MatrixApprox.PiKronecker
-public import Mathlib.Analysis.Normed.Group.Ultra
 public import OAI.NumberTheory.Transcendence.MatrixApprox.Factor
-public import OAI.NumberTheory.Transcendence.MatrixApprox.Basic
 
 /-!
 # Tensor products of approximations

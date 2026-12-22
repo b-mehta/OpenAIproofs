@@ -8,7 +8,6 @@ import OAI.NumberTheory.Transcendence.Arith.Place.Value
 import OAI.NumberTheory.Transcendence.Tensor.Layout.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.BigOperators
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Soft
 public import OAI.Analysis.RealBounds
 
 /-!

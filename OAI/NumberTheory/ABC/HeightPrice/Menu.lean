@@ -5,7 +5,6 @@ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.ArchOnly
 import OAI.NumberTheory.ABC.HeightPrice.Height
 import OAI.NumberTheory.Transcendence.Arith.Place.Value
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Basic
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Soft
 
 /-!
 # Price bound for local choices

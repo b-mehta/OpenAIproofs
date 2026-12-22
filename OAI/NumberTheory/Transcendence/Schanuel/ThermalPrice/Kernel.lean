@@ -2,8 +2,6 @@ module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Words
 public import Mathlib.LinearAlgebra.Pi
-public import Mathlib.RingTheory.Nullstellensatz
-public import Mathlib.Topology.Algebra.MvPolynomial
 public import OAI.NumberTheory.Transcendence.Tensor.Flat.Upgrade
 public import OAI.NumberTheory.Transcendence.PeriodRelations.TensorCost.GaussianWidth
 

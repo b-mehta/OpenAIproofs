@@ -2,7 +2,6 @@ module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.CAT.Interpolation
 public import Mathlib.Topology.MetricSpace.Gluing
-import Mathlib.Topology.UrysohnsLemma
 public import OAI.NumberTheory.Transcendence.Schanuel.EllipticTwist.Comparison
 public import OAI.NumberTheory.Transcendence.Schanuel.EllipticTwist.Approximation
 public import OAI.NumberTheory.Transcendence.Schanuel.ComplexGL.Fourier

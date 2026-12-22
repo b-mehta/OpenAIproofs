@@ -2,7 +2,6 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import Mathlib.RingTheory.PowerSeries.Basic
-public import Mathlib.Algebra.Polynomial.Taylor
 
 /-! # Matrices on jets
 

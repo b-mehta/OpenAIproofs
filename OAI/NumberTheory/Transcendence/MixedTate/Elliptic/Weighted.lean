@@ -1,7 +1,6 @@
 module
 
 public import OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Upper
-public import OAI.NumberTheory.Transcendence.MixedTate.Elliptic.LambertData
 
 /-!
 # Weight-normalized elliptic functions

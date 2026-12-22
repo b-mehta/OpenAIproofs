@@ -3,11 +3,7 @@ module
 public import OAI.NumberTheory.Transcendence.Tensor.Price
 public import Mathlib.Algebra.MvPolynomial.Degrees
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
-public import Mathlib.LinearAlgebra.Matrix.Rank
-public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 public import Mathlib.Tactic.DeriveFintype
-public import OAI.NumberTheory.Transcendence.Arith.Adelic.Defs
-public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
 
 /-!
 # Four price sites (ABC §11.1)

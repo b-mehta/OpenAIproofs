@@ -4,7 +4,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Calibration.Realization
 public import OAI.NumberTheory.Transcendence.Schanuel.Specialization.Scale
 public import OAI.NumberTheory.Transcendence.Schanuel.Register.Basic
 public import OAI.NumberTheory.Transcendence.Schanuel.MovingFlags.Filtration
-import Mathlib.Analysis.Real.Cardinality
 
 section
 

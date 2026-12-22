@@ -1,7 +1,5 @@
 module
 
-public import Mathlib.Algebra.Category.Grp.Preadditive
-public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import OAI.NumberTheory.Transcendence.Geo.Topos.Geom
 
 /-!

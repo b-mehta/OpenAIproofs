@@ -5,7 +5,6 @@ public import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
 public import Mathlib.Analysis.Matrix.Normed
 public import OAI.NumberTheory.Transcendence.Schanuel.EllipticReturn.Deck
 public import OAI.NumberTheory.Transcendence.Schanuel.DiskReturn.Basic
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions

@@ -7,15 +7,11 @@ import Mathlib.Topology.Algebra.MvPolynomial
 import OAI.NumberTheory.Transcendence.Fields.Automorphism
 import all OAI.NumberTheory.Transcendence.Schanuel.PolynomialGap.Index
 public import Mathlib.Analysis.Analytic.Basic
-public import Mathlib.Analysis.Analytic.ChangeOrigin
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.FieldTheory.Relrank
 public import Mathlib.RingTheory.Algebraic.Defs
-public import Mathlib.RingTheory.AlgebraicIndependent.Basic
 public import OAI.NumberTheory.Transcendence.Schanuel.Orbit.Separation
-import Mathlib.RingTheory.ZMod.UnitsCyclic
 import all OAI.NumberTheory.Transcendence.PadicLogarithms.Kummer
-public import OAI.NumberTheory.Transcendence.Schanuel.Orbit.Estimates
 import Mathlib.NumberTheory.Bertrand
 import OAI.NumberTheory.Transcendence.Arith.Diophantine.Eliminate
 import OAI.NumberTheory.Transcendence.Arith.AlgHeight.Roots

@@ -1,9 +1,6 @@
 module
 
-public import Mathlib.Algebra.Algebra.Tower
-public import Mathlib.Algebra.BigOperators.WithTop
 public import Mathlib.RingTheory.Valuation.Basic
-public import Mathlib.Algebra.Order.Monoid.ToMulBot
 
 /-!
 # Logarithmic valuations

@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Data.Finset.Interval
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Data.Nat.Choose.Cast
 public import OAI.NumberTheory.Transcendence.Schanuel.WeightCut.Basic

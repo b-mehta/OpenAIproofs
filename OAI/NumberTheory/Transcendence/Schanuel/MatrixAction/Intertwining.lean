@@ -9,7 +9,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Disk.Gauge
 public import OAI.NumberTheory.Transcendence.Schanuel.GHZ.Walsh
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Drift
 public import OAI.NumberTheory.Transcendence.Schanuel.ThermalSystem.TemperaturePair
-import Lean.Elab.Tactic.Basic
 import OAI.NumberTheory.Transcendence.Schanuel.Circuit.Tactic
 
 section

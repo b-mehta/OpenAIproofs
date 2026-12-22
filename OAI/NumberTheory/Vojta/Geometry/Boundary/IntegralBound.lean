@@ -1,8 +1,6 @@
 module
 
 public import OAI.NumberTheory.Vojta.Geometry.Boundary.ChartBounds
-public import OAI.NumberTheory.Vojta.Geometry.Jacobian.IntegerCriterion
-import OAI.NumberTheory.Transcendence.Fields.Kaehler
 
 /-!
 # The integral case

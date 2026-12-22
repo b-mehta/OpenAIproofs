@@ -2,7 +2,6 @@ module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.StateSpace.Reading
 import OAI.NumberTheory.Transcendence.Schanuel.CAT.Busemann
-public import Lean.Elab.Tactic.Basic
 public import OAI.NumberTheory.Transcendence.Schanuel.Circuit.Tactic
 public import OAI.NumberTheory.Transcendence.Schanuel.DigitPhase.LoopCost
 

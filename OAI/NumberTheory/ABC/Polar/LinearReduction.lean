@@ -3,7 +3,6 @@ public import OAI.NumberTheory.ABC.Polar.LinearRecurrence
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.RingTheory.MvPolynomial.Localization
-import Mathlib.RingTheory.Localization.Rat
 import Mathlib.RingTheory.Localization.Integer
 import Mathlib.Data.Fintype.Powerset
 

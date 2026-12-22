@@ -4,8 +4,6 @@ public import OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Upper
 public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Summable
 import OAI.NumberTheory.Transcendence.Geo.Analytic.Montel
 import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.SpecialFunctions.Log.Summable
-import Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn
 
 /-!
 # The q-Pochhammer product and theta functions

@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.Transcendence.Deep.Et.Site
 import Mathlib.CategoryTheory.Presentable.Directed
 public import OAI.NumberTheory.Transcendence.Deep.Et.Hensel
-import Mathlib.RingTheory.Etale.StandardEtale
 public import OAI.NumberTheory.Transcendence.Deep.ProjectiveLine.Global
 import Mathlib.Algebra.Colimit.DirectLimit
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
@@ -11,7 +10,6 @@ import Mathlib.RingTheory.Flat.EquationalCriterion
 public import OAI.NumberTheory.Transcendence.Deep.Et.Map
 import Mathlib.AlgebraicGeometry.Sites.Fpqc
 public import Mathlib.CategoryTheory.Sites.EffectiveEpimorphic
-public import OAI.NumberTheory.Transcendence.Geo.ModSh.Map
 public import OAI.NumberTheory.Transcendence.Deep.Et.Strict
 
 section

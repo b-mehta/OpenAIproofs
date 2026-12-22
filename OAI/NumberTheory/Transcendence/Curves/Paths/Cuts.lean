@@ -1,11 +1,6 @@
 module
 
 public import OAI.NumberTheory.Transcendence.Curves.Paths.PathBasis
-public import OAI.NumberTheory.Transcendence.Curves.PathTopology
-import OAI.NumberTheory.Transcendence.Curves.Paths.TopRealize
-public import OAI.NumberTheory.Transcendence.Curves.Paths.Covering
-public import Mathlib.Topology.Homotopy.LocallyContractible
-import Mathlib.Topology.LocalAtTarget
 public import OAI.NumberTheory.Transcendence.Curves.Paths.BasisSpec
 public import Mathlib.Analysis.Convex.Contractible
 public import OAI.NumberTheory.Transcendence.Curves.Paths.Graph

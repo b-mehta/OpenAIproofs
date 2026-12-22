@@ -4,7 +4,6 @@ public import OAI.NumberTheory.ABC.HeightPrice.Offers
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.ArchOnly
 public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Height.Arithmetic
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Basic
-import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Soft
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Arch
 import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Sum
 import OAI.NumberTheory.Transcendence.Arith.Place.Approx

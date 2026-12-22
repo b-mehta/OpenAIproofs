@@ -4,7 +4,6 @@ public import OAI.NumberTheory.Transcendence.Shared.MvPolynomial.Coefficient
 public import Mathlib.Algebra.MvPolynomial.Monad
 public import Mathlib.Data.Finsupp.Weight
 public import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Data.Nat.Choose.Bounds
 
 
 

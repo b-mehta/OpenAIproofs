@@ -4,7 +4,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Specialization.Profiles
 public import OAI.NumberTheory.Transcendence.Schanuel.MovingFlags.Disc
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-!
 # Transverse arcs on shrinking discs

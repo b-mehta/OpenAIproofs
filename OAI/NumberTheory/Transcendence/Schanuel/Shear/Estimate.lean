@@ -7,7 +7,6 @@ import OAI.NumberTheory.Transcendence.Schanuel.Shear.Gram
 import OAI.NumberTheory.Transcendence.Schanuel.Shear.Sample
 import OAI.NumberTheory.Transcendence.Schanuel.Presentation.GramBound
 import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Holomorphic
-public import OAI.NumberTheory.Transcendence.Schanuel.Spectrum.SingularValues
 
 /-!
 # Thermal estimate for a shear

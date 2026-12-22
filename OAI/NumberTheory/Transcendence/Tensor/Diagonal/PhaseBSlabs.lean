@@ -7,12 +7,10 @@ public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLift
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Finset.Sort
 import Mathlib.Order.Hom.Set
-import Lean.Elab.Tactic.ElabTerm
 import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarSpec
 import OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupCalculus
 import OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLGrid
-import Mathlib.Tactic.NormNum
 
 section
 

@@ -1,11 +1,6 @@
 module
 
 public import OAI.NumberTheory.Transcendence.Curves.Taylor.Basic
-public import Mathlib.Analysis.Normed.Group.Ultra
-import Mathlib.Analysis.Normed.Ring.Ultra
-import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
-public import OAI.NumberTheory.Transcendence.Curves.RCost.Split
-public import OAI.NumberTheory.Transcendence.Curves.Taylor.FiberMap
 
 /-!
 # Matching sheets over an ultrametric disk

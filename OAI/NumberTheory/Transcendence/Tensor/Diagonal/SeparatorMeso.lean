@@ -2,7 +2,6 @@ module
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.MesoSpec
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorGraded
 import OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorFast
-import Lean.Elab.Tactic.ElabTerm
 import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound
 
 /-!

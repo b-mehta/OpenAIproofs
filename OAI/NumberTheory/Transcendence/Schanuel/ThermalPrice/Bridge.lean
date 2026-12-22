@@ -6,42 +6,25 @@ public import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 public import Mathlib.Tactic.DeriveFintype
-public import OAI.NumberTheory.Transcendence.Arith.Adelic.Defs
-public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
-public import OAI.NumberTheory.Transcendence.Tensor.Price.Basic
-public import OAI.NumberTheory.Transcendence.PeriodRelations.TensorCost.GaussianWidth
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-public import OAI.NumberTheory.Transcendence.Tensor.Flat.Compact
-public import OAI.NumberTheory.Transcendence.PeriodRelations.TensorCost.Basic
 public import OAI.NumberTheory.Transcendence.Tensor.Flat.Upgrade
 public import OAI.NumberTheory.Transcendence.MixedTate.Obstruction.RelaySpec
-public import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
-import Mathlib.LinearAlgebra.Lagrange
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import OAI.NumberTheory.Transcendence.Tensor.Robust.AmplifierSpec
-public import OAI.NumberTheory.Transcendence.Tensor.Robust.BlockSpec
 public import OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Tensor
 public import OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Defs
 public import Mathlib.Analysis.CStarAlgebra.Matrix
-public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 public import OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Height
 public import OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Local
 public import OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Basic
 public import OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Scale
 public import OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Eigenvector
-public import Mathlib.Analysis.Convex.SpecificFunctions.Pow
-import Mathlib.Algebra.Order.Group.Pointwise.Bounds
 public import Mathlib.Algebra.Order.BigOperators.Expect
-public import OAI.NumberTheory.Transcendence.Tensor.Layout.Basic
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.LinearAlgebra.Pi
-public import Mathlib.RingTheory.Nullstellensatz
-public import Mathlib.Topology.Algebra.MvPolynomial
 public import OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.CompactSelection
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity

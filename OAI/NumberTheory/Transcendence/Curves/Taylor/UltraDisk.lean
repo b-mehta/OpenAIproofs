@@ -8,7 +8,6 @@ import OAI.NumberTheory.Transcendence.Curves.Taylor.UltraLift
 import OAI.NumberTheory.Transcendence.Deep.Gauss.Overfield
 import OAI.NumberTheory.Transcendence.Curves.Taylor.RationalGrowth
 import OAI.NumberTheory.Transcendence.Curves.Taylor.Lift
-public import OAI.NumberTheory.Transcendence.Curves.Taylor.FiberMap
 
 /-!
 # Cauchy estimates on ultrametric disks

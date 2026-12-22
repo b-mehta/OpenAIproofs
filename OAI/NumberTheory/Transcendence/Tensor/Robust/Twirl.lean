@@ -6,7 +6,6 @@ public import OAI.NumberTheory.Transcendence.Tensor.Layout.Basic
 public import OAI.NumberTheory.Transcendence.Tensor.Robust.AmplifierSpec
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Data.Fintype.BigOperators
-public import OAI.NumberTheory.Transcendence.Tensor.Robust.BlockSpec
 
 /-!
 # Frobenius estimates with signed permutations

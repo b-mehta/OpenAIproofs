@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Order.Filter.FilterProduct
-public import OAI.NumberTheory.Vojta.Geometry.LogDifferential.Basic
 public import OAI.NumberTheory.Transcendence.Arith.Gauge.NFLaws
 public import OAI.NumberTheory.Transcendence.Arith.AlgHeight.Operations
 public import OAI.NumberTheory.Transcendence.Arith.Place.Product

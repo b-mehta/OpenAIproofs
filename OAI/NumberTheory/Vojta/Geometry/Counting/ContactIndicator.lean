@@ -1,7 +1,6 @@
 module
 
 public import OAI.NumberTheory.Vojta.Geometry.Counting.Discriminant
-public import OAI.NumberTheory.Transcendence.Arith.Place.Value
 import OAI.NumberTheory.Transcendence.Geo.Deligne.Excise
 import OAI.NumberTheory.Transcendence.Arith.Place.Padic
 import OAI.NumberTheory.Vojta.Geometry.Scheme.Separated

@@ -1,7 +1,6 @@
 module
 
 public import OAI.NumberTheory.Transcendence.Shared.MvPolynomial.Coefficient
-public import Mathlib.Algebra.MvPolynomial.Monad
 
 
 /-!

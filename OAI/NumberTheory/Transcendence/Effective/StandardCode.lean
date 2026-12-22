@@ -1,15 +1,7 @@
 module
 
-public import Mathlib.SetTheory.Cardinal.Finite
 public import OAI.NumberTheory.Transcendence.Eff.Search
-public import Mathlib.Algebra.Algebra.Pi
-public import Mathlib.Algebra.Algebra.Rat
-public import Mathlib.Algebra.MvPolynomial.Basic
-public import Mathlib.Algebra.Polynomial.Basic
 public import Mathlib.Data.Rat.Floor
-public import Mathlib.LinearAlgebra.Basis.Defs
-public import Mathlib.RingTheory.Ideal.Quotient.Basic
-public import Mathlib.RingTheory.Localization.Basic
 public import OAI.NumberTheory.Transcendence.Eff.Finite
 
 /-!

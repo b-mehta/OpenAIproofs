@@ -6,7 +6,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.ColumnCost
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.TensorProduct
 public import OAI.NumberTheory.Transcendence.Schanuel.GHZ.MeanAgreement
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.CellGenerator
-public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.VolumeLimit
 public import OAI.NumberTheory.Transcendence.Schanuel.ExteriorCost.Switch
 public import OAI.NumberTheory.Transcendence.Schanuel.GHZ.GaugeExistence
 import OAI.NumberTheory.Transcendence.Schanuel.GHZ.Frequency

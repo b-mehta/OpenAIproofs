@@ -5,7 +5,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Local
 public import OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Tensor
 public import OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Defs
 public import Mathlib.Analysis.CStarAlgebra.Matrix
-public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 public import OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Basic
 public import OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Scale
 

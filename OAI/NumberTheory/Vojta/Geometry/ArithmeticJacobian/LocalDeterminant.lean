@@ -2,7 +2,6 @@ module
 
 public import OAI.NumberTheory.Vojta.Geometry.LogDifferential.Basic
 public import Mathlib.Algebra.Order.AbsoluteValue.Basic
-public import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Algebra.Polynomial.Derivative

@@ -6,10 +6,7 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Circuit.Lattice
 public import OAI.NumberTheory.Transcendence.Schanuel.Leakage.RowMaps
 public import OAI.NumberTheory.Transcendence.Schanuel.Circuit.CenterMap
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.ActionLaws
-import OAI.NumberTheory.Transcendence.Schanuel.Leakage.Interpolation
-import OAI.NumberTheory.Transcendence.Schanuel.Leakage.Growth
 public import OAI.NumberTheory.Transcendence.Schanuel.CAT.TailLimit
-import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Perturbation
 public import OAI.NumberTheory.Transcendence.Schanuel.GHZ.CoreStates
 public import OAI.NumberTheory.Transcendence.Schanuel.StateSpace.TailBounds
 import OAI.NumberTheory.Transcendence.Schanuel.ShiftedLattice.TailDecay

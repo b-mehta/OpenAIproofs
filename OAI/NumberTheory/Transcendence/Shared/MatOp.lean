@@ -2,10 +2,7 @@ module
 
 public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.Analysis.Analytic.Constructions
-public import Mathlib.Data.Matrix.ColumnRowPartitioned
 public import Mathlib.Data.Matrix.Composition
-public import Mathlib.Topology.UniformSpace.Matrix
-public import OAI.NumberTheory.Transcendence.MatrixApprox.Defs
 
 /-!
 ## Estimates for the ℓ∞ operator norm on rectangular matrices

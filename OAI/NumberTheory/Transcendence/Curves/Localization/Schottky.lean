@@ -10,7 +10,6 @@ import Mathlib.Analysis.Complex.Liouville
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Complex.Schwarz
 import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
 /-!
 # Effective bounds on holomorphic maps omitting two values

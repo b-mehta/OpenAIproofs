@@ -8,7 +8,6 @@ import Mathlib.LinearAlgebra.Dual.Lemmas
 import OAI.NumberTheory.Transcendence.Shared.FieldDerivation
 import OAI.NumberTheory.Transcendence.Fields.Disjoint
 public import OAI.NumberTheory.Vojta.Geometry.Slope.AdelicMetric
-public import Mathlib.RingTheory.AlgebraicIndependent.Basic
 public import OAI.NumberTheory.Vojta.Geometry.Slope.MultilinearForms
 public import OAI.NumberTheory.Vojta.Geometry.Slope.Admissibility
 public import OAI.NumberTheory.Vojta.Geometry.Foliation.Algebraicity

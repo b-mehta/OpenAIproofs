@@ -1,6 +1,5 @@
 module
 
-import Mathlib.LinearAlgebra.Dual.Lemmas
 public import OAI.NumberTheory.Transcendence.Schanuel.Specialization.Frame
 public import OAI.NumberTheory.Transcendence.Schanuel.MovingFlags.Germ
 

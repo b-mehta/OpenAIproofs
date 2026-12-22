@@ -2,12 +2,9 @@ module
 
 public import OAI.NumberTheory.Transcendence.Curves.Localization.Schottky
 public import Mathlib.Analysis.Complex.Schwarz
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import OAI.NumberTheory.Transcendence.Curves.Localization.Geometry
 public import Mathlib.Analysis.Complex.RemovableSingularity
-public import OAI.Analysis.Harmonic.Disc
 public import OAI.NumberTheory.Transcendence.Curves.Localization.Uniformization
 
 /-!

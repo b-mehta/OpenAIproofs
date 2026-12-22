@@ -2,8 +2,6 @@ module
 
 public import OAI.NumberTheory.Transcendence.MumfordTate.Laurent.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.RingTheory.DedekindDomain.Dvr
 public import Mathlib.RingTheory.Unramified.Basic
 import Mathlib.RingTheory.Unramified.Field
 import Mathlib.RingTheory.Henselian

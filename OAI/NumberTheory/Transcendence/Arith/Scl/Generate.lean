@@ -2,7 +2,6 @@ module
 
 public import OAI.NumberTheory.Transcendence.Arith.Scl.Rules
 public meta import OAI.NumberTheory.Transcendence.Arith.Scl.AppKey
-public import OAI.Algebra.RealCast
 
 /-!
 # Generating the log-linear diagram for `scl`

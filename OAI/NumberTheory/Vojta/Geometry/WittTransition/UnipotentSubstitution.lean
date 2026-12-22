@@ -4,7 +4,6 @@ import OAI.NumberTheory.ABC.Witt.WeightsSubst
 public import OAI.NumberTheory.Vojta.Geometry.WittTransition.Filtration
 public import OAI.NumberTheory.Vojta.Geometry.WittTransition.ImplicitCriterion
 public import OAI.NumberTheory.Vojta.Geometry.JetCounting.MonomialCosts
-public import OAI.NumberTheory.ABC.Witt.Weight
 
 /-!
 # Elementary moves for unipotent substitutions and linear changes

@@ -1,7 +1,6 @@
 module
 
 public import OAI.NumberTheory.Transcendence.Curves.Paths.TWordsTopology
-public import Mathlib.Analysis.Normed.Algebra.Basic
 import Mathlib.Analysis.Normed.Lp.PiLp
 public import OAI.NumberTheory.Transcendence.Schanuel.Holonomy.Differential
 public import OAI.NumberTheory.Transcendence.Schanuel.Flags.Arcs

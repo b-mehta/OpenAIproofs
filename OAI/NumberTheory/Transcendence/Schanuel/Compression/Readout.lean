@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.Transcendence.Schanuel.Broadcast.Readout
 import OAI.NumberTheory.Transcendence.Schanuel.Compression.BlockCode
 import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Permutation
-import Lean.Elab.Tactic.Basic
 import OAI.NumberTheory.Transcendence.Schanuel.Circuit.Tactic
 
 /-!

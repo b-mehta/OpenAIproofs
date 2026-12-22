@@ -3,8 +3,6 @@ module
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
 public import Mathlib.NumberTheory.Padics.Complex
 public import Mathlib.Algebra.BigOperators.Expect
-import Mathlib.Algebra.Order.BigOperators.Expect
-import Mathlib.LinearAlgebra.Basis.VectorSpace
 
 /-!
 # Adelic averaging by embeddings

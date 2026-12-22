@@ -3,12 +3,7 @@ module
 public import OAI.NumberTheory.Transcendence.Geo.Proj.Tautological
 public import OAI.NumberTheory.Transcendence.Geo.Ideal.Line
 public import OAI.NumberTheory.Transcendence.Geo.Blowup.Basic
-public import Mathlib.AlgebraicGeometry.Morphisms.Etale
-public import Mathlib.RingTheory.Etale.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
-public import Mathlib.RingTheory.RingHom.Smooth
-public import Mathlib.RingTheory.RingHom.Unramified
-public import OAI.NumberTheory.Transcendence.Deep.ProjectiveLine.Global
 public import OAI.NumberTheory.Transcendence.Geo.Ideal.Colon
 
 section

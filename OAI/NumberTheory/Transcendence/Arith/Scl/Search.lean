@@ -1,7 +1,6 @@
 module
 
 public import OAI.NumberTheory.Transcendence.Arith.Scl.Rules
-public import OAI.Algebra.RealCast
 import OAI.NumberTheory.Transcendence.Arith.Scl.Generate
 
 /-!

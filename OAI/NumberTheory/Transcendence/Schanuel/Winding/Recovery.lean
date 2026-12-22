@@ -2,11 +2,8 @@ module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Lattice
 public import OAI.Analysis.MatrixNorm.BlockDiagonal
-import Mathlib.Analysis.SumIntegralComparisons
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Cell
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.ColumnCost
-public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.TensorSolution
-public import OAI.NumberTheory.Transcendence.Schanuel.Window.Average
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.CellPush
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.CellMaps
 public import OAI.NumberTheory.Transcendence.Schanuel.Winding.Parameters
@@ -15,7 +12,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Winding.Image
 public import OAI.NumberTheory.Transcendence.Schanuel.Window.Frame
 public import OAI.NumberTheory.Transcendence.Schanuel.Winding.Basic
 public import OAI.NumberTheory.Transcendence.Schanuel.Window.Coordinates
-public import Mathlib.Analysis.Complex.RemovableSingularity
 public import OAI.NumberTheory.Transcendence.Schanuel.Winding.Center
 public import OAI.NumberTheory.Transcendence.Schanuel.Disk.Maximum
 public import OAI.NumberTheory.Transcendence.Schanuel.Winding.Support

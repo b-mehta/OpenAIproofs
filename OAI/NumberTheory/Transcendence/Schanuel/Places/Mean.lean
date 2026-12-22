@@ -2,7 +2,6 @@ module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.Places.ProductFormula
 public import OAI.NumberTheory.Transcendence.Schanuel.PolynomialGap.Sheets
-public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import OAI.NumberTheory.Transcendence.Fields.Automorphism
 import OAI.NumberTheory.Transcendence.Shared.MvPolynomial.RootGrid
 import Mathlib.Analysis.Complex.Polynomial.Basic

@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.ABC.Count.Pull
 import OAI.NumberTheory.ABC.Witt.WeightsCoeffL
 import Mathlib.RingTheory.Localization.FractionRing
-import OAI.NumberTheory.ABC.Witt.Basic
 public import OAI.NumberTheory.ABC.Vanishing.Statement
 import OAI.NumberTheory.ABC.Vanishing.Stability
 import OAI.NumberTheory.ABC.Witt.Bounds

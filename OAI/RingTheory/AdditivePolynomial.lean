@@ -2,7 +2,6 @@ module
 
 public import Mathlib.Algebra.Polynomial.Taylor
 public import Mathlib.Algebra.Polynomial.Roots
-public import Mathlib.Algebra.CharP.Frobenius
 import Mathlib.Data.Nat.Choose.Lucas
 
 /-!

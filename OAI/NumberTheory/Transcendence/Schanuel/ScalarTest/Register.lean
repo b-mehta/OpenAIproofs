@@ -5,7 +5,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.MatrixAction.Carry
 public import OAI.Analysis.NegligibleDistance
 public import OAI.NumberTheory.Transcendence.Schanuel.MatrixAction.LocalBound
 public import OAI.NumberTheory.Transcendence.Schanuel.MatrixAction.Grading
-import OAI.NumberTheory.Transcendence.Schanuel.MatrixAction.MomentBound
 import OAI.NumberTheory.Transcendence.Schanuel.MatrixAction.Shear
 import OAI.NumberTheory.Transcendence.Schanuel.MatrixAction.SignedLength
 public import OAI.NumberTheory.Transcendence.Schanuel.DigitPhase.Decoding

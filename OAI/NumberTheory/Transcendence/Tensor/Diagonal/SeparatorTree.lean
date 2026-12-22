@@ -1,7 +1,6 @@
 module
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Data.Finset.Max
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorSpec
 
 /-!

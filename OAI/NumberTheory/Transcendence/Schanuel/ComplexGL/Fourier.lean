@@ -1,7 +1,6 @@
 module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.ComplexGL.Basic
-import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
 
 /-!
 # ComplexGL Fourier step

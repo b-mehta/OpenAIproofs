@@ -2,7 +2,6 @@ module
 
 public import OAI.NumberTheory.Transcendence.Geo.Topos.OverMap
 public import OAI.NumberTheory.Transcendence.Deep.Et.Site
-public import OAI.NumberTheory.Transcendence.Geo.Topos.Diagram
 
 /-!
 # Induced morphism of small étale sites

@@ -14,8 +14,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Calibration.Pattern
 import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Permutation
 public import OAI.NumberTheory.Transcendence.Schanuel.Register.Digits
 public import OAI.NumberTheory.Transcendence.Schanuel.Broadcast.Record
-public import OAI.NumberTheory.Transcendence.Schanuel.Register.Step
-public import OAI.NumberTheory.Transcendence.Schanuel.Growth.Contractions
 public import OAI.NumberTheory.Transcendence.Schanuel.PathProfiles.SiteStates
 import OAI.NumberTheory.Transcendence.Schanuel.PathProfiles.Measurement
 import OAI.NumberTheory.Transcendence.Schanuel.Broadcast.RecordBounds

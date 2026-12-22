@@ -1,11 +1,9 @@
 module
 
 public import Mathlib.Algebra.Order.AbsoluteValue.Basic
-public import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Algebra.Polynomial.Derivative
 public import Mathlib.Algebra.Polynomial.AlgebraMap
-public import Mathlib.Algebra.Polynomial.GroupRingAction
 import Mathlib.Algebra.Polynomial.Eval.Subring
 import OAI.NumberTheory.Transcendence.Deep.Gauss.Core
 import Mathlib.RingTheory.Valuation.ValuationSubring

@@ -21,8 +21,6 @@ public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 public import Mathlib.RingTheory.LocalRing.Module
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import Mathlib.Topology.LocallyConstant.Basic
-public import OAI.NumberTheory.Transcendence.Geo.Smooth.RingTangent
-public import OAI.NumberTheory.Transcendence.Geo.Smooth.TangentDefs
 
 /-!
 # Normalizing in an extension field

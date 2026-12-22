@@ -3,7 +3,6 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.Data.Nat.Choose.Vandermonde
 public import Mathlib.Data.Finset.Sort
-public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.Algebra.Polynomial.Laurent
 import OAI.NumberTheory.Transcendence.Shared.Compound
 

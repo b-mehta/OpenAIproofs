@@ -1,7 +1,6 @@
 module
 
 public import OAI.NumberTheory.ABC.Witt.Basic
-import OAI.NumberTheory.Vojta.Geometry.WittDifferential
 public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Data.Finsupp.Weight

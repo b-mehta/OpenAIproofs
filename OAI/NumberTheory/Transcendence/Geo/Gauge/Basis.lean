@@ -1,9 +1,7 @@
 module
 
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-public import Mathlib.LinearAlgebra.TensorProduct.Matrix
 public import Mathlib.Algebra.Exact.Basic
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 
 /-! # Coordinates over an extension
 

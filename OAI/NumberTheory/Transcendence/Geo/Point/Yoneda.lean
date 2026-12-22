@@ -1,7 +1,6 @@
 module
 
 public import OAI.NumberTheory.Transcendence.Geo.Point.Local
-public import OAI.NumberTheory.Transcendence.Geo.Point.SFT
 
 /-! # Working via points
 

@@ -2,7 +2,6 @@ module
 
 public import OAI.NumberTheory.Transcendence.Curves.RCost.Split
 public import OAI.NumberTheory.Transcendence.Curves.Cover.Splitting
-public import OAI.NumberTheory.Transcendence.Curves.Cover.FrameDefs
 public import Mathlib.LinearAlgebra.TensorProduct.Map
 
 /-!

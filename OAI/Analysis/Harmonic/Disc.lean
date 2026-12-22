@@ -1,7 +1,6 @@
 module
 
 public import OAI.Analysis.Harmonic.Poisson
-public import Mathlib.Analysis.Fourier.AddCircle
 public import Mathlib.MeasureTheory.Integral.CircleAverage
 
 /-!

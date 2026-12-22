@@ -4,7 +4,6 @@ module
 public import OAI.NumberTheory.Transcendence.Curves.SolMaps
 public import OAI.NumberTheory.Transcendence.Geo.An.Immersion
 public import Mathlib.RingTheory.Etale.StandardEtale
-import OAI.NumberTheory.Transcendence.Geo.Analytic.Models
 import Mathlib.Analysis.Calculus.ImplicitContDiff
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.RingTheory.Unramified.LocalStructure

@@ -1,7 +1,6 @@
 module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.Spectrum.SingularValues
-public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Dimension
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Volume
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Tight

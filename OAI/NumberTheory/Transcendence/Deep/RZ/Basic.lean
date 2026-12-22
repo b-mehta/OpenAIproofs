@@ -3,7 +3,6 @@ module
 public import Mathlib.RingTheory.Valuation.ValuationSubring
 import Mathlib.RingTheory.Valuation.LocalSubring
 public import Mathlib.Topology.Spectral.Basic
-public import Mathlib.Topology.Spectral.ConstructibleTopology
 
 /-!
 # Riemann–Zariski space of a field extension

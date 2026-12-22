@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
-public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
 /-!

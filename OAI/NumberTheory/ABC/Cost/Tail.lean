@@ -1,7 +1,6 @@
 module
 
 public import OAI.NumberTheory.Transcendence.MatrixApprox.Defs
-public import Mathlib.LinearAlgebra.PiTensorProduct.Basis
 
 /-!
 # The stacked error array in one test

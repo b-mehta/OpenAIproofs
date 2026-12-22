@@ -1,6 +1,5 @@
 module
 
-public import OAI.NumberTheory.Transcendence.Geo.TopSite.Local
 public import Mathlib.Topology.IsLocalHomeomorph
 public import Mathlib.Topology.Homotopy.Lifting
 public import OAI.NumberTheory.Transcendence.Deep.Lisse.Basic

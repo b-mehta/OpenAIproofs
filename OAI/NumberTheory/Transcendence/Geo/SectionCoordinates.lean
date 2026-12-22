@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.Transcendence.Geo.Point.AChart
 public import Mathlib.AlgebraicGeometry.AlgClosed.Basic
 public import Mathlib.AlgebraicGeometry.ResidueField
-public import OAI.NumberTheory.Transcendence.Geo.Point.SFT
 
 /-! # Polynomial coordinates for the ring of sections on an affine chart -/
 

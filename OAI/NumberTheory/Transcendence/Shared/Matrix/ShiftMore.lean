@@ -1,7 +1,6 @@
 module
 
 public import OAI.NumberTheory.Transcendence.Shared.Matrix.Shift
-public import Mathlib.Topology.Instances.Matrix
 
 /-! # More lemmas for matrices on ℤ-graded groups -/
 

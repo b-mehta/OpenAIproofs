@@ -1,5 +1,4 @@
 module
-public import Mathlib.Topology.Order.MonotoneConvergence
 public import Mathlib.Topology.Instances.NNReal.Lemmas
 public import OAI.NumberTheory.Transcendence.Schanuel.CAT.Basic
 

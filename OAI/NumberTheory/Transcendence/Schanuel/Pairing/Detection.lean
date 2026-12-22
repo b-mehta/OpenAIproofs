@@ -5,7 +5,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Winding.Center
 public import OAI.NumberTheory.Transcendence.Schanuel.ModeTests.Innovations
 import OAI.NumberTheory.Transcendence.Schanuel.Pairing.Approximation
 import OAI.NumberTheory.Transcendence.Schanuel.ShiftedLattice.TailDecay
-public import OAI.NumberTheory.Transcendence.Schanuel.Pairing.Index
 public import OAI.NumberTheory.Transcendence.Schanuel.Winding.Image
 
 

@@ -1,7 +1,6 @@
 module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.ShiftedLattice.Metric
-import Mathlib.MeasureTheory.SpecificCodomains.Pi
 public import OAI.NumberTheory.Transcendence.Schanuel.Circuit.Lattice
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Phase
 public import OAI.NumberTheory.Transcendence.Schanuel.Circuit.Center

@@ -5,7 +5,6 @@ public import OAI.NumberTheory.Transcendence.Geo.Topos.AbStep
 public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import Mathlib.Algebra.Category.Grp.Limits
 public import Mathlib.Algebra.Category.Grp.Colimits
-public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
 /-!
 # Equivalence with Mathlib sheaves of abelian groups

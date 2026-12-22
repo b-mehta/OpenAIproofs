@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.Transcendence.Schanuel.Meromorphic.Averages
 import OAI.NumberTheory.Transcendence.Schanuel.Leakage.Jets
 public import OAI.NumberTheory.Transcendence.Curves.Continuation.Accuracy
-public import OAI.Analysis.TensorNorm
 public import OAI.NumberTheory.Transcendence.Schanuel.Meromorphic.MatrixBounds
 public import OAI.Analysis.RealBounds
 

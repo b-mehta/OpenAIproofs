@@ -1,10 +1,5 @@
 module
 
-public import OAI.NumberTheory.Transcendence.Curves.Localization.Defs
-public import OAI.NumberTheory.Transcendence.Shared.JetMat
-public import OAI.NumberTheory.Transcendence.Shared.TaylorSeries
-public import OAI.NumberTheory.Transcendence.MatrixApprox.Defs
-public import OAI.NumberTheory.Transcendence.MatrixApprox.Basic
 public import OAI.NumberTheory.Transcendence.Shared.TaylorShift
 
 /-!

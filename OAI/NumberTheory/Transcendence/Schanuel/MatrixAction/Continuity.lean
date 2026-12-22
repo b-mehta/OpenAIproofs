@@ -1,17 +1,12 @@
 module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.MatrixAction.Basic
-public import OAI.NumberTheory.Transcendence.MatrixApprox.PiKronecker
-public import OAI.NumberTheory.Transcendence.Schanuel.MatrixAction.Spectrum
 public import OAI.NumberTheory.Transcendence.Schanuel.Broadcast.Pattern
-public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Permutation
 public import OAI.NumberTheory.Transcendence.Schanuel.Broadcast.Transmission
 public import OAI.NumberTheory.Transcendence.Schanuel.Disk.Gauge
 public import OAI.NumberTheory.Transcendence.Schanuel.GHZ.Walsh
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Drift
 public import OAI.NumberTheory.Transcendence.Schanuel.ThermalSystem.TemperaturePair
-import Lean.Elab.Tactic.Basic
-import OAI.NumberTheory.Transcendence.Schanuel.Circuit.Tactic
 public import OAI.NumberTheory.Transcendence.Schanuel.Broadcast.Crossing
 public import OAI.NumberTheory.Transcendence.Schanuel.CAT.Busemann
 public import OAI.NumberTheory.Transcendence.Schanuel.MatrixAction.Realization

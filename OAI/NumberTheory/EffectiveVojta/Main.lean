@@ -11,10 +11,7 @@ public import Mathlib.Computability.Partrec
 public import OAI.NumberTheory.EffectiveVojta.ContactTest
 public import OAI.NumberTheory.Vojta.Geometry.ArithmeticJacobian.HeightCriterion
 public import OAI.NumberTheory.EffectiveVojta.HeightTest
-public import OAI.NumberTheory.EffectiveVojta.ContactCode.Exclusions
-public import OAI.NumberTheory.Vojta.Geometry.Counting.ContactIndicator
 public import OAI.NumberTheory.EffectiveVojta.PolynomialEncoding
-import OAI.NumberTheory.EffectiveVojta.AffinePatchCover
 public import OAI.NumberTheory.EffectiveVojta.HomogeneousContact
 import OAI.NumberTheory.EffectiveVojta.HomogeneousContactTest
 import OAI.NumberTheory.Vojta.Geometry.ArithmeticJacobian.Ramification
@@ -30,7 +27,6 @@ public import OAI.NumberTheory.EffectiveVojta.ManySortedModel.Translation
 public import OAI.NumberTheory.EffectiveVojta.ManySortedModel.TupleTransfer
 public import OAI.NumberTheory.EffectiveVojta.ManySortedModel.FieldOperations
 public import OAI.NumberTheory.EffectiveVojta.Transfer.JacobianGain
-public import OAI.NumberTheory.EffectiveVojta.ManySortedModel.HeightSubfields
 import Mathlib.RingTheory.Valuation.LocalSubring
 import Mathlib.RingTheory.Ideal.Nonunits
 import Mathlib.LinearAlgebra.Basis.VectorSpace
@@ -39,17 +35,9 @@ public import OAI.NumberTheory.Vojta.Comparison.LineBundle
 public import OAI.NumberTheory.Vojta.FixedRank.Statements
 public import OAI.NumberTheory.Transcendence.Geo.Point.Local
 import Mathlib.Algebra.Algebra.Hom.Rat
-import OAI.NumberTheory.Transcendence.Geo.Deligne.Excise
-import OAI.NumberTheory.EffectiveVojta.Geometry.GenericPoint
-import OAI.NumberTheory.Vojta.FixedRank.Comparison
 public import OAI.NumberTheory.EffectiveVojta.PolynomialCodes
 public import OAI.NumberTheory.EffectiveVojta.InterpretingHeights
 public import OAI.NumberTheory.EffectiveVojta.ManySortedModel.NumberField
-public import OAI.NumberTheory.Transcendence.Arith.AlgHeight.Operations
-public import OAI.NumberTheory.Transcendence.Arith.Place.Product
-import OAI.NumberTheory.Transcendence.Arith.Gauge.NFLaws
-import OAI.NumberTheory.Vojta.Geometry.ArithmeticLimit.Density
-import OAI.NumberTheory.Vojta.Geometry.ArithmeticLimit.Construction
 public import OAI.NumberTheory.EffectiveVojta.UniqueLift
 public import OAI.NumberTheory.EffectiveVojta.ProjectiveSetup
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
@@ -64,13 +52,6 @@ public import Mathlib.RingTheory.LocalRing.Module
 public import Mathlib.RingTheory.RingHom.Flat
 public import Mathlib.RingTheory.RingHom.Smooth
 public import Mathlib.Topology.Compactness.Compact
-public import OAI.NumberTheory.Transcendence.Geo.Log.FormsSh
-public import OAI.NumberTheory.Transcendence.Geo.Log.LogSch
-public import OAI.NumberTheory.Transcendence.Geo.ModSh.Exterior
-public import OAI.NumberTheory.Vojta.Geometry.ArithmeticJacobian.FunctionField
-import OAI.NumberTheory.EffectiveVojta.AffinePresentation
-import OAI.NumberTheory.EffectiveVojta.Patch.PrincipalOpens
-public import OAI.NumberTheory.Transcendence.Arith.AlgHeight.Basic
 public import OAI.NumberTheory.EffectiveVojta.Jacobian.IntegerEstimate
 import OAI.NumberTheory.EffectiveVojta.Jacobian.ChartBound
 import OAI.NumberTheory.EffectiveVojta.Jacobian.SingleTargetGluing
@@ -78,39 +59,21 @@ import OAI.NumberTheory.EffectiveVojta.Obstruction.OneTarget
 public import OAI.NumberTheory.EffectiveVojta.HerbrandSearch.Validity
 public import OAI.NumberTheory.EffectiveVojta.ManySortedModel.Formulas
 public import OAI.NumberTheory.EffectiveVojta.ManySortedModel.Dictionary
-import OAI.NumberTheory.EffectiveVojta.ManySortedModel.SaturatedCompactness
-import OAI.NumberTheory.EffectiveVojta.HerbrandSearch.Computability
 import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
-public import OAI.NumberTheory.EffectiveVojta.Transfer.LoebIntegral
-public import OAI.NumberTheory.Vojta.Geometry.Slope.AdelicMetric
-public import OAI.NumberTheory.EffectiveVojta.Transfer.ArithmeticLimitData
 public import Lean.Elab.App
 public import Lean.Elab.Tactic.ElabTerm
-public import OAI.NumberTheory.Transcendence.Fields.Kaehler
 public import OAI.NumberTheory.Vojta.Geometry.LogDifferential.Basic
 public import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 public import Mathlib.Algebra.Order.AbsoluteValue.Basic
 public import Mathlib.Basic.Real.Basic
 import all OAI.NumberTheory.Vojta.Geometry.Boundary.AuxiliaryCoordinates
-import OAI.NumberTheory.Transcendence.Shared.MvPolynomial.Support
 import Mathlib.Analysis.Real.Cardinality
 import all OAI.NumberTheory.Vojta.Geometry.Boundary.IntegralBound
 import OAI.NumberTheory.Transcendence.Shared.MvPolynomial.Coefficient
-public import OAI.NumberTheory.Vojta.Geometry.Boundary.ChartBounds
 import all OAI.NumberTheory.Vojta.Geometry.Boundary.TruncatedCosts
-public import OAI.NumberTheory.EffectiveVojta.Transfer.Determinant
 public import OAI.NumberTheory.EffectiveVojta.Transfer.StandardNumberField
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-public import OAI.NumberTheory.EffectiveVojta.Transfer.JetTransfer
-public import OAI.NumberTheory.EffectiveVojta.Transfer.TupleEncoding
-public import OAI.NumberTheory.EffectiveVojta.Transfer.FinitePlaceCost
 public import Mathlib.Algebra.Group.MinimalAxioms
-public import OAI.NumberTheory.Vojta.Geometry.ArithmeticJacobian.GaloisUltraproduct
-import OAI.NumberTheory.EffectiveVojta.Transfer.GainBound
-import OAI.NumberTheory.EffectiveVojta.Transfer.JacobianDescent
-public import OAI.NumberTheory.Vojta.Geometry.ArithmeticJacobian.MarkedPrimes
-import OAI.NumberTheory.EffectiveVojta.Transfer.TensorValuation
-public import OAI.NumberTheory.EffectiveVojta.ManySortedModel.FieldHomomorphism
 import Mathlib.FieldTheory.Fixed
 import OAI.NumberTheory.EffectiveVojta.Extraction.Dictionary
 public import OAI.NumberTheory.EffectiveVojta.CutSolver.Existence

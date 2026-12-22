@@ -1,6 +1,5 @@
 module
 
-public import OAI.NumberTheory.Transcendence.Curves.Paths.GalExists
 public import OAI.NumberTheory.Transcendence.Deep.Lisse.EtGalois
 public import OAI.NumberTheory.Transcendence.Curves.Paths.Sheets
 import OAI.NumberTheory.Transcendence.Curves.RCost.SplitDiagonal

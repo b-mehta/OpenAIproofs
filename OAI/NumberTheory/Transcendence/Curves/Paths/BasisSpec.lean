@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.Transcendence.Curves.Paths.PathBasis
 public import OAI.NumberTheory.Transcendence.Curves.ComparisonSpec
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.GroupTheory.FreeGroup.GeneratorEquiv
 
 /-!
 # Path basis existence specification for smooth affine curves

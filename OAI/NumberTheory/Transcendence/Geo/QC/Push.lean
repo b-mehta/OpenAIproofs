@@ -1,11 +1,5 @@
 module
 
-public import OAI.NumberTheory.Transcendence.Geo.ModSh.Push
-public import OAI.NumberTheory.Transcendence.Geo.ModSh.BC
-public import Mathlib.AlgebraicGeometry.Morphisms.Finite
-public import OAI.NumberTheory.Transcendence.Geo.QC.Scheme
-public import Mathlib.AlgebraicGeometry.Morphisms.Flat
-public import OAI.NumberTheory.Transcendence.Geo.Point.Local
 
 /-!
 # Pushforward, pullback and coherence

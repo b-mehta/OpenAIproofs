@@ -1,6 +1,5 @@
 module
 
-public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.CellGeometry
 public import OAI.NumberTheory.Transcendence.Schanuel.GHZ.Models
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.CellAction
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.CellInstances

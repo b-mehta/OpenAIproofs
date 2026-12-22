@@ -1,7 +1,6 @@
 module
 
 public import OAI.NumberTheory.Vojta.Geometry.JetCounting.Deviation
-import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 
 section

@@ -6,8 +6,6 @@ public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Basic.Finite.Prod
 public import Mathlib.Topology.LocallyConstant.Basic
 public import Mathlib.Algebra.Group.Subgroup.Defs
-import OAI.NumberTheory.Transcendence.Deep.Comonad.Finite
-import OAI.NumberTheory.Transcendence.Geo.Topos.Quotient
 public import Mathlib.Topology.Algebra.Group.Defs
 public import OAI.NumberTheory.Transcendence.Geo.Topos.Geom
 public import OAI.NumberTheory.Transcendence.Deep.Et.Site

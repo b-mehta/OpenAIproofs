@@ -2,7 +2,6 @@ module
 
 import OAI.NumberTheory.Transcendence.Shared.MvPolynomial.Sum
 public import OAI.NumberTheory.ABC.Witt.Weight
-public import Mathlib.Algebra.MvPolynomial.CommRing
 
 /-!
 # Taking coefficients in one block

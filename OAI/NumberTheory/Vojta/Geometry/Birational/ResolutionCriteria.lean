@@ -1,30 +1,10 @@
 module
 
 public import OAI.NumberTheory.Vojta.Geometry.Scheme.FunctionField
-import Mathlib.AlgebraicGeometry.SpreadingOut
-import Mathlib.AlgebraicGeometry.AlgClosed.Basic
-import Mathlib.AlgebraicGeometry.ResidueField
-import OAI.NumberTheory.Transcendence.Geo.Point.SFT
 public import OAI.NumberTheory.Transcendence.Geo.Proj.UnitOpen
 public import OAI.NumberTheory.Vojta.Geometry.Birational.Morphism
 public import Mathlib.AlgebraicGeometry.AffineScheme
-public import Mathlib.AlgebraicGeometry.AffineSpace
-public import Mathlib.AlgebraicGeometry.Geometrically.Integral
-public import Mathlib.AlgebraicGeometry.IdealSheaf.Basic
-public import Mathlib.AlgebraicGeometry.Morphisms.Etale
-public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
-public import Mathlib.AlgebraicGeometry.Morphisms.Proper
-public import Mathlib.AlgebraicGeometry.Morphisms.Separated
-public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyClosed
-public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
-public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
-public import Mathlib.AlgebraicGeometry.QuasiAffine
 public import Mathlib.AlgebraicGeometry.Restrict
-public import Mathlib.RingTheory.Etale.Basic
-public import Mathlib.RingTheory.MvPolynomial.Homogeneous
-public import Mathlib.RingTheory.RingHom.Smooth
-public import OAI.NumberTheory.Transcendence.Geo.Proj.LinePull
-public import OAI.NumberTheory.Transcendence.Geo.Scheme.Sheaf
 
 /-!
 # Two checks on the meaning of resolution-related terminology

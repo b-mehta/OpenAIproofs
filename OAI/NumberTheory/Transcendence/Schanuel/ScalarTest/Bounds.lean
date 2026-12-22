@@ -1,8 +1,6 @@
 module
 
-public import OAI.NumberTheory.Transcendence.Schanuel.MatrixAction.MomentBound
 public import OAI.NumberTheory.Transcendence.Schanuel.PhaseTest.Attainment
-import OAI.NumberTheory.Transcendence.Schanuel.DigitPhase.Rounding
 public import OAI.NumberTheory.Transcendence.Schanuel.ScalarTest.Column
 public import OAI.NumberTheory.Transcendence.Schanuel.ScalarTest.IntegerBand
 public import OAI.NumberTheory.Transcendence.Schanuel.Signs.Defs

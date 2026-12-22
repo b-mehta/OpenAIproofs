@@ -1,7 +1,6 @@
 module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Small
-import Mathlib.LinearAlgebra.Dimension.Constructions
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Operations
 
 /-!

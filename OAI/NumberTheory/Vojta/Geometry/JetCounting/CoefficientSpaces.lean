@@ -3,8 +3,6 @@ module
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.Algebra.Algebra.Operations
 public import Mathlib.Algebra.MvPolynomial.Basic
-public import Mathlib.Algebra.Order.Archimedean.Real.Basic
-public import Mathlib.Data.Finsupp.Weight
 
 /-! Linear algebra for approximate-invariance path gluing and coefficient spaces. -/
 

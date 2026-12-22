@@ -2,8 +2,6 @@ module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.ThermalSystem.Basic
 public import OAI.NumberTheory.Transcendence.Schanuel.CAT.LimitCenters
-public import Mathlib.Analysis.Complex.OpenMapping
-public import OAI.Analysis.Harmonic.Disc
 
 /-!
 # Pointed ultralimits of wire spaces

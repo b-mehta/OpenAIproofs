@@ -14,10 +14,7 @@ public import OAI.NumberTheory.Transcendence.Curves.Localization.Weight
 public import OAI.NumberTheory.Transcendence.Curves.Localization.Poly
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import OAI.NumberTheory.Transcendence.Curves.Localization.Geometry
-public import Mathlib.Topology.Subpath
 public import Mathlib.Data.Set.Card
-import Mathlib.MeasureTheory.Integral.CircleAverage
-import Mathlib.Analysis.Complex.BorelCaratheodory
 
 section
 

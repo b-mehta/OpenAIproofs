@@ -2,8 +2,6 @@ module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.FullRegister.Liftable
 public import OAI.NumberTheory.Transcendence.Schanuel.Microstates.ShearTest
-public import OAI.NumberTheory.Transcendence.Schanuel.Register.Operations
-public import OAI.NumberTheory.Transcendence.Schanuel.Growth.Disc
 
 /-!
 # Pad interface port for macro use

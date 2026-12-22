@@ -2,7 +2,6 @@ module
 
 public import OAI.NumberTheory.Transcendence.Arith.CFT.Hecke
 public import OAI.NumberTheory.Transcendence.Arith.Local.Place
-public import OAI.NumberTheory.Transcendence.Arith.Arch
 
 /-!
 # Class field theory: character correspondence

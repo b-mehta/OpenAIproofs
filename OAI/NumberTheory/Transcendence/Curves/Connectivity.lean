@@ -6,7 +6,6 @@ public import OAI.NumberTheory.Transcendence.Curves.Scheme.ComponentSpec
 import OAI.NumberTheory.Transcendence.Curves.Patching
 import OAI.NumberTheory.Transcendence.Curves.Cover.Analytic
 import OAI.NumberTheory.Transcendence.Curves.PathTopology
-import Mathlib.RingTheory.TensorProduct.DirectLimitFG
 
 
 /-!

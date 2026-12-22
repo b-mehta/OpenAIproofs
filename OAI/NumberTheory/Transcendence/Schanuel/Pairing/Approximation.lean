@@ -1,8 +1,6 @@
 module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.Pairing.Closure
-import OAI.NumberTheory.Transcendence.Schanuel.Presentation.Permutation
-import OAI.NumberTheory.Transcendence.Schanuel.Circuit.Geodesic
 public import OAI.NumberTheory.Transcendence.Schanuel.Pairing.Layout
 public import OAI.NumberTheory.Transcendence.Schanuel.Pairing.Evaluation
 public import OAI.NumberTheory.Transcendence.Schanuel.Presentation.CellGenerator

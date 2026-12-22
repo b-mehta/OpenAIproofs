@@ -11,10 +11,8 @@ public import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 public import Mathlib.Algebra.Order.AbsoluteValue.Basic
 public import Mathlib.Basic.Real.Basic
 import all OAI.NumberTheory.Vojta.Geometry.Boundary.AuxiliaryCoordinates
-import OAI.NumberTheory.Transcendence.Shared.MvPolynomial.Support
 import Mathlib.Analysis.Real.Cardinality
 import all OAI.NumberTheory.Vojta.Geometry.Boundary.IntegralBound
-import OAI.NumberTheory.Transcendence.Shared.MvPolynomial.Coefficient
 public import OAI.NumberTheory.EffectiveVojta.Transfer.JetTransfer
 public import OAI.NumberTheory.EffectiveVojta.ManySortedModel.Arithmetic
 public import OAI.NumberTheory.EffectiveVojta.Transfer.TupleEncoding

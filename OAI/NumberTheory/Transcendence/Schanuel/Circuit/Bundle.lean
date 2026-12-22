@@ -1,10 +1,6 @@
 module
 
-public import Mathlib.Basic.Finite.Sum
-public import Mathlib.Basic.Finite.Sigma
 public import OAI.NumberTheory.Transcendence.Schanuel.Circuit.Basic
-public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 public import Mathlib.Data.Fintype.BigOperators
 
 /-!

@@ -2,7 +2,6 @@ module
 
 public import OAI.NumberTheory.ABC.Transport.Defs
 import OAI.NumberTheory.ABC.Transport.Good
-import OAI.NumberTheory.ABC.Transport.Shuttle
 public import OAI.NumberTheory.ABC.Effective.Fold.Padding
 public import OAI.NumberTheory.ABC.Effective.Fold.ExpansionBounds
 import OAI.NumberTheory.ABC.Effective.Fold.SmallMasks

@@ -3,7 +3,6 @@ module
 public import Mathlib.Order.GaloisConnection.Basic
 public import Mathlib.Order.ModularLattice
 public import Mathlib.Algebra.Order.Group.Defs
-import Mathlib.Algebra.Order.Group.Basic
 public import OAI.NumberTheory.Transcendence.Schanuel.Register.Operations
 public import OAI.NumberTheory.Transcendence.Schanuel.Register.Products
 

@@ -3,8 +3,6 @@ module
 public import OAI.NumberTheory.Transcendence.Geo.Smooth.RingTangentDefs
 public import OAI.NumberTheory.Transcendence.Geo.Smooth.RingBasic
 public import Mathlib.Algebra.DualNumber
-public import Mathlib.RingTheory.RingHom.EssFiniteType
-import Mathlib.LinearAlgebra.Dual.BaseChange
 import Mathlib.Algebra.TrivSqZeroExt.Ideal
 
 /-! # Two descriptions of relative tangent vectors

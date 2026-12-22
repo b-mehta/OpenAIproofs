@@ -7,8 +7,6 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Logic.Equiv.Prod
 public import Mathlib.Tactic.Linarith
 public import OAI.NumberTheory.Transcendence.Schanuel.StateSpace.Reading
-import OAI.NumberTheory.Transcendence.Schanuel.CAT.Busemann
-public import Lean.Elab.Tactic.Basic
 public import OAI.NumberTheory.Transcendence.Schanuel.Circuit.Tactic
 public import OAI.NumberTheory.Transcendence.Schanuel.StateSpace.Grading
 

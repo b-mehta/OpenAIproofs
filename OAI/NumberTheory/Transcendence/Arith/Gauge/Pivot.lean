@@ -1,7 +1,6 @@
 module
 
 public import OAI.NumberTheory.Transcendence.Arith.Gauge.Det
-public import OAI.NumberTheory.Transcendence.Arith.Gauge.Operations
 /-!
 # Pivot bases for a test gauge
 

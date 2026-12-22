@@ -9,9 +9,6 @@ unused parts omitted.
 module
 
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
-public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
-import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.Algebra.Polynomial.BigOperators
 
 /-!
 # Linear normalization over a prescribed infinite subfield

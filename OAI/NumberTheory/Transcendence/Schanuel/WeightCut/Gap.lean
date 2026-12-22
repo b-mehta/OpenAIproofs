@@ -1,8 +1,5 @@
 module
 
-public import OAI.NumberTheory.Transcendence.Schanuel.Register.PushPull
-public import OAI.NumberTheory.Transcendence.Schanuel.Register.Windows
-public import OAI.NumberTheory.Transcendence.Schanuel.Growth.Adjunction
 public import OAI.NumberTheory.Transcendence.Schanuel.Growth.ExactIntervals
 public import OAI.NumberTheory.Transcendence.Schanuel.WeightCut.Basic
 public import OAI.NumberTheory.Transcendence.Schanuel.Register.GradeLaws

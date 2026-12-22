@@ -1,7 +1,6 @@
 module
 
 public import OAI.NumberTheory.ABC.Transport.ExpansionSchedule
-import Mathlib.Tactic.GCongr
 
 /-!
 # Funding the path

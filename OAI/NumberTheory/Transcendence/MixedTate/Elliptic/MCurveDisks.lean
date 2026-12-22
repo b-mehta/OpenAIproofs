@@ -10,8 +10,6 @@ public import Mathlib.CategoryTheory.Preadditive.Basic
 public import Mathlib.RingTheory.Etale.Basic
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import Mathlib.RingTheory.RingHom.Smooth
-public import OAI.NumberTheory.Transcendence.Geo.Point.Local
-public import OAI.NumberTheory.Transcendence.Geo.Point.SFT
 import Mathlib.Analysis.Complex.OpenMapping
 import Mathlib.Analysis.Complex.RemovableSingularity
 public import Mathlib.Algebra.Polynomial.Taylor
@@ -24,7 +22,6 @@ public import Mathlib.RingTheory.PowerSeries.Derivative
 public import Mathlib.RingTheory.PowerSeries.Inverse
 public import Mathlib.RingTheory.PowerSeries.Order
 public import Mathlib.RingTheory.PowerSeries.Substitution
-public import OAI.NumberTheory.Transcendence.MumfordTate.Laurent.Basic
 import Mathlib.Analysis.Complex.UpperHalfPlane.Measure
 import Mathlib.MeasureTheory.Group.FundamentalDomain
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex

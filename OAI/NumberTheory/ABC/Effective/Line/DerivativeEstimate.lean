@@ -4,7 +4,6 @@ public import OAI.NumberTheory.ABC.Effective.Line.DerivativeBound
 public import OAI.NumberTheory.ABC.Effective.Line.ValuationBounds
 import OAI.NumberTheory.ABC.Effective.Line.GaussDerivation
 import OAI.NumberTheory.ABC.Witt.WeightsBasic
-public import OAI.NumberTheory.ABC.Polar.Retraction
 
 namespace OAI.NumberTheory.ABC.Effective.Line
 

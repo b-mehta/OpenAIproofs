@@ -18,7 +18,6 @@ import Mathlib.Algebra.Order.Floor.Div
 import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
 import OAI.NumberTheory.ABC.Effective.Fold.SimultaneousTransport
 import OAI.NumberTheory.ABC.Effective.Price.RepeatedTarget
-public import Mathlib
 import OAI.NumberTheory.ABC.Effective.Rational.Deduction
 import OAI.NumberTheory.ABC.Effective.Line.Nonvanishing
 

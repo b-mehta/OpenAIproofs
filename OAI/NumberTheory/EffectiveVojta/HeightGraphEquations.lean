@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.Transcendence.Geo.Point.AChart
 public import Mathlib.AlgebraicGeometry.AlgClosed.Basic
 public import Mathlib.AlgebraicGeometry.ResidueField
-public import OAI.NumberTheory.Transcendence.Geo.Point.SFT
 public import OAI.NumberTheory.EffectiveVojta.AffinePatchCover
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import OAI.NumberTheory.Transcendence.Geo.Point.LocalYoneda

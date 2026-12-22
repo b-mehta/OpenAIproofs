@@ -3,9 +3,6 @@ module
 public import OAI.NumberTheory.Transcendence.Arith.Diophantine.Eliminate
 import OAI.NumberTheory.Transcendence.Arith.AlgHeight.Roots
 public import Mathlib.Algebra.MvPolynomial.Degrees
-public import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
-import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 public import OAI.Analysis.RealBounds
 
 /-!

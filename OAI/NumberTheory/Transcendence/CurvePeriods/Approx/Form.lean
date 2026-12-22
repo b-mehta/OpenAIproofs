@@ -5,31 +5,7 @@ import Mathlib.RingTheory.MvPolynomial.Basic
 import Mathlib.RingTheory.NoetherNormalization
 import OAI.NumberTheory.Transcendence.Shared.AffineDimension
 import Mathlib.Order.Filter.Germ.Basic
-public import Mathlib.Algebra.MvPolynomial.CommRing
-public import Mathlib.Algebra.MvPolynomial.Eval
-public import Mathlib.Analysis.Normed.Ring.Basic
-public import Mathlib.Analysis.Polynomial.Norm
-public import Mathlib.Analysis.SpecialFunctions.Log.Base
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Data.EReal.Inv
-public import Mathlib.Data.Set.Card
-public import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
-public import Mathlib.FieldTheory.IntermediateField.Basic
-public import Mathlib.FieldTheory.Minpoly.Field
-public import Mathlib.FieldTheory.Separable
-public import Mathlib.FieldTheory.SplittingField.Construction
-public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-public import Mathlib.MeasureTheory.Measure.Haar.Basic
-public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-public import Mathlib.NumberTheory.Padics.ProperSpace
-public import Mathlib.NumberTheory.Real.Irrational
-public import Mathlib.RingTheory.AlgebraicIndependent.Defs
-public import Mathlib.RingTheory.KrullDimension.Basic
-public import Mathlib.RingTheory.MvPolynomial.Homogeneous
-public import Mathlib.RingTheory.Norm.Defs
-public import Mathlib.RingTheory.Polynomial.Content
-public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
 /-!
 # Approximation for a form

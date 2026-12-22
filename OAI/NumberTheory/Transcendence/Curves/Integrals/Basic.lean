@@ -3,10 +3,6 @@ module
 public import Mathlib.Topology.Homotopy.Lifting
 public import OAI.NumberTheory.Transcendence.Geo.Analytic.Models
 public import OAI.NumberTheory.Transcendence.Geo.An.Sol
-public import Mathlib.Analysis.Calculus.Deriv.Mul
-public import Mathlib.Analysis.Calculus.Deriv.Add
-public import Mathlib.RingTheory.Smooth.Basic
-public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 public import OAI.NumberTheory.Transcendence.Curves.Basic
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
 public import Mathlib.Topology.Subpath

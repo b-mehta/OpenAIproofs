@@ -1,7 +1,6 @@
 module
 
 public import OAI.NumberTheory.Transcendence.Schanuel.Calibration.Cost
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 public import OAI.NumberTheory.Transcendence.Schanuel.PathTransport.Twists
 public import OAI.NumberTheory.Transcendence.Schanuel.PathTransport.Sheets
 public import OAI.NumberTheory.Transcendence.Schanuel.Meromorphic.Transport

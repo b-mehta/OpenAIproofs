@@ -4,7 +4,6 @@ public import OAI.NumberTheory.Transcendence.Schanuel.Statement
 public import OAI.NumberTheory.Transcendence.Schanuel.Counterexample
 import OAI.NumberTheory.Transcendence.Schanuel.Ax.Tangents
 import OAI.NumberTheory.Transcendence.Fields.Kaehler
-import OAI.NumberTheory.Transcendence.Shared.FieldDerivation
 import Mathlib.LinearAlgebra.Dual.Lemmas
 
 

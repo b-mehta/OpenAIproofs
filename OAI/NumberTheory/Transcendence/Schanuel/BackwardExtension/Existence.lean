@@ -1,18 +1,15 @@
 module
 
-public import Mathlib.Topology.MetricSpace.Contracting
 public import OAI.NumberTheory.Transcendence.Schanuel.CAT.Tail
 public import OAI.NumberTheory.Transcendence.Schanuel.CAT.Rays
 public import OAI.NumberTheory.Transcendence.Schanuel.Growth.ChangeOfLabels
 public import OAI.NumberTheory.Transcendence.Schanuel.StateSpace.TailBounds
-public import OAI.NumberTheory.Transcendence.Schanuel.Growth.Contractions
 public import OAI.NumberTheory.Transcendence.Schanuel.Growth.Recurrence
 public import OAI.NumberTheory.Transcendence.Schanuel.Growth.NormalRegister
 public import OAI.NumberTheory.Transcendence.Schanuel.Register.ProductLaws
 public import OAI.NumberTheory.Transcendence.Schanuel.Register.GradeLaws
 public import OAI.NumberTheory.Transcendence.Schanuel.Return.Projection
 public import OAI.NumberTheory.Transcendence.Schanuel.Growth.DiagonalClosure
-public import OAI.NumberTheory.Transcendence.Schanuel.Growth.MetricSlope
 public import OAI.NumberTheory.Transcendence.Schanuel.Signs.Basic
 public import OAI.NumberTheory.Transcendence.Schanuel.Register.StepGrading
 public import OAI.NumberTheory.Transcendence.Schanuel.Growth.NormalPairs
@@ -21,14 +18,7 @@ public import OAI.NumberTheory.Transcendence.Schanuel.BackwardExtension.Sequence
 public import OAI.NumberTheory.Transcendence.Schanuel.EllipticTest.Uniformity
 public import OAI.NumberTheory.Transcendence.Schanuel.EllipticReturn.Quadrilateral
 public import OAI.NumberTheory.Transcendence.Schanuel.Growth.Disc
-import OAI.NumberTheory.Transcendence.Schanuel.Register.DiskProducts
-import OAI.NumberTheory.Transcendence.Schanuel.EllipticTest.Calibration
-import OAI.NumberTheory.Transcendence.Schanuel.EllipticTest.Radius
-import OAI.NumberTheory.Transcendence.Schanuel.Return.Products
-import OAI.NumberTheory.Transcendence.Schanuel.Growth.Projection
-import OAI.NumberTheory.Transcendence.Schanuel.Return.TailBound
 public import OAI.NumberTheory.Transcendence.Schanuel.Signs.Diamond
-import OAI.NumberTheory.Transcendence.Schanuel.Register.ProductSteps
 public import OAI.Analysis.DirectedMetric
 public import OAI.NumberTheory.Transcendence.Schanuel.Return.Cost
 public import OAI.NumberTheory.Transcendence.Schanuel.Signs.Vertical

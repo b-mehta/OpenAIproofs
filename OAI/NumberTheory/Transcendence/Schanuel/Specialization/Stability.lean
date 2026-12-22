@@ -3,7 +3,6 @@ module
 public import OAI.NumberTheory.Transcendence.Schanuel.Specialization.Profiles
 public import OAI.NumberTheory.Transcendence.Shared.Matrix.BlockDiagonal
 import OAI.NumberTheory.Transcendence.Shared.Matrix.ShiftMore
-import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import OAI.NumberTheory.Transcendence.Schanuel.MovingFlags.Disc
 

@@ -46,7 +46,6 @@ public import Mathlib.Order.Interval.Finset.Fin
 public import Mathlib.RingTheory.Ideal.Quotient.Basic
 public import Mathlib.RingTheory.Localization.Basic
 public import Mathlib.SetTheory.Cardinal.Finite
-public import OAI.NumberTheory.Transcendence.Eff.Search
 
 /-!
 # External codes: coverage and elementary algorithms
