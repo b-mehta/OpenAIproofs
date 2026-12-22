@@ -120,7 +120,6 @@ lemma exists_map_generic (x : X.pt A) (hx : ∀ y, x.hom y ∈ U) :
   rw [← Scheme.pt.pt_hom, Sp.pt_toRingHom]
   exact Scheme.pt.ext (IsOpenImmersion.lift_fac ..)
 
-set_option backward.isDefEq.respectTransparency false in
 lemma generic_reads (a : Γ(X, U)) :
     h.genericPt.Reads (X.rawOf U a) a := by
   -- Compare the germ computation also used in Geo.Smooth.Affine.

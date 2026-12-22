@@ -71,7 +71,7 @@ instance (x : X) : IsLocalHom (f.mapOs x) :=
   inferInstanceAs <| IsLocalHom (f.stalkMap x).hom
 
 lemma mapOs_germOs (U : Y.Opens) (x : X) (hx : f x ∈ U) (s : Γ(Y, U)) :
-    f.mapOs x (Y.germOs U _ hx s) = X.germOs (f ⁻¹ᵁ U) x hx (f.app U s) :=
+    f.mapOs x (Y.germOs U _ hx s) = X.germOs (f ⁻¹ᵁ U) x (f.mem_preimage.mpr hx) (f.app U s) :=
   f.germ_stalkMap_apply U x hx s
 
 lemma rawMap_apply (s : Y.Raw) (x : X) :

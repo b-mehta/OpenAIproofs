@@ -127,6 +127,46 @@ public import OAI.NumberTheory.EffectiveVojta.Transfer.JacobianTransfer
 section
 
 /-!
+# Instances for the code types
+
+Instance search for a composite code type stops at these declared instances.
+-/
+
+@[expose] public section
+
+namespace OAI.NumberTheory.EffectiveVojta
+
+@[reducible] instance HeightCode.named : Named HeightCode := inferInstance
+@[reducible] instance ContactCode.named : Named ContactCode := inferInstance
+@[reducible] instance Packet.named : Named Packet := inferInstance
+
+instance HeightCode.nonempty : Nonempty HeightCode := inferInstance
+instance ContactCode.nonempty : Nonempty ContactCode := inferInstance
+
+namespace ManySortedModel
+
+variable {C : Type*}
+
+@[reducible] noncomputable instance HeightCode.validCode : ValidCode C HeightCode := inferInstance
+@[reducible] noncomputable instance : ValidCode C (Recipe × List Poly) := inferInstance
+@[reducible] noncomputable instance : ValidCode C (List (Recipe × List Poly)) := inferInstance
+@[reducible] noncomputable instance : ValidCode C (Bool × List (Recipe × List Poly)) :=
+  inferInstance
+@[reducible] noncomputable instance ContactCode.validCode : ValidCode C ContactCode :=
+  inferInstance
+@[reducible] noncomputable instance : ValidCode C (HeightCode × ContactCode) := inferInstance
+@[reducible] noncomputable instance Packet.validCode : ValidCode C Packet := inferInstance
+
+end ManySortedModel
+
+end OAI.NumberTheory.EffectiveVojta
+end
+
+end
+
+section
+
+/-!
 # Contact costs
 
 A relation on encoded data specifies the contribution of finite places
@@ -338,8 +378,6 @@ theorem solved {P : Problem} {α : P.K} {u : Input} (hu : P.Encoded α u)
   rw [← hu.2.1] at hb
   exact (Module.finrank_mul_finrank ℚ P.K F).symm.le.trans (Nat.mul_le_mul hu.1.finrank_le hb)
 
-set_option synthInstance.maxSize 1000
-
 /-- A sound partial recursive search terminating on promised queries gives both solvers. -/
 theorem verified_of_sound (s : Step) (hs : Partrec (run s))
     (h : ∀ q, Promise q → ∃ a ∈ run s q, ∀ w, ¬Reject w q a) :
@@ -446,8 +484,6 @@ def Violation (K A : M.ty (.quote HeightCode)) (D : M.ty (.quote ContactCode))
     M.heightReading A (task.iBeta M) (task.iXs M) a ∧
     M.contactReading D (task.iBeta M) (task.iXs M) c ∧
     ¬ k ≤ c + M.disc fieldSort + ε * a + r
-
-set_option synthInstance.maxSize 12288
 
 def unfoldBad : Event fun M : ManySortedModel World =>
     ∀ K A D b (p : M.Z) (q l : M.N) (z : M.Z),
@@ -606,7 +642,6 @@ def check : Event fun M : ManySortedModel C =>
   obtain ⟨ws, hl, hi, hu⟩ := h.2 ((hb proj).mp hp) hne
   exact ⟨M.list ws, by rw [len, len, hl], int _ hi, by rw [poly]; exact hu⟩
 
-set_option synthInstance.maxSize 4096 in -- ValidCode instance tree
 def test : Event fun M : ManySortedModel C =>
     ∀ [M.Basic] [M.NumberFieldTheory F] (v : M.Place F) {gs proj ps} {β : M.ty F} {xs : List (M.ty F)},
       ContactCode.Test (gs, proj, ps) β xs (Whole v) →
@@ -631,7 +666,6 @@ end Internal
 
 variable (F)
 
-set_option synthInstance.maxSize 4096 in -- ValidCode instance tree
 /-- Cost paying at all places where the external test is positive. -/
 def for_test : Event fun M : ManySortedModel C =>
     ∀ [M.Basic] [M.NumberFieldTheory F] {d : ContactCode} {β : M.ty F} {xs : List (M.ty F)} {h : M.R},
@@ -730,8 +764,6 @@ def test_price : Event fun M : ManySortedModel C =>
   · rintro _ ⟨i, hi, rfl⟩
     exact hub _ ((hlist _ _).mpr (List.mem_ofFn.mpr ⟨i, rfl⟩)) (mul_ne_zero u.ne_zero hi)
 
--- large code ValidCode instance
-set_option synthInstance.maxSize 2000 in
 /-- The price certificate for a reading from source patch coordinates, given
 a geometric realization and a lift. -/
 def shadow : Event fun M : ManySortedModel C =>
@@ -776,8 +808,6 @@ open AlgebraicGeometry CategoryTheory
 namespace OAI.NumberTheory.EffectiveVojta.Algorithm
 
 open ManySortedModel
-
-set_option synthInstance.maxSize 12288
 
 attribute [local instance] Problem.integral Problem.proper Problem.smooth Problem.proper_f
 
@@ -842,8 +872,6 @@ search satisfying this request into the two solvers.
 
 namespace OAI.NumberTheory.EffectiveVojta.Algorithm
 
--- Quotation validity contributes a large tree of instances.
-set_option synthInstance.maxSize 12288 in
 /-- Proof search request for both algorithms. -/
 noncomputable def request (h : Transfer.ArithmeticEvent.{1}) :
     ManySortedModel.Request Promise Reject :=
@@ -888,9 +916,6 @@ public section
 namespace OAI.NumberTheory.EffectiveVojta
 
 open ManySortedModel
-
--- Large instance trees for our nested data (query, answer).
-set_option synthInstance.maxSize 1000
 
 private noncomputable def req : Request Algorithm.Promise Algorithm.Reject :=
   Algorithm.request (Transfer.transfer_of_integerJacobianBound Jacobian.integer_jacobian_bound)

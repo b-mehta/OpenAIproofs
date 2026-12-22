@@ -179,7 +179,7 @@ theorem mul_germ_ratio (h : HasCoords f s) (i j : ι) (x : T) (hx : f x ∈ char
 
 theorem mul_app_ratio (h : HasCoords f s) (i j : ι) (x : T) (hx : f x ∈ chart i) :
     s i x * T.germOs _ x hx (f.app _ (ratio i j)) = s j x := by
-  rw [← f.mapOs_germOs]
+  rw [← f.mapOs_germOs _ _ hx]
   exact h.mul_germ_ratio ..
 
 theorem mul_appLE_ratio (h : HasCoords f s) (i j : ι) {U : T.Opens}

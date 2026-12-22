@@ -304,12 +304,12 @@ lemma etale_iff_forall_etaleAt : AlgebraicGeometry.Etale f ↔ ∀ x, f.EtaleAt 
   have := formallyUnramified_iff_forall_mapOs.mpr (fun x ↦ (h x).formal.formallyUnramified)
   exact AlgebraicGeometry.Etale.of_formallyUnramified_of_flat _
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma EtaleAt.eventually (h : f.EtaleAt x) : ∀ᶠ y in 𝓝 x, f.EtaleAt y := by
   obtain ⟨U, hx, hU⟩ := h.smoothAt.nhds
-  have atU := ((U.ι.etaleAt ⟨x, hx⟩).comp h).formal.formallyUnramified
+  obtain ⟨x, rfl⟩ : ∃ y : U.toScheme, U.ι y = x := ⟨⟨x, hx⟩, rfl⟩
+  have atU := ((U.ι.etaleAt x).comp h).formal.formallyUnramified
   obtain ⟨V, hV, op, hxV⟩ := mem_nhds_iff.mp (eventually_formallyUnramified_mapOs atU)
-  apply mem_of_superset ((U.ι.isOpenEmbedding.isOpenMap _ op).mem_nhds ⟨⟨x, hx⟩, hxV, rfl⟩)
+  apply mem_of_superset ((U.ι.isOpenEmbedding.isOpenMap _ op).mem_nhds ⟨x, hxV, rfl⟩)
   rintro _ ⟨y, hy, rfl⟩
   exact EtaleAt.of_open (etaleAt_iff.mpr ⟨Hom.smoothAt _ y, hV hy⟩)
 
@@ -327,12 +327,12 @@ lemma EtaleAt.baseChange (sq : IsPullback i f' f j) (hf : f.EtaleAt (i x')) :
       ((isPullback_morphismRestrict i U).paste_vert sq) hU
   exact (etaleAt ((i ⁻¹ᵁ U).ι ≫ f') ⟨x', hx⟩).of_open
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma FPAt.essFiniteType (h : f.FPAt x) : (f.mapOs x).EssFiniteType := by
   obtain ⟨U, hx, hU⟩ := h
+  obtain ⟨x, rfl⟩ : ∃ y : U.toScheme, U.ι y = x := ⟨⟨x, hx⟩, rfl⟩
   refine (RingHom.EssFiniteType.respectsIso.cancel_right_isIso
-    (f.stalkMap (U.ι ⟨x, hx⟩)) (U.ι.stalkMap ⟨x, hx⟩)).mp ?_
-  have : ((U.ι ≫ f).mapOs ⟨x, hx⟩).EssFiniteType := LocallyOfFiniteType.stalkMap _ _
+    (f.stalkMap (U.ι x)) (U.ι.stalkMap x)).mp ?_
+  have : ((U.ι ≫ f).mapOs x).EssFiniteType := LocallyOfFiniteType.stalkMap _ _
   rw [comp_mapOs] at this
   exact this
 
