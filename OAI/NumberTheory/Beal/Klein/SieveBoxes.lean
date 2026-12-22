@@ -10,7 +10,7 @@ import OAI.NumberTheory.Beal.Tactic.InlineNat
 /-!
 # Search the boxes
 
-At fixed z, take 201×201 bits for the full (x,y) square; test vanishing
+At fixed z, take 91×91 bits for the full (x,y) square; test vanishing
 of q(x,y,z) modulo p by a p×p tile. At survivors try extracting a
 Solution. See BoxGoal for what this means.
 -/
@@ -23,10 +23,10 @@ open OAI.NumberTheory.Beal.Pair
 
 namespace Boxes
 
-def width := 201
+def width := 91
 def size := width*width
 
-def coord (i : ℕ) : ℤ := (i : ℤ) - 100
+def coord (i : ℕ) : ℤ := (i : ℤ) - 45
 
 /-! ### Modular sieve -/
 
@@ -41,7 +41,7 @@ theorem line_eq : line = lineSlow := by inline_nat_rfl
 def plane (p : ℕ) (A : Form ℤ) (z : ℤ) : ℕ :=
   memo (fun r =>
     let block := unionBits p fun j =>
-      let row := line p (A.map (residue p)) (residue p (-100)) j r
+      let row := line p (A.map (residue p)) (residue p (-45)) j r
       (tile p width row) <<< (width*j)
     tile (width*p) size block)
     (residue p z)

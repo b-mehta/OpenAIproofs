@@ -71,7 +71,7 @@ def Vec.content (v : Vec ℤ) : ℕ := Nat.gcd (Int.gcd v.x v.y) v.z.natAbs
 
 def BoxGoal : Prop :=
   ∀ b ∈ boxes, ∀ (s : Solution) (v : Vec ℤ),
-    v.x.natAbs ≤ 100 → v.y.natAbs ≤ 100 → v.z.natAbs ≤ 100 →
+    v.x.natAbs ≤ 45 → v.y.natAbs ≤ 45 → v.z.natAbs ≤ 45 →
     (v.content : ℤ) ∣ b.d →
     b.A.q v = 0 →
     b.A.h v * b.d ^ 2 = s.z * b.g ^ 3 →

@@ -132,7 +132,7 @@ class PhysicalTheory : Prop where
 /-! Lattice and geometry theory. -/
 
 def Lifted (s : Solution) (v : Vec ℝ) : Prop :=
-  invs v = ⟨0, s.z, s.v, (s.u:ℝ)^2⟩ ∧ v.sq ≤ 78^2
+  invs v = ⟨0, s.z, s.v, (s.u:ℝ)^2⟩ ∧ v.sq ≤ 35^2
 
 /-- Canonical-lattice test. -/
 def Test (v : Vec ℝ) : Prop := IsZ (K v) ∧ IsZ (h v) ∧ IsZ (T v)

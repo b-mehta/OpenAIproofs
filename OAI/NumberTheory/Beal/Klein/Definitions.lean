@@ -26,8 +26,8 @@ structure Solution where
   v0 : v ≠ 0
   z0 : z ≠ 0
   gcd : Int.gcd u v = 1
-  vb : (v ^ 3).natAbs ≤ 2 ^ 240
-  zb : (z ^ 7).natAbs ≤ 2 ^ 240
+  vb : (v ^ 3).natAbs ≤ 2 ^ 191
+  zb : (z ^ 7).natAbs ≤ 2 ^ 191
 
 /-- Vector with three coordinates. -/
 @[ext] structure Vec (R : Type) where

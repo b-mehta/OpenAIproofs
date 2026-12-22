@@ -149,7 +149,7 @@ theorem lift (s : Solution) : ∃ v, Lifted s v := by
     apply le_of_pow_le_pow_left₀ (n := 3) (by decide) (by positivity)
     apply hh.trans
     apply le_of_pow_le_pow_left₀ (n := 7) (by decide) (by positivity)
-    have hz : |(s.z:ℝ)^7| ≤ 2^240 := by
+    have hz : |(s.z:ℝ)^7| ≤ 2^191 := by
       have hh' := (Nat.cast_le (α := ℝ)).mpr s.zb
       rw [Nat.cast_pow] at hh'
       simpa using hh'
@@ -159,7 +159,7 @@ theorem lift (s : Solution) : ∃ v, Lifted s v := by
     apply le_of_pow_le_pow_left₀ (n := 7) (by decide) (by positivity)
     apply ht.trans
     apply le_of_pow_le_pow_left₀ (n := 3) (by decide) (by positivity)
-    have hv' : |(s.v:ℝ)^3| ≤ 2^240 := by
+    have hv' : |(s.v:ℝ)^3| ≤ 2^191 := by
       have hh' := (Nat.cast_le (α := ℝ)).mpr s.vb
       rw [Nat.cast_pow] at hh'
       simpa using hh'

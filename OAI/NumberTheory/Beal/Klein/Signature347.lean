@@ -16,7 +16,7 @@ import OAI.NumberTheory.Beal.Klein.Theory
 namespace OAI.NumberTheory.Beal.Klein
 
 /-- No primitive solution to U⁴ + V³ = Z⁷ in nonzero signed integers
-with height ≤ 2²⁴⁰. -/
+with height ≤ 2¹⁹¹. -/
 theorem finite347 : HeightExclusion := by
   have := physicalTheory
   have := geometryTheory

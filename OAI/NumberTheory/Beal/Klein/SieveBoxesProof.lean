@@ -76,9 +76,9 @@ private theorem reject_ok {b : Box} {P : Vec ℤ} (s : Solution)
   have hc : s.u.natAbs.gcd s.v.natAbs = 1 := s.gcd
   simp [s.u0, hc] at hf
 
-private theorem index_exists {x : ℤ} (hx : x.natAbs ≤ 100) :
+private theorem index_exists {x : ℤ} (hx : x.natAbs ≤ 45) :
     ∃ i < width, coord i = x :=
-  ⟨(x+100).toNat, by unfold width; omega, by unfold coord; omega⟩
+  ⟨(x+45).toNat, by unfold width; omega, by unfold coord; omega⟩
 
 public theorem sound (hr : Run) : BoxGoal := by
   rintro b hb s ⟨x,y,z⟩

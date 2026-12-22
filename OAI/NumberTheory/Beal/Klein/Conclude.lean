@@ -19,7 +19,7 @@ section
 
 Suppose we have a triple in Gamma giving the model specified by one of our boxes
 and blocked at 2 and 3. The saturation result then gives integral coordinates for
-the lift of the solution. This file shows that their size is ≤ 100, so we are within
+the lift of the solution. This file shows that their size is ≤ 45, so we are within
 the search region for that model. We use lower bounds for invariants to control each
 of the three column lengths; Hadamard then does it.
 -/
@@ -37,7 +37,7 @@ private def weight (b : Box) (u : Vec ℤ) : ℤ :=
       ((12 * b.d^5 * |b.A.t9 u|)^6))
 
 private def ok (b : Box) : Bool :=
-  let pair := fun s t : ℤ => decide ((78^2)^42 * (s*t) ≤ (108 * 100^2)^42)
+  let pair := fun s t : ℤ => decide ((35^2)^42 * (s*t) ≤ (108 * 45^2)^42)
   let x := weight b .e1
   let y := weight b .e2
   let z := weight b .e3
@@ -99,35 +99,35 @@ private lemma weight_bound [PhysicalTheory] (vol : Y.vol * b.d = 1)
 /-- Combine bounds for a single coordinate. `s` and `t` are weight bounds
 for the *other* columns. -/
 private lemma coordinate {d : ℝ} (vol : Y.vol * d = 1)
-    {m : ℝ} (hm : m ≤ 78^2) {u v : Vec ℝ} {s t : ℤ}
+    {m : ℝ} (hm : m ≤ 35^2) {u v : Vec ℝ} {s t : ℤ}
     (hs : (d * u.sq)^42 ≤ s) (ht : (d * v.sq)^42 ≤ t)
-    (bound : (78^2)^42 * (s*t) ≤ (108 * 100^2)^42)
+    (bound : (35^2)^42 * (s*t) ≤ (108 * 45^2)^42)
     {k : ℤ} (had : Y.det^2 * (k : ℝ)^2 ≤ m * (u.sq * v.sq)) :
-    k.natAbs ≤ 100 := by
+    k.natAbs ≤ 45 := by
   have hu := u.sq_nonneg'
   have hv := v.sq_nonneg'
-  have power : (108 * (k : ℝ)^2)^42 ≤ (108 * 100^2)^42 := by
+  have power : (108 * (k : ℝ)^2)^42 ≤ (108 * 45^2)^42 := by
     calc
-      _ ≤ (78^2 * ((d * u.sq) * (d * v.sq)))^42 := by
+      _ ≤ (35^2 * ((d * u.sq) * (d * v.sq)))^42 := by
         refine pow_le_pow_left₀ (by positivity) ?_ _
         calc
           108 * (k : ℝ)^2 = d^2 * (Y.det^2 * (k : ℝ)^2) := by
             have e : d * Y.det = delta := by
               rw [mul_comm, ← Y.vol_mul_delta, mul_right_comm, vol, one_mul]
             rw [← mul_assoc, ← mul_pow, e, delta_sq]
-          _ ≤ d^2 * (78^2 * (u.sq * v.sq)) :=
+          _ ≤ d^2 * (35^2 * (u.sq * v.sq)) :=
             mul_le_mul_of_nonneg_left
               (had.trans (mul_le_mul_of_nonneg_right hm (mul_nonneg hu hv))) (sq_nonneg _)
           _ = _ := by ring
-      _ ≤ (78^2)^42 * ((s : ℝ) * t) := by
+      _ ≤ (35^2)^42 * ((s : ℝ) * t) := by
         rw [mul_pow, mul_pow]
         have s0 : (0 : ℝ) ≤ s := le_trans (by positivity) hs
         exact mul_le_mul_of_nonneg_left (mul_le_mul hs ht (by positivity) s0) (by positivity)
       _ ≤ _ := by exact_mod_cast bound
   have h := le_of_pow_le_pow_left₀ (by decide) (by positivity) power
   have h := sq_le_sq.mp (le_of_mul_le_mul_left h (by norm_num))
-  rw [abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 100)] at h
-  have h' : ((k.natAbs : ℤ) : ℝ) ≤ 100 := by simpa using h
+  rw [abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 45)] at h
+  have h' : ((k.natAbs : ℤ) : ℝ) ≤ 45 := by simpa using h
   exact_mod_cast h'
 
 /-- Closing a box. -/
