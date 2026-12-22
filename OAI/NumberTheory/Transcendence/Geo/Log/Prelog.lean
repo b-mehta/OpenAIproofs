@@ -54,8 +54,6 @@ variable {f : A →+* B} {g : B →+* C}
 def id (P : Prelog A) : Hom P P (RingHom.id A) :=
   ⟨MonoidHom.id _, fun _ => rfl⟩
 
-@[simp] lemma id_map (P : Prelog A) : (id P).map = MonoidHom.id _ := rfl
-
 def comp (ψ : Hom Q R g) (φ : Hom P Q f) : Hom P R (g.comp f) :=
   ⟨ψ.map.comp φ.map, by intro; simp⟩
 
@@ -96,9 +94,6 @@ def unit : Aˣ →* P.M where
 lemma eq_unit {x : P.M} {u : Aˣ} (e : P.α x = u) : x = h.unit u :=
   (h u).unique e (h.α_unit u)
 
-@[simp] lemma unit_of (x : P.M) (hx : IsUnit (P.α x)) : h.unit hx.unit = x :=
-  (h.eq_unit hx.unit_spec.symm).symm
-
 end IsLog
 
 lemma Hom.map_unit {P : Prelog A} {Q : Prelog B} {f : A →+* B}
@@ -125,24 +120,10 @@ variable (A) in
 lemma units_isLog : (units A).IsLog :=
   fun u => ⟨u, rfl, fun _ h => Units.ext h⟩
 
-def unitsHom {Q : Prelog B} (h : Q.IsLog) (f : A →+* B) : Hom (units A) Q f :=
-  ⟨h.unit.comp (Units.map f), fun _ => h.α_unit _⟩
-
-abbrev submonoid (S : Submonoid A) : Prelog A where
-  M := S
-  α := S.subtype
-
-lemma submonoid_isLog {S : Submonoid A} (h : ∀ u : Aˣ, (u : A) ∈ S) :
-    (submonoid S).IsLog :=
-  fun u => ⟨⟨u, h u⟩, rfl, fun _ h' => Subtype.ext h'⟩
-
 /-- Change rings (without logifying). -/
 abbrev push (P : Prelog A) (f : A →+* B) : Prelog B where
   M := P.M
   α := (f : A →* B).comp P.α
-
-def pushHom (P : Prelog A) (f : A →+* B) : Hom P (P.push f) f :=
-  ⟨MonoidHom.id _, fun _ => rfl⟩
 
 def Hom.push {P : Prelog A} {Q : Prelog B} {f : A →+* B} (φ : P.Hom Q f) :
     Hom (P.push f) Q (RingHom.id B) :=

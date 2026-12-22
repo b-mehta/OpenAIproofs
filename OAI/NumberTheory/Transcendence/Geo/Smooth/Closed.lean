@@ -219,12 +219,6 @@ private lemma fp_iff_fg_ker_affine (U : X.affineOpens) :
   rw [e, i.ker_apply, appLE_eq_app]
   exact fp_iff_fg _ (i.app_surjective _ U.2)
 
-lemma fp_iff_fg_ker : LocallyOfFinitePresentation i ↔ i.ker.FG := by
-  rw [fp_iff_forall_fpAt]
-  refine ⟨fun h U => (fp_iff_fg_ker_affine U).mp fun z _ => h z, fun h z => ?_⟩
-  obtain ⟨U,hz⟩ := exists_mem_affine (i z)
-  exact (fp_iff_fg_ker_affine U).mpr (h U) z hz
-
 lemma fpAt_iff_fgAt_ker {z : Z} : i.FPAt z ↔ FGAt (i z) i.ker.stalk := by
   constructor
   · intro h
@@ -236,10 +230,6 @@ lemma fpAt_iff_fgAt_ker {z : Z} : i.FPAt z ↔ FGAt (i z) i.ker.stalk := by
     obtain ⟨U,hz,hu⟩ := IdealSheafData.exists_affine_nhds h.eventually
     exact (fp_iff_fg_ker_affine U).mpr ((fg_ideal_iff U).mpr hu) z hz
 
-lemma FPAt.fg_ker_mapOs {z : Z} (h : i.FPAt z) : (RingHom.ker (i.mapOs z)).FG := by
-  rw [← i.stalk_ker]
-  exact (fpAt_iff_fgAt_ker.mp h).fg
-
 end FP
 end Hom
 
@@ -248,57 +238,12 @@ namespace Hom
 variable {i : Z ⟶ X} [IsClosedImmersion i] {z : Z}
     {ι κ : Type*} {t : ι → X.Os (i z)} {s : κ → X.Os (i z)}
 
-lemma Coord.closed (h : f.Coord (i z) t) (hi : i.FPAt z)
-    (hk : i.ker.stalk (i z) = Ideal.span (Set.range t)) :
-    (i ≫ f).SmoothAt z := by
-  refine ⟨hi.comp h.fpAt, ?_⟩
-  rw [comp_mapOs]
-  exact h.formal.formallySmooth_quotient (i.stalkMap_surjective z)
-    ((i.stalk_ker z).symm.trans hk)
-
 lemma Coord.closed_sum (h : f.Coord (i z) (Sum.elim t s)) (hi : i.FPAt z)
     (hk : i.ker.stalk (i z) = Ideal.span (Set.range t)) :
     (i ≫ f).Coord z (i.mapOs z ∘ s) := by
   refine ⟨hi.comp h.fpAt, ?_⟩
   rw [comp_mapOs]
   exact h.formal.quotient (i.stalkMap_surjective z) ((i.stalk_ker z).symm.trans hk)
-
-lemma SmoothAt.exists_coord_closed (h : (i ≫ f).SmoothAt z) (hf : f.SmoothAt (i z)) :
-    ∃ t : Fin (f.rdim (i z) - (i ≫ f).rdim z) → X.Os (i z),
-      f.Coord (i z) t ∧ i.ker.stalk (i z) = Ideal.span (Set.range t) := by
-  have hh := h.formal
-  unfold rdim
-  rw [comp_mapOs] at hh ⊢
-  obtain ⟨t, ht, he⟩ := hh.exists_formalCoord_ker hf.formal hf.fpAt.essFiniteType
-    (i.stalkMap_surjective z) (h.fpAt.of_comp hf.fpAt).fg_ker_mapOs
-  exact ⟨t, ⟨hf.fpAt, ht⟩, (i.stalk_ker z).trans he⟩
-
-lemma smoothIdeal_ker_iff :
-    f.SmoothIdeal i.ker ↔ Smooth (i ≫ f) ∧ ∀ z, f.SmoothAt (i z) := by
-  have e := i.support_ker.trans i.isClosedEmbedding.isClosed_range.closure_eq
-  rw [smooth_iff_forall_smoothAt]
-  constructor
-  · intro h
-    have : LocallyOfFinitePresentation i := fp_iff_fg_ker.mpr h.fg
-    have hz (z : Z) : i z ∈ i.ker.support := e.ge ⟨z,rfl⟩
-    refine ⟨fun z => ?_, fun z => h.smoothAt (hz z)⟩
-    obtain ⟨_, _, _, hc, he⟩ := h.coord _ (hz z)
-    exact hc.closed (fpAt ..) he
-  · rintro ⟨h, hf⟩
-    refine ⟨fp_iff_fg_ker.mp (fp_iff_forall_fpAt.mpr fun z =>
-      (h z).fpAt.of_comp (hf z).fpAt), fun x hx => ?_⟩
-    obtain ⟨z,rfl⟩ := e.le hx
-    obtain ⟨_, hc, he⟩ := (h z).exists_coord_closed (hf z)
-    exact hc.smoothIdeal_coord he
-
-lemma smoothIdeal_iff {I : X.IdealSheafData} :
-    f.SmoothIdeal I ↔ Smooth (I.subschemeι ≫ f) ∧ ∀ x ∈ I.support, f.SmoothAt x := by
-  have e := I.subschemeι.support_ker.trans
-    I.subschemeι.isClosedEmbedding.isClosed_range.closure_eq
-  rw [I.ker_subschemeι] at e
-  conv_lhs => rw [← I.ker_subschemeι, smoothIdeal_ker_iff]
-  exact and_congr_right fun _ => ⟨fun h x hx => by obtain ⟨z,rfl⟩ := e.le hx; exact h z,
-    fun h z => h _ (e.ge ⟨z,rfl⟩)⟩
 
 lemma _root_.RingHom.FormalCoord.of_same_span
     {R A : Type*} [CommRing R] [CommRing A] [IsLocalRing A]
@@ -337,10 +282,6 @@ lemma fgAt_iSup [Finite ι] {D : ι → X.IdealSheafData}
   · exact (fgAt_bot x).congr (Filter.Eventually.of_forall fun _ => (stalk_bot _).symm)
   · exact (a.sup b).congr (Filter.Eventually.of_forall fun _ => (stalk_sup ..).symm)
 
-lemma fg_iSup [Finite ι] {D : ι → X.IdealSheafData}
-    (h : ∀ i, (D i).FG) : (iSup D).FG :=
-  fg_iff.mpr fun _ => fgAt_iSup fun i => (h i).fgAt _
-
 end IdealSheafData
 
 namespace Hom
@@ -360,18 +301,6 @@ lemma SNCAt.exists_coord_range (h : f.SNCAt x D) {e : κ → ι}
   refine ⟨_, hu.restrict hp, fun j => hh (p j), ?_⟩
   rw [stalk_iSup, Ideal.span_range_eq_iSup]
   exact iSup_congr fun j => hh (p j)
-
-lemma SNC.smoothIdeal_range (h : f.SNC D) {e : κ → ι} (he : Function.Injective e) :
-    f.SmoothIdeal (⨆ j, D (e j)) := by
-  have := h.finite
-  have := Finite.of_injective _ he
-  refine ⟨fg_iSup (fun _ => h.fg _), fun x hx => ?_⟩
-  obtain ⟨_, hc, -, he⟩ := (h.sncAt x).exists_coord_range he hx
-  exact hc.smoothIdeal_coord he
-
-lemma SNC.smoothIdeal_mem (h : f.SNC D) (j : ι) : f.SmoothIdeal (D j) := by
-  simpa using h.smoothIdeal_range (e := fun _ : Unit => j)
-    (Function.injective_of_subsingleton _)
 
 private lemma mem_support_image : i z ∈ i.ker.support :=
   i.support_ker.ge (subset_closure ⟨z,rfl⟩)

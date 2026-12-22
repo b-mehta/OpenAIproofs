@@ -155,29 +155,6 @@ def ofInj : PrelogSh A where
 
 end Inj
 
-section Sub
-
-variable (S : ∀ p, Submonoid (A p))
-
-def IsOpenSub : Prop :=
-  ∀ (p : X.pt) (a : A p), a ∈ S p → ∃ (U : X.Obj) (x : X.ptOver U p)
-    (s : A.Fam U), A.Good s ∧ s p x = a ∧ ∀ q y, s q y ∈ S q
-
-@[implicit_reducible]
-def submonoid (h : IsOpenSub S) : PrelogSh A :=
-  ofInj (fun p => Prelog.submonoid (S p)) (fun _ => Subtype.val_injective) fun p m => by
-    obtain ⟨U, x, s, hs, hx, h⟩ := h p _ m.property
-    exact ⟨U, x, fun q y => ⟨_, h q y⟩, hs, Subtype.ext hx⟩
-
-lemma submonoid_injective (h) : (submonoid S h).Injective :=
-  fun _ => Subtype.val_injective
-
-lemma submonoid_isLog (h) (hu : ∀ p (u : (A p)ˣ), (u : A p) ∈ S p) :
-    (submonoid S h).IsLog :=
-  fun p => Prelog.submonoid_isLog (hu p)
-
-end Sub
-
 lemma hasSections_units (A : RingSh X) :
     HasSections (fun p => Prelog.units (A p)) := by
   intro p u
@@ -206,27 +183,6 @@ def unitsMap (a : RingSh.Map f A B) : (units A).Map (units B) a :=
 
 namespace IsLog
 
-variable (h : P.IsLog)
-
-include h in
-lemma good_of_units {U : X.Obj} {s : P.Fam U}
-    (hs : A.Good (fun p x => P.α p (s p x)))
-    (hu : ∀ p x, IsUnit (P.α p (s p x))) : P.Good s := by
-  apply P.sheets.locality
-  intro p x
-  obtain ⟨V, y, i, rfl, t, ht, e⟩ := P.sheets.exists_good_over x (s p x)
-  obtain ⟨W, z, j, rfl, he⟩ := A.sheets.local_eq (hs.res i) (P.good ht) y
-    (congrArg _ e.symm)
-  refine ⟨W, z, j ≫ i, X.map_comp .., (ht.res j).congr fun q w => ?_⟩
-  rw [X.map_comp]
-  exact ((h q).inj (hu q _) (he q w)).symm
-
-lemma good_unit : (units A).sheets.Map P.sheets (fun p => (h p).unit) := by
-  intro U s hs
-  apply h.good_of_units
-  · exact ((units A).good hs).congr fun p _ => ((h p).α_unit _).symm
-  · exact fun p _ => (((h p).α_unit _).symm ▸ Units.isUnit _)
-
 lemma raw_unique_of_units (hq : Q.IsLog) (hu : ∀ p m, IsUnit (P.α p m))
     {f' : Geom Y X} {a' : RingSh.Map f' A B}
     (φ : P.Map Q a) (φ' : P.Map Q a') (he : ∀ s, a.rawMap s = a'.rawMap s)
@@ -241,10 +197,6 @@ lemma unique_units (hq : Q.IsLog) (φ φ' : (units A).Map Q a) : φ = φ' :=
   Map.ext_raw (hq.raw_unique_of_units (fun _ _ => Units.isUnit _) φ φ' (fun _ => rfl))
 
 end IsLog
-
-def fromUnits (hq : Q.IsLog) (a : RingSh.Map f A B) : (units A).Map Q a where
-  stalk p := Prelog.unitsHom (hq p) (a p)
-  good := hq.good_unit.comp (unitsMap a).good
 
 end PrelogSh
 

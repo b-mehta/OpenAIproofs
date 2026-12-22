@@ -6,6 +6,8 @@ public import OAI.NumberTheory.Vojta.Geometry.Logarithmic.LocalFormula
 public import OAI.NumberTheory.Vojta.Geometry.Birational.IsomorphismLocus
 public import OAI.NumberTheory.Vojta.Geometry.LineBundle.Positivity
 import OAI.NumberTheory.Transcendence.Geo.Ideal.Decompose
+import OAI.NumberTheory.Transcendence.Geo.Ideal.Point
+import OAI.NumberTheory.Vojta.Geometry.Birational.Strata
 import Mathlib.AlgebraicGeometry.PullbackCarrier
 
 /-!
@@ -111,23 +113,87 @@ end
 
 variable {K : Type} [Field K] {f : X ⟶ Sp K} {g : Y ⟶ Sp K} {n : ℕ}
 
+section Monomial
+
+open Filter Topology
+
+private lemma factor_mem {R ι : Type*} [CommRing R] [IsDomain R] {z : ι → R}
+    {M : Submonoid R}
+    (h : ∀ i, IsUnit (z i) ∨ Prime (z i)) (hz : ∀ i, z i ∈ M)
+    (hu : ∀ a : R, IsUnit a → a ∈ M)
+    {a b : R} (hb : b ∈ Submonoid.closure (Set.range z)) (hd : a ∣ b) :
+    a ∈ M := by
+  induction hb using Submonoid.closure_induction_left generalizing a with
+  | one => exact hu _ (isUnit_of_dvd_one hd)
+  | mul_left p hp b _ ih =>
+    obtain ⟨i, rfl⟩ := hp
+    rcases h i with u | p
+    · exact ih (hd.trans (by simpa using (mul_dvd_mul (u.dvd : z i ∣ 1) (dvd_refl b))))
+    obtain ⟨c, e⟩ := hd
+    rcases p.dvd_or_dvd (show z i ∣ a * c from ⟨_, e.symm⟩) with ⟨a', rfl⟩ | ⟨c', rfl⟩
+    · exact mul_mem (hz i) (ih ((mul_dvd_mul_iff_left p.ne_zero).mp ⟨_, e⟩))
+    · rw [mul_left_comm a] at e
+      exact ih ⟨_, mul_left_cancel₀ p.ne_zero e⟩
+
+/-- A germ invertible near `x` off a closed set `T` divides a power of a local
+equation of `T`. -/
+lemma dvd_pow_of_isUnit_off {T : Set X} (hT : IsClosed T) {x : X} {b : X.Os x}
+    (hb : (boundaryIdeal T).stalk x = Ideal.span {b}) {s : X.Raw} (hs : X.RegAt x s)
+    (hu : ∀ᶠ y in 𝓝 x, y ∉ T → IsUnit (s y)) : ∃ n : ℕ, s x ∣ b ^ n := by
+  simp only [← Ideal.mem_span_singleton, ← Ideal.mem_radical_iff]
+  rw [Ideal.radical_eq_sInf, Ideal.mem_sInf]
+  rintro P ⟨hP, h⟩
+  by_contra hbP
+  let y := (X.ptOs x).map (algebraMap _ P.ResidueField)
+  have hgen : y.support ⤳ x :=
+    ((X.ptOs x).specializes_support_map _).trans (by rw [Scheme.pt.support_ptOs])
+  have hy : y.support ∉ T := by
+    rw [← mem_support_boundaryIdeal hT, ← Scheme.IdealSheafData.eval_ne_top_iff, not_ne_iff]
+    dsimp only [y]
+    rw [Scheme.IdealSheafData.eval_map, Scheme.IdealSheafData.eval_ptOs, hb, Ideal.map_span,
+      Set.image_singleton, Ideal.span_singleton_eq_top]
+    exact Ne.isUnit (mt Ideal.algebraMap_residueField_eq_zero.mp hbP)
+  have hu' : IsUnit (y.eval s) := ((hu.filter_mono hgen).self_of_nhds hy).map y.evalOs
+  dsimp only [y] at hu'
+  rw [Scheme.pt.eval_map_of_reg, Scheme.pt.eval_ptOs] at hu'
+  · exact hu'.ne_zero (Ideal.algebraMap_residueField_eq_zero.mpr (hP (Ideal.subset_span rfl)))
+  · rwa [Scheme.pt.support_ptOs]
+
+/-- A germ invertible near `y` off an SNC boundary is a unit times a monomial in log
+chart coordinates. -/
+lemma IsLogChart.exists_monomial [Smooth g] {y : Y} {v : Fin n → Y.Os y} (cv : IsLogChart g E y v) (hE : IsClosed E)
+    {s : Y.Raw} (hs : Y.RegAt y s) (hu : ∀ᶠ y' in 𝓝 y, y' ∉ E → IsUnit (s y')) :
+    ∃ (u : (Y.Os y)ˣ) (e : Fin n → ℕ), s y = u * ∏ j, v j ^ e j := by
+  have := g.isDomain_os y
+  obtain ⟨N, hN⟩ := dvd_pow_of_isUnit_off hE cv.eqn hs hu
+  let M : Submonoid (Y.Os y) :=
+    { carrier := {a | ∃ (u : (Y.Os y)ˣ) (e : Fin n → ℕ), a = u * ∏ j, v j ^ e j}
+      one_mem' := ⟨1, 0, by simp⟩
+      mul_mem' := by
+        rintro _ _ ⟨u, e, rfl⟩ ⟨u', e', rfl⟩
+        refine ⟨u * u', e + e', ?_⟩
+        simp only [Units.val_mul, Pi.add_apply, pow_add, Finset.prod_mul_distrib]
+        ring }
+  refine factor_mem (z := v) (M := M) (fun j => ?_) (fun j => ?_) (fun a ha => ?_)
+    (pow_mem (prod_mem fun j _ => Submonoid.subset_closure (Set.mem_range_self j)) _) hN
+  · by_cases hj : IsUnit (v j)
+    · exact .inl hj
+    · exact .inr (Strata.prime_of_coord ((IsLocalRing.mem_maximalIdeal _).mpr hj)
+        (cv.chart.coord.restrict (Function.injective_of_subsingleton (fun _ : Unit => j))))
+  · classical
+    exact ⟨1, Pi.single j 1, by simp [Pi.single_apply, pow_ite]⟩
+  · exact ⟨ha.unit, 0, by simp⟩
+
+/-- A log chart coordinate is invertible near the point off the boundary. -/
+lemma IsLogChart.eventually_isUnit {x : X} (w : Fin n → X.Raw)
+    (h : IsLogChart f D x fun i => w i x) (hw : ∀ i, X.RegAt x (w i))
+    (hD : IsClosed D) (hc : (boundaryIdeal D).IsCartier) (i : Fin n) :
+    ∀ᶠ x' in 𝓝 x, x' ∉ D → IsUnit (w i x') :=
+  (h.eventually w hw hc).mono fun _ h' hx' => h'.isUnit_off hD hx' i
+
+end Monomial
+
 namespace SNCN
-
-open Prelog LogSch
-
-/-- A germ invertible off an SNC boundary is a unit times a monomial in log chart
-coordinates. -/
-lemma exists_monomial (k : SNCN g E n) {y : Y} {v : Fin n → Y.Os y}
-    (cv : IsLogChart g E y v) (a : (boundaryStalk E y).M) :
-    ∃ (u : (Y.Os y)ˣ) (e : Fin n → ℕ), (boundaryStalk E y).α a = u * ∏ j, v j ^ e j := by
-  obtain ⟨m, hm, hmv⟩ := cv.freeGenerators k.snc.nc
-  obtain ⟨l, u, hl⟩ := (IsFreeChart.strict hm).assoc_surj ((boundaryStalk E y).toAssoc.map a)
-  have e := congrArg (boundaryStalk E y).assoc.α hl
-  rw [map_mul, α_toAssoc, α_toAssoc, IsLog.α_unit, (freeChart m).comm] at e
-  refine ⟨u, l.toAdd, ?_⟩
-  rw [e, mul_comm]
-  simp only [RingHom.id_apply, FreeM.lift_fintype, Function.comp_apply, hmv]
-  rfl
 
 /-- Pulled-back boundary equations divide the boundary equation times the volume. -/
 lemma boundary_dvd (h : SNCN f D n) (k : SNCN g E n)
@@ -137,18 +203,22 @@ lemma boundary_dvd (h : SNCN f D n) (k : SNCN g E n)
       boundarySection E y * k.dim.volume y (p.mapOs y ∘ z) := by
   obtain ⟨x, cx⟩ := h.snc.exists_logChart (p y) (h.dim.rdim _)
   obtain ⟨v, cv⟩ := k.snc.exists_logChart y (k.dim.rdim _)
+  have := k.dim.smooth
   let := (g.spOs y).toAlgebra
   obtain ⟨b, c, -, hb⟩ := k.dim.volume_det y
   have hcv := (Sp.chart_iff.mp cv.chart).2
   rw [g.pt_ptOs_sp, Sp.toRingHom_pt] at hcv
   change (algebraMap K (Y.Os y)).FormalChart v at hcv
-  obtain ⟨mx, -, hmx⟩ := cx.freeGenerators h.snc.nc
-  let φ : (boundaryStalk D (p y)).Hom (boundaryStalk E y) (p.mapOs y) :=
-    (divisorialMap p s).log.stalk y
+  choose t ht et using fun i => X.exists_regAt (x i)
+  have cx' : IsLogChart f D (p y) fun i => t i (p y) := by
+    rw [show (fun i => t i (p y)) = x from funext et]; exact cx
   have hd := prod_dvd_det v hcv.basis hcv.basis_apply (p.mapOs y ∘ x) fun i => by
-    obtain ⟨u, e, he⟩ := k.exists_monomial cv (φ.map (mx i))
-    refine ⟨u, e, ?_⟩
-    rw [Function.comp_apply, ← hmx i, ← he, φ.comm]
+    refine cv.exists_monomial k.snc.nc.isClosed ((ht i).map p y) ?_ |>.imp fun u he => ?_
+    · filter_upwards [(p.continuous.tendsto y).eventually
+        (cx'.eventually_isUnit t ht h.snc.nc.isClosed h.snc.nc.isCartier i)] with y' hy' hE
+      exact (hy' (s hE)).map (p.mapOs y')
+    · obtain ⟨e, he⟩ := he
+      exact ⟨e, by rw [Function.comp_apply, ← et i, ← Scheme.Hom.rawMap_apply, he]⟩
   have key : p.mapOs y (boundarySection D (p y)) ∣
       boundarySection E y * k.dim.volume y (p.mapOs y ∘ x) := by
     refine ((cx.associated h.snc.nc.isCartier).map (p.mapOs y)).dvd.trans ?_

@@ -117,22 +117,6 @@ lemma rawMap_surjective [IsOpenImmersion f] : Function.Surjective f.rawMap :=
   f.rawMap_surjective_of_injective f.isOpenEmbedding.injective
     fun x => (f.bijective_mapOs x).surjective
 
-lemma regAt_rawMap_iff_of_open
-    (ho : IsOpenMap f) (hi : ∀ x, Function.Injective (f.mapOs x))
-    (x : X) (s : Y.Raw) :
-    X.RegAt x (f.rawMap s) ↔ Y.RegAt (f x) s := by
-  refine ⟨?_, fun h => h.map f x⟩
-  intro h
-  obtain ⟨t, ht, e⟩ := Y.exists_regAt (s (f x))
-  have := (ht.map f x).eventuallyEq h (congrArg (f.mapOs x) e)
-  exact ht.congr (Eventually.filter_mono (ho.nhds_le x)
-    (eventually_map.mpr (this.mono fun z hz => hi z hz)))
-
-lemma regAt_rawMap_iff [IsOpenImmersion f] (x : X) (s : Y.Raw) :
-    X.RegAt x (f.rawMap s) ↔ Y.RegAt (f x) s :=
-  f.regAt_rawMap_iff_of_open f.isOpenEmbedding.isOpenMap
-    (fun y => (f.bijective_mapOs y).injective) x s
-
 end Hom
 
 end

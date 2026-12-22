@@ -27,11 +27,6 @@ namespace RingHom.FormalChart
 variable {A B : Type*} [CommRing A] [CommRing B] {P : Prelog A} {Q : Prelog B}
 variable {f : A →+* B} {ι : Type*} {z : ι → B}
 
-/-- Basis for ordinary relative differentials. -/
-def ordBasis (h : f.FormalChart z) (φ : P.Hom Q f) : Basis ι B (rel φ).ordinary.Omega :=
-  letI := f.toAlgebra
-  ((show (algebraMap A B).FormalChart z from h).basis).map (ordEquiv (A := A) φ)
-
 /-- Basis for strict relative differentials. -/
 def relBasis (h : f.FormalChart z) {φ : P.Hom Q f} (s : φ.IsStrict) :
     Basis ι B (rel φ).Omega :=

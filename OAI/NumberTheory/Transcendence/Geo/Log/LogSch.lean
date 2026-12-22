@@ -8,7 +8,7 @@ public import OAI.NumberTheory.Transcendence.Geo.Scheme.Sheaf
 
 `LogSch` bundles a small scheme with a Zariski log structure, no further
 hypotheses. We give the category, log pullback (`LogSch.pull`) and its
-cartesian property, as well as trivial and divisorial examples.
+cartesian property, and the trivial log structure `LogSch.units`.
 
 `LogFam S` is the category of log schemes over S. `A.Map B u` are morphisms
 over varying base, `DMap` for diagrams thereof.
@@ -34,9 +34,6 @@ variable {P : PrelogSh A} {Q : PrelogSh B}
 variable {f : C(Y, X)} {a : RingSh.Map (TopSite.map f) A B}
 
 abbrev RegAt (P : PrelogSh A) := P.sheets.RegAt
-lemma raw_regAt {x : X} {m : P.Raw} (h : P.RegAt x m) : A.RegAt x (P.raw m) :=
-  P.good.regAt h
-
 lemma Map.regAt (φ : P.Map Q a) {y : Y} {m : P.Raw} (h : P.RegAt (f y) m) :
     Q.RegAt y (φ.rawMap m) :=
   φ.good.regAt (h.pull f)
@@ -44,16 +41,6 @@ lemma Map.regAt (φ : P.Map Q a) {y : Y} {m : P.Raw} (h : P.RegAt (f y) m) :
 lemma exists_regAt (P : PrelogSh A) {x : X} (m : P.M x) :
     ∃ s, P.RegAt x s ∧ s x = m :=
   P.sheets.exists_regAt m
-
-lemma isOpenSub_of_eventually {S : ∀ x, Submonoid (A x)}
-    (h : ∀ x s, A.RegAt x s → s x ∈ S x → ∀ᶠ y in 𝓝 x, s y ∈ S y) :
-    IsOpenSub S := by
-  intro x a ha
-  obtain ⟨s, hs, rfl⟩ := A.sheets.exists_regAt a
-  obtain ⟨U, hu, ho, hx⟩ := mem_nhds_iff.mp (hs.eventually.and (h x s hs ha))
-  let V : TopologicalSpace.Opens X := ⟨U, ho⟩
-  have hreg : A.RegOn V s := fun _ hy => (hu hy).1
-  exact ⟨V, ⟨hx⟩, _, hreg.good, rfl, fun _ hy => (hu hy.down).2⟩
 
 end Top
 
@@ -138,89 +125,11 @@ def unitsMap (f : X ⟶ Y) : units X ⟶ units Y :=
 lemma unitsMap_strict (f : X ⟶ Y) : (unitsMap f).IsStrict :=
   PrelogSh.unitsMap_strict f.map𝒪
 
-def toUnits (S : LogSch) (f : S.X ⟶ X) : S ⟶ units X :=
-  ⟨f, PrelogSh.fromUnits S.isLog _⟩
-
 lemma toUnits_ext {f g : S ⟶ units X} (h : f.hom = g.hom) : f = g := by
   rcases f with ⟨f, φ⟩; rcases g with ⟨g, ψ⟩
   cases h
   cases S.isLog.unique_units φ ψ
   rfl
-
-/-- Triviality at a point. -/
-def TrivialAt (S : LogSch) (x : S.X) : Prop := ∀ m, IsUnit (S.α x m)
-
-lemma trivialAt_units (X : Scheme.{0}) (x : X) : (units X).TrivialAt x :=
-  fun _ => Units.isUnit _
-
-section Divisorial
-
-variable (X)
-
-/-- The divisorial submonoid: germs invertible over a prescribed set. -/
-def divisorialSub (U : Set X) (x : X) : Submonoid (X.Os x) where
-  carrier := {a | ∃ s, X.RegAt x s ∧ s x = a ∧ ∀ᶠ y in 𝓝 x, y ∈ U → IsUnit (s y)}
-  one_mem' := ⟨1, X.regAt_one x, rfl, Eventually.of_forall fun _ _ => isUnit_one⟩
-  mul_mem' := by
-    rintro _ _ ⟨s, hs, rfl, es⟩ ⟨t, ht, rfl, et⟩
-    refine ⟨s * t, hs.mul ht, rfl, ?_⟩
-    filter_upwards [es, et] with _ h h' hy using (h hy).mul (h' hy)
-
-lemma mem_divisorialSub (U : Set X) {x : X} {s : X.Raw} (hs : X.RegAt x s) :
-    s x ∈ divisorialSub X U x ↔ ∀ᶠ y in 𝓝 x, y ∈ U → IsUnit (s y) := by
-  refine ⟨?_, fun h => ⟨s, hs, rfl, h⟩⟩
-  rintro ⟨t, ht, e, h⟩
-  filter_upwards [ht.eventuallyEq hs e, h] with y ey hy
-  rwa [← ey]
-
-lemma mem_divisorialSub_of_isUnit (U : Set X) {x : X} {a : X.Os x} (ha : IsUnit a) :
-    a ∈ divisorialSub X U x := by
-  obtain ⟨s, hs, rfl⟩ := X.exists_regAt a
-  exact ⟨s, hs, rfl, (hs.eventually_isUnit ha).mono fun _ h _ => h⟩
-
-lemma divisorialSub_open (U : Set X) :
-    PrelogSh.IsOpenSub (A := X.𝒪) (divisorialSub X U) := by
-  refine PrelogSh.isOpenSub_of_eventually fun x s hs h => ?_
-  have hs' := X.regAt_𝒪.mp hs
-  have hu := (mem_divisorialSub X U hs').mp h
-  filter_upwards [hs'.eventually, hu.eventually_nhds] with y hy h
-  exact ⟨s, hy, rfl, h⟩
-
-/-- Log structure of functions invertible over `U`. -/
-@[implicit_reducible]
-def divisorial (U : Set X) : LogSch where
-  X := X
-  log := .submonoid _ (divisorialSub_open X U)
-  isLog := PrelogSh.submonoid_isLog _ _
-    (fun _ u => mem_divisorialSub_of_isUnit X U u.isUnit)
-
-lemma divisorial_injective (U : Set X) : (divisorial X U).log.Injective :=
-  PrelogSh.submonoid_injective _ (divisorialSub_open X U)
-
-lemma trivialAt_divisorial {U : Set X} {x : X} (hx : x ∈ U) :
-    (divisorial X U).TrivialAt x := by
-  rintro ⟨a, s, hs, rfl, h⟩
-  exact h.self_of_nhds hx
-
-variable {X} {U : Set X} {V : Set Y} {W : Set Z}
-
-/-- A scheme map sending `U` into the trivial locus lifts (uniquely) to a
-morphism from the divisorial log structure. -/
-def fromDivisorial (T : LogSch) (f : X ⟶ T.X)
-    (h : ∀ x ∈ U, T.TrivialAt (f x)) : divisorial X U ⟶ T where
-  hom := f
-  log := PrelogSh.Map.ofInj _ (fun x m => ⟨f.mapOs x (T.α (f x) m), by
-      obtain ⟨s, hs, rfl⟩ := T.log.exists_regAt m
-      refine ⟨f.rawMap (T.log.raw s),
-        (T.X.regAt_𝒪.mp (PrelogSh.raw_regAt hs)).map f x, rfl, ?_⟩
-      exact Eventually.of_forall fun y hy => (h y hy (s (f y))).map (f.mapOs y)⟩)
-    (fun _ _ => rfl) (divisorial_injective X U)
-
-def divisorialMap (f : X ⟶ Y) (h : Set.MapsTo f U V) :
-    divisorial X U ⟶ divisorial Y V :=
-  fromDivisorial _ f (fun _ hx => trivialAt_divisorial Y (h hx))
-
-end Divisorial
 
 end LogSch
 

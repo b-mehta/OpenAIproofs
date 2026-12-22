@@ -8,8 +8,8 @@ import Mathlib.Algebra.Group.Prod
 # Associated log structure
 
 `P.assoc` is initial among maps from `P` to log structures (also for maps
-over varying rings). We give the explicit equation criterion
-`assoc_eq` as well as a pushout elimination principle.
+over varying rings). We give a pushout elimination principle and descent
+across strict maps.
 -/
 
 noncomputable section
@@ -92,13 +92,6 @@ public lemma assoc_surj (x : P.assoc.M) :
   obtain ⟨m,u⟩ := x
   exact ⟨m,u,(P.pair ..).symm⟩
 
-public lemma assoc_eq (m n : P.M) (u v : Aˣ) :
-    P.toAssoc.map m * P.assoc_isLog.unit u = P.toAssoc.map n * P.assoc_isLog.unit v ↔
-    ∃ x y, IsUnit (P.α x) ∧ IsUnit (P.α y) ∧ m*x = n*y ∧
-      (u : A) * P.α y = (v : A) * P.α x := by
-  rw [pair, pair]
-  exact Con.eq _
-
 /-- Pushout elimination. -/
 public def assocLift (f : P.M →* N) (g : Aˣ →* N)
     (h : ∀ x (u : Aˣ), P.α x = u → f x = g u) :
@@ -117,23 +110,6 @@ public def assocLift (f : P.M →* N) (g : Aˣ →* N)
 
 @[expose] public section
 
-instance [IsCancelMul P.M] : IsCancelMul P.assoc.M := by
-  suffices hc : ∀ x y z : P.assoc.M, x*z = y*z → x = y by
-    exact {
-      mul_right_cancel := by intro _ _ _ e; exact hc _ _ _ e
-      mul_left_cancel := by intro z x y e; exact hc x y z ((mul_comm ..).trans (e.trans (mul_comm ..)))
-    }
-  intro x y z e
-  obtain ⟨m,u,rfl⟩ := P.assoc_surj x
-  obtain ⟨n,v,rfl⟩ := P.assoc_surj y
-  obtain ⟨a,w,rfl⟩ := P.assoc_surj z
-  rw [← mul_assoc, ← mul_assoc _ (P.toAssoc.map a)] at e
-  replace e := ((Group.isUnit w).map P.assoc_isLog.unit).mul_left_inj.mp e
-  rw [mul_right_comm, mul_right_comm _ (P.assoc_isLog.unit v), ← map_mul, ← map_mul] at e
-  obtain ⟨x,y,h,k,s,t⟩ := (P.assoc_eq ..).mp e
-  rw [mul_right_comm, mul_right_comm n, mul_left_inj] at s
-  exact (P.assoc_eq ..).mpr ⟨x,y,h,k,s,t⟩
-
 variable {P} {Q : Prelog B} {f : A →+* B}
 
 namespace Hom
@@ -149,12 +125,6 @@ def liftAssoc (φ : P.Hom Q f) (hq : Q.IsLog) : P.assoc.Hom Q f where
     (φ.liftAssoc hq).map (P.toAssoc.map m) = φ.map m :=
   by simp [liftAssoc]
 
-lemma assoc_ext (hq : Q.IsLog) {φ ψ : P.assoc.Hom Q f}
-    (h : ∀ m, φ.map (P.toAssoc.map m) = ψ.map (P.toAssoc.map m)) : φ = ψ := by
-  ext x
-  obtain ⟨m,u,rfl⟩ := P.assoc_surj x
-  rw [map_mul, map_mul, h, φ.map_unit _ hq, ψ.map_unit _ hq]
-
 def assoc (φ : P.Hom Q f) : P.assoc.Hom Q.assoc f :=
   (Q.toAssoc.comp φ).liftAssoc Q.assoc_isLog
 
@@ -163,15 +133,6 @@ def assoc (φ : P.Hom Q f) : P.assoc.Hom Q.assoc f :=
   liftAssoc_toAssoc ..
 
 end Hom
-
-lemma IsLog.bijective_toAssoc (h : P.IsLog) : Bijective P.toAssoc.map := by
-  let φ := (Hom.id P).liftAssoc h
-  have a : LeftInverse φ.map P.toAssoc.map := (Hom.id P).liftAssoc_toAssoc _
-  have b : P.toAssoc.comp φ = Hom.id P.assoc :=
-    Hom.assoc_ext P.assoc_isLog (by simp [φ])
-  have c : RightInverse φ.map P.toAssoc.map := fun x =>
-    congrArg (fun ψ => Hom.map ψ x) b
-  exact ⟨a.injective, c.surjective⟩
 
 /-! ## Strict maps -/
 
@@ -231,90 +192,9 @@ def desc (h : φ.IsStrict) (hr : R.IsLog) (g : B →+* C) (τ : P.Hom R (g.comp 
   erw [← assoc_toAssoc, inv_apply, liftAssoc_toAssoc]
   rfl
 
-lemma criterion (inv : Q.Hom (P.push f).assoc (RingHom.id B))
-    (s : ∀ m, inv.map (φ.map m) = (P.push f).toAssoc.map m)
-    (e : ∀ ψ τ : Q.Hom Q.assoc (RingHom.id B),
-      (∀ m, ψ.map (φ.map m) = τ.map (φ.map m)) → ψ = τ) :
-    φ.IsStrict := by
-  let i := inv.liftAssoc (assoc_isLog _)
-  have a : i.comp φ.push.assoc = .id _ := by
-    apply assoc_ext (assoc_isLog _)
-    intro m
-    change i.map (φ.push.assoc.map _) = _
-    dsimp only [i]
-    rw [assoc_toAssoc, liftAssoc_toAssoc]
-    exact s _
-  have b : φ.push.assoc.comp inv = Q.toAssoc := by
-    apply e
-    intro m
-    change φ.push.assoc.map (inv.map _) = _
-    rw [s, assoc_toAssoc]
-    rfl
-  have c : φ.push.assoc.comp i = .id _ := by
-    apply assoc_ext (assoc_isLog _)
-    intro m
-    change φ.push.assoc.map (i.map _) = _
-    dsimp only [i]
-    rw [liftAssoc_toAssoc]
-    exact congrArg (fun x => Hom.map x m) b
-  have left : LeftInverse i.map φ.push.assoc.map :=
-    fun m => congrArg (fun x => Hom.map x m) a
-  have right : RightInverse i.map φ.push.assoc.map :=
-    fun m => congrArg (fun x => Hom.map x m) c
-  exact ⟨left.injective, right.surjective⟩
-
-lemma comp {ψ : Q.Hom R g} (k : ψ.IsStrict) (h : φ.IsStrict) :
-    (ψ.comp φ).IsStrict := by
-  let τ := (P.push (g.comp f)).toAssoc.comp (P.pushHom (g.comp f))
-  refine criterion (k.desc (assoc_isLog _) (RingHom.id C)
-    (h.desc (assoc_isLog _) g τ)) ?_ ?_
-  · intro m
-    rw [comp_map, MonoidHom.comp_apply, desc_apply, desc_apply]
-    rfl
-  · intro r s e
-    have v : r.comp ψ = s.comp ψ := h.ext (assoc_isLog _) e
-    exact k.ext (assoc_isLog _) (fun x => congrArg (fun y => Hom.map y x) v)
-
-lemma of_comp {ψ : Q.Hom R g} (k : (ψ.comp φ).IsStrict) (h : φ.IsStrict) :
-    ψ.IsStrict := by
-  let τ := (Q.push g).toAssoc.comp (Q.pushHom g)
-  let u := k.desc (assoc_isLog _) (RingHom.id C) (τ.comp φ)
-  refine criterion u ?_ ?_
-  · have v : u.comp ψ = τ :=
-      h.ext (assoc_isLog _) (k.desc_apply _ _ _)
-    intro m
-    exact congrArg (fun y => Hom.map y m) v
-  · intro r s e
-    exact k.ext (assoc_isLog _) (fun _ => e _)
-
-lemma of_bijective (h : Bijective φ.map) : φ.IsStrict := by
-  refine criterion ((P.push f).toAssoc.comp (φ.push.inv h)) ?_ ?_
-  · intro m
-    change (P.push f).toAssoc.map ((φ.push.inv h).map (φ.push.map m)) = _
-    erw [inv_apply]
-  · intro _ _ e
-    ext x
-    obtain ⟨m,rfl⟩ := h.2 x
-    exact e _
-
-lemma iff_lift_bijective (hq : Q.IsLog) :
-    φ.IsStrict ↔ Bijective (φ.push.liftAssoc hq).map := by
-  have e : φ.push.assoc = Q.toAssoc.comp (φ.push.liftAssoc hq) :=
-    assoc_ext (assoc_isLog _) (by simp)
-  rw [IsStrict, e]
-  exact hq.bijective_toAssoc.of_comp_iff' _
-
 end IsStrict
 
 end Hom
-
-lemma toAssoc_strict (P : Prelog A) : P.toAssoc.IsStrict := by
-  let τ := (P.push (RingHom.id A)).toAssoc.comp (P.pushHom _)
-  exact .criterion (τ.liftAssoc (assoc_isLog _)) (τ.liftAssoc_toAssoc _) (fun _ _ =>
-    Hom.assoc_ext (assoc_isLog _))
-
-lemma pushHom_strict (P : Prelog A) (f : A →+* B) : (P.pushHom f).IsStrict :=
-  .of_bijective bijective_id
 
 namespace Hom
 
@@ -333,43 +213,6 @@ lemma IsStrict.of_trivial (φ : P.Hom Q f)
       rw [map_mul, α_toAssoc, IsLog.α_unit]
       exact (hq n).mul v.isUnit
     exact ⟨(assoc_isLog _).unit hy.unit, (Q.assoc_isLog.inj hy (by simp)).symm⟩
-
-lemma IsStrict.eq (φ : P.Hom Q f) (hq : Q.IsLog) (h : φ.IsStrict)
-    (m n : P.M) (u v : Bˣ) :
-    φ.map m * hq.unit u = φ.map n * hq.unit v ↔
-    ∃ x y, IsUnit (f (P.α x)) ∧ IsUnit (f (P.α y)) ∧ m*x = n*y ∧
-      (u : B) * f (P.α y) = (v : B) * f (P.α x) := by
-  have t := (P.push f).assoc_eq m n u v
-  rw [← ((IsStrict.iff_lift_bijective hq).mp h).1.eq_iff] at t
-  rw [map_mul, map_mul, liftAssoc_toAssoc, liftAssoc_toAssoc, map_unit _ _ hq,
-    map_unit _ _ hq] at t
-  exact t
-
-/-- Strict local map between logs realizes contraction of the source
-along the map on units. Explicit equality criterion. -/
-lemma IsStrict.eq_local {φ : P.Hom Q f} (h : φ.IsStrict)
-    (hp : P.IsLog) (hq : Q.IsLog) (loc : ∀ a, IsUnit (f a) → IsUnit a)
-    (m n : P.M) (u v : Bˣ) :
-    φ.map m * hq.unit u = φ.map n * hq.unit v ↔
-    ∃ a : Aˣ, m = n * hp.unit a ∧ v = u * Units.map f a := by
-  constructor
-  · intro e
-    obtain ⟨x,y,hx,hy,t,s⟩ := (h.eq _ hq ..).mp e
-    let a := (loc _ hx).unit
-    let b := (loc _ hy).unit
-    have ax : hp.unit a = x := hp.unit_of ..
-    have by' : hp.unit b = y := hp.unit_of ..
-    refine ⟨b/a,?_,?_⟩
-    · apply ((Group.isUnit a).map hp.unit).mul_left_inj.mp
-      rw [mul_assoc n, ← map_mul, div_mul_cancel, ax, by']
-      exact t
-    · rw [map_div, ← mul_div_assoc]
-      apply mul_right_cancel (b := Units.map f a)
-      rw [div_mul_cancel]
-      exact Units.ext s.symm
-  · rintro ⟨a,rfl,rfl⟩
-    rw [map_mul, map_unit _ _ hq, map_mul, mul_assoc,
-      mul_comm (hq.unit u)]
 
 end Hom
 

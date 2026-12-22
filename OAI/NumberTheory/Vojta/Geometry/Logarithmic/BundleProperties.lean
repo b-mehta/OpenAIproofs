@@ -1,7 +1,6 @@
 module
 
 public import OAI.NumberTheory.Vojta.Geometry.Logarithmic.CanonicalBundle
-public import OAI.NumberTheory.Vojta.Geometry.Logarithmic.Coordinates
 public import OAI.NumberTheory.Vojta.Geometry.Logarithmic.ParameterProduct
 public import OAI.NumberTheory.Transcendence.RingSh.SchemeModules
 public import OAI.NumberTheory.Transcendence.Geo.Point.Basic

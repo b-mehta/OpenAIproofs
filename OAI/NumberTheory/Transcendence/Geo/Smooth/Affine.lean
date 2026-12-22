@@ -341,14 +341,6 @@ lemma Coord.exists_affineSpace [Finite n] {z : n → X.Os x} (h : f.Coord x z) :
   obtain ⟨U, hx, a, ha, he, hc⟩ := h.exists_affineSpace_raw t ht
   exact ⟨U, hx, a, ha, he, fun i ↦ congrFun (hc i) _⟩
 
-lemma exists_affineSpace_on_of_chart [Finite n] (U : X.Opens) (z : n → X.Raw)
-    (hz : ∀ i, X.RegOn U (z i)) (h : ∀ y ∈ U, f.Chart y (fun i ↦ z i y)) :
-    ∃ a : U.toScheme ⟶ 𝔸(n; S), Etale a ∧ a ≫ 𝔸(n; S) ↘ S = U.ι ≫ f ∧
-      ∀ i, a.rawMap (AffineSpace.raw S i) = U.ι.rawMap (z i) := by
-  obtain ⟨a, he, ha⟩ := f.exists_affineSpace_on U hz
-  exact ⟨a, etale_iff_forall_etaleAt.mpr (fun y ↦
-    (chart_iff_affineSpace U.ι a he ha y).mp (h _ y.property)), he, ha⟩
-
 end Scheme.Hom
 
 namespace Sp
