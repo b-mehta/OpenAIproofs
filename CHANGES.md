@@ -60,12 +60,19 @@ with a peak of about 10.8 GiB.
   about arbitrary morphisms, proved with the log cotangent sheaf. Only the birational case is used, and there it
   follows from a determinant identity: on each chart every pulled-back coordinate is a unit times a monomial in the
   coordinates upstairs, and taking determinants of diag(v) A = C diag(t), with A the Jacobian matrix, gives the
-  divisibility directly. The log cotangent sheaf goes (about 340 lines net).
+  divisibility directly. The log cotangent sheaf goes (about 340 lines net). The monomial form of the pulled-back
+  coordinates is itself proved directly: a germ invertible off the simple normal crossings boundary divides a power
+  of the boundary equation, and the chart coordinates through the point are prime, so it factors as a unit times a
+  monomial. The divisorial log structures that used to give this go (about 1,270 lines net).
 - **Schanuel: conjugate points by field theory.** A step showing that a point and its image under an automorphism
   of C fixing a number field are conjugate went through the Zariski closure of the orbit. It now uses the ideal of
   polynomials over the algebraic numbers vanishing at the point: it is finitely generated, so a number field
   contains all the coefficients of its generators, an automorphism fixing that field fixes the ideal, and two
   points with the same ideal are conjugate over the algebraic numbers (about 420 lines net).
+- **Schanuel: Galois orbits by Artin's lemma.** The calibration step needs an ultrafilter on the automorphisms of C
+  and the fact that orbits of a point span what they should; both went through the Zariski topology on affine
+  groups. They now follow from Artin's lemma (conjugates of linearly independent numbers satisfy no linear
+  relation over C) and the Nullstellensatz, and the affine-group topology goes (about 1,200 lines net).
 
 ## Lower-tech replacements
 - An étale map is a local biholomorphism, now from Mathlib's standard local form of étale algebras and the analytic
@@ -87,3 +94,9 @@ with a peak of about 10.8 GiB.
   merged where they belong together, exact duplicate declarations merged, slow elaboration steps fixed.
 - 341 proofs shortened by more than a quarter.
 - A proof macro in Beal whose kernel replay stalled on Lean 4.36 was fixed.
+- Beal's finite search (`Pair/Rectangles.lean`, the slowest file) uses about a quarter less CPU at the same peak
+  memory: the kernel evaluates it with primitive `Nat` operations and recursors, reads its residue tables from
+  literals checked once, and searches two smaller boxes, one cut by a new height bound for exponents (3, j, k) with
+  j, k at least 7, and one starting where the sieve stops.
+- One `set_option` remains, in that file: every other option that raised a limit or changed transparency was
+  removed by fixing its cause (instances declared for large code types, statements typed at the right point type).
