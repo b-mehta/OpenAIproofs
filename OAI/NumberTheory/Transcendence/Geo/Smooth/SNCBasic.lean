@@ -47,13 +47,6 @@ lemma snc_iff [Finite ι] : f.SNC D ↔ ∀ x, f.SNCAt x D :=
     smooth_iff_forall_smoothAt.mpr (fun x ↦ (h x).smoothAt),
     fun i ↦ fg_iff.mpr (fun x ↦ (h x).fgAt i), fun x ↦ (h x).coord⟩⟩
 
-lemma sncAt_empty [IsEmpty ι] : f.SNCAt x D ↔ f.SmoothAt x :=
-  ⟨SNCAt.smoothAt, fun h ↦
-    ⟨inferInstance, isEmptyElim, isEmptyElim, coord_empty.mpr h, isEmptyElim⟩⟩
-
-lemma snc_empty [IsEmpty ι] : f.SNC D ↔ Smooth f := by
-  simp only [snc_iff, sncAt_empty, smooth_iff_forall_smoothAt]
-
 private lemma fg_inactive {I : X.IdealSheafData} (hi : x ∉ I.support) :
     FGAt x I.stalk := by
   have ht : I.stalk x = ⊤ :=

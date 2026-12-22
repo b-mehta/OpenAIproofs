@@ -100,7 +100,7 @@ Spectral norm = maximum modulus over sheets above a disk, omitting punctures.
 
 `Cover.SpectralKit` for characteristic zero, complex and finite places:
 * `.complex`, `.finite`: trace test, growth off disk.
-* `.diskComplex`, `.diskFinite`: Cauchy estimates and short-window bounds.
+* `.diskComplex`, `.diskFinite`: Cauchy estimates.
 * `.gauss`: to test spectral norm it suffices to consider a Gauss fiber.
 -/
 
@@ -161,20 +161,13 @@ theorem SplittingBudget.ne_zero {A : Cover L} {g : ℕ} (h : A.SplittingBudget g
   · exact hT.2
   · exact Nat.factorial_ne_zero _
 
-/-- Window comparisons, in an open disk of radius R not meeting the punctures.
-
-Taylor coefficients at center have the Cauchy bound at radius S ≤ R.
-For regular x the norm on an inner window (radius W ≤ S) is estimated by
-just the jets through the pole degree n, with a loss depending on n.
--/
-structure DiskBounds (c : Ω) (R S W : ℝ) (loss : ℕ → ℝ) : Prop where
+/-- Cauchy bound in an open disk of radius R not meeting the punctures:
+Taylor coefficients at the center are bounded at radius S ≤ R. -/
+structure DiskBounds (c : Ω) (R S : ℝ) : Prop where
   cauchy {x : A} {M : ℝ} (hM : 0 ≤ M)
       (h : ∀ p : A.Pt ι, ‖A.z p - c‖ < R → ‖p x‖ ≤ M)
       (p : A.Fiber ι c) (i : ℕ) :
     ‖coeff i (A.taylor p.1 x)‖ * S ^ i ≤ M
-  window {n : ℕ} {x : A} (hx : x ∈ A.W n) {M : ℝ} (hM : 0 ≤ M)
-      (h : ∀ (p : A.Fiber ι c) (i : ℕ), i ≤ n → ‖coeff i (A.taylor p.1 x)‖ * W ^ i ≤ M) :
-    A.spectralAt ι c W x ≤ loss n * M
 
 /-- Local estimates for the spectral norm. -/
 class SpectralKit : Prop where
@@ -188,11 +181,11 @@ class SpectralKit : Prop where
   diskComplex {k : Type} [Field k] [CharZero k] {L : Line k}
       (A : Cover L) (ι : k →+* ℂ) {c : ℂ} {R : ℝ} (hR : 0 < R)
       (hd : ∀ z, ‖z - c‖ < R → L.d.eval₂ ι z ≠ 0) :
-    A.DiskBounds ι c R R (R / 4) (fun n ↦ 2 * (n+1 : ℝ))
+    A.DiskBounds ι c R R
   diskFinite {k : Type} [Field k] [CharZero k] {L : Line k}
       {Ω : Type} [NontriviallyNormedField Ω] [IsUltrametricDist Ω] [IsAlgClosed Ω]
       (A : Cover L) (ι : k →+* Ω) {g : ℕ} (hg : A.SplittingBudget g)
       {c : Ω} {R : ℝ} (hR : 0 < R) (hd : ∀ z, ‖z - c‖ < R → L.d.eval₂ ι z ≠ 0) :
-    A.DiskBounds ι c R (R * ‖(g : Ω)‖ ^ 2) (R * ‖(g : Ω)‖ ^ 2) (fun _ ↦ 1)
+    A.DiskBounds ι c R (R * ‖(g : Ω)‖ ^ 2)
 
 end OAI.NumberTheory.Transcendence.Curves.Cover

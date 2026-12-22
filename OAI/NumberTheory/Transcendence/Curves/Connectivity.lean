@@ -63,10 +63,6 @@ theorem CurveTopo.assemblyStep [CurveCoord] : CurveTopo where
   loc A _ _ _ _ ι := by
     have : CManifold (Sol ι A) := (isAnalyticCurve_iff.mp CurveCoord.curve).cManifold
     exact CManifold.lpc _
-  finite {_ A} _ _ _ _ {ι _} _ f hf hfin := by
-    have h : PureDim (Sol ι A) 1 := isAnalyticCurve_iff.mp CurveCoord.curve
-    have := h.cManifold
-    exact paths_removal (fun x => by rw [(h x).cdim_eq]; decide) f hf.isInducing hfin.countable
 
 section Clopen
 

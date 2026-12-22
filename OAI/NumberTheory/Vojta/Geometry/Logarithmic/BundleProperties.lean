@@ -67,14 +67,8 @@ variable {k : Type} [Field k]
 
 /-- Conclusions over integral schemes proper over a field of characteristic zero. -/
 structure Facts (π : X ⟶ Sp k) : Prop where
-  snc (D : Set X) : SNC π D ↔ Smooth π ∧ IsClosed D ∧ ParameterSNC (boundaryIdeal D)
-  nc [Smooth π] (D : Set X) : NC π D ↔ IsClosed D ∧ ParameterNC (boundaryIdeal D)
-  sncIdeal [Smooth π] (I : X.IdealSheafData) :
-    ParameterSNC I ↔ SNC π I.support ∧ I = boundaryIdeal I.support
   ncIdeal [Smooth π] (I : X.IdealSheafData) :
     ParameterNC I ↔ NC π I.support ∧ I = boundaryIdeal I.support
-  subset (D : Set X) : SNC π D → NC π D
-  empty [Smooth π] : SNC π ∅ ∧ (logCanonical π ∅).Isomorphic (canonical π)
   divisor (D : Set X) : NC π D →
     ((boundaryIdeal D).support : Set X) = D ∧
     IsReduced (boundaryIdeal D).subscheme ∧
@@ -226,19 +220,7 @@ open Scheme.IdealSheafData
 
 lemma facts {k : Type} [Field k] [CharZero k] [IsIntegral X] [CompactSpace X]
     (π : X ⟶ Sp k) [IsProper π] : Facts π where
-  snc D := by
-    constructor
-    · intro h
-      have := h.smooth
-      exact ⟨h.smooth, snc_iff_parameterSNC.mp h⟩
-    · rintro ⟨_, h⟩
-      exact snc_iff_parameterSNC.mpr h
-  nc _ := nc_iff_parameterNC
-  sncIdeal _ := parameterSNC_iff π
   ncIdeal _ := parameterNC_iff π
-  subset _ := SNC.nc
-  empty := ⟨snc_empty _, ((LineBundle.Isomorphic.refl _).mul boundaryLine_empty).trans
-    (by rw [mul_one])⟩
   divisor _ h := ⟨(coe_support_boundaryIdeal _).trans h.isClosed.closure_eq,
     reduced_boundaryIdeal _, divisor h.isCartier⟩
   canonical := by

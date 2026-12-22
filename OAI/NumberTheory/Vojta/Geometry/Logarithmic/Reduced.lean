@@ -37,10 +37,6 @@ lemma SNC.nc (h : SNC f D) : NC f D := by
   rw [Category.id_comp]
   exact h
 
-lemma snc_empty (f : X ⟶ S) [Smooth f] : SNC f ∅ := by
-  refine ⟨Empty, Empty.elim, Scheme.Hom.snc_empty.mpr inferInstance, ?_⟩
-  simp
-
 private lemma eq_iUnion {ι : Type} {I : ι → X.IdealSheafData}
     (h : ∀ x, x ∈ D ↔ ∃ i, x ∈ (I i).support) :
     D = ⋃ i, ((I i).support : Set X) :=

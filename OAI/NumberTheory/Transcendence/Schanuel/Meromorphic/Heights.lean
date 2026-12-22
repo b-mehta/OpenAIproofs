@@ -612,11 +612,11 @@ variable [Cover.SpectralKit]
 
 private lemma db (hg : A.SplittingBudget g) (v : Place) {t : v.Ω}
     (hd : ∀ z, ‖z-t‖ < exp (-c) → L.d.eval₂ (inc v) z ≠ 0) :
-    ∃ S W loss, A.DiskBounds (inc v) t (exp (-c)) S W loss ∧
+    ∃ S, A.DiskBounds (inc v) t (exp (-c)) S ∧
       exp (-(c+2*ht ((g : ℂ)⁻¹) v)) ≤ S := by
   cases v with
   | arch σ =>
-    refine ⟨_,_,_,Cover.SpectralKit.diskComplex _ _ (exp_pos _) hd,?_⟩
+    refine ⟨_,Cover.SpectralKit.diskComplex _ _ (exp_pos _) hd,?_⟩
     rw [exp_le_exp]
     linarith [ht_nn ((g : ℂ)⁻¹) (.arch σ)]
   | fin w =>
@@ -626,7 +626,7 @@ private lemma db (hg : A.SplittingBudget g) (v : Place) {t : v.Ω}
       rw [← map_natCast v.hom, Place.norm_hom,
         exp_neg, inv_le_comm₀ (exp_pos _) hp, ← map_inv₀]
       exact v.le_exp_max_log _
-    refine ⟨_,_,_,Cover.SpectralKit.diskFinite _ _ hg (exp_pos _) hd,?_⟩
+    refine ⟨_,Cover.SpectralKit.diskFinite _ _ hg (exp_pos _) hd,?_⟩
     rw [neg_add, ← mul_neg, exp_add, two_mul, exp_add, ← sq]
     gcongr
 
@@ -650,7 +650,7 @@ lemma place_cauchy (hg : A.SplittingBudget g) (v : Place) {t : ℂ}
     have ez : v.hom (z.val a) = y a := A.mapFiber_symm_apply ..
     rw [← ez, Place.norm_hom]
     exact hb _ (by rwa [z.property])
-  obtain ⟨_,_,_,d,k⟩ := db hg v hd'
+  obtain ⟨_,d,k⟩ := db hg v hd'
   have h := d.cauchy (exp_nonneg b) hb' (A.pushFiber v.hom x) n
   rw [Cover.coeff_taylor] at h
   change ‖v.hom (x.val (A.hasse n a))‖ * _ ≤ _ at h

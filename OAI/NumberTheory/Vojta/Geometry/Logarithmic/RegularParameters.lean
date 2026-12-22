@@ -1,6 +1,5 @@
 module
 
-import OAI.NumberTheory.Transcendence.MumfordTate.A.Boundary
 import OAI.NumberTheory.Transcendence.Geo.Ideal.Point
 public import OAI.NumberTheory.Transcendence.Geo.Ideal.Decompose
 public import OAI.NumberTheory.Transcendence.Geo.Smooth.DimensionSmooth
@@ -15,14 +14,10 @@ public import OAI.NumberTheory.Transcendence.Geo.SmoothCharts
 section
 
 /-!
-# SNC over a perfect field, in customary local terms
+# Log charts give products of parameters
 
-For smooth finite type we give two equivalences:
-* reduced closed subset locally cut out by products of parameters;
-* Zariski locally, preimage of coordinate hyperplanes in an étale chart.
-
-We use `SmoothID.local_iff_labels` for the passage from local parameters
-to global labels.
+At each point a log chart cuts out the boundary by a product of parameters
+independent in the cotangent space.
 -/
 
 @[expose] public section
@@ -59,22 +54,6 @@ lemma IsLogChart.parameters {x : X} {z : ι → X.Os x} (h : IsLogChart f D x z)
     ← e.prod_comp (fun i => z i)]
 
 end
-
-variable {k : Type} [Field k] [PerfectField k] {π : X ⟶ Sp k} [CompactSpace X]
-
-theorem snc_iff_localParameters :
-    SNC π D ↔ Smooth π ∧ IsClosed D ∧ localParameters (boundaryIdeal D) := by
-  constructor
-  · intro h
-    refine ⟨h.smooth, h.isClosed, ?_⟩
-    intro x
-    obtain ⟨_, hz⟩ := h.exists_logChart x rfl
-    exact hz.parameters
-  · rintro ⟨_, hD, hp⟩
-    obtain ⟨_, _, hs, e⟩ := (local_iff_labels π _).mp hp
-    refine ⟨_, _, hs, fun x => ?_⟩
-    rw [← mem_support_boundaryIdeal hD, e]
-    simp only [mem_support_prod, Finset.mem_univ, true_and]
 
 end OAI.NumberTheory.Vojta.Geometry
 end
@@ -219,12 +198,6 @@ lemma NC.parameterNC (h : NC π D) : ParameterNC (boundaryIdeal D) := by
   rw [← boundaryIdeal_comap]
   exact hs.parameterSNC y
 
-lemma ParameterSNC.parameterNC (h : ParameterSNC I) : ParameterNC I := by
-  intro x
-  refine ⟨_, 𝟙 X, inferInstance, x, rfl, ?_⟩
-  rw [comap_id]
-  exact h x
-
 lemma ParameterNC.exists_snc (π : X ⟶ Sp k) [Smooth π] (h : ParameterNC I) (x : X) :
     ∃ (Y : Scheme.{0}) (p : Y ⟶ X), Etale p ∧ x ∈ Set.range p ∧
       SNC (p ≫ π) (p ⁻¹' I.support) ∧
@@ -260,21 +233,5 @@ lemma ParameterNC.eq (π : X ⟶ Sp k) [Smooth π] (h : ParameterNC I) :
 theorem parameterNC_iff (π : X ⟶ Sp k) [Smooth π] :
     ParameterNC I ↔ NC π I.support ∧ I = boundaryIdeal I.support :=
   ⟨fun h => ⟨h.nc π, h.eq π⟩, fun ⟨h, e⟩ => e.symm ▸ h.parameterNC⟩
-
-theorem nc_iff_parameterNC [Smooth π] :
-    NC π D ↔ IsClosed D ∧ ParameterNC (boundaryIdeal D) := by
-  refine ⟨fun h => ⟨h.isClosed, h.parameterNC⟩, fun ⟨hD, h⟩ => ?_⟩
-  simpa only [coe_support_boundaryIdeal, hD.closure_eq] using h.nc π
-
-theorem snc_iff_parameterSNC [Smooth π] [CompactSpace X] :
-    SNC π D ↔ IsClosed D ∧ ParameterSNC (boundaryIdeal D) := by
-  rw [snc_iff_localParameters, parameterSNC_iff_local π,
-    and_iff_right (inferInstance : Smooth π)]
-
-theorem parameterSNC_iff (π : X ⟶ Sp k) [Smooth π] [CompactSpace X] :
-    ParameterSNC I ↔ SNC π I.support ∧ I = boundaryIdeal I.support := by
-  refine ⟨fun h => ?_, fun ⟨h, e⟩ => e.symm ▸ h.parameterSNC⟩
-  have e := h.parameterNC.eq π
-  exact ⟨snc_iff_parameterSNC.mpr ⟨I.support.isClosed, e ▸ h⟩, e⟩
 
 end OAI.NumberTheory.Vojta.Geometry

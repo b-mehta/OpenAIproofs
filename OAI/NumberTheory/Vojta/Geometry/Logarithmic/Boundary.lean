@@ -45,10 +45,6 @@ lemma regular (hs : Cuts I L s) (h : I.IsCartier) (x : X) :
     s x ∈ (X.Os x)⁰ :=
   (h.principal x).of_le_span (hs.stalk x).le
 
-lemma top : Cuts (X := X) ⊤ 1 1 where
-  reg := by intro x; exact LineBundle.regAt_one _ x
-  stalk := by simp
-
 lemma comap (hs : Cuts I L s) (f : Y ⟶ X) :
     Cuts (I.comap f) (f.lineMap L) (f.rawMap s) where
   reg := hs.reg.pull f
@@ -83,9 +79,6 @@ lemma isomorphic (hs : Cuts I L s) (ht : Cuts I M t) (h : I.IsCartier) :
 
 end Cuts
 
-lemma cartierLine_top : (cartierLine (X := X) ⊤).Isomorphic 1 :=
-  (cuts_cartier isCartier_top).isomorphic Cuts.top isCartier_top
-
 variable {D : Set X} {E : Set Y}
 
 lemma cuts_boundary (h : (boundaryIdeal D).IsCartier) :
@@ -116,9 +109,5 @@ lemma mem_support_boundaryIdeal (hD : IsClosed D) {x : X} :
 lemma boundaryIdeal_empty : boundaryIdeal (X := X) ∅ = ⊤ := by
   rw [boundaryIdeal_of_isClosed isClosed_empty]
   exact vanishingIdeal_bot
-
-lemma boundaryLine_empty : (boundaryLine (X := X) ∅).Isomorphic 1 := by
-  rw [boundaryLine, boundaryIdeal_empty]
-  exact cartierLine_top
 
 end OAI.NumberTheory.Vojta.Geometry

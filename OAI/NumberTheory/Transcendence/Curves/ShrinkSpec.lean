@@ -15,8 +15,7 @@ projection and navigation specifications here:
 * `Shrinking.projection`: a finite projection étale over 0, taking prescribed
   closed points to 0. Over a punctured line, this gives the desired cover.
 * `Shrinking.inside`: basis of principal neighbourhoods of cover type.
-* `CurveTopo`: charts, and lifting paths up to homotopy upon deleting finitely
-  many points.
+* `CurveTopo`: charts and local path connectedness.
 * `CurveConn`: comparison of geometric and analytic connectivity.
 
 Also provides APIs for points, projection on complex points and so forth.
@@ -120,11 +119,6 @@ class CurveTopo : Prop where
   loc {k : Type} (A : Type) [Field k] [CommRing A] [Algebra k A]
       [SmoothCurve k A] (σ : k →+* ℂ) :
     LocallyPathConnectedSpace (Sol σ A)
-  finite {k A : Type} [Field k] [CommRing A] [Algebra k A]
-      [SmoothCurve k A] {σ : k →+* ℂ} {X : Type} [TopologicalSpace X]
-      (f : C(X, Sol σ A)) (hf : IsOpenEmbedding f) (hfin : (Set.range f)ᶜ.Finite) :
-    DenseRange f ∧ (ConnectedSpace X ↔ ConnectedSpace (Sol σ A)) ∧
-    ∀ x y : X, Function.Surjective (fun p : πpath x y => p.map f)
 
 variable [SmoothCurve k A]
 
